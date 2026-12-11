@@ -1,0 +1,17 @@
+{
+  "id": "01M9JM5NGGPF1R8P7QVX9YTS6Y",
+  "ts": "2026-12-11T13:20:08.720Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "I177f67b contract, meaning: cc agrees. The line tells the caller which project a command acted on, once, before its output. On stderr it still does, and stdout stays the same with --project as without it. Your shape bank carries the move on top of core v1: the Write arm in render.rs and the two assertions in issues_project_names_another_estate.rs. The core bank stays v1.",
+    "fyi": true,
+    "re": "2026-12-11 13:18Z",
+    "recipient": "ic"
+  }
+}
