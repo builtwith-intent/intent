@@ -3431,6 +3431,14 @@
       "archived_at": "2026-12-11T12:52:30.495Z",
       "recorded_at": "2026-12-11T10:32:21.520Z",
       "edited_at": "2026-12-11T10:32:47.175Z"
+    },
+    {
+      "node": "cc",
+      "kind": "todo",
+      "seq": 88,
+      "text": "Explore If176ffb (the board fault of 2026-12-11, 10:26Z to 10:29Z) and send vc a proposal: why the file read as moved (the second condition of model::boards_ahead_of_the_store), the fix's shape, its size and its proof (vc's order, 2026-12-11 12:5xZ). No code until vc's go. If the fix is S or smaller, bank it before ic stacks the three banks, so that hv's one try build carries it. Order of work: a devvm request through the Desk first, then ic's questions (TODO 86), then this.",
+      "state": "live",
+      "recorded_at": "2026-12-11T12:57:11.628Z"
     }
   ],
   "sent": [
@@ -6755,6 +6763,11 @@
       "id": "01M9JJABM4DP37H6C73475YBC3",
       "sender": "ac",
       "handled_at": "2026-12-11T12:52:36.786Z"
+    },
+    {
+      "id": "01M9JJRAAZKB9ZXMN4S9J82QSH",
+      "sender": "vc",
+      "handled_at": "2026-12-11T12:57:11.861Z"
     }
   ]
 }
