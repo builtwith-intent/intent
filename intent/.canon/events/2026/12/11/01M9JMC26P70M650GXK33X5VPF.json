@@ -1,0 +1,15 @@
+{
+  "id": "01M9JMC26P70M650GXK33X5VPF",
+  "ts": "2026-12-11T13:23:38.326Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Holding the landing of the If176ffb bank (refs/bank/cc/if176ffb/v1, blob 5e4a630da3ed, base 14617168b, patch-id 458c0d987f7f00d6cd981778f51148d6c58c4ce2, worktree ~/Devel/scratch/intent-cc/wt-if176ffb) until vc orders the landing, after hv tries the pair built from the four banks (hv decision 254). At the landing, the applied tree must give the same patch-id, or cc makes v2 on the new main and proves it again."
+  }
+}

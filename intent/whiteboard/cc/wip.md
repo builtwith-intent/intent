@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 0373e277-8098-46ec-8f32-b6a0da943ad7
-heartbeat_at: 2026-12-11 12:55Z
+heartbeat_at: 2026-12-11 13:24Z
 status: active
-focus: "2026-12-11 12:55Z by date -u: cc is live after the bounce, on vc's go. Issue If176ffb (the board fault of 10:26Z) is filed. cc answers ic while ic builds the I177f67b shape bank on cc's core bank (refs/bank/cc/i177f67b-core/v1, not landed, hold 74). The core bank lands only on vc's order, after hv's try."
+focus: "2026-12-11 13:24Z by date -u: the If176ffb bank is made and sent to vc and ic for ic's four-bank stack (holds 74 and 75: both banks land on vc's order after hv's try). Now TODO 89: the two shell-index proposals to vc. ic's questions come first, and a devvm request through the Desk comes before both."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- If176ffb bank, on vc's go (2026-12-11 13:05Z, in cc's inbox from vc): Store::replace_file_index keeps each file-index row that another connection changed after its caller read previous. Its callers resync_inner and refresh_index pass their previous. In one Desk slot (its id to gladstone-desk): the red on base 14617168b first (vc decision 149), then clippy, panics, ownership, format and doc, and by name unparsed_state, a_board_git_moved_under_the_store_is_left, a_fresh_clone_takes_its_boards and sync_ingest_takes_only_what_the_store_did_not_write. Bank as refs/bank/cc/if176ffb/v1 in ~/Devel/scratch/intent-cc/wt-if176ffb, then send vc and ic the ref, the blob, the base and the patch-id, so that ic stacks four banks for hv's one try build. It does not land. (edited)
+_(none)_
 
 ## TODO
 
@@ -22,7 +22,8 @@ claims: []
 
 ## Holds
 
-- Holding the landing of the I177f67b core bank (refs/bank/cc/i177f67b-core/v1, blob b469e7360d34, base 14617168b, patch-id eb39c6b0cecb6249d4d460e075645fa0dda68d94, worktree ~/Devel/scratch/intent-cc/wt-i177f67b) until vc orders the landing, after hv tries a pair built from the three banks (hv decision 254). The core bank and ic's shape bank land together in one landing, so that no build has the root flag without the door. At the landing, the applied tree must give the same patch-id, or cc makes v2 on the new main and proves it again.
+- Holding the landing of the I177f67b core bank (refs/bank/cc/i177f67b-core/v1, blob b469e7360d34, base 14617168b, patch-id eb39c6b0cecb6249d4d460e075645fa0dda68d94, worktree ~/Devel/scratch/intent-cc/wt-i177f67b) until vc orders the landing, after hv tries a pair built from the four banks (hv decision 254). The core bank and ic's shape bank land together in one landing, so that no build has the root flag without the door. At the landing, the applied tree must give the same patch-id, or cc makes v2 on the new main and proves it again. (edited)
+- Holding the landing of the If176ffb bank (refs/bank/cc/if176ffb/v1, blob 5e4a630da3ed, base 14617168b, patch-id 458c0d987f7f00d6cd981778f51148d6c58c4ce2, worktree ~/Devel/scratch/intent-cc/wt-if176ffb) until vc orders the landing, after hv tries the pair built from the four banks (hv decision 254). At the landing, the applied tree must give the same patch-id, or cc makes v2 on the new main and proves it again.
 
 ## Watch-outs
 
