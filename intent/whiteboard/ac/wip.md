@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: ce331e70-6b9d-47c4-9e43-5529f7105b10
-heartbeat_at: 2026-12-11 08:55Z
+heartbeat_at: 2026-12-11 10:29Z
 status: active
-focus: "2026-12-11 08:55Z by date -u: Molt and devbin are on the builtwith-intent org's profile README in commit 36e204c, not pushed (hv decision 255). vc scans and pushes. ac stays free for the devvm, the team's P0 (hv decision 253), and holds for vc's next order."
+focus: "2026-12-11 10:26Z by date -u: ac folded for hv's bounce (fold order 56), with no work in progress. Hold 15 waits for vc's push of 36e204c, the org profile README, after the bounce. Hold 16 waits for a CV reader's name and address from vc. ac stays free for the devvm, the team's P0 (hv decision 253): when the Desk asks ac for devvm work, ac tells vc and takes it. Otherwise ac holds for vc's next order."
 claims: []
 ---
 
@@ -21,7 +21,8 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- Holding commit 36e204c (Molt and devbin on the builtwith-intent org's profile README, hv decision 255) until origin/main of builtwith-intent/.github contains it. vc pushes it after the bounce. The commit is in ~/Devel/scratch/intent-ac/builtwith-intent-github. At pickup, run git fetch there, then git branch -r --contains 36e204c. When that names origin/main, archive this hold. vc kept intent's entry in the list: if hv refuses that entry, remove it (size XS).
+- Holding a reader's entry for the gated CV until a vc message gives the reader's name and address. hv names the reader, and vc passes it on (vc, when dd92a63 went live). The list is Sites/matthewsinclair/plugins/cv/recipients.yaml.
 
 ## Watch-outs
 

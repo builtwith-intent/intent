@@ -1,0 +1,15 @@
+{
+  "id": "01M9JA6W8R04EM9VM8Q3ZF3XHC",
+  "ts": "2026-12-11T10:26:02.648Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Holding commit 36e204c (Molt and devbin on the builtwith-intent org's profile README, hv decision 255) until origin/main of builtwith-intent/.github contains it. vc pushes it after the bounce. The commit is in ~/Devel/scratch/intent-ac/builtwith-intent-github. At pickup, run git fetch there, then git branch -r --contains 36e204c. When that names origin/main, archive this hold. vc kept intent's entry in the list: if hv refuses that entry, remove it (size XS)."
+  }
+}

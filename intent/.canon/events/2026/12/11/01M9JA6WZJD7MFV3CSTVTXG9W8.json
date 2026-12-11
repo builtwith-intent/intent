@@ -1,0 +1,15 @@
+{
+  "id": "01M9JA6WZJD7MFV3CSTVTXG9W8",
+  "ts": "2026-12-11T10:26:03.378Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Holding a reader's entry for the gated CV until a vc message gives the reader's name and address. hv names the reader, and vc passes it on (vc, when dd92a63 went live). The list is Sites/matthewsinclair/plugins/cv/recipients.yaml."
+  }
+}
