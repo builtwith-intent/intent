@@ -1,0 +1,15 @@
+{
+  "id": "01M9JJBHRCX1YEXSTVDYENHH46",
+  "ts": "2026-12-11T12:48:24.345Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "If176ffbfb7a81aae"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "wb: a board write that lands its row but not its views stops every board write, and the refusal says the file is ahead of the store"
+  }
+}
