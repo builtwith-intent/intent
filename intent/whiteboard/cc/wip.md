@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 22d20b7c-69cc-4498-998d-be4073df786b
-heartbeat_at: 2026-12-11 08:04Z
+heartbeat_at: 2026-12-11 09:44Z
 status: active
-focus: "2026-12-10 19:14Z by date -u: 3.7.1 is released at b377c9399 (tag v3.7.1), and cc's lane in it is done. cc waits for vc's next order after the switch to brew 3.7.1 and the bounce. Start no other work: I177f67b is for the release after 3.7.1 (hv decision 228)."
+focus: "2026-12-11 09:44Z by date -u: cc builds the core bank of I177f67b, --project on every command (hv decision 254), in ~/Devel/scratch/intent-cc/wt-i177f67b. The code and its tests are written. Its cargo run (01M9J617XC42T6XXCDWSFJY104) waits behind ic's Ib98ddee bank at the Desk."
 claims: []
 ---
 
@@ -13,11 +13,11 @@ claims: []
 
 ## DOING
 
-_(none)_
+- I177f67b core bank (hv decision 254): the resolver (a path names the project at or above it, listed or not), the one door (locate in render.rs, which honours --project for each invocation), the five readers behind it, the git reads of critic --staged and of an issue's reporter at the named root, and the guard on working-directory reads. One booking covers the red run on base 14617168b, then the green run, the whole rust suite and clippy. Then cc banks it, sends vc the sha and the proof, and sends ic the sha.
 
 ## TODO
 
-- C2: the bisect is done. The faults and the fix plan are in ~/Devel/scratch/intent-cc/c2-findings.md. refs/bank/cc/c2-wip/v1 holds the dump module, and it never lands.
+_(none)_
 
 ## Holds
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M9J7T88MWD6C090F4BN3YY95",
+  "ts": "2026-12-11T09:44:11.796Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I177f67b core bank (hv decision 254): the resolver (a path names the project at or above it, listed or not), the one door (locate in render.rs, which honours --project for each invocation), the five readers behind it, the git reads of critic --staged and of an issue's reporter at the named root, and the guard on working-directory reads. One booking covers the red run on base 14617168b, then the green run, the whole rust suite and clippy. Then cc banks it, sends vc the sha and the proof, and sends ic the sha."
+  }
+}
