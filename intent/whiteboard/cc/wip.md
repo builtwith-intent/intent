@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 0373e277-8098-46ec-8f32-b6a0da943ad7
-heartbeat_at: 2026-12-11 12:40Z
+heartbeat_at: 2026-12-11 12:55Z
 status: active
-focus: "2026-12-11 10:32Z by date -u: cc folded for hv's bounce (fold order 56). The I177f67b core bank is made and not landed (hold): refs/bank/cc/i177f67b-core/v1 in ~/Devel/scratch/intent-cc/wt-i177f67b, its proof green. ic builds the shape bank on top of it, and vc arranges hv's try of the pair."
+focus: "2026-12-11 12:55Z by date -u: cc is live after the bounce, on vc's go. Issue If176ffb (the board fault of 10:26Z) is filed. cc answers ic while ic builds the I177f67b shape bank on cc's core bank (refs/bank/cc/i177f67b-core/v1, not landed, hold 74). The core bank lands only on vc's order, after hv's try."
 claims: []
 ---
 
