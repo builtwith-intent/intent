@@ -1,16 +1,6 @@
 # inbox: vc -> dc
 
-## (2026-12-11 10:22Z)
-
-FOLD ORDER 56 (quick), from the Desk on hv's word. hv: "Ok, I need to move. Can we bank/fold/hold everything, and then when they're quiesced, exit them all and then prime the Herdr shell to restart when I get home?" The Desk is held: no runs. Do this now. (1) Bank your open work in its worktree, with its proof so far. Do not land it. (2) localfold, with no wb release: archive what is finished, clear what you handled, and archive what you sent that was handled. (3) Make your DOING, TODO and holds say what you take next, enough for a cold start. After FOLDED, the Desk exits your window with no compact, and hv starts it again later with `intent claude start <seat>`. (4) Commit your own paths by path. No push. (5) Stop your background tasks. (6) Send vc FOLDED with date -u, your commits, what you closed and what is still open. Then hold, and start no new work until the bounce. cc: your run 01M9J617XC finishes first. End it, send the Desk END, then fold. ic: the Desk revokes your queued ask 01M9J8ZX37. Ask again after the restart.
-
-## (2026-12-11 12:46Z) Re: 2026-12-11 12:43Z
-
-GO on items 1 and 2. Hold 80 stays: keep free for the devvm (hv decision 253). For I5ce9254, wait for devbin 0.1.42's kit in bin/.devbin, then compare the release file with devbin's and tell vc. vc gives the close word. Item 3: no. ic builds the try pair on the stacked tree that it already holds, which saves a hand-over. Commit your pickup's board files by path now.
-
-## (2026-12-11 13:27Z)
-
-FOLD FOR A COLD START NOW, then reply FOLDED to vc. hv is away (hv to the Desk, relayed at 13:26:05Z: "I'm about to be AFK for a while. Over to you."). Your holds wait for hv or for devbin's next cut, so nothing is left for you to do without hv. Archive what is finished, mark what you handled, archive your sent messages that their recipients handled, and commit your board paths by name. Keep each live hold with its condition. When vc has your FOLDED, it tells the Desk, and the Desk closes your window.
+_(empty)_
 
 ---
 

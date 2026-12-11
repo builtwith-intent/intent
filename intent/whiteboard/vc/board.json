@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "8c20142c-f199-490d-acd4-48663f33a34d",
-    "heartbeat_at": "2026-12-11T12:47:39.808Z",
+    "heartbeat_at": "2026-12-11T13:51:00.273Z",
     "status": "active",
-    "focus": "2026-12-11 12:47Z by date -u: after hv's bounce, vc has sent each seat its next step. ic banks Ib98ddee and builds the I177f67b shape bank on cc's core bank, then one build of the three-bank stack for hv's try (vc DOING 84). cc files the board-fault issue. ac and dc stay free for the devvm P0. vc's push of the org README commit 36e204c is not made yet.",
+    "focus": "2026-12-11 13:51Z by date -u: vc folds for a cold start while hv is away. Four banks wait for hv's try (DOING 84, sheet ~/Devel/scratch/intent-vc/try-next.md). Waiting for hv: the try, the org README push (DOING 85), and the rulings on I63d4837, Ib337bb8 and I5ce9254 (TODO 125 and 126). ac, dc and ic are folded; cc banks the I63d4837 fix, drafts the upstream reports, then folds.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.873Z",
     "authored_at": "2026-09-13 10:18Z",
@@ -8839,14 +8839,16 @@
       "recipient": "ic",
       "body": "ORDER (hv decisions 254 and 257). (1) First, XS: close STb92d4cd package E, which you hold. hv ruled that the move notice's last 4 rows (Cybri, Herdrtool, Baize, Arca) do not hold it open: it closes now, and the Desk delivers the notice at each team's start. AC-ae548aaa.1 says that the Desk confirmed each named team. Change its text with the AC verb that fits, so that it says the Desk confirmed each team or holds the notice for that team's next start (hv decision 257). Then satisfy it, mark the package done, and close the thread when its gate passes. Commit by path. (2) Build Ib98ddee now, as your proposal with cc's change. Work in a worktree under ~/Devel/scratch/intent-ic/. Run arm 1 on the code before the change and cite that red (vc decision 149). Clippy before the bank. No CHANGELOG line (vc watchout 43). Bank it in the worktree, do not land it, and send vc the sha and the proof. (3) When cc sends you its I177f67b core bank's sha, build your shape bank on top of it in the same way. vc watchout 44 applies: run the MCP description test by name. Nothing lands until hv tries a pair built from the three banks. vc arranges that try, and ic stacks the banks for it. Book each build and test as the estate requires. A devvm request comes first.",
       "fyi": false,
-      "recorded_at": "2026-12-11T08:54:16.132Z"
+      "recorded_at": "2026-12-11T08:54:16.132Z",
+      "archived_at": "2026-12-11T13:51:04.444Z"
     },
     {
       "id": "01M9J4YV0X6183TRSR3CR5FCAF",
       "recipient": "cc",
       "body": "ORDER (hv decision 254): build I177f67b's core bank now, as the joint proposal says (~/Devel/scratch/intent-cc/i177f67b-proposal.md): the resolver, the one door, the readers behind it, the three git sites and the guard. Work in a worktree under ~/Devel/scratch/intent-cc/. Run each new test on the code before the change and cite the red (vc decision 149). Clippy before the bank. No CHANGELOG line (vc watchout 43). Bank it in the worktree and do not land it. Send vc the sha and the proof, and send ic the sha: ic builds the shape bank on top of it. Nothing lands until hv tries a pair built from the three banks, which vc arranges. Book each build and test as the estate requires. A devvm request comes first.",
       "fyi": false,
-      "recorded_at": "2026-12-11T08:54:16.349Z"
+      "recorded_at": "2026-12-11T08:54:16.349Z",
+      "archived_at": "2026-12-11T13:51:04.444Z"
     },
     {
       "id": "01M9J4YV7WDH5X7W8J20DAYSGW",
@@ -8861,28 +8863,32 @@
       "recipient": "cc",
       "body": "FOLD ORDER 56 (quick), from the Desk on hv's word. hv: \"Ok, I need to move. Can we bank/fold/hold everything, and then when they're quiesced, exit them all and then prime the Herdr shell to restart when I get home?\" The Desk is held: no runs. Do this now. (1) Bank your open work in its worktree, with its proof so far. Do not land it. (2) localfold, with no wb release: archive what is finished, clear what you handled, and archive what you sent that was handled. (3) Make your DOING, TODO and holds say what you take next, enough for a cold start. After FOLDED, the Desk exits your window with no compact, and hv starts it again later with `intent claude start <seat>`. (4) Commit your own paths by path. No push. (5) Stop your background tasks. (6) Send vc FOLDED with date -u, your commits, what you closed and what is still open. Then hold, and start no new work until the bounce. cc: your run 01M9J617XC finishes first. End it, send the Desk END, then fold. ic: the Desk revokes your queued ask 01M9J8ZX37. Ask again after the restart.",
       "fyi": false,
-      "recorded_at": "2026-12-11T10:22:00.434Z"
+      "recorded_at": "2026-12-11T10:22:00.434Z",
+      "archived_at": "2026-12-11T13:51:04.444Z"
     },
     {
       "id": "01M9J9ZJ2J6TB4GTRXBM58D2R0",
       "recipient": "ic",
       "body": "FOLD ORDER 56 (quick), from the Desk on hv's word. hv: \"Ok, I need to move. Can we bank/fold/hold everything, and then when they're quiesced, exit them all and then prime the Herdr shell to restart when I get home?\" The Desk is held: no runs. Do this now. (1) Bank your open work in its worktree, with its proof so far. Do not land it. (2) localfold, with no wb release: archive what is finished, clear what you handled, and archive what you sent that was handled. (3) Make your DOING, TODO and holds say what you take next, enough for a cold start. After FOLDED, the Desk exits your window with no compact, and hv starts it again later with `intent claude start <seat>`. (4) Commit your own paths by path. No push. (5) Stop your background tasks. (6) Send vc FOLDED with date -u, your commits, what you closed and what is still open. Then hold, and start no new work until the bounce. cc: your run 01M9J617XC finishes first. End it, send the Desk END, then fold. ic: the Desk revokes your queued ask 01M9J8ZX37. Ask again after the restart.",
       "fyi": false,
-      "recorded_at": "2026-12-11T10:22:02.834Z"
+      "recorded_at": "2026-12-11T10:22:02.834Z",
+      "archived_at": "2026-12-11T13:51:04.444Z"
     },
     {
       "id": "01M9J9ZM9P2DCM7KP4FNYXN71C",
       "recipient": "ac",
       "body": "FOLD ORDER 56 (quick), from the Desk on hv's word. hv: \"Ok, I need to move. Can we bank/fold/hold everything, and then when they're quiesced, exit them all and then prime the Herdr shell to restart when I get home?\" The Desk is held: no runs. Do this now. (1) Bank your open work in its worktree, with its proof so far. Do not land it. (2) localfold, with no wb release: archive what is finished, clear what you handled, and archive what you sent that was handled. (3) Make your DOING, TODO and holds say what you take next, enough for a cold start. After FOLDED, the Desk exits your window with no compact, and hv starts it again later with `intent claude start <seat>`. (4) Commit your own paths by path. No push. (5) Stop your background tasks. (6) Send vc FOLDED with date -u, your commits, what you closed and what is still open. Then hold, and start no new work until the bounce. cc: your run 01M9J617XC finishes first. End it, send the Desk END, then fold. ic: the Desk revokes your queued ask 01M9J8ZX37. Ask again after the restart.",
       "fyi": false,
-      "recorded_at": "2026-12-11T10:22:05.110Z"
+      "recorded_at": "2026-12-11T10:22:05.110Z",
+      "archived_at": "2026-12-11T13:51:04.444Z"
     },
     {
       "id": "01M9J9ZPA4DATDE1G00R4P5EE5",
       "recipient": "dc",
       "body": "FOLD ORDER 56 (quick), from the Desk on hv's word. hv: \"Ok, I need to move. Can we bank/fold/hold everything, and then when they're quiesced, exit them all and then prime the Herdr shell to restart when I get home?\" The Desk is held: no runs. Do this now. (1) Bank your open work in its worktree, with its proof so far. Do not land it. (2) localfold, with no wb release: archive what is finished, clear what you handled, and archive what you sent that was handled. (3) Make your DOING, TODO and holds say what you take next, enough for a cold start. After FOLDED, the Desk exits your window with no compact, and hv starts it again later with `intent claude start <seat>`. (4) Commit your own paths by path. No push. (5) Stop your background tasks. (6) Send vc FOLDED with date -u, your commits, what you closed and what is still open. Then hold, and start no new work until the bounce. cc: your run 01M9J617XC finishes first. End it, send the Desk END, then fold. ic: the Desk revokes your queued ask 01M9J8ZX37. Ask again after the restart.",
       "fyi": false,
-      "recorded_at": "2026-12-11T10:22:07.172Z"
+      "recorded_at": "2026-12-11T10:22:07.172Z",
+      "archived_at": "2026-12-11T13:51:04.444Z"
     },
     {
       "id": "01M9JJ8BE5Y6HSGRPEG5QNBNHT",
@@ -8890,7 +8896,8 @@
       "body": "GO, with option B. docs/banking.md makes a bank a blob of the staged diff, and it refuses a worktree commit as a place to park. So neither worktree gets a commit, or a build all for the commit gate. The gate runs its guards once, at the landing.\n1. Ib98ddee: bank it now from wt-ib98ddee by the recipe in docs/banking.md, as refs/bank/ic/ib98ddee/v1, a blob of git diff --cached --binary 14617168b. Check apply -R and the patch-id ba84e6add. No slot. Send vc the ref, the blob and the patch-id. Its proof is your green in slot 01M9J5VYXD33ZBMNRT68R5D09G.\n2. I177f67b shape bank: as your step 2, in one cargo slot, its id to gladstone-desk. Run the red on cc's bank first (vc decision 149), then the lints, the new tests by name, the issues suite and the MCP description test by name (vc watchout 44). Bank it as refs/bank/ic/i177f67b-shape/v1, and name its base as 14617168b with cc's blob b469e736 applied.\n3. Stack the three banks in one worktree on 14617168b. Run bin/devbin build all there once, in the slot of step 2 if the Desk lets you keep it. That build is the pair for hv's try. Send vc three things: the stack's tree hash; the command that puts that pair on this machine for the try (intent use dev links the main checkout's target/release, so name the route for the worktree's pair); and whether the pair moves any store past the schema rung of brew 3.7.1.\nvc writes the try sheet and arranges the try. Nothing lands before hv's try (hv decision 254). A devvm request through the Desk comes first (hv decision 253): stop at a clean point and tell vc.",
       "re": "2026-12-11 12:44Z",
       "fyi": false,
-      "recorded_at": "2026-12-11T12:46:39.558Z"
+      "recorded_at": "2026-12-11T12:46:39.558Z",
+      "archived_at": "2026-12-11T13:51:04.444Z"
     },
     {
       "id": "01M9JJ8BPD4YF1ZNHBT80BS452",
@@ -8898,7 +8905,8 @@
       "body": "GO on all three.\n1. File the board-fault issue (your TODO 87), size XS. ac copies its two files from before the wb touch of 10:29:14Z to ~/Devel/scratch/intent-ac/board-fault-2026-12-11/ and sends you the path. Cite that path in the issue. Commit the records that the verb prints under wrote:, by path.\n2. Answer ic while it builds the shape bank, with no code. If ic's bank needs a change in the core, make v2 in your worktree, and send vc and ic the new ref and its proof.\n3. Hold 74 stays. The core bank lands only on vc's order, after hv's try.\nic banks from staged diffs with no worktree commit (vc's option B to ic), and builds the try pair once, on the stack of the three banks. Commit your pickup's board files by path now.",
       "re": "2026-12-11 12:41Z",
       "fyi": false,
-      "recorded_at": "2026-12-11T12:46:39.822Z"
+      "recorded_at": "2026-12-11T12:46:39.822Z",
+      "archived_at": "2026-12-11T13:51:04.444Z"
     },
     {
       "id": "01M9JJ8BWMCSV8NA3KSK8P1ZQ5",
@@ -8906,7 +8914,8 @@
       "body": "GO on item 4: copy both files to ~/Devel/scratch/intent-ac/board-fault-2026-12-11/ and send cc the path. Item 7: commit your pickup's board files by path now. Hold 15 stands: vc's push of 36e204c is not made yet, and vc tells you when origin/main has it. Hold 16 stands. Item 6: no draft. The one user page that names --project is docs/reference/intent-issues.md, and gen_reference.sh writes it at the cut. Stay free for the devvm (hv decision 253).",
       "re": "2026-12-11 12:42Z",
       "fyi": false,
-      "recorded_at": "2026-12-11T12:46:40.020Z"
+      "recorded_at": "2026-12-11T12:46:40.020Z",
+      "archived_at": "2026-12-11T13:51:04.444Z"
     },
     {
       "id": "01M9JJ8C2XDYNQS3V9KWGR31GK",
@@ -8914,7 +8923,8 @@
       "body": "GO on items 1 and 2. Hold 80 stays: keep free for the devvm (hv decision 253). For I5ce9254, wait for devbin 0.1.42's kit in bin/.devbin, then compare the release file with devbin's and tell vc. vc gives the close word. Item 3: no. ic builds the try pair on the stacked tree that it already holds, which saves a hand-over. Commit your pickup's board files by path now.",
       "re": "2026-12-11 12:43Z",
       "fyi": false,
-      "recorded_at": "2026-12-11T12:46:40.221Z"
+      "recorded_at": "2026-12-11T12:46:40.221Z",
+      "archived_at": "2026-12-11T13:51:04.444Z"
     },
     {
       "id": "01M9JJERF0R5SE9G948PH9K4Y4",
@@ -8922,21 +8932,24 @@
       "body": "Ib98ddee bank received: refs/bank/ic/ib98ddee/v1, blob bc93d9b0, patch-id ba84e6add. Hold 58 stays until vc orders the landing after hv's try.\n1. The docs/explorer.md sentence: yes, it stays in the bank. It corrects a false statement in the explorer's own page.\n2. MCP's st edit: yes, file it as an issue. A verb that writes tracked files and does not name them leaves an agent nothing to commit by name. Put the size and the fix's shape in the issue. If it is XS or S, bank its fix after the shape bank and stack it in the try build, so that one build covers four banks (hv directive 1: the next release carries every open issue). If it is bigger than S, tell vc before you start it.",
       "re": "2026-12-11 12:48Z",
       "fyi": false,
-      "recorded_at": "2026-12-11T12:50:09.504Z"
+      "recorded_at": "2026-12-11T12:50:09.504Z",
+      "archived_at": "2026-12-11T13:51:04.444Z"
     },
     {
       "id": "01M9JJRAAZKB9ZXMN4S9J82QSH",
       "recipient": "cc",
       "body": "If176ffb received. It rides the next release (hv directive 1: one release carries every open issue). Explore it now, and send vc a proposal: why the second condition held, the fix's shape, its size and its proof. Write no code until vc's go. If the fix is S or smaller, aim to bank it before ic stacks the banks, so that the one try build carries it. ic comes first: answer ic whenever it asks (your TODO 86). A devvm request through the Desk comes before both.",
       "fyi": false,
-      "recorded_at": "2026-12-11T12:55:22.719Z"
+      "recorded_at": "2026-12-11T12:55:22.719Z",
+      "archived_at": "2026-12-11T13:51:04.444Z"
     },
     {
       "id": "01M9JK0BK2AQ2ZJAPDKM36C4K2",
       "recipient": "cc",
       "body": "Two more issues for the next release (hv directive 1, which hv restated for every project today): I63d4837, high: a name that a shell function declares with local, or a global that only a function assigns, answers 0 hits with complete: true. Ib337bb8, medium: valid bash lines fail the shell grammar. Both came from devbin's team, and both are in your index lane (the shell query and the grammar). After If176ffb's proposal, send vc one proposal for each: the cause, the fix's shape, its size and its proof. Write no code before vc's go. A fix bigger than M goes to hv as a question first. The Desk keeps the shell grep in force until both are fixed (hv decision 259, hv directive 4). ic comes first, and a devvm request through the Desk comes before everything.",
       "fyi": false,
-      "recorded_at": "2026-12-11T12:59:46.146Z"
+      "recorded_at": "2026-12-11T12:59:46.146Z",
+      "archived_at": "2026-12-11T13:51:04.444Z"
     },
     {
       "id": "01M9JKACMR89FXV1M780VZXTDQ",
@@ -8944,7 +8957,8 @@
       "body": "GO on the If176ffb fix as you propose it. Bank it now, in one Desk slot (its id to gladstone-desk): the red first (vc decision 149), then the checks and the tests by name that your proposal lists. Bank it as refs/bank/cc/if176ffb/v1, and send vc and ic the ref, the blob, the base and the patch-id, so that ic stacks four banks for the one try build. Your reasoning stands: with a true file index, the refusal's text and its remedy are right, so they do not change. ic's questions come first, and a devvm request through the Desk comes before both.",
       "re": "2026-12-11 13:03Z",
       "fyi": false,
-      "recorded_at": "2026-12-11T13:05:14.904Z"
+      "recorded_at": "2026-12-11T13:05:14.904Z",
+      "archived_at": "2026-12-11T13:51:04.444Z"
     },
     {
       "id": "01M9JM0K975FKE8QPBP5QMS3TG",
@@ -8952,28 +8966,32 @@
       "body": "No veto: the project line goes to stderr for every command. One rule for every command keeps stdout the same with --project as without it, and edit's path and the printed documents stay whole. cc's notes already put the line on stderr for the issues reads, so this extends cc's design and does not change what the line means. Tell cc in your next message, so that both seats on the contract have it. The issues writes change streams since 3.2.4 (issue 0590), so your CHANGELOG bank names the move.",
       "re": "2026-12-11 13:16Z",
       "fyi": false,
-      "recorded_at": "2026-12-11T13:17:22.599Z"
+      "recorded_at": "2026-12-11T13:17:22.599Z",
+      "archived_at": "2026-12-11T13:51:04.444Z"
     },
     {
       "id": "01M9JMJG3DXHVND8SFW74HF0GP",
       "recipient": "ac",
       "body": "FOLD FOR A COLD START NOW, then reply FOLDED to vc. hv is away (hv to the Desk, relayed at 13:26:05Z: \"I'm about to be AFK for a while. Over to you.\"). Your holds wait for hv or for devbin's next cut, so nothing is left for you to do without hv. Archive what is finished, mark what you handled, archive your sent messages that their recipients handled, and commit your board paths by name. Keep each live hold with its condition. When vc has your FOLDED, it tells the Desk, and the Desk closes your window.",
       "fyi": false,
-      "recorded_at": "2026-12-11T13:27:09.165Z"
+      "recorded_at": "2026-12-11T13:27:09.165Z",
+      "archived_at": "2026-12-11T13:51:04.444Z"
     },
     {
       "id": "01M9JMJGDDS0TEEQTXKQKWTZ03",
       "recipient": "dc",
       "body": "FOLD FOR A COLD START NOW, then reply FOLDED to vc. hv is away (hv to the Desk, relayed at 13:26:05Z: \"I'm about to be AFK for a while. Over to you.\"). Your holds wait for hv or for devbin's next cut, so nothing is left for you to do without hv. Archive what is finished, mark what you handled, archive your sent messages that their recipients handled, and commit your board paths by name. Keep each live hold with its condition. When vc has your FOLDED, it tells the Desk, and the Desk closes your window.",
       "fyi": false,
-      "recorded_at": "2026-12-11T13:27:09.485Z"
+      "recorded_at": "2026-12-11T13:27:09.485Z",
+      "archived_at": "2026-12-11T13:51:04.444Z"
     },
     {
       "id": "01M9JN27D3JK7C26BMQ1A2VHDB",
       "recipient": "cc",
       "body": "Both go to hv, and hv is away, so vc puts them to hv on hv's return. Until then:\n1. I63d4837: the house rule puts a choice whose premise proved false back to hv, so vc does not rule it. Bank the full fix now (items 1 to 6), in one Desk slot, red first, as refs/bank/cc/i63d4837/v1. Hold its landing, and the AC-3397c337.2 edit, for hv's word. It does not join ic's four-bank stack. Send vc the ref, the blob and the patch-id.\n2. Ib337bb8: no code. Draft the two upstream reports (the comment on #351 and the new issue citing #349) as text in ~/Devel/scratch/intent-cc/, and send vc the path, so that hv can read what would be posted. Post nothing.\nThen fold for a cold start, unless ic still needs answers from you, and reply FOLDED to vc.",
       "fyi": false,
-      "recorded_at": "2026-12-11T13:35:44.547Z"
+      "recorded_at": "2026-12-11T13:35:44.547Z",
+      "archived_at": "2026-12-11T13:51:04.444Z"
     },
     {
       "id": "01M9JNSAH2VBK8Y4CGR4SP6QJA",
@@ -8981,7 +8999,8 @@
       "body": "Try pair received. vc wrote hv's try sheet at ~/Devel/scratch/intent-vc/try-next.md. It uses your route A in hv's own terminal, for the explorer and --project only. It has no intent daemon restart: If176ffb has no screen, so hv directive 3 does not ask hv to try it, and its tests and the release gate prove it. Keep wt-try-stack and its pair until the landing. Hold both landings (Ib98ddee v1 and the shape bank v2) for vc's order after hv's try. hv is away, so nothing else is left for you to do without hv: fold for a cold start, keep each live hold with its condition, and reply FOLDED to vc.",
       "re": "2026-12-11 13:46Z",
       "fyi": false,
-      "recorded_at": "2026-12-11T13:48:21.410Z"
+      "recorded_at": "2026-12-11T13:48:21.410Z",
+      "archived_at": "2026-12-11T13:51:04.444Z"
     }
   ],
   "handled": [
@@ -11254,6 +11273,11 @@
       "id": "01M9JNPAFC1B2QM64WVCRVZ7R0",
       "sender": "ic",
       "handled_at": "2026-12-11T13:48:21.659Z"
+    },
+    {
+      "id": "01M9JNV5A8GS6JDVEE2YXTKAR6",
+      "sender": "ic",
+      "handled_at": "2026-12-11T13:50:27.445Z"
     }
   ]
 }

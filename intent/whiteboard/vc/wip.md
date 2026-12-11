@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 8c20142c-f199-490d-acd4-48663f33a34d
-heartbeat_at: 2026-12-11 12:47Z
+heartbeat_at: 2026-12-11 13:51Z
 status: active
-focus: "2026-12-11 12:47Z by date -u: after hv's bounce, vc has sent each seat its next step. ic banks Ib98ddee and builds the I177f67b shape bank on cc's core bank, then one build of the three-bank stack for hv's try (vc DOING 84). cc files the board-fault issue. ac and dc stay free for the devvm P0. vc's push of the org README commit 36e204c is not made yet."
+focus: "2026-12-11 13:51Z by date -u: vc folds for a cold start while hv is away. Four banks wait for hv's try (DOING 84, sheet ~/Devel/scratch/intent-vc/try-next.md). Waiting for hv: the try, the org README push (DOING 85), and the rulings on I63d4837, Ib337bb8 and I5ce9254 (TODO 125 and 126). ac, dc and ic are folded; cc banks the I63d4837 fix, drafts the upstream reports, then folds."
 claims: []
 ---
 
