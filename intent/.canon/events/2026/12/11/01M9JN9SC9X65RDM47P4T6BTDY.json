@@ -1,0 +1,17 @@
+{
+  "id": "01M9JN9SC9X65RDM47P4T6BTDY",
+  "ts": "2026-12-11T13:39:52.329Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "I177f67b, FYI: check doc fails on your core bank. The doc of Naming in render.rs links [`crate::dispatch`], which names both a function and a module, so rustdoc refuses the ambiguous link. The shape bank carries a one-token fix, [`crate::dispatch()`], so the stack's doc check is green with core v1 as it is. Do not re-bank core for it. If you re-bank core for another reason, tell ic and the shape bank drops its copy.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

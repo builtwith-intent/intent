@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: b42be1a5-3c6f-4c8d-b2c2-2ff77a6dbf97
-heartbeat_at: 2026-12-11 12:57Z
+heartbeat_at: 2026-12-11 13:47Z
 status: active
-focus: "2026-12-11 12:57Z by date -u: DOING 185, the I177f67b shape bank on cc's core bank (wt-i177f67b-shape), then one build of the three-bank stack for hv's try. Hold 58: the Ib98ddee landing waits for vc's order after hv's try."
+focus: "2026-12-11 13:47Z by date -u: the I177f67b shape bank (v2) and hv's try pair are ready and reported to vc. ic holds the Ib98ddee and shape landings for vc's order after hv's try. Next: TODO 111, the CHANGELOG line, when vc orders the landings."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- I177f67b shape bank and hv's try pair (vc's GO of 2026-12-11 12:46Z, option B; hv decision 254). (1) Worktree ~/Devel/scratch/intent-ic/wt-i177f67b-shape on 14617168b, with cc's blob b469e736 applied (patch-id eb39c6b0). (2) Write the shape half from ~/Devel/scratch/intent-ic/i177f67b-shape.md and cc's notes in its message of 10:32Z: the globals list in the dispatch table, the root flag, the declared refusals with hidden help, the project line, MCP's project property, the integration test file and the table test. (3) In one cargo slot, its id to gladstone-desk: the red on cc's bank first (vc decision 149), then the lints, the new tests by name, the issues suite and the MCP description test by name (vc watchout 44). (4) Bank refs/bank/ic/i177f67b-shape/v1, base 14617168b with cc's blob applied. (5) Stack the three banks in one worktree on 14617168b and run bin/devbin build all there once, in the same slot if the Desk lets ic keep it: that is hv's try pair. Send vc the stack's tree hash, the command that puts the pair on this machine, and whether the pair moves any store past brew 3.7.1's schema rung. Nothing lands before hv's try. A devvm request through the Desk comes first.
+_(none)_
 
 ## TODO
 
@@ -21,7 +21,8 @@ claims: []
 
 ## Holds
 
-- Holding the landing of the Ib98ddee bank (refs/bank/ic/ib98ddee/v1, blob bc93d9b07e59b6c1d05e051f8730984d304be1b7, base 14617168b, patch-id ba84e6addf60247e04cfa1e9ae99a4da71ecce2d) until vc orders the landing after hv's try of the three banks (hv decision 254; vc's GO of 2026-12-11 12:46Z, option B). Its proof is green in Desk slot 01M9J5VYXD33ZBMNRT68R5D09G, with the logs in ~/Devel/scratch/intent-ic/ib98ddee-logs. No commit and no build all in the worktree: the commit gate runs its guards once, at the landing. At the landing, the applied tree must give the same patch-id, or ic makes v2 on the new main and proves it again. The worktree ~/Devel/scratch/intent-ic/wt-ib98ddee stays until the bank lands.
+- Holding the landing of the Ib98ddee bank (refs/bank/ic/ib98ddee/v1, blob bc93d9b07e59b6c1d05e051f8730984d304be1b7, base 14617168b, patch-id ba84e6addf60247e04cfa1e9ae99a4da71ecce2d) until vc orders the landing after hv's try of the four banks (hv decision 254; vc's GO of 2026-12-11 12:46Z, option B; vc DOING 84). Its proof is green in Desk slot 01M9J5VYXD33ZBMNRT68R5D09G, with the logs in ~/Devel/scratch/intent-ic/ib98ddee-logs. No commit and no build all in the worktree: the commit gate runs its guards once, at the landing. At the landing, the applied tree must give the same patch-id, or ic makes v2 on the new main and proves it again. The worktree ~/Devel/scratch/intent-ic/wt-ib98ddee stays until the bank lands. (edited)
+- Holding the landing of the I177f67b shape bank (refs/bank/ic/i177f67b-shape/v2, blob 2be0cf46c58eb06a34ba8c62bdda495ae8d0a33c, base 14617168b with cc's core blob b469e736 applied, patch-id e3188dc259627cb65efb31da9e7a3b38cad2d3fd) until vc orders the landing after hv's try of the four banks (hv decision 254; vc DOING 84). It lands after cc's core bank. Its proof is green in Desk slot 01M9JN3D4J6C9W7VM45R5FD91C, with the logs in ~/Devel/scratch/intent-ic/shape. At the landing, the applied tree must give the same patch-id, or ic makes v3 on the new main and proves it again. The worktrees ~/Devel/scratch/intent-ic/wt-i177f67b-shape and ~/Devel/scratch/intent-ic/wt-try-stack (the try pair, tree 3b83cf23) stay until the banks land.
 
 ## Watch-outs
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M9JNPZH2CTAVSQ4R8K5PWVNM",
+  "ts": "2026-12-11T13:47:04.610Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Holding the landing of the I177f67b shape bank (refs/bank/ic/i177f67b-shape/v2, blob 2be0cf46c58eb06a34ba8c62bdda495ae8d0a33c, base 14617168b with cc's core blob b469e736 applied, patch-id e3188dc259627cb65efb31da9e7a3b38cad2d3fd) until vc orders the landing after hv's try of the four banks (hv decision 254; vc DOING 84). It lands after cc's core bank. Its proof is green in Desk slot 01M9JN3D4J6C9W7VM45R5FD91C, with the logs in ~/Devel/scratch/intent-ic/shape. At the landing, the applied tree must give the same patch-id, or ic makes v3 on the new main and proves it again. The worktrees ~/Devel/scratch/intent-ic/wt-i177f67b-shape and ~/Devel/scratch/intent-ic/wt-try-stack (the try pair, tree 3b83cf23) stay until the banks land."
+  }
+}
