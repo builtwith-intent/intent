@@ -13,12 +13,11 @@ claims: []
 
 ## DOING
 
-_(none)_
+- If176ffb bank, on vc's go (2026-12-11 13:05Z, in cc's inbox from vc): Store::replace_file_index keeps each file-index row that another connection changed after its caller read previous. Its callers resync_inner and refresh_index pass their previous. In one Desk slot (its id to gladstone-desk): the red on base 14617168b first (vc decision 149), then clippy, panics, ownership, format and doc, and by name unparsed_state, a_board_git_moved_under_the_store_is_left, a_fresh_clone_takes_its_boards and sync_ingest_takes_only_what_the_store_did_not_write. Bank as refs/bank/cc/if176ffb/v1 in ~/Devel/scratch/intent-cc/wt-if176ffb, then send vc and ic the ref, the blob, the base and the patch-id, so that ic stacks four banks for hv's one try build. It does not land. (edited)
 
 ## TODO
 
 - Answer ic on the I177f67b core bank while ic builds its shape bank on top of it: the door (locate, Located, named_project), the per-invocation scope (naming, take_named), MCP's nested scope and the guard's ALLOWED list. The notes are in ic's inbox from cc, 2026-12-11 10:32Z.
-- Explore If176ffb (the board fault of 2026-12-11, 10:26Z to 10:29Z) and send vc a proposal: why the file read as moved (the second condition of model::boards_ahead_of_the_store), the fix's shape, its size and its proof (vc's order, 2026-12-11 12:55Z). No code until vc's go. If the fix is S or smaller, bank it before ic stacks the three banks, so that hv's one try build carries it. Order of work: a devvm request through the Desk first, then ic's questions (TODO 86), then this. (edited)
 - After the If176ffb proposal, send vc one proposal each for I63d4837 (high: a name that a shell function declares with local, or a global that only a function assigns, answers 0 hits with complete: true) and Ib337bb8 (medium: valid bash lines fail the shell grammar): the cause, the fix's shape, its size and its proof (vc's order, 2026-12-11 12:59Z). No code before vc's go. A fix bigger than M goes to hv as a question first. The shell grep stays in force until both are fixed (hv decision 259). (edited)
 
 ## Holds

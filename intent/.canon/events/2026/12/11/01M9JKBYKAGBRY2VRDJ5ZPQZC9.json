@@ -1,0 +1,15 @@
+{
+  "id": "01M9JKBYKAGBRY2VRDJ5ZPQZC9",
+  "ts": "2026-12-11T13:06:06.058Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "If176ffb bank, on vc's go (2026-12-11 13:05Z, in cc's inbox from vc): Store::replace_file_index keeps each file-index row that another connection changed after its caller read previous. Its callers resync_inner and refresh_index pass their previous. In one Desk slot (its id to gladstone-desk): the red on base 14617168b first (vc decision 149), then clippy, panics, ownership, format and doc, and by name unparsed_state, a_board_git_moved_under_the_store_is_left, a_fresh_clone_takes_its_boards and sync_ingest_takes_only_what_the_store_did_not_write. Bank as refs/bank/cc/if176ffb/v1 in ~/Devel/scratch/intent-cc/wt-if176ffb, then send vc and ic the ref, the blob, the base and the patch-id, so that ic stacks four banks for hv's one try build. It does not land."
+  }
+}

@@ -3437,7 +3437,8 @@
       "kind": "todo",
       "seq": 88,
       "text": "Explore If176ffb (the board fault of 2026-12-11, 10:26Z to 10:29Z) and send vc a proposal: why the file read as moved (the second condition of model::boards_ahead_of_the_store), the fix's shape, its size and its proof (vc's order, 2026-12-11 12:55Z). No code until vc's go. If the fix is S or smaller, bank it before ic stacks the three banks, so that hv's one try build carries it. Order of work: a devvm request through the Desk first, then ic's questions (TODO 86), then this.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-11T13:06:14.274Z",
       "recorded_at": "2026-12-11T12:57:11.628Z",
       "edited_at": "2026-12-11T13:03:44.342Z"
     },
@@ -3449,6 +3450,15 @@
       "state": "live",
       "recorded_at": "2026-12-11T13:03:20.317Z",
       "edited_at": "2026-12-11T13:03:43.786Z"
+    },
+    {
+      "node": "cc",
+      "kind": "doing",
+      "seq": 150,
+      "text": "If176ffb bank, on vc's go (2026-12-11 13:05Z, in cc's inbox from vc): Store::replace_file_index keeps each file-index row that another connection changed after its caller read previous. Its callers resync_inner and refresh_index pass their previous. In one Desk slot (its id to gladstone-desk): the red on base 14617168b first (vc decision 149), then clippy, panics, ownership, format and doc, and by name unparsed_state, a_board_git_moved_under_the_store_is_left, a_fresh_clone_takes_its_boards and sync_ingest_takes_only_what_the_store_did_not_write. Bank as refs/bank/cc/if176ffb/v1 in ~/Devel/scratch/intent-cc/wt-if176ffb, then send vc and ic the ref, the blob, the base and the patch-id, so that ic stacks four banks for hv's one try build. It does not land.",
+      "state": "live",
+      "recorded_at": "2026-12-11T13:06:06.058Z",
+      "edited_at": "2026-12-11T13:06:13.773Z"
     }
   ],
   "sent": [
@@ -6790,6 +6800,11 @@
       "id": "01M9JK0BK2AQ2ZJAPDKM36C4K2",
       "sender": "vc",
       "handled_at": "2026-12-11T13:03:20.547Z"
+    },
+    {
+      "id": "01M9JKACMR89FXV1M780VZXTDQ",
+      "sender": "vc",
+      "handled_at": "2026-12-11T13:06:14.655Z"
     }
   ]
 }
