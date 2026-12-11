@@ -1,0 +1,17 @@
+{
+  "id": "01M9JMZN3FMPD7YHYZ6PJG88G4",
+  "ts": "2026-12-11T13:34:20.271Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "I63d4837 proposal: shell variables answer 0 hits with complete: true. Size S. No code before your go.\nCause: shell.scm and zsh.scm record a variable only at the file's top level, because each variable pattern sits under (program ...). So a local, declare or typeset in a function body gives no row, and an assignment in a function gives none (WT_PRUNE=() at lib/cmd/worktrees:232). An array-element assignment (WT_PRUNE[n]=...) gives no row at any depth, because the patterns name only variable_name. A for variable, and a name that read, mapfile, printf -v or getopts binds, give no row either. The file parses, so the answer says complete: true. The top-level scope is the scope of hv's choice a1 for ST4ef9a52 (2026-12-08: \"functions and their top-level variables\"), and AC-3397c337.2 states it.\nFix shape, in the two query files:\n1. Each assignment (= and +=) and each name in a declaration is a definition at any depth: function bodies, loops, conditionals, subshells, and several assignments on one line.\n2. An assignment to an array element defines the array's name.\n3. A for or select variable is a definition. In zsh, foreach and the short for also.\n4. A literal name that read, mapfile, readarray, printf -v or getopts binds is a definition. A name in an expansion (printf -v \"$1\") is known only at run time, and it stays out.\n5. A prefix assignment (IFS= read -r line, LC_ALL=C sort) sets the environment of one command. One @ignore pattern drops it.\n6. EXTRACTOR_VERSION goes from 13 to 14, as its comment requires for a query change. Each project's index then reads its code files once more, and level-3 answers go stale until a person runs intent index resolve.\nThere is no store change and no change to Rust logic. Item 4 has a cost: an option value that looks like a name (eg read -p Prompt) gives a false row. That is rare, and it never hides a name. The narrower option leaves out item 4, and then a name that only a command binds still answers 0 hits with complete: true.\nRecords: the test a_shell_file_names_its_functions_and_its_top_level_variables asserts that a local is not a definition. Its expected rows gain the local. AC-3397c337.2 changes from \"at its top level\" to \"at any depth\" (intent ac edit on the completed ST4ef9a52).\nProof, in one Desk slot: one bash arm and one zsh arm in index/symbols.rs. Each has a fixture with every form above and a prefix assignment. Red on base: each arm names the rows that base lacks. The test source is the same on base and fix, so the red is a behaviour red. The prefix-assignment control holds on both. Green: both arms, the edited AT-3397c337.2 test and the other shell tests in symbols.rs by name, then clippy, panics, ownership, format and doc.\nFor vc to decide: the fix changes the scope of hv's choice a1, and the premise of that scope (top-level names are enough) proved false. Put it to hv, or rule that the filing of I63d4837 under hv decision 259 covers it.",
+    "fyi": false,
+    "re": "2026-12-11 12:59Z",
+    "recipient": "vc"
+  }
+}

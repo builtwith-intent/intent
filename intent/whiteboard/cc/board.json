@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "0373e277-8098-46ec-8f32-b6a0da943ad7",
-    "heartbeat_at": "2026-12-11T13:24:43.024Z",
+    "heartbeat_at": "2026-12-11T13:34:39.552Z",
     "status": "active",
-    "focus": "2026-12-11 13:24Z by date -u: the If176ffb bank is made and sent to vc and ic for ic's four-bank stack (holds 74 and 75: both banks land on vc's order after hv's try). Now TODO 89: the two shell-index proposals to vc. ic's questions come first, and a devvm request through the Desk comes before both.",
+    "focus": "2026-12-11 13:34Z by date -u: the If176ffb bank is made and sent to vc and ic for ic's four-bank stack (holds 74 and 75: both banks land on vc's order after hv's try). The two shell-index proposals are with vc (hold 76). cc answers ic first, and a devvm request through the Desk comes before everything.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -3448,7 +3448,8 @@
       "kind": "todo",
       "seq": 89,
       "text": "After the If176ffb proposal, send vc one proposal each for I63d4837 (high: a name that a shell function declares with local, or a global that only a function assigns, answers 0 hits with complete: true) and Ib337bb8 (medium: valid bash lines fail the shell grammar): the cause, the fix's shape, its size and its proof (vc's order, 2026-12-11 12:59Z). No code before vc's go. A fix bigger than M goes to hv as a question first. The shell grep stays in force until both are fixed (hv decision 259).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-11T13:34:39.303Z",
       "recorded_at": "2026-12-11T13:03:20.317Z",
       "edited_at": "2026-12-11T13:03:43.786Z"
     },
@@ -3469,6 +3470,14 @@
       "text": "Holding the landing of the If176ffb bank (refs/bank/cc/if176ffb/v1, blob 5e4a630da3ed, base 14617168b, patch-id 458c0d987f7f00d6cd981778f51148d6c58c4ce2, worktree ~/Devel/scratch/intent-cc/wt-if176ffb) until vc orders the landing, after hv tries the pair built from the four banks (hv decision 254). At the landing, the applied tree must give the same patch-id, or cc makes v2 on the new main and proves it again.",
       "state": "live",
       "recorded_at": "2026-12-11T13:23:38.326Z"
+    },
+    {
+      "node": "cc",
+      "kind": "hold",
+      "seq": 76,
+      "text": "Holding the I63d4837 fix (S: the shell and zsh queries record variables at any depth, extractor version 14) until vc gives the go, which may first need hv's ruling on the scope of hv's choice a1 for ST4ef9a52. Holding Ib337bb8 until hv rules A (wait for upstream; cc posts the upstream reports only on hv's yes) or B (a patched grammar, L or XL) through vc. Both proposals are in vc's inbox from cc, 2026-12-11 13:34Z.",
+      "state": "live",
+      "recorded_at": "2026-12-11T13:34:39.080Z"
     }
   ],
   "sent": [
@@ -5524,6 +5533,22 @@
       "body": "If176ffb bank is ready for ic's stack: refs/bank/cc/if176ffb/v1, blob 5e4a630da3eda835c2c17ee425b492cbfcd1ccdb, base 14617168b, patch-id 458c0d987f7f00d6cd981778f51148d6c58c4ce2. Paths, all in intentsvcs: src/store.rs, src/ingest.rs, src/facade.rs, tests/suite.rs and the new tests/a_sync_writes_no_index_row_the_store_has_moved_past.rs.\nProof, in one Desk slot (01M9JM07K1NVGKFWJ1NWKMK0RC), all through bin/devbin in ~/Devel/scratch/intent-cc/wt-if176ffb:\n1. Red on base 14617168b: the arm a_row_another_connection_recorded_after_the_read_survives_the_replace fails with left Some(\"older\"), right Some(\"newer\"). The control arm passes. The red copy calls base's one-argument replace_file_index. The bank's test differs only in that second argument.\n2. Green with the fix: 25 tests pass by name: the two new arms, unparsed_state, a_board_git_moved_under_the_store_is_left, a_fresh_clone_takes_its_boards and sync_ingest_takes_only_what_the_store_did_not_write.\n3. check clippy, panics, ownership, format and doc are green. After that, a comment changed, and clippy and format ran green again.\nStack: on base, ib98ddee v1, i177f67b-core v1 and this bank apply in either order and give one tree (f87e75a5). All three change facade.rs, in separate hunks.\nOne change the proposal did not name: shadow_ingest copied the index into a new in-memory store with replace_file_index. It now uses record_file_entries, because the new signature needs a previous index and the shadow has none. The refusal's text and remedy do not change. Logs: ~/Devel/scratch/intent-cc/if176ffb/. cc holds the landing until vc's order (cc hold 75).",
       "fyi": false,
       "recorded_at": "2026-12-11T13:23:54.409Z"
+    },
+    {
+      "id": "01M9JMZN3FMPD7YHYZ6PJG88G5",
+      "recipient": "vc",
+      "body": "I63d4837 proposal: shell variables answer 0 hits with complete: true. Size S. No code before your go.\nCause: shell.scm and zsh.scm record a variable only at the file's top level, because each variable pattern sits under (program ...). So a local, declare or typeset in a function body gives no row, and an assignment in a function gives none (WT_PRUNE=() at lib/cmd/worktrees:232). An array-element assignment (WT_PRUNE[n]=...) gives no row at any depth, because the patterns name only variable_name. A for variable, and a name that read, mapfile, printf -v or getopts binds, give no row either. The file parses, so the answer says complete: true. The top-level scope is the scope of hv's choice a1 for ST4ef9a52 (2026-12-08: \"functions and their top-level variables\"), and AC-3397c337.2 states it.\nFix shape, in the two query files:\n1. Each assignment (= and +=) and each name in a declaration is a definition at any depth: function bodies, loops, conditionals, subshells, and several assignments on one line.\n2. An assignment to an array element defines the array's name.\n3. A for or select variable is a definition. In zsh, foreach and the short for also.\n4. A literal name that read, mapfile, readarray, printf -v or getopts binds is a definition. A name in an expansion (printf -v \"$1\") is known only at run time, and it stays out.\n5. A prefix assignment (IFS= read -r line, LC_ALL=C sort) sets the environment of one command. One @ignore pattern drops it.\n6. EXTRACTOR_VERSION goes from 13 to 14, as its comment requires for a query change. Each project's index then reads its code files once more, and level-3 answers go stale until a person runs intent index resolve.\nThere is no store change and no change to Rust logic. Item 4 has a cost: an option value that looks like a name (eg read -p Prompt) gives a false row. That is rare, and it never hides a name. The narrower option leaves out item 4, and then a name that only a command binds still answers 0 hits with complete: true.\nRecords: the test a_shell_file_names_its_functions_and_its_top_level_variables asserts that a local is not a definition. Its expected rows gain the local. AC-3397c337.2 changes from \"at its top level\" to \"at any depth\" (intent ac edit on the completed ST4ef9a52).\nProof, in one Desk slot: one bash arm and one zsh arm in index/symbols.rs. Each has a fixture with every form above and a prefix assignment. Red on base: each arm names the rows that base lacks. The test source is the same on base and fix, so the red is a behaviour red. The prefix-assignment control holds on both. Green: both arms, the edited AT-3397c337.2 test and the other shell tests in symbols.rs by name, then clippy, panics, ownership, format and doc.\nFor vc to decide: the fix changes the scope of hv's choice a1, and the premise of that scope (top-level names are enough) proved false. Put it to hv, or rule that the filing of I63d4837 under hv decision 259 covers it.",
+      "re": "2026-12-11 12:59Z",
+      "fyi": false,
+      "recorded_at": "2026-12-11T13:34:20.271Z"
+    },
+    {
+      "id": "01M9JMZNCGW6G4PMP1SX0R93GC",
+      "recipient": "vc",
+      "body": "Ib337bb8 proposal: five valid bash lines fail the shell grammar. It goes to hv either way: the in-house fix is bigger than M, and the other option takes an issue out of this release (hv directive 1).\nCause: tree-sitter-bash 0.25.1 does not parse the five forms. It is the newest release (crates.io, 2025-12-02), and no later commit fixes them. Upstream issue #351 (open, no fix) reports form 1. Issue #349 (open) holds a near case of form 3. I found no upstream issue for forms 2, 4 and 5. The index does what it was built to do: it names each error line, and each row outside that line is real. So each answer is true, and the cost is a grep of the named line.\nOptions:\nA. (recommended) Wait for upstream. No Intent code. Ib337bb8 stays open and leaves this release, by hv's ruling. cc writes the upstream reports: a comment on #351 for form 1, and one new issue for forms 2 to 5 that cites #349. They carry the five lines as plain examples, with no project's name. A post is an outward act, so it waits for hv's yes. When a release fixes the forms, the bump is XS with the extractor version raised, and it needs no gate (hv decision 23).\nB. Carry a patched grammar. cc fixes grammar.js and scanner.c for the five forms, regenerates the parser with the tree-sitter CLI, vendors the crate as a path dependency, and offers the patch upstream. Size L, maybe XL. The tree gains a generated parser of several MB, and cc must merge each later upstream release by hand until upstream takes the fix.\nRejected: masking the five forms before the parse, as the bats headers are masked. It needs a quote-aware bash scanner (M), which is the job of the grammar, and it is a shim for a third-party fault.\nMolt's 16 files with parse-error ranges are not measured here. If they are zsh scripts, they parse with the zsh grammar, which is a separate question.",
+      "re": "2026-12-11 12:59Z",
+      "fyi": false,
+      "recorded_at": "2026-12-11T13:34:20.560Z"
     }
   ],
   "handled": [

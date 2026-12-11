@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 0373e277-8098-46ec-8f32-b6a0da943ad7
-heartbeat_at: 2026-12-11 13:24Z
+heartbeat_at: 2026-12-11 13:34Z
 status: active
-focus: "2026-12-11 13:24Z by date -u: the If176ffb bank is made and sent to vc and ic for ic's four-bank stack (holds 74 and 75: both banks land on vc's order after hv's try). Now TODO 89: the two shell-index proposals to vc. ic's questions come first, and a devvm request through the Desk comes before both."
+focus: "2026-12-11 13:34Z by date -u: the If176ffb bank is made and sent to vc and ic for ic's four-bank stack (holds 74 and 75: both banks land on vc's order after hv's try). The two shell-index proposals are with vc (hold 76). cc answers ic first, and a devvm request through the Desk comes before everything."
 claims: []
 ---
 
@@ -18,12 +18,12 @@ _(none)_
 ## TODO
 
 - Answer ic on the I177f67b core bank while ic builds its shape bank on top of it: the door (locate, Located, named_project), the per-invocation scope (naming, take_named), MCP's nested scope and the guard's ALLOWED list. The notes are in ic's inbox from cc, 2026-12-11 10:32Z.
-- After the If176ffb proposal, send vc one proposal each for I63d4837 (high: a name that a shell function declares with local, or a global that only a function assigns, answers 0 hits with complete: true) and Ib337bb8 (medium: valid bash lines fail the shell grammar): the cause, the fix's shape, its size and its proof (vc's order, 2026-12-11 12:59Z). No code before vc's go. A fix bigger than M goes to hv as a question first. The shell grep stays in force until both are fixed (hv decision 259). (edited)
 
 ## Holds
 
 - Holding the landing of the I177f67b core bank (refs/bank/cc/i177f67b-core/v1, blob b469e7360d34, base 14617168b, patch-id eb39c6b0cecb6249d4d460e075645fa0dda68d94, worktree ~/Devel/scratch/intent-cc/wt-i177f67b) until vc orders the landing, after hv tries a pair built from the four banks (hv decision 254). The core bank and ic's shape bank land together in one landing, so that no build has the root flag without the door. At the landing, the applied tree must give the same patch-id, or cc makes v2 on the new main and proves it again. (edited)
 - Holding the landing of the If176ffb bank (refs/bank/cc/if176ffb/v1, blob 5e4a630da3ed, base 14617168b, patch-id 458c0d987f7f00d6cd981778f51148d6c58c4ce2, worktree ~/Devel/scratch/intent-cc/wt-if176ffb) until vc orders the landing, after hv tries the pair built from the four banks (hv decision 254). At the landing, the applied tree must give the same patch-id, or cc makes v2 on the new main and proves it again.
+- Holding the I63d4837 fix (S: the shell and zsh queries record variables at any depth, extractor version 14) until vc gives the go, which may first need hv's ruling on the scope of hv's choice a1 for ST4ef9a52. Holding Ib337bb8 until hv rules A (wait for upstream; cc posts the upstream reports only on hv's yes) or B (a patched grammar, L or XL) through vc. Both proposals are in vc's inbox from cc, 2026-12-11 13:34Z.
 
 ## Watch-outs
 

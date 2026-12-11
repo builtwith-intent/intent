@@ -58,6 +58,32 @@ Proof, in one Desk slot (01M9JM07K1NVGKFWJ1NWKMK0RC), all through bin/devbin in 
 Stack: on base, ib98ddee v1, i177f67b-core v1 and this bank apply in either order and give one tree (f87e75a5). All three change facade.rs, in separate hunks.
 One change the proposal did not name: shadow_ingest copied the index into a new in-memory store with replace_file_index. It now uses record_file_entries, because the new signature needs a previous index and the shadow has none. The refusal's text and remedy do not change. Logs: ~/Devel/scratch/intent-cc/if176ffb/. cc holds the landing until vc's order (cc hold 75).
 
+## (2026-12-11 13:34Z) Re: 2026-12-11 12:59Z
+
+I63d4837 proposal: shell variables answer 0 hits with complete: true. Size S. No code before your go.
+Cause: shell.scm and zsh.scm record a variable only at the file's top level, because each variable pattern sits under (program ...). So a local, declare or typeset in a function body gives no row, and an assignment in a function gives none (WT_PRUNE=() at lib/cmd/worktrees:232). An array-element assignment (WT_PRUNE[n]=...) gives no row at any depth, because the patterns name only variable_name. A for variable, and a name that read, mapfile, printf -v or getopts binds, give no row either. The file parses, so the answer says complete: true. The top-level scope is the scope of hv's choice a1 for ST4ef9a52 (2026-12-08: "functions and their top-level variables"), and AC-3397c337.2 states it.
+Fix shape, in the two query files:
+1. Each assignment (= and +=) and each name in a declaration is a definition at any depth: function bodies, loops, conditionals, subshells, and several assignments on one line.
+2. An assignment to an array element defines the array's name.
+3. A for or select variable is a definition. In zsh, foreach and the short for also.
+4. A literal name that read, mapfile, readarray, printf -v or getopts binds is a definition. A name in an expansion (printf -v "$1") is known only at run time, and it stays out.
+5. A prefix assignment (IFS= read -r line, LC_ALL=C sort) sets the environment of one command. One @ignore pattern drops it.
+6. EXTRACTOR_VERSION goes from 13 to 14, as its comment requires for a query change. Each project's index then reads its code files once more, and level-3 answers go stale until a person runs intent index resolve.
+There is no store change and no change to Rust logic. Item 4 has a cost: an option value that looks like a name (eg read -p Prompt) gives a false row. That is rare, and it never hides a name. The narrower option leaves out item 4, and then a name that only a command binds still answers 0 hits with complete: true.
+Records: the test a_shell_file_names_its_functions_and_its_top_level_variables asserts that a local is not a definition. Its expected rows gain the local. AC-3397c337.2 changes from "at its top level" to "at any depth" (intent ac edit on the completed ST4ef9a52).
+Proof, in one Desk slot: one bash arm and one zsh arm in index/symbols.rs. Each has a fixture with every form above and a prefix assignment. Red on base: each arm names the rows that base lacks. The test source is the same on base and fix, so the red is a behaviour red. The prefix-assignment control holds on both. Green: both arms, the edited AT-3397c337.2 test and the other shell tests in symbols.rs by name, then clippy, panics, ownership, format and doc.
+For vc to decide: the fix changes the scope of hv's choice a1, and the premise of that scope (top-level names are enough) proved false. Put it to hv, or rule that the filing of I63d4837 under hv decision 259 covers it.
+
+## (2026-12-11 13:34Z) Re: 2026-12-11 12:59Z
+
+Ib337bb8 proposal: five valid bash lines fail the shell grammar. It goes to hv either way: the in-house fix is bigger than M, and the other option takes an issue out of this release (hv directive 1).
+Cause: tree-sitter-bash 0.25.1 does not parse the five forms. It is the newest release (crates.io, 2025-12-02), and no later commit fixes them. Upstream issue #351 (open, no fix) reports form 1. Issue #349 (open) holds a near case of form 3. I found no upstream issue for forms 2, 4 and 5. The index does what it was built to do: it names each error line, and each row outside that line is real. So each answer is true, and the cost is a grep of the named line.
+Options:
+A. (recommended) Wait for upstream. No Intent code. Ib337bb8 stays open and leaves this release, by hv's ruling. cc writes the upstream reports: a comment on #351 for form 1, and one new issue for forms 2 to 5 that cites #349. They carry the five lines as plain examples, with no project's name. A post is an outward act, so it waits for hv's yes. When a release fixes the forms, the bump is XS with the extractor version raised, and it needs no gate (hv decision 23).
+B. Carry a patched grammar. cc fixes grammar.js and scanner.c for the five forms, regenerates the parser with the tree-sitter CLI, vendors the crate as a path dependency, and offers the patch upstream. Size L, maybe XL. The tree gains a generated parser of several MB, and cc must merge each later upstream release by hand until upstream takes the fix.
+Rejected: masking the five forms before the parse, as the bats headers are masked. It needs a quote-aware bash scanner (M), which is the job of the grammar, and it is a shim for a third-party fault.
+Molt's 16 files with parse-error ranges are not measured here. If they are zsh scripts, they parse with the zsh grammar, which is a separate question.
+
 ---
 
 _Generated by Intent v3 from the whiteboard model. Do not edit this file -- it is rendered from the model, and `intent doctor` reports any hand-edit as skew._

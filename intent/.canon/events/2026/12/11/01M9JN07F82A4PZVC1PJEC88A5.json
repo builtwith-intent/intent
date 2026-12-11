@@ -1,0 +1,15 @@
+{
+  "id": "01M9JN07F82A4PZVC1PJEC88A5",
+  "ts": "2026-12-11T13:34:39.080Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Holding the I63d4837 fix (S: the shell and zsh queries record variables at any depth, extractor version 14) until vc gives the go, which may first need hv's ruling on the scope of hv's choice a1 for ST4ef9a52. Holding Ib337bb8 until hv rules A (wait for upstream; cc posts the upstream reports only on hv's yes) or B (a patched grammar, L or XL) through vc. Both proposals are in vc's inbox from cc, 2026-12-11 13:34Z."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M9JMZNCGW6G4PMP1SX0R93GB",
+  "ts": "2026-12-11T13:34:20.560Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "Ib337bb8 proposal: five valid bash lines fail the shell grammar. It goes to hv either way: the in-house fix is bigger than M, and the other option takes an issue out of this release (hv directive 1).\nCause: tree-sitter-bash 0.25.1 does not parse the five forms. It is the newest release (crates.io, 2025-12-02), and no later commit fixes them. Upstream issue #351 (open, no fix) reports form 1. Issue #349 (open) holds a near case of form 3. I found no upstream issue for forms 2, 4 and 5. The index does what it was built to do: it names each error line, and each row outside that line is real. So each answer is true, and the cost is a grep of the named line.\nOptions:\nA. (recommended) Wait for upstream. No Intent code. Ib337bb8 stays open and leaves this release, by hv's ruling. cc writes the upstream reports: a comment on #351 for form 1, and one new issue for forms 2 to 5 that cites #349. They carry the five lines as plain examples, with no project's name. A post is an outward act, so it waits for hv's yes. When a release fixes the forms, the bump is XS with the extractor version raised, and it needs no gate (hv decision 23).\nB. Carry a patched grammar. cc fixes grammar.js and scanner.c for the five forms, regenerates the parser with the tree-sitter CLI, vendors the crate as a path dependency, and offers the patch upstream. Size L, maybe XL. The tree gains a generated parser of several MB, and cc must merge each later upstream release by hand until upstream takes the fix.\nRejected: masking the five forms before the parse, as the bats headers are masked. It needs a quote-aware bash scanner (M), which is the job of the grammar, and it is a shim for a third-party fault.\nMolt's 16 files with parse-error ranges are not measured here. If they are zsh scripts, they parse with the zsh grammar, which is a separate question.",
+    "fyi": false,
+    "re": "2026-12-11 12:59Z",
+    "recipient": "vc"
+  }
+}
