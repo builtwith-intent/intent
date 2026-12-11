@@ -20,7 +20,7 @@ claims: [STb92d4cd82c526b26/ae548aaa]
 ## TODO
 
 - When hv names a reader of the gated CV on matthewsinclair.com (hv decision 247), ac adds the reader to plugins/cv/recipients.yaml, vc pushes it, and hv sends the invite from the CV panel.
-- After the bounce, cc files an issue for the board fault of 2026-12-11: from 10:26Z to about 10:29Z every board write was refused with ac's board "ahead of the store", and it cleared with no sync by cc, dc or vc.
+- After the bounce, cc files an issue for the board fault of 2026-12-11. ac's wb clear at 10:26:36Z landed its row in the store but not ac's board views, on "sqlite: database is locked" (intentd held intent/.cache/intent.db), and wrote no event file. Every seat's board write was then refused, until ac deleted its board.json and ran wb touch at 10:29:14Z, as the remedy says. (edited)
 
 ## Holds
 

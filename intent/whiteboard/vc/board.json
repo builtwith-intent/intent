@@ -3877,9 +3877,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 124,
-      "text": "After the bounce, cc files an issue for the board fault of 2026-12-11: from 10:26Z to about 10:29Z every board write was refused with ac's board \"ahead of the store\", and it cleared with no sync by cc, dc or vc.",
+      "text": "After the bounce, cc files an issue for the board fault of 2026-12-11. ac's wb clear at 10:26:36Z landed its row in the store but not ac's board views, on \"sqlite: database is locked\" (intentd held intent/.cache/intent.db), and wrote no event file. Every seat's board write was then refused, until ac deleted its board.json and ran wb touch at 10:29:14Z, as the remedy says.",
       "state": "live",
-      "recorded_at": "2026-12-11T10:32:20.280Z"
+      "recorded_at": "2026-12-11T10:32:20.280Z",
+      "edited_at": "2026-12-11T10:33:19.494Z"
     }
   ],
   "sent": [

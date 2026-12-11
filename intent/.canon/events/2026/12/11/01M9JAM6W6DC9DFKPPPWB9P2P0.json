@@ -1,0 +1,16 @@
+{
+  "id": "01M9JAM6W6DC9DFKPPPWB9P2P0",
+  "ts": "2026-12-11T10:33:19.494Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 124,
+    "text": "After the bounce, cc files an issue for the board fault of 2026-12-11. ac's wb clear at 10:26:36Z landed its row in the store but not ac's board views, on \"sqlite: database is locked\" (intentd held intent/.cache/intent.db), and wrote no event file. Every seat's board write was then refused, until ac deleted its board.json and ran wb touch at 10:29:14Z, as the remedy says."
+  }
+}
