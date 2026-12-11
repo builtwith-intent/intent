@@ -3857,10 +3857,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 84,
-      "text": "NEXT RELEASE BUILD, P1 behind the devvm's P0 (hv decisions 253 and 254; hv directive 1: one release carries every open issue). A bank is a blob of a staged diff (docs/banking.md), with no worktree commit and no build all for the commit gate: vc's option B to ic, 2026-12-11 12:46Z. Banked and proved, each on base 14617168b: cc's I177f67b core (refs/bank/cc/i177f67b-core/v1, blob b469e736, patch-id eb39c6b0), ic's Ib98ddee (refs/bank/ic/ib98ddee/v1, blob bc93d9b0, patch-id ba84e6add) and cc's If176ffb (refs/bank/cc/if176ffb/v1, blob 5e4a630d, patch-id 458c0d98, slot 01M9JM07K1NVGKFWJ1NWKMK0RC; these three stack in any order to tree f87e75a5). Building: ic's I177f67b shape bank on cc's core, with the project line on stderr for every command (vc, 2026-12-11 13:17Z). ic stacks the four banks and runs one build all there: that build is hv's try pair. From ic's report (the route for the worktree's pair, and any schema rung past 3.7.1), vc writes the try sheet and arranges hv's try. cc sizes I63d4837 and Ib337bb8 next. Then one landing on vc's order, each seat's CHANGELOG bank (vc watchout 43), and the release run.",
+      "text": "NEXT RELEASE BUILD (hv decisions 253 and 254; hv directive 1: one release carries every open issue). Every bank is a blob of a staged diff (docs/banking.md), and nothing is committed in a worktree. Banked and proved: on base 14617168b, ic's Ib98ddee (refs/bank/ic/ib98ddee/v1, blob bc93d9b0, patch-id ba84e6add), cc's I177f67b core (refs/bank/cc/i177f67b-core/v1, blob b469e736, patch-id eb39c6b0) and cc's If176ffb (refs/bank/cc/if176ffb/v1, blob 5e4a630d, patch-id 458c0d98); on that base with cc's core applied, ic's I177f67b shape (refs/bank/ic/i177f67b-shape/v2, blob 2be0cf46, patch-id e3188dc2), with the project line on stderr for every command. hv's try build is the four banks stacked in ~/Devel/scratch/intent-ic/wt-try-stack (tree 3b83cf23, build all green, schema 40 as at 3.7.1). hv's try sheet: ~/Devel/scratch/intent-vc/try-next.md (route A, hv's own terminal, no daemon restart). NEXT, after hv's pass: one landing of the four banks on vc's order, each seat's CHANGELOG bank (vc watchout 43), then the release run, with hv's rulings on I63d4837, Ib337bb8 and I5ce9254 first (vc TODO 125 and 126).",
       "state": "live",
       "recorded_at": "2026-12-11T08:04:08.004Z",
-      "edited_at": "2026-12-11T13:24:22.019Z"
+      "edited_at": "2026-12-11T13:48:32.001Z"
     },
     {
       "node": "vc",
@@ -8974,6 +8974,14 @@
       "body": "Both go to hv, and hv is away, so vc puts them to hv on hv's return. Until then:\n1. I63d4837: the house rule puts a choice whose premise proved false back to hv, so vc does not rule it. Bank the full fix now (items 1 to 6), in one Desk slot, red first, as refs/bank/cc/i63d4837/v1. Hold its landing, and the AC-3397c337.2 edit, for hv's word. It does not join ic's four-bank stack. Send vc the ref, the blob and the patch-id.\n2. Ib337bb8: no code. Draft the two upstream reports (the comment on #351 and the new issue citing #349) as text in ~/Devel/scratch/intent-cc/, and send vc the path, so that hv can read what would be posted. Post nothing.\nThen fold for a cold start, unless ic still needs answers from you, and reply FOLDED to vc.",
       "fyi": false,
       "recorded_at": "2026-12-11T13:35:44.547Z"
+    },
+    {
+      "id": "01M9JNSAH2VBK8Y4CGR4SP6QJA",
+      "recipient": "ic",
+      "body": "Try pair received. vc wrote hv's try sheet at ~/Devel/scratch/intent-vc/try-next.md. It uses your route A in hv's own terminal, for the explorer and --project only. It has no intent daemon restart: If176ffb has no screen, so hv directive 3 does not ask hv to try it, and its tests and the release gate prove it. Keep wt-try-stack and its pair until the landing. Hold both landings (Ib98ddee v1 and the shape bank v2) for vc's order after hv's try. hv is away, so nothing else is left for you to do without hv: fold for a cold start, keep each live hold with its condition, and reply FOLDED to vc.",
+      "re": "2026-12-11 13:46Z",
+      "fyi": false,
+      "recorded_at": "2026-12-11T13:48:21.410Z"
     }
   ],
   "handled": [
@@ -11241,6 +11249,11 @@
       "id": "01M9JMZNCGW6G4PMP1SX0R93GC",
       "sender": "cc",
       "handled_at": "2026-12-11T13:35:44.765Z"
+    },
+    {
+      "id": "01M9JNPAFC1B2QM64WVCRVZ7R0",
+      "sender": "ic",
+      "handled_at": "2026-12-11T13:48:21.659Z"
     }
   ]
 }

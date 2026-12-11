@@ -1,0 +1,16 @@
+{
+  "id": "01M9JNSMW1YTRV824Q6290ZZS7",
+  "ts": "2026-12-11T13:48:32.001Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 84,
+    "text": "NEXT RELEASE BUILD (hv decisions 253 and 254; hv directive 1: one release carries every open issue). Every bank is a blob of a staged diff (docs/banking.md), and nothing is committed in a worktree. Banked and proved: on base 14617168b, ic's Ib98ddee (refs/bank/ic/ib98ddee/v1, blob bc93d9b0, patch-id ba84e6add), cc's I177f67b core (refs/bank/cc/i177f67b-core/v1, blob b469e736, patch-id eb39c6b0) and cc's If176ffb (refs/bank/cc/if176ffb/v1, blob 5e4a630d, patch-id 458c0d98); on that base with cc's core applied, ic's I177f67b shape (refs/bank/ic/i177f67b-shape/v2, blob 2be0cf46, patch-id e3188dc2), with the project line on stderr for every command. hv's try build is the four banks stacked in ~/Devel/scratch/intent-ic/wt-try-stack (tree 3b83cf23, build all green, schema 40 as at 3.7.1). hv's try sheet: ~/Devel/scratch/intent-vc/try-next.md (route A, hv's own terminal, no daemon restart). NEXT, after hv's pass: one landing of the four banks on vc's order, each seat's CHANGELOG bank (vc watchout 43), then the release run, with hv's rulings on I63d4837, Ib337bb8 and I5ce9254 first (vc TODO 125 and 126)."
+  }
+}
