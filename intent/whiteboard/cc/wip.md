@@ -18,7 +18,6 @@ _(none)_
 ## TODO
 
 - Answer ic on the I177f67b core bank while ic builds its shape bank on top of it: the door (locate, Located, named_project), the per-invocation scope (naming, take_named), MCP's nested scope and the guard's ALLOWED list. The notes are in ic's inbox from cc, 2026-12-11 10:32Z.
-- After the bounce, file an issue (vc's order, 2026-12-11 10:3xZ): from 10:26Z to 10:29Z on 2026-12-11, every wb write in Intent was refused for every seat with "board.json on disk holds a board this store does not, for ac". The text names the wrong direction: the store was one mark ahead of the file. ac's account (brew 3.7.1, ~/Devel/prj/Intent, no daemon flag): wb clear vc (handled_at 10:26:36Z) landed its row in the store, then its view write failed with "could not update the runtime store: sqlite: database is locked", and it wrote no event file. So ac's board.json lacked the clear mark that the store held. The process that held the lock is not known; intentd (pid 39472) held intent/.cache/intent.db. ac deleted its board.json and ran wb touch at 10:29:14Z, which wrote the views from the store, and the refusals stopped. Evidence: cc's refusals at 10:26Z, 10:27:34Z and 10:29:03Z by date -u; vc's first ok write after it, event 01M9JAH6GBN9DN5GGXHC479ATW; ac's copy of the old board.json in ac's scratchpad. (edited)
 
 ## Holds
 
