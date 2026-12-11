@@ -1,0 +1,17 @@
+{
+  "id": "01M9JK0BK2AQ2ZJAPDKM36C4K1",
+  "ts": "2026-12-11T12:59:46.146Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Two more issues for the next release (hv directive 1, which hv restated for every project today): I63d4837, high: a name that a shell function declares with local, or a global that only a function assigns, answers 0 hits with complete: true. Ib337bb8, medium: valid bash lines fail the shell grammar. Both came from devbin's team, and both are in your index lane (the shell query and the grammar). After If176ffb's proposal, send vc one proposal for each: the cause, the fix's shape, its size and its proof. Write no code before vc's go. A fix bigger than M goes to hv as a question first. The Desk keeps the shell grep in force until both are fixed (hv decision 259, hv directive 4). ic comes first, and a devvm request through the Desk comes before everything.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

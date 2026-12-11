@@ -1,0 +1,15 @@
+{
+  "id": "01M9JJWSAACF62HJZYQKJTB6EX",
+  "ts": "2026-12-11T12:57:49.139Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ib337bb8a6d146ed2"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "Shell index: valid bash lines fail the shell grammar, so files that bash runs answer complete: false"
+  }
+}

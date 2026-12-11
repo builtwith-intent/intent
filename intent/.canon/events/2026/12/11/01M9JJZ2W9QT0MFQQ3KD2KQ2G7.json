@@ -1,0 +1,16 @@
+{
+  "id": "01M9JJZ2W9QT0MFQQ3KD2KQ2G7",
+  "ts": "2026-12-11T12:59:04.458Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "directive",
+    "seq": 4,
+    "text": "(hv, 2026-12-07, first-hand in vc's window, read by 18:55Z on vc's date -u; hv's wording) \"it is _critical_ that Claudes use this index for all source code forms.\" This index is Intent's tree-sitter source index: intent search, and the MCP tool mcp__intent__intent_search. Every Claude in an Intent project loads the tool at session start and after each compact, and searches source code with it first: kind def, context and outline, with lang set to the language of the code, because lang scopes the answer's complete flag. It uses grep only for what the index's answer names as not complete, or for text that is not source code. THE SHELL GREP, in the Desk's wording under the Pen (hv decision 259, which replaces the 3.7.1 end of hv decision 204): \"Until Intent's index holds every name a shell script declares (function locals included) and reports no parse error for the file, grep each shell, zsh or extensionless-script name, whatever the flag reads, because an answer can read complete: true with 0 hits for a name that such a script defines.\" The faults are issues I63d4837 and Ib337bb8. The Desk ends this clause when vc tells it that the index is fixed."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ib337bb8a6d146ed2",
+  "origin": "01M9JJWSAACF62HJZYQKJTB6EX",
+  "realised": true,
+  "slug": "shell-index-valid-bash-lines-fail-the-shell-gram",
+  "title": "Shell index: valid bash lines fail the shell grammar, so files that bash runs answer complete: false",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-12-11",
+  "reporter": "Matthew Sinclair",
+  "body": "Five valid bash lines fail the shell grammar. Each file that holds one answers `complete: false` and names the line, as designed, so an agent must grep a file that the index could read whole.\n\n## What was measured\n\ndevbin's team found these in devbin's own tree on brew 3.7.1 (b377c9399), on 2026-12-11, in `intent_index_status` under unindexed, parse errors:\n\n- lib/cmd/ci:128 `secs=\"$((10#$1))\"`\n- lib/cmd/dormancy:167 `[ \"$_dm_w\" = -- ]`\n- lib/cmd/new:163 `*/\"$DEVBIN_LIB_REL\"/*) continue ;;`\n- lib/cmd/release:1167 `\"${rmode:+ ($rmode)}\"`\n- lib/cmd/worktrees:1046 `\"${WT_PRUNE[n]:+ (${WT_PRUNE[n]})}\"`\n\nbash runs each line. An answer about a name in one of these files says `complete: false` and names the line.\n\n## What is wrong\n\nThe grammar refuses five forms that bash accepts: an arithmetic base prefix, `--` as a test operand, a quoted variable inside a case pattern, and a parenthesis inside the word of a `${var:+word}` expansion, both plain and with an array element.\nMolt's team also reports parse-error ranges in 16 of its shell files (the Desk, 2026-12-11).\n"
+}

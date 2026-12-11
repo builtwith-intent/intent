@@ -1,0 +1,16 @@
+{
+  "id": "01M9JJZCBPJ60EGCK7JKQY1J9K",
+  "ts": "2026-12-11T12:59:14.166Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "directive",
+    "seq": 1,
+    "text": "(2026-11-10, hv first-hand in prose in vc's session, read by 09:06Z on vc's date -u) ONE RELEASE CARRIES EVERYTHING OUTSTANDING. hv, verbatim: \"I DO NOT WANT MULTIPLE BITTY RELEASES. When I wake up a VC to do work, we're putting all of that work into the one, next release, not multiple releases one after the other. Cutting a full release to prodution quality takes _hours_ (itself a problem, but not one to solve today) and so as the user base is small (ie me) and we're making substantial updates to an unstable platform regularly, I want to get as much as I can into each release to amortise the time cost of the release over the most new functionality.\" And: \"If you want to break up the commits, then sure, do that. But I only want to pay the cost of cutting a single full release.\" So no node proposes a second release, a patch ahead of a feature, or work that rides the release after. What is outstanding when the work starts rides the next cut, landed in as many commits as it takes, and hv pays for one cut. hv said this was for the umpteenth time: until this line it was written nowhere a node reads at pickup. HV RESTATED IT FOR EVERY PROJECT on 2026-12-11, in gladstone-desk's window, read by 12:56:50Z on the Desk's date -u, relayed verbatim to every vc by gladstone-desk (hv's word under hv decision 137): \"Can you reiterate to all Claudes that we are not doing multiple stupid bitty releases. We do a single release per project for any material piece(s) of work and we get as much of the outstanding work as we can into that release so that we don't spend all of the time doing releases and none of the time doing actual work. I expect that all of the projects doing releases here now should get everything that they can that is outstanding into the _next_ release, not into 16 tiny releases that take 45 weeks to get done.\""
+  }
+}

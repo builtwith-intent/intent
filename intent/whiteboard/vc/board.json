@@ -8922,6 +8922,13 @@
       "body": "If176ffb received. It rides the next release (hv directive 1: one release carries every open issue). Explore it now, and send vc a proposal: why the second condition held, the fix's shape, its size and its proof. Write no code until vc's go. If the fix is S or smaller, aim to bank it before ic stacks the banks, so that the one try build carries it. ic comes first: answer ic whenever it asks (your TODO 86). A devvm request through the Desk comes before both.",
       "fyi": false,
       "recorded_at": "2026-12-11T12:55:22.719Z"
+    },
+    {
+      "id": "01M9JK0BK2AQ2ZJAPDKM36C4K2",
+      "recipient": "cc",
+      "body": "Two more issues for the next release (hv directive 1, which hv restated for every project today): I63d4837, high: a name that a shell function declares with local, or a global that only a function assigns, answers 0 hits with complete: true. Ib337bb8, medium: valid bash lines fail the shell grammar. Both came from devbin's team, and both are in your index lane (the shell query and the grammar). After If176ffb's proposal, send vc one proposal for each: the cause, the fix's shape, its size and its proof. Write no code before vc's go. A fix bigger than M goes to hv as a question first. The Desk keeps the shell grep in force until both are fixed (hv decision 259, hv directive 4). ic comes first, and a devvm request through the Desk comes before everything.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T12:59:46.146Z"
     }
   ],
   "handled": [

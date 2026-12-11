@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I63d4837179d1be76",
+  "origin": "01M9JJWS5W2E74KC3G3DZHGK87",
+  "realised": true,
+  "slug": "shell-index-a-variable-that-a-function-declares",
+  "title": "Shell index: a variable that a function declares with local, or a global that only a function assigns, answers 0 hits with complete: true",
+  "status": "open",
+  "severity": "high",
+  "created": "2026-12-11",
+  "reporter": "Matthew Sinclair",
+  "body": "The shell index answers 0 hits with `complete: true` for a variable that a function declares with `local`, or for a global that only a function assigns. An agent reads that answer as \"no such name\", and the name is in the file. grep finds each one.\n\n## What was measured\n\ndevbin's team measured it in devbin's own tree on brew 3.7.1 (b377c9399), on 2026-12-11. They asked `intent_search` with `lang` shell and `kind` def, and with `context`.\n\n- `_csp_rest`, declared at lib/helpers:941 as `local _csp_rest=\"$1\"`: 0 hits, `complete: true`.\n- `_bip_seen`, declared at lib/config:2043 as `local -A _bip_seen=()` and assigned at 2058: 0 hits, `complete: true`.\n- `_cbds_t`, declared at lib/helpers:2608 with `local -n`, assigned at 2612 and appended at 2666: 0 hits, `complete: true`.\n- `WT_PRUNE`, a global that a function assigns at lib/cmd/worktrees:232, 244 and 256: 0 hits. That answer says `complete: false`, but only for a parse error at line 1046 of the same file.\n\nFunctions answer correctly: `cut_head_moved` gives 1 definition and 4 calls, and `cfg_load_project` gives 1 definition and 18 calls, the same as grep. The outline of bin/devbin holds its top-level assignments.\n\n## What is wrong\n\n`complete: true` tells an agent to trust the index for every file it read (the Finding code rule). For a shell variable that the shell query does not record, that trust gives a wrong answer. A global that only a function assigns has no definition at all.\n\n## Until it is fixed\n\nThe Desk tells shell seats to grep shell names.\n"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M9JJYF0JPC2HB7ZCBS1TS4WB",
+  "ts": "2026-12-11T12:58:44.114Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-11, in gladstone-desk's window, read by 12:39:21Z on the Desk's date -u; relayed verbatim to vc by gladstone-desk in its bounce message, hv's word under hv decision 137; recorded 2026-12-11 12:58Z by date -u; hv's words verbatim in quotes, the rest vc's) THE DESK WEARS THE PEN. hv to the Desk: \"You Are The Desk™️. And You Have The Pen™️.\" The terms define the pen as hv's leave to rule where hv has not, worn by a whiteboard's mediator. hv gave it to the Desk and named no scope, and vc reads it as reaching Intent's board, as the Desk does. A ruling under it is the Desk's, never hv's, and hv may reverse it. It does not reach scope, release policy, the ratification of a decision, or anything hv has said is hv's alone."
+  }
+}

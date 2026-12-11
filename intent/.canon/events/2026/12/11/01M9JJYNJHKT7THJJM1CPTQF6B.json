@@ -1,0 +1,15 @@
+{
+  "id": "01M9JJYNJHKT7THJJM1CPTQF6B",
+  "ts": "2026-12-11T12:58:50.833Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(gladstone-desk under the Pen of hv decision 258, 2026-12-11, read by 12:56:17Z on the Desk's date -u; relayed to vc by direct message; recorded 2026-12-11 12:58Z by date -u; the Desk's wording in quotes, the rest vc's; the ruling is the Desk's and hv may reverse it) THE SHELL GREP STAYS AFTER 3.7.1, UNTIL THE INDEX IS FIXED. hv decision 204 kept the grep until 3.7.1 shipped, on the premise that 3.7.1 fixed the shell faults (hv decision 201). That premise proved false. On 2026-12-11, devbin-vc measured 0 hits with complete: true for names that a shell function declares with local (3 of 3), and Molt measured parse-error ranges in 16 shell files. The Desk's new wording: \"Until Intent's index holds every name a shell script declares (function locals included) and reports no parse error for the file, grep each shell, zsh or extensionless-script name, whatever the flag reads, because an answer can read complete: true with 0 hits for a name that such a script defines.\" vc filed the faults as I63d4837 and Ib337bb8, and hv directive 4 carries the clause. vc tells the Desk when the index is fixed, and the Desk then ends the clause."
+  }
+}
