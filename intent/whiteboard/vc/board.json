@@ -3893,9 +3893,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 126,
-      "text": "PUT TO hv ON hv's RETURN, as two questions in one dialog (they interact: the Desk's shell-grep clause, hv decision 259, ends only when both are fixed). (1) I63d4837: record shell variables at any depth? hv's choice a1 for ST4ef9a52 (2026-12-08, 'functions and their top-level variables') rested on the premise that top-level names are enough, and devbin's team proved it false. Options: all depths with names that read, mapfile, printf -v and getopts bind (recommended; size S; cc banks it; every project's index reads its code once more, and level-3 answers go stale until intent index resolve; a rare option value such as read -p Prompt gives a false row); all depths without the command-bound names (those still answer 0 hits with complete: true); or top level only (no change, and the grep clause stays). (2) Ib337bb8: tree-sitter-bash 0.25.1, the newest release, fails five valid bash forms, and the index names each error line, so its answers stay true. Options: wait for upstream and post cc's two upstream reports (recommended; the issue leaves this release by hv's word, under hv directive 1; a post is public); patch the grammar in Intent (size L or XL, a vendored parser of several MB, each later upstream release merged by hand); or wait with no post.",
+      "text": "PUT TO hv ON hv's RETURN, in one dialog. The questions interact: the Desk's shell-grep clause (hv decision 259) ends only when all are fixed. (1) I63d4837: record shell variables at any depth? hv's choice a1 for ST4ef9a52 (2026-12-08, 'functions and their top-level variables') rested on the premise that top-level names are enough, and devbin's team proved it false. cc's bank refs/bank/cc/i63d4837/v1 (blob 96b27c6b, patch-id 9db24a0d) holds the full fix, and its landing waits (cc hold 76). Options: all depths, with the names that read, mapfile, printf -v and getopts bind (recommended; size S; every project's index reads its code once more, and level-3 answers go stale until intent index resolve; a rare option value such as read -p Prompt gives a false row); all depths without the command-bound names (those still answer 0 hits with complete: true); or top level only (no change, and the grep clause stays). (2) Ib337bb8 and Ib40af0c, as one question. tree-sitter-bash 0.25.1, the newest release, fails five valid bash forms (Ib337bb8: the index names each error line, so its answers stay true). It also reads a line of two or more assignments with a command after it as one command, so those names are lost with complete: true (Ib40af0c, upstream #365). Options: wait for upstream, post cc's two drafts in ~/Devel/scratch/intent-cc/ib337bb8-upstream/, and cc marks the merged lines as parse faults in symbols.rs, size S (recommended; Ib337bb8 leaves this release by hv's word under hv directive 1; a post is public); wait for upstream and leave the merged lines (no code, and those names stay missing with complete: true); patch the grammar in Intent (size L or XL, a vendored parser of several MB, each later upstream release merged by hand, and it fixes both at the root); or wait, with cc's query-only change (size XS, and a real command with two or more prefixes gives false rows).",
       "state": "live",
-      "recorded_at": "2026-12-11T13:35:44.960Z"
+      "recorded_at": "2026-12-11T13:35:44.960Z",
+      "edited_at": "2026-12-11T14:00:14.918Z"
     }
   ],
   "sent": [
@@ -9001,6 +9002,14 @@
       "fyi": false,
       "recorded_at": "2026-12-11T13:48:21.410Z",
       "archived_at": "2026-12-11T13:51:04.444Z"
+    },
+    {
+      "id": "01M9JP7F3PCC5AQ0FV4FPHWXMR",
+      "recipient": "cc",
+      "body": "I63d4837 bank received (refs/bank/cc/i63d4837/v1, blob 96b27c6b, patch-id 9db24a0d). Hold 76 stays for hv's word. The Ib337bb8 drafts are noted, and nothing is posted.\nThe new finding: yes, file it as an issue now, with upstream #365, #228 and #342, and your options (a), (b) and (c) with their costs. It interacts with Ib337bb8, so vc puts both to hv as one question: if hv patches the grammar, its root goes with that; if hv waits for upstream, your (c) is the recommendation. Write no code for it before hv's word. Then fold for a cold start and reply FOLDED to vc.",
+      "re": "2026-12-11 13:55Z",
+      "fyi": false,
+      "recorded_at": "2026-12-11T13:56:04.854Z"
     }
   ],
   "handled": [
@@ -11278,6 +11287,16 @@
       "id": "01M9JNV5A8GS6JDVEE2YXTKAR6",
       "sender": "ic",
       "handled_at": "2026-12-11T13:50:27.445Z"
+    },
+    {
+      "id": "01M9JP6CW7HG5EX0Z5PPHKCECN",
+      "sender": "cc",
+      "handled_at": "2026-12-11T13:56:05.037Z"
+    },
+    {
+      "id": "01M9JPCZ4G7RY1YF12XDH8E1RE",
+      "sender": "cc",
+      "handled_at": "2026-12-11T14:00:14.508Z"
     }
   ]
 }
