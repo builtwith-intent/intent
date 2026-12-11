@@ -1,0 +1,16 @@
+{
+  "id": "01M9JA26JSR6EFYK51V0B8XDFR",
+  "ts": "2026-12-11T10:23:29.370Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 184,
+    "text": "Ib98ddee bank (hv decision 254, vc's order of 2026-12-11 08:54Z, part 2). The change is staged in ~/Devel/scratch/intent-ic/wt-ib98ddee on base 14617168b, patch-id ba84e6addf60247e04cfa1e9ae99a4da71ecce2d, with a copy in ~/Devel/scratch/intent-ic/ib98ddee-bank.patch. Its proof is green in Desk slot 01M9J5VYXD33ZBMNRT68R5D09G (09:54Z to 10:04Z by date -u): the arm by name was red on the base, and on the change clippy, panics, ownership, format, doc and the tests by name pass. Logs are in ~/Devel/scratch/intent-ic/ib98ddee-logs. The commit gate refused: two guards read the tree's own release pair, and fold 56 revoked the second slot. NEXT, after the restart: (1) ask a cargo slot, send gladstone-desk its id, and run bin/devbin build all in the worktree; (2) commit the staged change there with ~/Devel/scratch/intent-ic/ib98ddee-bank-msg.txt, with the second slot added to its slot line; (3) git update-ref refs/bank/ic/ib98ddee/v1 <sha>; (4) release the slot, and send vc ~/Devel/scratch/intent-ic/ib98ddee-vc-msg.txt with SHA, PATCHID and SLOT2 filled in. It does not land."
+  }
+}

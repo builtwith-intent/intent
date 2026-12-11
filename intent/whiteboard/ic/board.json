@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "f327cf7c-8acb-4109-aede-b38c6c1a09da",
-    "heartbeat_at": "2026-12-11T09:11:29.980Z",
+    "heartbeat_at": "2026-12-11T10:23:42.613Z",
     "status": "active",
-    "focus": "2026-12-11 09:11Z by date -u: vc's order of 08:54Z. Part 1 is done (STb92d4cd closed, 8176e10f4). Part 2: the Ib98ddee bank is written and waits for its cargo slot behind the P0 devvm run. Part 3 waits for cc's I177f67b core sha.",
+    "focus": "2026-12-11 10:23Z by date -u: folded for fold 56 (quick). Next after the restart: DOING 184, build all and commit the staged Ib98ddee bank in its worktree, set refs/bank/ic/ib98ddee/v1 and send vc the sha and the proof. Then TODO 110 when cc sends its I177f67b core sha.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
@@ -4068,7 +4068,8 @@
       "kind": "todo",
       "seq": 108,
       "text": "At the next fold, remove the scratch clone ~/Devel/scratch/intent-ic/builtwith-intent-dotgithub: vc pushed its be6a03c (hv decision 238).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-11T10:23:22.438Z",
       "recorded_at": "2026-12-11T05:45:19.086Z"
     },
     {
@@ -4076,7 +4077,8 @@
       "kind": "todo",
       "seq": 109,
       "text": "At the next fold, remove the scratch clone ~/Devel/scratch/intent-ic/explorer-repro, its explorer-repro-xdg dir, and its expect script and logs: the check for issue Ib98ddee is done.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-11T10:23:24.762Z",
       "recorded_at": "2026-12-11T06:15:52.811Z"
     },
     {
@@ -4092,18 +4094,19 @@
       "node": "ic",
       "kind": "doing",
       "seq": 184,
-      "text": "Ib98ddee bank (hv decision 254, vc's order of 2026-12-11 08:54Z, part 2), in ~/Devel/scratch/intent-ic/wt-ib98ddee on base 14617168b, staged, patch-id ba84e6addf60247e04cfa1e9ae99a4da71ecce2d. Desk slot 01M9J5VYXD33ZBMNRT68R5D09G (09:54Z to 10:04Z by date -u): the arm by name is red on the base, and on the change clippy, panics, ownership, format, doc and the tests by name are green. The commit gate refused because two guards read the tree's own release pair, so a second cargo slot, 01M9J8ZX37DPS295X7N6BHPTQ0, runs bin/devbin build all and the commit. Then ic sets refs/bank/ic/ib98ddee/v1 and sends vc the sha and the proof. It does not land.",
+      "text": "Ib98ddee bank (hv decision 254, vc's order of 2026-12-11 08:54Z, part 2). The change is staged in ~/Devel/scratch/intent-ic/wt-ib98ddee on base 14617168b, patch-id ba84e6addf60247e04cfa1e9ae99a4da71ecce2d, with a copy in ~/Devel/scratch/intent-ic/ib98ddee-bank.patch. Its proof is green in Desk slot 01M9J5VYXD33ZBMNRT68R5D09G (09:54Z to 10:04Z by date -u): the arm by name was red on the base, and on the change clippy, panics, ownership, format, doc and the tests by name pass. Logs are in ~/Devel/scratch/intent-ic/ib98ddee-logs. The commit gate refused: two guards read the tree's own release pair, and fold 56 revoked the second slot. NEXT, after the restart: (1) ask a cargo slot, send gladstone-desk its id, and run bin/devbin build all in the worktree; (2) commit the staged change there with ~/Devel/scratch/intent-ic/ib98ddee-bank-msg.txt, with the second slot added to its slot line; (3) git update-ref refs/bank/ic/ib98ddee/v1 <sha>; (4) release the slot, and send vc ~/Devel/scratch/intent-ic/ib98ddee-vc-msg.txt with SHA, PATCHID and SLOT2 filled in. It does not land.",
       "state": "live",
       "recorded_at": "2026-12-11T09:11:23.324Z",
-      "edited_at": "2026-12-11T10:05:32.615Z"
+      "edited_at": "2026-12-11T10:23:29.369Z"
     },
     {
       "node": "ic",
       "kind": "todo",
       "seq": 110,
-      "text": "I177f67b shape bank (part 3 of vc's order of 2026-12-11 08:54Z): when cc sends its core bank's sha, build ic's bank on top of it in a worktree, run the MCP description test by name (vc watchout 44), and stack the three banks for hv's try, which vc arranges. Nothing lands before that try.",
+      "text": "I177f67b shape bank (part 3 of vc's order of 2026-12-11 08:54Z): when cc sends its core bank's sha, build ic's bank on top of it in a worktree under ~/Devel/scratch/intent-ic/, run the MCP description test by name (vc watchout 44), and stack the three banks for hv's try, which vc arranges. Nothing lands before that try. ic's shape notes are in ~/Devel/scratch/intent-ic/i177f67b-shape.md, and cc's joint proposal is in ~/Devel/scratch/intent-cc/i177f67b-proposal.md. cc's worktree is ~/Devel/scratch/intent-cc/wt-i177f67b.",
       "state": "live",
-      "recorded_at": "2026-12-11T09:11:23.920Z"
+      "recorded_at": "2026-12-11T09:11:23.920Z",
+      "edited_at": "2026-12-11T10:23:32.156Z"
     }
   ],
   "sent": [
@@ -5633,7 +5636,8 @@
       "body": "DONE, hv decision 235: the Projects page is committed in Sites/intent at 39c1505. main went 19060cc..39c1505 by fast-forward, local only, not pushed.\n1. projects.md, served at /projects: the H1 Projects, the muted line 'Public on GitHub, in the builtwith-intent organisation.' with a link to the org, then intent (Rust), molt (Shell) and devbin (Shell). Each entry has the repo link, its language, the /tech description word for word (checked with grep -F) and its brew tap link. Two columns from 48rem, one column on a phone.\n2. theme/layout.liquid: projects in the header nav and in the footer, after github, and the grid's CSS in the block for pages with words. A nowrap rule keeps builtwith-intent on one line on a phone.\n3. URLs, by gh api at 2026-12-11 04:53:51Z: builtwith-intent/intent and homebrew-intent exist. builtwith-intent/molt, homebrew-molt, devbin and homebrew-devbin answer 404, so their links are placeholders until you send the real URLs.\n4. Phone check: headless Chrome, with the page in 360, 390 and 768 px frames, light and dark, on a copy of the live /course page with this change. On a phone, the header nav now takes two rows under the brand: slack course docs github, then projects and the mark. No link runs off the screen or under the sign-in circle. At 768 px and wider, the header is one row. Shots: ~/Devel/scratch/intent-ic/site-preview/phone-light-2.png, phone-dark-2.png and proj-light-1280.png.\n5. The worktree is removed. refs/attic/ic/wt-site-projects = 39c1505 in Sites/intent.\nFor hv's try: the nav order (projects after github) and the two-row nav on a phone.",
       "re": "2026-12-11 04:43Z",
       "fyi": false,
-      "recorded_at": "2026-12-11T04:54:16.429Z"
+      "recorded_at": "2026-12-11T04:54:16.429Z",
+      "archived_at": "2026-12-11T10:23:34.561Z"
     },
     {
       "id": "01M9HQCZTTM1V7HFYFW5WCHHT5",
@@ -5641,7 +5645,8 @@
       "body": "TRY STEPS for hv's local try of the Projects page (hv directive 3). ic did not start the server. Laksa's rule: bin/devbin server is human-run only ('FOR THE HUMAN TO RUN. phx.server is agent-banned in this project', Laksa's bin/.devbin/help/server.md). On 2026-12-10, hv started it the same way (ic's try notes in ic's session of that day). At 2026-12-11 04:57:13Z by date -u, nothing listens on port 4040, and Sites/intent main is at 39c1505 with a clean tree.\n1. Start: cd ~/Devel/prj/Laksa && bin/devbin server. It reads the Sites/intent main checkout through priv/laksa/sites/intent -> ../../../../Sites/intent.\n2. Open: http://intent.localhost:4040/projects\n3. Stop: Ctrl-C twice in the server's terminal.\nWhat hv checks:\na. The page: the H1 Projects, the muted line with the builtwith-intent link, and intent (Rust), molt (Shell) and devbin (Shell). Each has a description and a brew tap link. Two columns in a wide window, light and dark.\nb. projects after github in the header nav and in the footer, on each page, eg / and /course too.\nc. Phone width: Chrome DevTools device toolbar (Cmd+Opt+M), at 390 and 360 px. The nav takes two rows under the brand: slack course docs github, then projects and the mark. No link goes off the screen or under the sign-in circle. builtwith-intent stays on one line, and the list is one column. A plain window cannot go that narrow in Chrome.\nd. The molt and devbin links are placeholders and answer 404 on GitHub. hv checks the layout only.",
       "re": "2026-12-11 04:43Z",
       "fyi": false,
-      "recorded_at": "2026-12-11T04:57:19.962Z"
+      "recorded_at": "2026-12-11T04:57:19.962Z",
+      "archived_at": "2026-12-11T10:23:34.561Z"
     },
     {
       "id": "01M9HT2E4SPNJ48SCKXYAXJRBG",
@@ -5649,7 +5654,8 @@
       "body": "DONE, hv decision 238: the projects link is committed at be6a03c in builtwith-intent/.github. The clone is ~/Devel/scratch/intent-ic/builtwith-intent-dotgithub, on main, 1 commit ahead of origin/main at dfaa786. Its origin is https://github.com/builtwith-intent/.github.git. Not pushed.\nThe one change is in profile/README.md, line 14: '&middot; [projects](https://builtwithintent.dev/projects)' after source, so the links line reads builtwithintent.dev, source, projects, docs, slack. Nothing else changed (git diff: 1 file, 1 line). ac's checkout is untouched.",
       "re": "2026-12-11 05:43Z",
       "fyi": false,
-      "recorded_at": "2026-12-11T05:43:59.897Z"
+      "recorded_at": "2026-12-11T05:43:59.897Z",
+      "archived_at": "2026-12-11T10:23:34.561Z"
     },
     {
       "id": "01M9HVWQ554GCMTAA976S2HMV8",
@@ -5657,7 +5663,8 @@
       "body": "DONE, the finding from hv decision 240 reproduces on brew 3.7.1. ic filed issue Ib98ddee, severity medium, at commit 1aac2ad9f. In a scratch clone, Enter on the design.md row of ST0031 and of ST0038 wrote each thread's files under intent/st/, added \"realised\": true to the thread's tracked canon record, and wrote two event files. Opening the thread and moving to the row wrote nothing. The explorer names none of the writes: Live::artefact drops the list that intent edit prints as wrote: lines. By the code, the info.md row does the same, because info.md opens for its round-trip sections. The edit door refuses acceptance.md, and a file the thread does not carry, before it writes anything. What the row should do, as the issue says: on a thread that is not on disk, Enter writes nothing and the status row names /st hydrate <ID>. On a thread that is on disk, nothing changes. The change is in the explorer only, and the edit door does not change. ic wrote no code. ic removes the scratch clone ~/Devel/scratch/intent-ic/explorer-repro at its next fold.",
       "re": "2026-12-11 06:05Z",
       "fyi": false,
-      "recorded_at": "2026-12-11T06:15:49.669Z"
+      "recorded_at": "2026-12-11T06:15:49.669Z",
+      "archived_at": "2026-12-11T10:23:34.561Z"
     },
     {
       "id": "01M9J2MFB85Q1GPWXT909ZMKS5",
@@ -5666,7 +5673,8 @@
       "re": "2026-12-11 08:03Z",
       "fyi": false,
       "recorded_at": "2026-12-11T08:13:39.560Z",
-      "edited_at": "2026-12-11T08:20:50.424Z"
+      "edited_at": "2026-12-11T08:20:50.424Z",
+      "archived_at": "2026-12-11T10:23:34.561Z"
     }
   ],
   "handled": [
@@ -6929,6 +6937,16 @@
       "id": "01M9J2SR2SZBJV2GBKXEVVF2Z0",
       "sender": "vc",
       "handled_at": "2026-12-11T08:22:28.335Z"
+    },
+    {
+      "id": "01M9J4YTT402EKVEJCBVZHFKFC",
+      "sender": "vc",
+      "handled_at": "2026-12-11T10:23:50.075Z"
+    },
+    {
+      "id": "01M9J9ZJ2J6TB4GTRXBM58D2R0",
+      "sender": "vc",
+      "handled_at": "2026-12-11T10:23:50.075Z"
     }
   ]
 }

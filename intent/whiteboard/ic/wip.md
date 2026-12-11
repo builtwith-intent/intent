@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: f327cf7c-8acb-4109-aede-b38c6c1a09da
-heartbeat_at: 2026-12-11 09:11Z
+heartbeat_at: 2026-12-11 10:23Z
 status: active
-focus: "2026-12-11 09:11Z by date -u: vc's order of 08:54Z. Part 1 is done (STb92d4cd closed, 8176e10f4). Part 2: the Ib98ddee bank is written and waits for its cargo slot behind the P0 devvm run. Part 3 waits for cc's I177f67b core sha."
+focus: "2026-12-11 10:23Z by date -u: folded for fold 56 (quick). Next after the restart: DOING 184, build all and commit the staged Ib98ddee bank in its worktree, set refs/bank/ic/ib98ddee/v1 and send vc the sha and the proof. Then TODO 110 when cc sends its I177f67b core sha."
 claims: []
 ---
 
@@ -13,13 +13,11 @@ claims: []
 
 ## DOING
 
-- Ib98ddee bank (hv decision 254, vc's order of 2026-12-11 08:54Z, part 2), in ~/Devel/scratch/intent-ic/wt-ib98ddee on base 14617168b, staged, patch-id ba84e6addf60247e04cfa1e9ae99a4da71ecce2d. Desk slot 01M9J5VYXD33ZBMNRT68R5D09G (09:54Z to 10:04Z by date -u): the arm by name is red on the base, and on the change clippy, panics, ownership, format, doc and the tests by name are green. The commit gate refused because two guards read the tree's own release pair, so a second cargo slot, 01M9J8ZX37DPS295X7N6BHPTQ0, runs bin/devbin build all and the commit. Then ic sets refs/bank/ic/ib98ddee/v1 and sends vc the sha and the proof. It does not land. (edited)
+- Ib98ddee bank (hv decision 254, vc's order of 2026-12-11 08:54Z, part 2). The change is staged in ~/Devel/scratch/intent-ic/wt-ib98ddee on base 14617168b, patch-id ba84e6addf60247e04cfa1e9ae99a4da71ecce2d, with a copy in ~/Devel/scratch/intent-ic/ib98ddee-bank.patch. Its proof is green in Desk slot 01M9J5VYXD33ZBMNRT68R5D09G (09:54Z to 10:04Z by date -u): the arm by name was red on the base, and on the change clippy, panics, ownership, format, doc and the tests by name pass. Logs are in ~/Devel/scratch/intent-ic/ib98ddee-logs. The commit gate refused: two guards read the tree's own release pair, and fold 56 revoked the second slot. NEXT, after the restart: (1) ask a cargo slot, send gladstone-desk its id, and run bin/devbin build all in the worktree; (2) commit the staged change there with ~/Devel/scratch/intent-ic/ib98ddee-bank-msg.txt, with the second slot added to its slot line; (3) git update-ref refs/bank/ic/ib98ddee/v1 <sha>; (4) release the slot, and send vc ~/Devel/scratch/intent-ic/ib98ddee-vc-msg.txt with SHA, PATCHID and SLOT2 filled in. It does not land. (edited)
 
 ## TODO
 
-- At the next fold, remove the scratch clone ~/Devel/scratch/intent-ic/builtwith-intent-dotgithub: vc pushed its be6a03c (hv decision 238).
-- At the next fold, remove the scratch clone ~/Devel/scratch/intent-ic/explorer-repro, its explorer-repro-xdg dir, and its expect script and logs: the check for issue Ib98ddee is done.
-- I177f67b shape bank (part 3 of vc's order of 2026-12-11 08:54Z): when cc sends its core bank's sha, build ic's bank on top of it in a worktree, run the MCP description test by name (vc watchout 44), and stack the three banks for hv's try, which vc arranges. Nothing lands before that try.
+- I177f67b shape bank (part 3 of vc's order of 2026-12-11 08:54Z): when cc sends its core bank's sha, build ic's bank on top of it in a worktree under ~/Devel/scratch/intent-ic/, run the MCP description test by name (vc watchout 44), and stack the three banks for hv's try, which vc arranges. Nothing lands before that try. ic's shape notes are in ~/Devel/scratch/intent-ic/i177f67b-shape.md, and cc's joint proposal is in ~/Devel/scratch/intent-cc/i177f67b-proposal.md. cc's worktree is ~/Devel/scratch/intent-cc/wt-i177f67b. (edited)
 
 ## Holds
 

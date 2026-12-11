@@ -1,0 +1,16 @@
+{
+  "id": "01M9JA299W5KRW2Y9WP8JRNP86",
+  "ts": "2026-12-11T10:23:32.156Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 110,
+    "text": "I177f67b shape bank (part 3 of vc's order of 2026-12-11 08:54Z): when cc sends its core bank's sha, build ic's bank on top of it in a worktree under ~/Devel/scratch/intent-ic/, run the MCP description test by name (vc watchout 44), and stack the three banks for hv's try, which vc arranges. Nothing lands before that try. ic's shape notes are in ~/Devel/scratch/intent-ic/i177f67b-shape.md, and cc's joint proposal is in ~/Devel/scratch/intent-cc/i177f67b-proposal.md. cc's worktree is ~/Devel/scratch/intent-cc/wt-i177f67b."
+  }
+}
