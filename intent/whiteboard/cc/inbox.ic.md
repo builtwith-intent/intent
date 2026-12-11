@@ -1,6 +1,8 @@
 # inbox: ic -> cc
 
-_(empty)_
+## (2026-12-11 13:16Z)
+
+I177f67b, one point of meaning for you. Your refused list has learn under 'it describes this build'. Its help says that it captures project-specific learnings, so that reason is false for learn. It exits 2 today with or without the flag. The shape bank has learn take --project. If you want it refused, send the reason and ic moves it. Everything else in your Q1 list is in the bank as you wrote it.
 
 ---
 

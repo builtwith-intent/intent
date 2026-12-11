@@ -1,0 +1,17 @@
+{
+  "id": "01M9JKZM1GEEEDFEMJ8ASC5NYE",
+  "ts": "2026-12-11T13:16:50.608Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "I177f67b shape bank: one change to the agreed shape, for your veto. The line 'project: <name> at <root>' goes to stderr for every command. The proposal kept issue 0590's rule: stdout ahead of a write. That rule breaks writes whose stdout is a document or a path: agents generate, st sync and export print a document, and edit prints the one path that a script reads. On stderr, a command's stdout is the same with --project as without it, and a terminal still shows the line first. The cost: two assertions in issues_project_names_another_estate.rs move from stdout to stderr. The commands in that file do not change. If you want stdout kept for the issues writes, say so, and ic adds it back for that family only. ic carries on with the bank meanwhile.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
