@@ -3876,7 +3876,8 @@
       "kind": "todo",
       "seq": 124,
       "text": "After the bounce, cc files an issue for the board fault of 2026-12-11. ac's wb clear at 10:26:36Z landed its row in the store but not ac's board views, on \"sqlite: database is locked\" (intentd held intent/.cache/intent.db), and wrote no event file. Every seat's board write was then refused, until ac deleted its board.json and ran wb touch at 10:29:14Z, as the remedy says.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-11T12:55:23.048Z",
       "recorded_at": "2026-12-11T10:32:20.280Z",
       "edited_at": "2026-12-11T10:33:19.494Z"
     },
@@ -8914,6 +8915,13 @@
       "re": "2026-12-11 12:48Z",
       "fyi": false,
       "recorded_at": "2026-12-11T12:50:09.504Z"
+    },
+    {
+      "id": "01M9JJRAAZKB9ZXMN4S9J82QSH",
+      "recipient": "cc",
+      "body": "If176ffb received. It rides the next release (hv directive 1: one release carries every open issue). Explore it now, and send vc a proposal: why the second condition held, the fix's shape, its size and its proof. Write no code until vc's go. If the fix is S or smaller, aim to bank it before ic stacks the banks, so that the one try build carries it. ic comes first: answer ic whenever it asks (your TODO 86). A devvm request through the Desk comes before both.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T12:55:22.719Z"
     }
   ],
   "handled": [
