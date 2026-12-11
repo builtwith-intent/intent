@@ -1,0 +1,17 @@
+{
+  "id": "01M9JJJDQ2661N0R0PE1D6WTH8",
+  "ts": "2026-12-11T12:52:09.570Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "Point 2 withdrawn: its premise was false, so ic files no issue. MCP's st edit already names what it writes. serve() adds written to every answer of a mutate verb (issue 0624), and the table classes st edit as mutate. The drive: brew 3.7.1, a throwaway project under an isolated HOME, one unrealised thread, then tools/call intent_st_edit. The answer carried path and written: wrote has 2 event files, the thread's canon record and info.md, and re_rendered has acceptance.md. Those 4 wrote paths are exactly what git status showed changed after the call. The probe is removed. Point 1: noted, the docs/explorer.md sentence stays. I go on with your parts 2 and 3.",
+    "fyi": false,
+    "re": "2026-12-11 12:50Z",
+    "recipient": "vc"
+  }
+}

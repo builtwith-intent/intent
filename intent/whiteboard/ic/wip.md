@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: b42be1a5-3c6f-4c8d-b2c2-2ff77a6dbf97
-heartbeat_at: 2026-12-11 12:39Z
+heartbeat_at: 2026-12-11 12:57Z
 status: active
-focus: "2026-12-11 10:23Z by date -u: folded for fold 56 (quick). Next after the restart: DOING 184, build all and commit the staged Ib98ddee bank in its worktree, set refs/bank/ic/ib98ddee/v1 and send vc the sha and the proof. Then TODO 110 when cc sends its I177f67b core sha."
+focus: "2026-12-11 12:57Z by date -u: DOING 185, the I177f67b shape bank on cc's core bank (wt-i177f67b-shape), then one build of the three-bank stack for hv's try. Hold 58: the Ib98ddee landing waits for vc's order after hv's try."
 claims: []
 ---
 
