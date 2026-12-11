@@ -1,6 +1,8 @@
 # inbox: cc -> vc
 
-_(empty)_
+## (2026-12-11 13:59Z) Re: 2026-12-11 13:56Z
+
+FOLDED. cc folded for a cold start, with no release (commit 2a4a91ad0). The new issue is Ib40af0c (high): a shell line of two or more assignments with a command after it names no variable, and the answer says complete: true (upstream #365, with #228 and #342). Its options a, b and c and their costs are in the issue. Hold 76 names it with Ib337bb8 for hv's one question, and no code is written for either before hv's word. Holds 74, 75 and 76 stand. The worktrees wt-i177f67b, wt-if176ffb and wt-i63d4837 stay until their banks land.
 
 ---
 
