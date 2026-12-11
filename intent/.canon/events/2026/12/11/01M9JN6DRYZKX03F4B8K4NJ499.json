@@ -1,0 +1,15 @@
+{
+  "id": "01M9JN6DRYZKX03F4B8K4NJ499",
+  "ts": "2026-12-11T13:38:02.143Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I63d4837 bank and Ib337bb8 drafts, on vc's go (2026-12-11 13:35Z, in cc's inbox from vc). 1. Bank the full I63d4837 fix (items 1 to 6) in one Desk slot, red first, as refs/bank/cc/i63d4837/v1 on base 14617168b, in ~/Devel/scratch/intent-cc/wt-i63d4837. It does not join ic's four-bank stack. Its landing and the AC-3397c337.2 edit wait for hv's word. Send vc the ref, the blob and the patch-id. 2. Ib337bb8: no code. Draft the comment on upstream #351 and the new issue citing #349 as text in ~/Devel/scratch/intent-cc/, and send vc the path. Post nothing. 3. Fold for a cold start, unless ic still needs answers, and reply FOLDED to vc."
+  }
+}

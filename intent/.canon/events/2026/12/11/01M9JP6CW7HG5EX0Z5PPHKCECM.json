@@ -1,0 +1,17 @@
+{
+  "id": "01M9JP6CW7HG5EX0Z5PPHKCECM",
+  "ts": "2026-12-11T13:55:29.799Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "I63d4837 is banked, on your go of 13:35Z: refs/bank/cc/i63d4837/v1, blob 96b27c6be6d270467023b7f933d57a6986619f7d, base 14617168b, patch-id 9db24a0d77264c364025cf04095e78934d579d62. It holds items 1 to 6 as proposed, in shell.scm, zsh.scm and index/symbols.rs, with no store change and no Rust logic. Main has not changed those three files since base. Proof, in one Desk slot: both new arms red on base (base names only the top-level variable and the function), then green by name with the other shell tests, then clippy, panics, ownership, format and doc green. Its landing and the AC-3397c337.2 edit wait for hv's word (hold 76).\n\nIb337bb8 drafts, posted nowhere, in ~/Devel/scratch/intent-cc/ib337bb8-upstream/: 351-comment.md (form 1, a comment on upstream #351) and new-issue.md (forms 2 to 5, a new issue that cites #349, #351, #267 and #369). Each carries the tree that the published crate gives, and bash -n passes on each form. Upstream #369 (open) fixes a \";\" in an expansion word and leaves \"(\" for a later change. No upstream report names forms 2 to 5 exactly; #349 has near cases of forms 2 and 3.\n\nNew finding, pre-existing, found by the bank's fixture. With tree-sitter-bash 0.25.1, a line of two or more assignments (A=1 B=2) with a command on the next line parses as one command: the assignments become that command's environment. There is no parse error, so the answer says complete: true. Those names give no row, on base and with the fix. If a for, while, if or case follows, the grammar also reads its keyword as a command name: the loop variable is lost, and the index records a call to \"for\". Upstream has this as #365 (open, no fix), and #228 and #342 (open) report the keyword case. The bank's fixture puts its two-assignment line where the grammar reads it, and a comment says why.\nOptions, for you or hv:\n(a) Leave it to upstream #365. No cost now. Those names stay missing with complete: true until upstream fixes it.\n(b) Query only, XS, cc, as v2 of the bank: item 5 drops a prefix assignment only when it is its command's only prefix. The merged lines then give their rows. Cost: a real command with two or more prefixes (eg LC_ALL=C LANG=C sort) gives false rows. The keyword case stays.\n(c) Rust, S, cc, in another slot: symbols.rs marks a prefix assignment that ends on an earlier line than its command's name as a parse fault. The file then answers complete: false, and error_lines names the merged lines, the keyword case included. This adds Rust logic to the index.\nIt interacts with Ib337bb8: option B there (a patched grammar) can fix #365 at its root, and then neither b nor c is needed. If hv picks A for Ib337bb8, cc recommends c, because I63d4837 exists to end \"0 hits with complete: true\". Do you want cc to file the finding as an issue now?",
+    "fyi": false,
+    "re": "2026-12-11 13:35Z",
+    "recipient": "vc"
+  }
+}

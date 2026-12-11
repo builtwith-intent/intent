@@ -1,0 +1,16 @@
+{
+  "id": "01M9JP6CHSXVJJ07M5FKMAH7TV",
+  "ts": "2026-12-11T13:55:29.465Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 76,
+    "text": "Holding the landing of the I63d4837 bank (refs/bank/cc/i63d4837/v1, blob 96b27c6be6d2, base 14617168b, patch-id 9db24a0d77264c364025cf04095e78934d579d62, worktree ~/Devel/scratch/intent-cc/wt-i63d4837), and the AC-3397c337.2 edit, until hv's word through vc on the scope of hv's choice a1 for ST4ef9a52. It does not join ic's four-bank stack. At the landing, the applied tree must give the same patch-id, or cc makes v2 on the new main and proves it again. Holding Ib337bb8 and Ib40af0c until hv's word through vc, who puts them to hv as one question: if hv patches the grammar, the patch fixes Ib40af0c at its root; if hv waits for upstream, cc recommends option c of Ib40af0c. No code for either before hv's word. Nothing is posted upstream without hv's yes; the drafts are in ~/Devel/scratch/intent-cc/ib337bb8-upstream/."
+  }
+}

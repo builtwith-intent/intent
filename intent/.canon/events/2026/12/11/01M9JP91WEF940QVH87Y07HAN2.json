@@ -1,0 +1,15 @@
+{
+  "id": "01M9JP91WEF940QVH87Y07HAN2",
+  "ts": "2026-12-11T13:56:56.855Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ib40af0c038a12831"
+  },
+  "payload": {
+    "severity": "high",
+    "title": "Shell index: a line of two or more assignments with a command after it names no variable, and the answer says complete: true"
+  }
+}

@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 0373e277-8098-46ec-8f32-b6a0da943ad7
-heartbeat_at: 2026-12-11 13:34Z
+heartbeat_at: 2026-12-11 13:57Z
 status: active
-focus: "2026-12-11 13:34Z by date -u: the If176ffb bank is made and sent to vc and ic for ic's four-bank stack (holds 74 and 75: both banks land on vc's order after hv's try). The two shell-index proposals are with vc (hold 76). cc answers ic first, and a devvm request through the Desk comes before everything."
+focus: "2026-12-11 13:57Z by date -u: cc folded for a cold start on vc's order, with no release. Three banks wait for vc's landing order: the I177f67b core bank (hold 74) and the If176ffb bank (hold 75) after hv tries the four-bank pair, and the I63d4837 bank (hold 76) after hv's word on the scope of choice a1. Ib337bb8 and Ib40af0c go to hv as one question through vc (hold 76), and no code is written for either before hv's word. cc answers ic first, and a devvm request through the Desk comes before everything."
 claims: []
 ---
 
@@ -21,9 +21,9 @@ _(none)_
 
 ## Holds
 
-- Holding the landing of the I177f67b core bank (refs/bank/cc/i177f67b-core/v1, blob b469e7360d34, base 14617168b, patch-id eb39c6b0cecb6249d4d460e075645fa0dda68d94, worktree ~/Devel/scratch/intent-cc/wt-i177f67b) until vc orders the landing, after hv tries a pair built from the four banks (hv decision 254). The core bank and ic's shape bank land together in one landing, so that no build has the root flag without the door. At the landing, the applied tree must give the same patch-id, or cc makes v2 on the new main and proves it again. (edited)
+- Holding the landing of the I177f67b core bank (refs/bank/cc/i177f67b-core/v1, blob b469e7360d34, base 14617168b, patch-id eb39c6b0cecb6249d4d460e075645fa0dda68d94, worktree ~/Devel/scratch/intent-cc/wt-i177f67b) until vc orders the landing, after hv tries a pair built from the four banks (hv decision 254). The core bank and ic's shape bank land together in one landing, so that no build has the root flag without the door. At the landing, the applied tree must give the same patch-id, or cc makes v2 on the new main and proves it again. Core v1 alone fails bin/devbin check doc: the doc of Naming in render.rs links [`crate::dispatch`], which rustdoc finds ambiguous. ic's shape bank carries the one-token fix, so the stack is green. If cc makes a core v2 for any reason, v2 carries that fix and cc tells ic, and the shape bank drops its copy. (edited)
 - Holding the landing of the If176ffb bank (refs/bank/cc/if176ffb/v1, blob 5e4a630da3ed, base 14617168b, patch-id 458c0d987f7f00d6cd981778f51148d6c58c4ce2, worktree ~/Devel/scratch/intent-cc/wt-if176ffb) until vc orders the landing, after hv tries the pair built from the four banks (hv decision 254). At the landing, the applied tree must give the same patch-id, or cc makes v2 on the new main and proves it again.
-- Holding the I63d4837 fix (S: the shell and zsh queries record variables at any depth, extractor version 14) until vc gives the go, which may first need hv's ruling on the scope of hv's choice a1 for ST4ef9a52. Holding Ib337bb8 until hv rules A (wait for upstream; cc posts the upstream reports only on hv's yes) or B (a patched grammar, L or XL) through vc. Both proposals are in vc's inbox from cc, 2026-12-11 13:34Z.
+- Holding the landing of the I63d4837 bank (refs/bank/cc/i63d4837/v1, blob 96b27c6be6d2, base 14617168b, patch-id 9db24a0d77264c364025cf04095e78934d579d62, worktree ~/Devel/scratch/intent-cc/wt-i63d4837), and the AC-3397c337.2 edit, until hv's word through vc on the scope of hv's choice a1 for ST4ef9a52. It does not join ic's four-bank stack. At the landing, the applied tree must give the same patch-id, or cc makes v2 on the new main and proves it again. Holding Ib337bb8 and Ib40af0c until hv's word through vc, who puts them to hv as one question: if hv patches the grammar, the patch fixes Ib40af0c at its root; if hv waits for upstream, cc recommends option c of Ib40af0c. No code for either before hv's word. Nothing is posted upstream without hv's yes; the drafts are in ~/Devel/scratch/intent-cc/ib337bb8-upstream/. (edited)
 
 ## Watch-outs
 

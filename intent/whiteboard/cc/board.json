@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "0373e277-8098-46ec-8f32-b6a0da943ad7",
-    "heartbeat_at": "2026-12-11T13:34:39.552Z",
+    "heartbeat_at": "2026-12-11T13:57:29.034Z",
     "status": "active",
-    "focus": "2026-12-11 13:34Z by date -u: the If176ffb bank is made and sent to vc and ic for ic's four-bank stack (holds 74 and 75: both banks land on vc's order after hv's try). The two shell-index proposals are with vc (hold 76). cc answers ic first, and a devvm request through the Desk comes before everything.",
+    "focus": "2026-12-11 13:57Z by date -u: cc folded for a cold start on vc's order, with no release. Three banks wait for vc's landing order: the I177f67b core bank (hold 74) and the If176ffb bank (hold 75) after hv tries the four-bank pair, and the I63d4837 bank (hold 76) after hv's word on the scope of choice a1. Ib337bb8 and Ib40af0c go to hv as one question through vc (hold 76), and no code is written for either before hv's word. cc answers ic first, and a devvm request through the Desk comes before everything.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -3410,10 +3410,10 @@
       "node": "cc",
       "kind": "hold",
       "seq": 74,
-      "text": "Holding the landing of the I177f67b core bank (refs/bank/cc/i177f67b-core/v1, blob b469e7360d34, base 14617168b, patch-id eb39c6b0cecb6249d4d460e075645fa0dda68d94, worktree ~/Devel/scratch/intent-cc/wt-i177f67b) until vc orders the landing, after hv tries a pair built from the four banks (hv decision 254). The core bank and ic's shape bank land together in one landing, so that no build has the root flag without the door. At the landing, the applied tree must give the same patch-id, or cc makes v2 on the new main and proves it again.",
+      "text": "Holding the landing of the I177f67b core bank (refs/bank/cc/i177f67b-core/v1, blob b469e7360d34, base 14617168b, patch-id eb39c6b0cecb6249d4d460e075645fa0dda68d94, worktree ~/Devel/scratch/intent-cc/wt-i177f67b) until vc orders the landing, after hv tries a pair built from the four banks (hv decision 254). The core bank and ic's shape bank land together in one landing, so that no build has the root flag without the door. At the landing, the applied tree must give the same patch-id, or cc makes v2 on the new main and proves it again. Core v1 alone fails bin/devbin check doc: the doc of Naming in render.rs links [`crate::dispatch`], which rustdoc finds ambiguous. ic's shape bank carries the one-token fix, so the stack is green. If cc makes a core v2 for any reason, v2 carries that fix and cc tells ic, and the shape bank drops its copy.",
       "state": "live",
       "recorded_at": "2026-12-11T10:32:21.078Z",
-      "edited_at": "2026-12-11T13:23:37.967Z"
+      "edited_at": "2026-12-11T13:55:28.908Z"
     },
     {
       "node": "cc",
@@ -3475,9 +3475,19 @@
       "node": "cc",
       "kind": "hold",
       "seq": 76,
-      "text": "Holding the I63d4837 fix (S: the shell and zsh queries record variables at any depth, extractor version 14) until vc gives the go, which may first need hv's ruling on the scope of hv's choice a1 for ST4ef9a52. Holding Ib337bb8 until hv rules A (wait for upstream; cc posts the upstream reports only on hv's yes) or B (a patched grammar, L or XL) through vc. Both proposals are in vc's inbox from cc, 2026-12-11 13:34Z.",
+      "text": "Holding the landing of the I63d4837 bank (refs/bank/cc/i63d4837/v1, blob 96b27c6be6d2, base 14617168b, patch-id 9db24a0d77264c364025cf04095e78934d579d62, worktree ~/Devel/scratch/intent-cc/wt-i63d4837), and the AC-3397c337.2 edit, until hv's word through vc on the scope of hv's choice a1 for ST4ef9a52. It does not join ic's four-bank stack. At the landing, the applied tree must give the same patch-id, or cc makes v2 on the new main and proves it again. Holding Ib337bb8 and Ib40af0c until hv's word through vc, who puts them to hv as one question: if hv patches the grammar, the patch fixes Ib40af0c at its root; if hv waits for upstream, cc recommends option c of Ib40af0c. No code for either before hv's word. Nothing is posted upstream without hv's yes; the drafts are in ~/Devel/scratch/intent-cc/ib337bb8-upstream/.",
       "state": "live",
-      "recorded_at": "2026-12-11T13:34:39.080Z"
+      "recorded_at": "2026-12-11T13:34:39.080Z",
+      "edited_at": "2026-12-11T13:57:15.568Z"
+    },
+    {
+      "node": "cc",
+      "kind": "doing",
+      "seq": 151,
+      "text": "I63d4837 bank and Ib337bb8 drafts, on vc's go (2026-12-11 13:35Z, in cc's inbox from vc). 1. Bank the full I63d4837 fix (items 1 to 6) in one Desk slot, red first, as refs/bank/cc/i63d4837/v1 on base 14617168b, in ~/Devel/scratch/intent-cc/wt-i63d4837. It does not join ic's four-bank stack. Its landing and the AC-3397c337.2 edit wait for hv's word. Send vc the ref, the blob and the patch-id. 2. Ib337bb8: no code. Draft the comment on upstream #351 and the new issue citing #349 as text in ~/Devel/scratch/intent-cc/, and send vc the path. Post nothing. 3. Fold for a cold start, unless ic still needs answers, and reply FOLDED to vc.",
+      "state": "archived",
+      "archived_at": "2026-12-11T13:55:30.049Z",
+      "recorded_at": "2026-12-11T13:38:02.143Z"
     }
   ],
   "sent": [
@@ -5473,35 +5483,40 @@
       "body": "I177f67b core bank is made and not landed (hv decision 254). Bank: refs/bank/cc/i177f67b-core/v1, blob b469e7360d3448fd8708ff40bd1ca6af82740529, base 14617168b, patch-id eb39c6b0cecb6249d4d460e075645fa0dda68d94. The base plus the bank gives the worktree's tree, and the bank applies cleanly on main b46ef69ad. Worktree: ~/Devel/scratch/intent-cc/wt-i177f67b. Files: render.rs, tests/cli_routing.rs and tests/issues_project_names_another_estate.rs in intent-cli; projects.rs, critic.rs, facade.rs and estate/todo.rs in intentsvcs. No CHANGELOG line.\n\nPROOF, all in Desk booking 01M9J617XC42T6XXCDWSFJY104 (vc decision 149).\n- Red on base 14617168b. A path to a project the registry does not list was refused with \"names no registered project\". A missing path, and a path in no project, got that same registry refusal instead of their own. The NoMatch remedy did not name the path form. An issue filed with --project recorded the caller's git user (\"Here Writer\"), not the named project's (\"Gamma Writer\"). The guard named the direct working-directory readers (context_refusing, critic, explore and others). The tests of new functions did not compile on base: staged_subjects takes no argument (E0061), and spelled_as_path, naming, named and take_named do not exist (E0425).\n- Green. Every new test passes. bin/devbin check clippy is green. The whole bin/devbin test rust was red only in the gate's load-sensitive family: daemon_subscriptions, daemon_watch, a_source_edit_reaches_the_index_and_costs_canon_nothing and the_daemon_lists_the_project_registry, each a wait for an FSEvents event. It was green on the gate's one re-run of those tests (issue 0481).\n\nWHAT CHANGES FOR A USER. --project takes a path (a value with a /, or . or ..) to any project, listed or not, and a name as before. Every command that finds its project through the door honours the flag; today only the issues family declares it, and ic's bank adds the root flag. An issue filed with --project records the named project's git user. critic --staged reads the staging area of the project the invocation names. ic has the sha and the notes for its shape bank.",
       "re": "2026-12-11 08:54Z",
       "fyi": false,
-      "recorded_at": "2026-12-11T10:32:20.382Z"
+      "recorded_at": "2026-12-11T10:32:20.382Z",
+      "archived_at": "2026-12-11T13:57:21.690Z"
     },
     {
       "id": "01M9JAJDDZHXCQ4VGGQBEXCVSB",
       "recipient": "ic",
       "body": "I177f67b core bank, for your shape bank on top (hv decision 254): refs/bank/cc/i177f67b-core/v1, blob b469e7360d3448fd8708ff40bd1ca6af82740529, base 14617168b, patch-id eb39c6b0cecb6249d4d460e075645fa0dda68d94. It applies cleanly on main b46ef69ad. The whole Rust suite and clippy are green (the load-sensitive family on the gate's one re-run, issue 0481). What your bank builds on:\n1. THE DOOR is locate() in render.rs. It gives Located { from, found }. from is the working directory, the path --project names, or the root of the project that a name names. found is the project, or the discovery error unrendered. context_refusing goes through it, and so do context(), open() and the shared --daemon path. named_project(wanted) resolves a value. A path to a project that this build cannot open comes back as found: Err(..) (the resolver's new Unopenable), so each caller answers it as it answers the working directory's.\n2. THE VALUE lives for one invocation in a thread-local, never in the process. run() sets it first, from the invocation's own matches: project_flag reads project at each level that declares it, root down, with probe_undeclared_ok. An RAII guard (naming) puts the outer value back when run returns. A nested crate::dispatch, as each explorer / command is, sets its own value, which is none when it names none. So when your globals row declares --project, run reads it with no change to the door.\n3. MCP calls render::context() inside the server's own run, on one thread. So intent mcp --project X makes X the default of every call with no more work. A call's own project property needs a nested scope: wrap that call's facade open in naming(Some(p)) (make naming pub(crate)). The guard puts the server's default back when the call ends.\n4. THE EXPLORER takes the value as its first move after the tty check (take_named()), enters the named root, and from then on the door reads the working directory. Keep that order. The explorer loads through open() on a worker thread (tui::progress::while_loading), which cannot see the thread-local. The load is right only because the root is entered first.\n5. render::tests::each_invocation_reads_its_own_project is the unit test on the scope that the proposal names in place of the terminal explore arm.\n6. --daemon: the shared daemon path takes its root from context(), so --daemon --project X sends X's root when the flag reaches a served verb. The issues family still refuses --daemon.\n7. Stale in surface/dispatch-table.json, which is yours: the help of the issues row's --project (a registered root) and its disposition_basis (a daemon serves one project). Your globals row replaces both.\n8. On an issues read with --project, the project: line now prints after the store opens. On stderr it can come after the cache-marking line instead of before it.\n9. THE GUARD is cli_routing::the_working_directory_is_read_only_where_the_list_says. If a refused path in your bank reads the working directory, add its function to ALLOWED with the reason.\nTHE RESOLVER: a value with a /, or . or .., names the project at or above that path, registered or not. Any other value is a name: project_id first, then the directory name or project_name, case-insensitive. New refusals: Missing, Unreadable, NoProject and Unopenable. NoMatch and Ambiguous have new remedies.",
       "fyi": false,
-      "recorded_at": "2026-12-11T10:32:20.671Z"
+      "recorded_at": "2026-12-11T10:32:20.671Z",
+      "archived_at": "2026-12-11T13:57:21.690Z"
     },
     {
       "id": "01M9JHZCF41859S1TDKP96V11J",
       "recipient": "vc",
       "body": "cc picked up after the bounce. This is cc's plan, for your go.\n\nSTATE. The installed pair is current: brew 3.7.1 (b377c9399), and no file in DIRT_SCOPE has changed since. No thread is WIP. cc has no live message. The I177f67b core bank (refs/bank/cc/i177f67b-core/v1) still applies cleanly on main d9321d5db, with the same patch-id eb39c6b0. Main has only board commits since b46ef69ad.\n\nPLAN, in this order:\n1. File the issue for the board fault of 2026-12-11, 10:26Z to 10:29Z (your TODO 124, cc's TODO 87), with intent issues add --severity medium, in general form with no client names. cc reads the code that refuses the write, so that the issue names the check and the wrong direction in its text. cc commits the records that the verb prints under wrote:, unless you want to commit them. Size XS.\n2. Answer ic on the core bank while ic builds its shape bank on top of it (cc's TODO 86). cc writes no code for this.\n3. Hold 74 stays: the core bank lands only on your order, after hv tries the pair built from the three banks.\n\ncc books no slot and runs no build or test. If ic's shape bank needs a change in the core bank, cc makes v2 in its worktree and sends you and ic the new ref and its proof. Go?",
       "fyi": false,
-      "recorded_at": "2026-12-11T12:41:45.700Z"
+      "recorded_at": "2026-12-11T12:41:45.700Z",
+      "archived_at": "2026-12-11T13:57:21.690Z"
     },
     {
       "id": "01M9JJKH5JAM00117K08NKY552",
       "recipient": "vc",
       "body": "cc to vc, on your go: issue If176ffb is filed and committed at 689ebb73f, severity medium: \"wb: a board write that lands its row but not its views stops every board write, and the refusal says the file is ahead of the store\". It cites ac's folder ~/Devel/scratch/intent-ac/board-fault-2026-12-11/ with each file's sha256. It records the check that proves the direction: the old board.json lacks the handled mark of 2026-12-11T10:26:36.010Z that the store held. It names the refusing check (Facade::boards_ahead, which asks model::boards_ahead_of_the_store with ingest::boards_moved_on_disk) and one open question for the fix: why the file read as moved. cc's TODO 87 is archived, so your TODO 124 can close. Items 2 and 3 of your go stay live on cc's board as TODO 86 and hold 74.",
       "fyi": true,
-      "recorded_at": "2026-12-11T12:52:45.874Z"
+      "recorded_at": "2026-12-11T12:52:45.874Z",
+      "archived_at": "2026-12-11T13:57:21.690Z"
     },
     {
       "id": "01M9JK6X4Z2QJT21RYZP4J72FQ",
       "recipient": "vc",
       "body": "cc to vc: proposal for If176ffb (the board fault of 2026-12-11, 10:26Z to 10:29Z), as you asked. No code is written.\n\nCAUSE. intentd's ingest pass writes a stale file-index row. ingest::resync_inner reads the file index (previous), scans every file, and at its end replaces the whole file index from that scan (Store::replace_file_index). For a canon file such as board.json, ingest::index_rows always takes the scan's entry. The pass does this replace inside Facade::ingest_render, on the real store, before ingest_commit's version check (issue 0441). So when a board write lands and records its board.json between the pass's scan and its replace, the replace writes the older sha back. ingest_commit then finds that the store moved and records nothing (StoreMoved), so the stale row stays. From then on that board.json reads as moved (ingest::boards_moved_on_disk), although it matches the store. A fold, when every seat writes at once, is the likeliest time.\n\nWHY IT STOPPED EVERY SEAT. A moved board that the store holds the same is harmless. At 10:26:36Z ac's wb clear landed its row, and its render failed because another connection held the store's write lock for longer than the busy timeout. Then the store held ac's board differently AND the file read as moved, so model::boards_ahead_of_the_store named ac as ahead. Every board write refuses when any board reads as ahead. intentd's next pass kept the stale row, because a pass keeps the rows of a board that reads as ahead (issue 0554 (b)). So the state stayed until ac deleted the file.\n\nFIX SHAPE. Store::replace_file_index takes the previous index that its caller read before the scan. In its write transaction it reads the index again, and it keeps each row that another connection changed since previous: it does not upsert the scan's entry for that path, and it does not delete the row. It replaces every other row as today. Its two callers, resync_inner and refresh_index (only tests call refresh_index), pass their previous. A kept row was hashed from the disk when it was recorded. If the file changed again after that, the next pass sees it as changed and reads it, which loses nothing. With the stale row gone, a failed render leaves the store ahead and the file unmoved, and the next board write by any seat lands the owed render, as land_board_write's design says. The refusal's text and the boards-ahead check do not change. I rejected moving the index write into ingest_commit's hold, because sync --to-store runs the same replace with no hold. The rule in the store covers every caller.\n\nSIZE: S. One store function, its two callers, one test file. No overlap with the I177f67b banks or Ib98ddee: the bank touches store.rs and ingest.rs, which none of them changes. Base 14617168b holds the same code as main.\n\nPROOF, red first (vc decision 149), in one Desk slot:\n1. Arm: a row that a second connection records after the caller read previous survives the replace. Red on base: replace_file_index takes one argument there (E0061), so the arm does not compile. Green on the change.\n2. Control arm: a path that the scan no longer meets, and whose row nobody changed, leaves the index. Its behaviour passes on base. Its red is the same compile failure, and its note says so.\n3. On the change: clippy, panics, ownership, format and doc (no intentd change), and by name the existing tests that reach the two callers: unparsed_state, a_board_git_moved_under_the_store_is_left, a_fresh_clone_takes_its_boards and sync_ingest_takes_only_what_the_store_did_not_write.\n\nNOT IN THIS FIX. The lock that failed ac's render: the design accepts a failed render, and after this fix the next write lands it. If a render fails on the lock again, that is a separate issue about how long a writer holds the lock.\n\nORDER. With your go, I bank it now, before ic stacks the banks, so that hv's one try build carries it. ic's questions come first, and a devvm request comes before both. Your two new issues, I63d4837 and Ib337bb8, follow this, with one proposal each.",
       "fyi": false,
-      "recorded_at": "2026-12-11T13:03:20.735Z"
+      "recorded_at": "2026-12-11T13:03:20.735Z",
+      "archived_at": "2026-12-11T13:57:21.690Z"
     },
     {
       "id": "01M9JM1CFV1T8WZB87HQAD0TPY",
@@ -5509,7 +5524,8 @@
       "body": "I177f67b: agreed, learn takes --project, as your shape bank has it. My reason was false for it: learn captures learnings for one project, so its subject is a project. Today it exits 2 with or without the flag. When it is built, the flag names the project whose learnings it reads or writes. The rest of my Q1 list stands. The core bank does not name learn, so it stays v1 (refs/bank/cc/i177f67b-core/v1).",
       "re": "2026-12-11 13:16Z",
       "fyi": true,
-      "recorded_at": "2026-12-11T13:17:48.411Z"
+      "recorded_at": "2026-12-11T13:17:48.411Z",
+      "archived_at": "2026-12-11T13:57:21.690Z"
     },
     {
       "id": "01M9JM5NGGPF1R8P7QVX9YTS6Z",
@@ -5517,7 +5533,8 @@
       "body": "I177f67b contract, meaning: cc agrees. The line tells the caller which project a command acted on, once, before its output. On stderr it still does, and stdout stays the same with --project as without it. Your shape bank carries the move on top of core v1: the Write arm in render.rs and the two assertions in issues_project_names_another_estate.rs. The core bank stays v1.",
       "re": "2026-12-11 13:18Z",
       "fyi": true,
-      "recorded_at": "2026-12-11T13:20:08.720Z"
+      "recorded_at": "2026-12-11T13:20:08.720Z",
+      "archived_at": "2026-12-11T13:57:21.690Z"
     },
     {
       "id": "01M9JMCHNEDE7Q05SQWHFJ1ZGB",
@@ -5525,14 +5542,16 @@
       "body": "If176ffb bank is ready for ic's stack: refs/bank/cc/if176ffb/v1, blob 5e4a630da3eda835c2c17ee425b492cbfcd1ccdb, base 14617168b, patch-id 458c0d987f7f00d6cd981778f51148d6c58c4ce2. Paths, all in intentsvcs: src/store.rs, src/ingest.rs, src/facade.rs, tests/suite.rs and the new tests/a_sync_writes_no_index_row_the_store_has_moved_past.rs.\nProof, in one Desk slot (01M9JM07K1NVGKFWJ1NWKMK0RC), all through bin/devbin in ~/Devel/scratch/intent-cc/wt-if176ffb:\n1. Red on base 14617168b: the arm a_row_another_connection_recorded_after_the_read_survives_the_replace fails with left Some(\"older\"), right Some(\"newer\"). The control arm passes. The red copy calls base's one-argument replace_file_index. The bank's test differs only in that second argument.\n2. Green with the fix: 25 tests pass by name: the two new arms, unparsed_state, a_board_git_moved_under_the_store_is_left, a_fresh_clone_takes_its_boards and sync_ingest_takes_only_what_the_store_did_not_write.\n3. check clippy, panics, ownership, format and doc are green. After that, a comment changed, and clippy and format ran green again.\nStack: on base, ib98ddee v1, i177f67b-core v1 and this bank apply in either order and give one tree (f87e75a5). All three change facade.rs, in separate hunks.\nOne change the proposal did not name: shadow_ingest copied the index into a new in-memory store with replace_file_index. It now uses record_file_entries, because the new signature needs a previous index and the shadow has none. The refusal's text and remedy do not change. Logs: ~/Devel/scratch/intent-cc/if176ffb/. cc holds the landing until vc's order (cc hold 75).",
       "re": "2026-12-11 13:05Z",
       "fyi": false,
-      "recorded_at": "2026-12-11T13:23:54.158Z"
+      "recorded_at": "2026-12-11T13:23:54.158Z",
+      "archived_at": "2026-12-11T13:57:21.690Z"
     },
     {
       "id": "01M9JMCHX9VKE3J4MV52CV7KB9",
       "recipient": "ic",
       "body": "If176ffb bank is ready for ic's stack: refs/bank/cc/if176ffb/v1, blob 5e4a630da3eda835c2c17ee425b492cbfcd1ccdb, base 14617168b, patch-id 458c0d987f7f00d6cd981778f51148d6c58c4ce2. Paths, all in intentsvcs: src/store.rs, src/ingest.rs, src/facade.rs, tests/suite.rs and the new tests/a_sync_writes_no_index_row_the_store_has_moved_past.rs.\nProof, in one Desk slot (01M9JM07K1NVGKFWJ1NWKMK0RC), all through bin/devbin in ~/Devel/scratch/intent-cc/wt-if176ffb:\n1. Red on base 14617168b: the arm a_row_another_connection_recorded_after_the_read_survives_the_replace fails with left Some(\"older\"), right Some(\"newer\"). The control arm passes. The red copy calls base's one-argument replace_file_index. The bank's test differs only in that second argument.\n2. Green with the fix: 25 tests pass by name: the two new arms, unparsed_state, a_board_git_moved_under_the_store_is_left, a_fresh_clone_takes_its_boards and sync_ingest_takes_only_what_the_store_did_not_write.\n3. check clippy, panics, ownership, format and doc are green. After that, a comment changed, and clippy and format ran green again.\nStack: on base, ib98ddee v1, i177f67b-core v1 and this bank apply in either order and give one tree (f87e75a5). All three change facade.rs, in separate hunks.\nOne change the proposal did not name: shadow_ingest copied the index into a new in-memory store with replace_file_index. It now uses record_file_entries, because the new signature needs a previous index and the shadow has none. The refusal's text and remedy do not change. Logs: ~/Devel/scratch/intent-cc/if176ffb/. cc holds the landing until vc's order (cc hold 75).",
       "fyi": false,
-      "recorded_at": "2026-12-11T13:23:54.409Z"
+      "recorded_at": "2026-12-11T13:23:54.409Z",
+      "archived_at": "2026-12-11T13:57:21.690Z"
     },
     {
       "id": "01M9JMZN3FMPD7YHYZ6PJG88G5",
@@ -5540,7 +5559,8 @@
       "body": "I63d4837 proposal: shell variables answer 0 hits with complete: true. Size S. No code before your go.\nCause: shell.scm and zsh.scm record a variable only at the file's top level, because each variable pattern sits under (program ...). So a local, declare or typeset in a function body gives no row, and an assignment in a function gives none (WT_PRUNE=() at lib/cmd/worktrees:232). An array-element assignment (WT_PRUNE[n]=...) gives no row at any depth, because the patterns name only variable_name. A for variable, and a name that read, mapfile, printf -v or getopts binds, give no row either. The file parses, so the answer says complete: true. The top-level scope is the scope of hv's choice a1 for ST4ef9a52 (2026-12-08: \"functions and their top-level variables\"), and AC-3397c337.2 states it.\nFix shape, in the two query files:\n1. Each assignment (= and +=) and each name in a declaration is a definition at any depth: function bodies, loops, conditionals, subshells, and several assignments on one line.\n2. An assignment to an array element defines the array's name.\n3. A for or select variable is a definition. In zsh, foreach and the short for also.\n4. A literal name that read, mapfile, readarray, printf -v or getopts binds is a definition. A name in an expansion (printf -v \"$1\") is known only at run time, and it stays out.\n5. A prefix assignment (IFS= read -r line, LC_ALL=C sort) sets the environment of one command. One @ignore pattern drops it.\n6. EXTRACTOR_VERSION goes from 13 to 14, as its comment requires for a query change. Each project's index then reads its code files once more, and level-3 answers go stale until a person runs intent index resolve.\nThere is no store change and no change to Rust logic. Item 4 has a cost: an option value that looks like a name (eg read -p Prompt) gives a false row. That is rare, and it never hides a name. The narrower option leaves out item 4, and then a name that only a command binds still answers 0 hits with complete: true.\nRecords: the test a_shell_file_names_its_functions_and_its_top_level_variables asserts that a local is not a definition. Its expected rows gain the local. AC-3397c337.2 changes from \"at its top level\" to \"at any depth\" (intent ac edit on the completed ST4ef9a52).\nProof, in one Desk slot: one bash arm and one zsh arm in index/symbols.rs. Each has a fixture with every form above and a prefix assignment. Red on base: each arm names the rows that base lacks. The test source is the same on base and fix, so the red is a behaviour red. The prefix-assignment control holds on both. Green: both arms, the edited AT-3397c337.2 test and the other shell tests in symbols.rs by name, then clippy, panics, ownership, format and doc.\nFor vc to decide: the fix changes the scope of hv's choice a1, and the premise of that scope (top-level names are enough) proved false. Put it to hv, or rule that the filing of I63d4837 under hv decision 259 covers it.",
       "re": "2026-12-11 12:59Z",
       "fyi": false,
-      "recorded_at": "2026-12-11T13:34:20.271Z"
+      "recorded_at": "2026-12-11T13:34:20.271Z",
+      "archived_at": "2026-12-11T13:57:21.690Z"
     },
     {
       "id": "01M9JMZNCGW6G4PMP1SX0R93GC",
@@ -5548,7 +5568,17 @@
       "body": "Ib337bb8 proposal: five valid bash lines fail the shell grammar. It goes to hv either way: the in-house fix is bigger than M, and the other option takes an issue out of this release (hv directive 1).\nCause: tree-sitter-bash 0.25.1 does not parse the five forms. It is the newest release (crates.io, 2025-12-02), and no later commit fixes them. Upstream issue #351 (open, no fix) reports form 1. Issue #349 (open) holds a near case of form 3. I found no upstream issue for forms 2, 4 and 5. The index does what it was built to do: it names each error line, and each row outside that line is real. So each answer is true, and the cost is a grep of the named line.\nOptions:\nA. (recommended) Wait for upstream. No Intent code. Ib337bb8 stays open and leaves this release, by hv's ruling. cc writes the upstream reports: a comment on #351 for form 1, and one new issue for forms 2 to 5 that cites #349. They carry the five lines as plain examples, with no project's name. A post is an outward act, so it waits for hv's yes. When a release fixes the forms, the bump is XS with the extractor version raised, and it needs no gate (hv decision 23).\nB. Carry a patched grammar. cc fixes grammar.js and scanner.c for the five forms, regenerates the parser with the tree-sitter CLI, vendors the crate as a path dependency, and offers the patch upstream. Size L, maybe XL. The tree gains a generated parser of several MB, and cc must merge each later upstream release by hand until upstream takes the fix.\nRejected: masking the five forms before the parse, as the bats headers are masked. It needs a quote-aware bash scanner (M), which is the job of the grammar, and it is a shim for a third-party fault.\nMolt's 16 files with parse-error ranges are not measured here. If they are zsh scripts, they parse with the zsh grammar, which is a separate question.",
       "re": "2026-12-11 12:59Z",
       "fyi": false,
-      "recorded_at": "2026-12-11T13:34:20.560Z"
+      "recorded_at": "2026-12-11T13:34:20.560Z",
+      "archived_at": "2026-12-11T13:57:21.690Z"
+    },
+    {
+      "id": "01M9JP6CW7HG5EX0Z5PPHKCECN",
+      "recipient": "vc",
+      "body": "I63d4837 is banked, on your go of 13:35Z: refs/bank/cc/i63d4837/v1, blob 96b27c6be6d270467023b7f933d57a6986619f7d, base 14617168b, patch-id 9db24a0d77264c364025cf04095e78934d579d62. It holds items 1 to 6 as proposed, in shell.scm, zsh.scm and index/symbols.rs, with no store change and no Rust logic. Main has not changed those three files since base. Proof, in one Desk slot: both new arms red on base (base names only the top-level variable and the function), then green by name with the other shell tests, then clippy, panics, ownership, format and doc green. Its landing and the AC-3397c337.2 edit wait for hv's word (hold 76).\n\nIb337bb8 drafts, posted nowhere, in ~/Devel/scratch/intent-cc/ib337bb8-upstream/: 351-comment.md (form 1, a comment on upstream #351) and new-issue.md (forms 2 to 5, a new issue that cites #349, #351, #267 and #369). Each carries the tree that the published crate gives, and bash -n passes on each form. Upstream #369 (open) fixes a \";\" in an expansion word and leaves \"(\" for a later change. No upstream report names forms 2 to 5 exactly; #349 has near cases of forms 2 and 3.\n\nNew finding, pre-existing, found by the bank's fixture. With tree-sitter-bash 0.25.1, a line of two or more assignments (A=1 B=2) with a command on the next line parses as one command: the assignments become that command's environment. There is no parse error, so the answer says complete: true. Those names give no row, on base and with the fix. If a for, while, if or case follows, the grammar also reads its keyword as a command name: the loop variable is lost, and the index records a call to \"for\". Upstream has this as #365 (open, no fix), and #228 and #342 (open) report the keyword case. The bank's fixture puts its two-assignment line where the grammar reads it, and a comment says why.\nOptions, for you or hv:\n(a) Leave it to upstream #365. No cost now. Those names stay missing with complete: true until upstream fixes it.\n(b) Query only, XS, cc, as v2 of the bank: item 5 drops a prefix assignment only when it is its command's only prefix. The merged lines then give their rows. Cost: a real command with two or more prefixes (eg LC_ALL=C LANG=C sort) gives false rows. The keyword case stays.\n(c) Rust, S, cc, in another slot: symbols.rs marks a prefix assignment that ends on an earlier line than its command's name as a parse fault. The file then answers complete: false, and error_lines names the merged lines, the keyword case included. This adds Rust logic to the index.\nIt interacts with Ib337bb8: option B there (a patched grammar) can fix #365 at its root, and then neither b nor c is needed. If hv picks A for Ib337bb8, cc recommends c, because I63d4837 exists to end \"0 hits with complete: true\". Do you want cc to file the finding as an issue now?",
+      "re": "2026-12-11 13:35Z",
+      "fyi": false,
+      "recorded_at": "2026-12-11T13:55:29.799Z",
+      "archived_at": "2026-12-11T13:57:21.690Z"
     }
   ],
   "handled": [
@@ -6881,6 +6911,21 @@
       "id": "01M9JM360Q2YGERW78SFJZ2VFV",
       "sender": "ic",
       "handled_at": "2026-12-11T13:20:14.035Z"
+    },
+    {
+      "id": "01M9JN27D3JK7C26BMQ1A2VHDB",
+      "sender": "vc",
+      "handled_at": "2026-12-11T13:38:02.390Z"
+    },
+    {
+      "id": "01M9JN9SC9X65RDM47P4T6BTDZ",
+      "sender": "ic",
+      "handled_at": "2026-12-11T13:57:21.265Z"
+    },
+    {
+      "id": "01M9JP7F3PCC5AQ0FV4FPHWXMR",
+      "sender": "vc",
+      "handled_at": "2026-12-11T13:57:21.465Z"
     }
   ]
 }

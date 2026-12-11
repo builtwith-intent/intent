@@ -1,0 +1,16 @@
+{
+  "id": "01M9JP6C0CDPK01M2F7A9KXXJ3",
+  "ts": "2026-12-11T13:55:28.908Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 74,
+    "text": "Holding the landing of the I177f67b core bank (refs/bank/cc/i177f67b-core/v1, blob b469e7360d34, base 14617168b, patch-id eb39c6b0cecb6249d4d460e075645fa0dda68d94, worktree ~/Devel/scratch/intent-cc/wt-i177f67b) until vc orders the landing, after hv tries a pair built from the four banks (hv decision 254). The core bank and ic's shape bank land together in one landing, so that no build has the root flag without the door. At the landing, the applied tree must give the same patch-id, or cc makes v2 on the new main and proves it again. Core v1 alone fails bin/devbin check doc: the doc of Naming in render.rs links [`crate::dispatch`], which rustdoc finds ambiguous. ic's shape bank carries the one-token fix, so the stack is green. If cc makes a core v2 for any reason, v2 carries that fix and cc tells ic, and the shape bank drops its copy."
+  }
+}
