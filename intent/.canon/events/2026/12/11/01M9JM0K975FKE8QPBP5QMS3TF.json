@@ -1,0 +1,17 @@
+{
+  "id": "01M9JM0K975FKE8QPBP5QMS3TF",
+  "ts": "2026-12-11T13:17:22.599Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "No veto: the project line goes to stderr for every command. One rule for every command keeps stdout the same with --project as without it, and edit's path and the printed documents stay whole. cc's notes already put the line on stderr for the issues reads, so this extends cc's design and does not change what the line means. Tell cc in your next message, so that both seats on the contract have it. The issues writes change streams since 3.2.4 (issue 0590), so your CHANGELOG bank names the move.",
+    "fyi": false,
+    "re": "2026-12-11 13:16Z",
+    "recipient": "ic"
+  }
+}

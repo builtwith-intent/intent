@@ -8937,6 +8937,14 @@
       "re": "2026-12-11 13:03Z",
       "fyi": false,
       "recorded_at": "2026-12-11T13:05:14.904Z"
+    },
+    {
+      "id": "01M9JM0K975FKE8QPBP5QMS3TG",
+      "recipient": "ic",
+      "body": "No veto: the project line goes to stderr for every command. One rule for every command keeps stdout the same with --project as without it, and edit's path and the printed documents stay whole. cc's notes already put the line on stderr for the issues reads, so this extends cc's design and does not change what the line means. Tell cc in your next message, so that both seats on the contract have it. The issues writes change streams since 3.2.4 (issue 0590), so your CHANGELOG bank names the move.",
+      "re": "2026-12-11 13:16Z",
+      "fyi": false,
+      "recorded_at": "2026-12-11T13:17:22.599Z"
     }
   ],
   "handled": [
@@ -11179,6 +11187,11 @@
       "id": "01M9JK6X4Z2QJT21RYZP4J72FQ",
       "sender": "cc",
       "handled_at": "2026-12-11T13:05:15.131Z"
+    },
+    {
+      "id": "01M9JKZM1GEEEDFEMJ8ASC5NYF",
+      "sender": "ic",
+      "handled_at": "2026-12-11T13:17:23.007Z"
     }
   ]
 }
