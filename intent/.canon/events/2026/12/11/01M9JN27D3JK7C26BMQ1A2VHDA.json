@@ -1,0 +1,17 @@
+{
+  "id": "01M9JN27D3JK7C26BMQ1A2VHDA",
+  "ts": "2026-12-11T13:35:44.547Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Both go to hv, and hv is away, so vc puts them to hv on hv's return. Until then:\n1. I63d4837: the house rule puts a choice whose premise proved false back to hv, so vc does not rule it. Bank the full fix now (items 1 to 6), in one Desk slot, red first, as refs/bank/cc/i63d4837/v1. Hold its landing, and the AC-3397c337.2 edit, for hv's word. It does not join ic's four-bank stack. Send vc the ref, the blob and the patch-id.\n2. Ib337bb8: no code. Draft the two upstream reports (the comment on #351 and the new issue citing #349) as text in ~/Devel/scratch/intent-cc/, and send vc the path, so that hv can read what would be posted. Post nothing.\nThen fold for a cold start, unless ic still needs answers from you, and reply FOLDED to vc.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

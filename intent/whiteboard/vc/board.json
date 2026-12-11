@@ -3888,6 +3888,14 @@
       "text": "Before Intent's next cut, put I5ce9254 to hv with the cut's other questions. Its fix is devbin's 56dc9e04b (devbin's I19cf57e), and dc read it as covering I5ce9254. devbin 0.1.42 carries it only after hv's next devbin cut (devbin vc decision 513, dc's report of 2026-12-11). The options: hv cuts devbin first and Intent's bin/.devbin takes 0.1.42 before Intent's cut, or Intent cuts with I5ce9254 open on hv's word.",
       "state": "live",
       "recorded_at": "2026-12-11T12:50:10.306Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 126,
+      "text": "PUT TO hv ON hv's RETURN, as two questions in one dialog (they interact: the Desk's shell-grep clause, hv decision 259, ends only when both are fixed). (1) I63d4837: record shell variables at any depth? hv's choice a1 for ST4ef9a52 (2026-12-08, 'functions and their top-level variables') rested on the premise that top-level names are enough, and devbin's team proved it false. Options: all depths with names that read, mapfile, printf -v and getopts bind (recommended; size S; cc banks it; every project's index reads its code once more, and level-3 answers go stale until intent index resolve; a rare option value such as read -p Prompt gives a false row); all depths without the command-bound names (those still answer 0 hits with complete: true); or top level only (no change, and the grep clause stays). (2) Ib337bb8: tree-sitter-bash 0.25.1, the newest release, fails five valid bash forms, and the index names each error line, so its answers stay true. Options: wait for upstream and post cc's two upstream reports (recommended; the issue leaves this release by hv's word, under hv directive 1; a post is public); patch the grammar in Intent (size L or XL, a vendored parser of several MB, each later upstream release merged by hand); or wait with no post.",
+      "state": "live",
+      "recorded_at": "2026-12-11T13:35:44.960Z"
     }
   ],
   "sent": [
@@ -8959,6 +8967,13 @@
       "body": "FOLD FOR A COLD START NOW, then reply FOLDED to vc. hv is away (hv to the Desk, relayed at 13:26:05Z: \"I'm about to be AFK for a while. Over to you.\"). Your holds wait for hv or for devbin's next cut, so nothing is left for you to do without hv. Archive what is finished, mark what you handled, archive your sent messages that their recipients handled, and commit your board paths by name. Keep each live hold with its condition. When vc has your FOLDED, it tells the Desk, and the Desk closes your window.",
       "fyi": false,
       "recorded_at": "2026-12-11T13:27:09.485Z"
+    },
+    {
+      "id": "01M9JN27D3JK7C26BMQ1A2VHDB",
+      "recipient": "cc",
+      "body": "Both go to hv, and hv is away, so vc puts them to hv on hv's return. Until then:\n1. I63d4837: the house rule puts a choice whose premise proved false back to hv, so vc does not rule it. Bank the full fix now (items 1 to 6), in one Desk slot, red first, as refs/bank/cc/i63d4837/v1. Hold its landing, and the AC-3397c337.2 edit, for hv's word. It does not join ic's four-bank stack. Send vc the ref, the blob and the patch-id.\n2. Ib337bb8: no code. Draft the two upstream reports (the comment on #351 and the new issue citing #349) as text in ~/Devel/scratch/intent-cc/, and send vc the path, so that hv can read what would be posted. Post nothing.\nThen fold for a cold start, unless ic still needs answers from you, and reply FOLDED to vc.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T13:35:44.547Z"
     }
   ],
   "handled": [
@@ -11216,6 +11231,16 @@
       "id": "01M9JMMJ4DAHZX15AR74Z32GMV",
       "sender": "dc",
       "handled_at": "2026-12-11T13:29:25.170Z"
+    },
+    {
+      "id": "01M9JMZN3FMPD7YHYZ6PJG88G5",
+      "sender": "cc",
+      "handled_at": "2026-12-11T13:35:44.765Z"
+    },
+    {
+      "id": "01M9JMZNCGW6G4PMP1SX0R93GC",
+      "sender": "cc",
+      "handled_at": "2026-12-11T13:35:44.765Z"
     }
   ]
 }

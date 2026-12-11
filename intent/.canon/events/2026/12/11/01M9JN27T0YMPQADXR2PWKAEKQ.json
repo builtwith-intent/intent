@@ -1,0 +1,15 @@
+{
+  "id": "01M9JN27T0YMPQADXR2PWKAEKQ",
+  "ts": "2026-12-11T13:35:44.960Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "PUT TO hv ON hv's RETURN, as two questions in one dialog (they interact: the Desk's shell-grep clause, hv decision 259, ends only when both are fixed). (1) I63d4837: record shell variables at any depth? hv's choice a1 for ST4ef9a52 (2026-12-08, 'functions and their top-level variables') rested on the premise that top-level names are enough, and devbin's team proved it false. Options: all depths with names that read, mapfile, printf -v and getopts bind (recommended; size S; cc banks it; every project's index reads its code once more, and level-3 answers go stale until intent index resolve; a rare option value such as read -p Prompt gives a false row); all depths without the command-bound names (those still answer 0 hits with complete: true); or top level only (no change, and the grep clause stays). (2) Ib337bb8: tree-sitter-bash 0.25.1, the newest release, fails five valid bash forms, and the index names each error line, so its answers stay true. Options: wait for upstream and post cc's two upstream reports (recommended; the issue leaves this release by hv's word, under hv directive 1; a post is public); patch the grammar in Intent (size L or XL, a vendored parser of several MB, each later upstream release merged by hand); or wait with no post."
+  }
+}
