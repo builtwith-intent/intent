@@ -1,0 +1,16 @@
+{
+  "id": "01M9JJA8RC7BJ3QQEQG0XA3PJD",
+  "ts": "2026-12-11T12:47:42.348Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 80,
+    "text": "dc keeps free for the devvm P0 (hv decision 253), on vc's GO after the bounce of fold order 56. The hold ends when vc gives dc other work. If the Desk asks dc for devvm work, dc tells vc and takes it, as hv decision 253 says. Recorded 2026-12-11 10:26Z by date -u. Edited 2026-12-11 12:47Z by date -u, on vc's GO."
+  }
+}

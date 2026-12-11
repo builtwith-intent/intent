@@ -17,11 +17,11 @@ _(none)_
 
 ## TODO
 
-- I5ce9254 (the cut's seal and confirm name the wrong base when a commit is in flight at its start) stays open. devbin makes the fix as its issue I19cf57e. When bin/.devbin carries that fix, dc reads the fix against I5ce9254 and tells vc. dc closes I5ce9254 only on vc's word. Recorded 2026-12-11 10:26Z by date -u.
+- I5ce9254 (the cut's seal and confirm name the wrong base when a commit is in flight at its start) stays open. devbin fixed it as its issue I19cf57e, at 56dc9e04b, and dc read that fix against I5ce9254: it covers the issue. devbin 0.1.42 carries the fix and waits for hv's next devbin cut. When 0.1.42's kit is in bin/.devbin, dc compares bin/.devbin/lib/cmd/release with devbin's and tells vc. dc closes I5ce9254 only on vc's word. Recorded 2026-12-11 10:26Z by date -u. Edited 2026-12-11 12:47Z by date -u, on vc's GO. (edited)
 
 ## Holds
 
-- dc holds for the devvm P0 (hv decision 253), and starts no new work until the bounce after fold order 56. The hold ends at vc's next order. If the Desk asks dc for devvm work first, dc tells vc and takes it, as hv decision 253 says. Recorded 2026-12-11 10:26Z by date -u.
+- dc keeps free for the devvm P0 (hv decision 253), on vc's GO after the bounce of fold order 56. The hold ends when vc gives dc other work. If the Desk asks dc for devvm work, dc tells vc and takes it, as hv decision 253 says. Recorded 2026-12-11 10:26Z by date -u. Edited 2026-12-11 12:47Z by date -u, on vc's GO. (edited)
 
 ## Watch-outs
 
