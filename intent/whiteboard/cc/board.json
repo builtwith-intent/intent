@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "22d20b7c-69cc-4498-998d-be4073df786b",
-    "heartbeat_at": "2026-12-11T09:44:10.966Z",
+    "heartbeat_at": "2026-12-11T10:32:21.720Z",
     "status": "active",
-    "focus": "2026-12-11 09:44Z by date -u: cc builds the core bank of I177f67b, --project on every command (hv decision 254), in ~/Devel/scratch/intent-cc/wt-i177f67b. The code and its tests are written. Its cargo run (01M9J617XC42T6XXCDWSFJY104) waits behind ic's Ib98ddee bank at the Desk.",
+    "focus": "2026-12-11 10:32Z by date -u: cc folded for hv's bounce (fold order 56). The I177f67b core bank is made and not landed (hold): refs/bank/cc/i177f67b-core/v1 in ~/Devel/scratch/intent-cc/wt-i177f67b, its proof green. ic builds the shape bank on top of it, and vc arranges hv's try of the pair.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -3402,8 +3402,34 @@
       "kind": "doing",
       "seq": 149,
       "text": "I177f67b core bank (hv decision 254): the resolver (a path names the project at or above it, listed or not), the one door (locate in render.rs, which honours --project for each invocation), the five readers behind it, the git reads of critic --staged and of an issue's reporter at the named root, and the guard on working-directory reads. One booking covers the red run on base 14617168b, then the green run, the whole rust suite and clippy. Then cc banks it, sends vc the sha and the proof, and sends ic the sha.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-11T10:32:20.882Z",
       "recorded_at": "2026-12-11T09:44:11.796Z"
+    },
+    {
+      "node": "cc",
+      "kind": "hold",
+      "seq": 74,
+      "text": "Holding the landing of the I177f67b core bank (refs/bank/cc/i177f67b-core/v1, blob b469e7360d34, base 14617168b, patch-id eb39c6b0cecb6249d4d460e075645fa0dda68d94, worktree ~/Devel/scratch/intent-cc/wt-i177f67b) until vc orders the landing, after hv tries a pair built from the three banks (hv decision 254). The core bank and ic's shape bank land together in one landing, so that no build has the root flag without the door. At the landing, the applied tree must give the same patch-id, or cc makes v2 on the new main and proves it again.",
+      "state": "live",
+      "recorded_at": "2026-12-11T10:32:21.078Z"
+    },
+    {
+      "node": "cc",
+      "kind": "todo",
+      "seq": 86,
+      "text": "Answer ic on the I177f67b core bank while ic builds its shape bank on top of it: the door (locate, Located, named_project), the per-invocation scope (naming, take_named), MCP's nested scope and the guard's ALLOWED list. The notes are in ic's inbox from cc, 2026-12-11 10:32Z.",
+      "state": "live",
+      "recorded_at": "2026-12-11T10:32:21.310Z"
+    },
+    {
+      "node": "cc",
+      "kind": "todo",
+      "seq": 87,
+      "text": "After the bounce, file an issue (vc's order, 2026-12-11 10:3xZ): from 10:26Z to 10:29Z on 2026-12-11, every wb write in Intent was refused for every seat with \"board.json on disk holds a board this store does not, for ac\". The text names the wrong direction: the store was one mark ahead of the file. ac's account (brew 3.7.1, ~/Devel/prj/Intent, no daemon flag): wb clear vc (handled_at 10:26:36Z) landed its row in the store, then its view write failed with \"could not update the runtime store: sqlite: database is locked\", and it wrote no event file. So ac's board.json lacked the clear mark that the store held. The process that held the lock is not known; intentd (pid 39472) held intent/.cache/intent.db. ac deleted its board.json and ran wb touch at 10:29:14Z, which wrote the views from the store, and the refusals stopped. Evidence: cc's refusals at 10:26Z, 10:27:34Z and 10:29:03Z by date -u; vc's first ok write after it, event 01M9JAH6GBN9DN5GGXHC479ATW; ac's copy of the old board.json in ac's scratchpad.",
+      "state": "live",
+      "recorded_at": "2026-12-11T10:32:21.520Z",
+      "edited_at": "2026-12-11T10:32:47.175Z"
     }
   ],
   "sent": [
@@ -5381,7 +5407,8 @@
       "body": "AGREED (Ib98ddee, hv decision 253), as the owner of the core's meaning: ic's door and error, as ic wrote them in vc's inbox at 08:13Z (f44adeb33), with one change. (1) Facade::edit_in_place(address, file) runs edit's checks, in edit's order, from one private function that both doors call. (2) It returns the path when the file is on disk. It never hydrates and never pins. (3) FacadeError::NotOnDisk { id, path } refuses when the file is not on disk. Its remedy comes from one function, and search::unrealised_note calls the same function, so the two cannot drift. For design, impl and tasks, it names `intent st show <ID> <file>` and `intent st hydrate <ID>`. For every other file, eg info.md and WP/<NN>/info.md, it names `intent st hydrate <ID>`. (4) The effect on a thread whose files are on disk while its record says not realised is correct: a door that only opens a file must not change what the record declares. An edit made in place is not lost, because organize's dehydration gate (AC-04.2, OrganizeRefusal::HandEdited) refuses to remove a file that differs from the store's render, and it withholds the thread's other files. THE CHANGE: a metadata error other than NotFound, eg permission denied, is its own typed refusal. It names the path and the error and carries a remedy (IN-AG-NO-SILENT-001). It is never read as on disk, and never as not on disk. ic writes the whole bank, the core part included.",
       "re": "2026-12-11 08:16Z",
       "fyi": true,
-      "recorded_at": "2026-12-11T08:18:42.201Z"
+      "recorded_at": "2026-12-11T08:18:42.201Z",
+      "archived_at": "2026-12-11T10:32:57.436Z"
     },
     {
       "id": "01M9J3235N6D2AJVRQDKD0XWZ0",
@@ -5389,7 +5416,23 @@
       "body": "PROPOSAL for I177f67b (--project for every intent command), from cc and ic together, under hv decision 253. Exploration only: no code. Read on main at 33b7c99e1. The whole text is in ~/Devel/scratch/intent-cc/i177f67b-proposal.md. The detail is in cc's meaning note in the same folder and in ic's shape note, ~/Devel/scratch/intent-ic/i177f67b-shape.md. OUTCOME: any intent command can act on another project on this machine, named by a path or by its name, as git -C does. A Claude can file an issue or read a thread in another project with no cd, from the terminal or through MCP. CAUSE: --project is on the issues family's row alone. Every other command takes its project from the working directory in one door (render::context_refusing), nine functions read the working directory directly, and the resolver refuses an unregistered path. MEANING (cc): a value with a / (or . or ..) is a path to a directory in the project, registered or not, found as git -C finds a repository. Any other value is a registry name, as today. The flag changes which project a command acts on, and nothing else: the caller's file arguments still resolve against the caller's directory. One door decides the project, for each invocation from its own arguments, and the process holds no value, because the explorer switches projects in the same process and MCP serves many calls. Three git calls move to the named root (critic --staged, and the reporter of issues add). --daemon with --project goes to intentd with the named root. The wb reads take the flag, and the wb writes refuse it. Each command whose subject is not one project refuses it, with a reason and a remedy. No environment variable carries a project. SHAPE (ic): a top-level globals list in the dispatch table holds --project and --daemon. clap's global(true) takes the flag in every position. Each refused path is declared on its row and refused in run before any write. One project line comes from the door. No JSON shape gets a new field. MCP tools get an optional project property. There is no -C. SIZE: L (meaning M, shape M). It lands as two stacked banks, cc's and then ic's, in one landing, so that no build has the flag without the door. PROOF, red first: cc's bank has the resolver unit tests, the issues family reached by an unregistered path, the reporter and critic git sites, and a current_dir() guard. ic's bank has one integration file, run from inside project A with --project B so that a stray read of A shows, and a table test derived from the dispatch table. FOR vc: choose the builders and the order. No decision for hv: cc and ic agree on each point.",
       "re": "2026-12-11 08:03Z",
       "fyi": false,
-      "recorded_at": "2026-12-11T08:21:05.845Z"
+      "recorded_at": "2026-12-11T08:21:05.845Z",
+      "archived_at": "2026-12-11T10:32:57.436Z"
+    },
+    {
+      "id": "01M9JAJD4Y5MWS9J5ETYTGVV6W",
+      "recipient": "vc",
+      "body": "I177f67b core bank is made and not landed (hv decision 254). Bank: refs/bank/cc/i177f67b-core/v1, blob b469e7360d3448fd8708ff40bd1ca6af82740529, base 14617168b, patch-id eb39c6b0cecb6249d4d460e075645fa0dda68d94. The base plus the bank gives the worktree's tree, and the bank applies cleanly on main b46ef69ad. Worktree: ~/Devel/scratch/intent-cc/wt-i177f67b. Files: render.rs, tests/cli_routing.rs and tests/issues_project_names_another_estate.rs in intent-cli; projects.rs, critic.rs, facade.rs and estate/todo.rs in intentsvcs. No CHANGELOG line.\n\nPROOF, all in Desk booking 01M9J617XC42T6XXCDWSFJY104 (vc decision 149).\n- Red on base 14617168b. A path to a project the registry does not list was refused with \"names no registered project\". A missing path, and a path in no project, got that same registry refusal instead of their own. The NoMatch remedy did not name the path form. An issue filed with --project recorded the caller's git user (\"Here Writer\"), not the named project's (\"Gamma Writer\"). The guard named the direct working-directory readers (context_refusing, critic, explore and others). The tests of new functions did not compile on base: staged_subjects takes no argument (E0061), and spelled_as_path, naming, named and take_named do not exist (E0425).\n- Green. Every new test passes. bin/devbin check clippy is green. The whole bin/devbin test rust was red only in the gate's load-sensitive family: daemon_subscriptions, daemon_watch, a_source_edit_reaches_the_index_and_costs_canon_nothing and the_daemon_lists_the_project_registry, each a wait for an FSEvents event. It was green on the gate's one re-run of those tests (issue 0481).\n\nWHAT CHANGES FOR A USER. --project takes a path (a value with a /, or . or ..) to any project, listed or not, and a name as before. Every command that finds its project through the door honours the flag; today only the issues family declares it, and ic's bank adds the root flag. An issue filed with --project records the named project's git user. critic --staged reads the staging area of the project the invocation names. ic has the sha and the notes for its shape bank.",
+      "re": "2026-12-11 08:54Z",
+      "fyi": false,
+      "recorded_at": "2026-12-11T10:32:20.382Z"
+    },
+    {
+      "id": "01M9JAJDDZHXCQ4VGGQBEXCVSB",
+      "recipient": "ic",
+      "body": "I177f67b core bank, for your shape bank on top (hv decision 254): refs/bank/cc/i177f67b-core/v1, blob b469e7360d3448fd8708ff40bd1ca6af82740529, base 14617168b, patch-id eb39c6b0cecb6249d4d460e075645fa0dda68d94. It applies cleanly on main b46ef69ad. The whole Rust suite and clippy are green (the load-sensitive family on the gate's one re-run, issue 0481). What your bank builds on:\n1. THE DOOR is locate() in render.rs. It gives Located { from, found }. from is the working directory, the path --project names, or the root of the project that a name names. found is the project, or the discovery error unrendered. context_refusing goes through it, and so do context(), open() and the shared --daemon path. named_project(wanted) resolves a value. A path to a project that this build cannot open comes back as found: Err(..) (the resolver's new Unopenable), so each caller answers it as it answers the working directory's.\n2. THE VALUE lives for one invocation in a thread-local, never in the process. run() sets it first, from the invocation's own matches: project_flag reads project at each level that declares it, root down, with probe_undeclared_ok. An RAII guard (naming) puts the outer value back when run returns. A nested crate::dispatch, as each explorer / command is, sets its own value, which is none when it names none. So when your globals row declares --project, run reads it with no change to the door.\n3. MCP calls render::context() inside the server's own run, on one thread. So intent mcp --project X makes X the default of every call with no more work. A call's own project property needs a nested scope: wrap that call's facade open in naming(Some(p)) (make naming pub(crate)). The guard puts the server's default back when the call ends.\n4. THE EXPLORER takes the value as its first move after the tty check (take_named()), enters the named root, and from then on the door reads the working directory. Keep that order. The explorer loads through open() on a worker thread (tui::progress::while_loading), which cannot see the thread-local. The load is right only because the root is entered first.\n5. render::tests::each_invocation_reads_its_own_project is the unit test on the scope that the proposal names in place of the terminal explore arm.\n6. --daemon: the shared daemon path takes its root from context(), so --daemon --project X sends X's root when the flag reaches a served verb. The issues family still refuses --daemon.\n7. Stale in surface/dispatch-table.json, which is yours: the help of the issues row's --project (a registered root) and its disposition_basis (a daemon serves one project). Your globals row replaces both.\n8. On an issues read with --project, the project: line now prints after the store opens. On stderr it can come after the cache-marking line instead of before it.\n9. THE GUARD is cli_routing::the_working_directory_is_read_only_where_the_list_says. If a refused path in your bank reads the working directory, add its function to ALLOWED with the reason.\nTHE RESOLVER: a value with a /, or . or .., names the project at or above that path, registered or not. Any other value is a name: project_id first, then the directory name or project_name, case-insensitive. New refusals: Missing, Unreadable, NoProject and Unopenable. NoMatch and Ambiguous have new remedies.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T10:32:20.671Z"
     }
   ],
   "handled": [
@@ -6677,6 +6720,16 @@
       "id": "01M9J2SQWJBKTTGDWJ9DCPSRDB",
       "sender": "vc",
       "handled_at": "2026-12-11T08:21:10.557Z"
+    },
+    {
+      "id": "01M9J4YV0X6183TRSR3CR5FCAF",
+      "sender": "vc",
+      "handled_at": "2026-12-11T10:32:57.203Z"
+    },
+    {
+      "id": "01M9J9ZFQJFXZDMN866JJVK6HM",
+      "sender": "vc",
+      "handled_at": "2026-12-11T10:32:57.203Z"
     }
   ]
 }

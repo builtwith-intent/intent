@@ -1,0 +1,17 @@
+{
+  "id": "01M9JAJD4Y5MWS9J5ETYTGVV6V",
+  "ts": "2026-12-11T10:32:20.382Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "I177f67b core bank is made and not landed (hv decision 254). Bank: refs/bank/cc/i177f67b-core/v1, blob b469e7360d3448fd8708ff40bd1ca6af82740529, base 14617168b, patch-id eb39c6b0cecb6249d4d460e075645fa0dda68d94. The base plus the bank gives the worktree's tree, and the bank applies cleanly on main b46ef69ad. Worktree: ~/Devel/scratch/intent-cc/wt-i177f67b. Files: render.rs, tests/cli_routing.rs and tests/issues_project_names_another_estate.rs in intent-cli; projects.rs, critic.rs, facade.rs and estate/todo.rs in intentsvcs. No CHANGELOG line.\n\nPROOF, all in Desk booking 01M9J617XC42T6XXCDWSFJY104 (vc decision 149).\n- Red on base 14617168b. A path to a project the registry does not list was refused with \"names no registered project\". A missing path, and a path in no project, got that same registry refusal instead of their own. The NoMatch remedy did not name the path form. An issue filed with --project recorded the caller's git user (\"Here Writer\"), not the named project's (\"Gamma Writer\"). The guard named the direct working-directory readers (context_refusing, critic, explore and others). The tests of new functions did not compile on base: staged_subjects takes no argument (E0061), and spelled_as_path, naming, named and take_named do not exist (E0425).\n- Green. Every new test passes. bin/devbin check clippy is green. The whole bin/devbin test rust was red only in the gate's load-sensitive family: daemon_subscriptions, daemon_watch, a_source_edit_reaches_the_index_and_costs_canon_nothing and the_daemon_lists_the_project_registry, each a wait for an FSEvents event. It was green on the gate's one re-run of those tests (issue 0481).\n\nWHAT CHANGES FOR A USER. --project takes a path (a value with a /, or . or ..) to any project, listed or not, and a name as before. Every command that finds its project through the door honours the flag; today only the issues family declares it, and ic's bank adds the root flag. An issue filed with --project records the named project's git user. critic --staged reads the staging area of the project the invocation names. ic has the sha and the notes for its shape bank.",
+    "fyi": false,
+    "re": "2026-12-11 08:54Z",
+    "recipient": "vc"
+  }
+}

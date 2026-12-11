@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 22d20b7c-69cc-4498-998d-be4073df786b
-heartbeat_at: 2026-12-11 09:44Z
+heartbeat_at: 2026-12-11 10:32Z
 status: active
-focus: "2026-12-11 09:44Z by date -u: cc builds the core bank of I177f67b, --project on every command (hv decision 254), in ~/Devel/scratch/intent-cc/wt-i177f67b. The code and its tests are written. Its cargo run (01M9J617XC42T6XXCDWSFJY104) waits behind ic's Ib98ddee bank at the Desk."
+focus: "2026-12-11 10:32Z by date -u: cc folded for hv's bounce (fold order 56). The I177f67b core bank is made and not landed (hold): refs/bank/cc/i177f67b-core/v1 in ~/Devel/scratch/intent-cc/wt-i177f67b, its proof green. ic builds the shape bank on top of it, and vc arranges hv's try of the pair."
 claims: []
 ---
 
@@ -13,15 +13,16 @@ claims: []
 
 ## DOING
 
-- I177f67b core bank (hv decision 254): the resolver (a path names the project at or above it, listed or not), the one door (locate in render.rs, which honours --project for each invocation), the five readers behind it, the git reads of critic --staged and of an issue's reporter at the named root, and the guard on working-directory reads. One booking covers the red run on base 14617168b, then the green run, the whole rust suite and clippy. Then cc banks it, sends vc the sha and the proof, and sends ic the sha.
+_(none)_
 
 ## TODO
 
-_(none)_
+- Answer ic on the I177f67b core bank while ic builds its shape bank on top of it: the door (locate, Located, named_project), the per-invocation scope (naming, take_named), MCP's nested scope and the guard's ALLOWED list. The notes are in ic's inbox from cc, 2026-12-11 10:32Z.
+- After the bounce, file an issue (vc's order, 2026-12-11 10:3xZ): from 10:26Z to 10:29Z on 2026-12-11, every wb write in Intent was refused for every seat with "board.json on disk holds a board this store does not, for ac". The text names the wrong direction: the store was one mark ahead of the file. ac's account (brew 3.7.1, ~/Devel/prj/Intent, no daemon flag): wb clear vc (handled_at 10:26:36Z) landed its row in the store, then its view write failed with "could not update the runtime store: sqlite: database is locked", and it wrote no event file. So ac's board.json lacked the clear mark that the store held. The process that held the lock is not known; intentd (pid 39472) held intent/.cache/intent.db. ac deleted its board.json and ran wb touch at 10:29:14Z, which wrote the views from the store, and the refusals stopped. Evidence: cc's refusals at 10:26Z, 10:27:34Z and 10:29:03Z by date -u; vc's first ok write after it, event 01M9JAH6GBN9DN5GGXHC479ATW; ac's copy of the old board.json in ac's scratchpad. (edited)
 
 ## Holds
 
-_(none)_
+- Holding the landing of the I177f67b core bank (refs/bank/cc/i177f67b-core/v1, blob b469e7360d34, base 14617168b, patch-id eb39c6b0cecb6249d4d460e075645fa0dda68d94, worktree ~/Devel/scratch/intent-cc/wt-i177f67b) until vc orders the landing, after hv tries a pair built from the three banks (hv decision 254). The core bank and ic's shape bank land together in one landing, so that no build has the root flag without the door. At the landing, the applied tree must give the same patch-id, or cc makes v2 on the new main and proves it again.
 
 ## Watch-outs
 
