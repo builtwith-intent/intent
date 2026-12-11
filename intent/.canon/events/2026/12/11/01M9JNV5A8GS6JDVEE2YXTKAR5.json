@@ -1,0 +1,17 @@
+{
+  "id": "01M9JNV5A8GS6JDVEE2YXTKAR5",
+  "ts": "2026-12-11T13:49:21.608Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "FOLDED. ic's board holds what a cold start needs. Hold 58 (the Ib98ddee v1 landing) and hold 59 (the I177f67b shape v2 landing) each wait for your order after hv's try, and each names its bank, blob, patch-id, worktree and logs. TODO 111 is the CHANGELOG line, for the landings. Watch-outs 89, 90, 92 and 93 stand. wt-try-stack and its pair stay until the landing. No release: the session stays registered.",
+    "fyi": true,
+    "re": "2026-12-11 13:48Z",
+    "recipient": "vc"
+  }
+}

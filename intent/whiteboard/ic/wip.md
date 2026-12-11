@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: b42be1a5-3c6f-4c8d-b2c2-2ff77a6dbf97
-heartbeat_at: 2026-12-11 13:47Z
+heartbeat_at: 2026-12-11 13:49Z
 status: active
-focus: "2026-12-11 13:47Z by date -u: the I177f67b shape bank (v2) and hv's try pair are ready and reported to vc. ic holds the Ib98ddee and shape landings for vc's order after hv's try. Next: TODO 111, the CHANGELOG line, when vc orders the landings."
+focus: "2026-12-11 13:49Z by date -u: folded for a cold start on vc's word. ic holds the Ib98ddee v1 landing (hold 58) and the I177f67b shape v2 landing (hold 59) for vc's order after hv's try, and keeps wt-try-stack and its pair until the landing. Next: TODO 111, the CHANGELOG line, with the landings."
 claims: []
 ---
 
