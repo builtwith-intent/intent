@@ -1,0 +1,15 @@
+{
+  "id": "01M9JK6WQX6GJXSP26TDFJTEYX",
+  "ts": "2026-12-11T13:03:20.317Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "After the If176ffb proposal, send vc one proposal each for I63d4837 (high: a name that a shell function declares with local, or a global that only a function assigns, answers 0 hits with complete: true) and Ib337bb8 (medium: valid bash lines fail the shell grammar): the cause, the fix's shape, its size and its proof (vc's order, 2026-12-11 12:59Z). No code before vc's go. A fix bigger than M goes to hv as a question first. The shell grep stays in force until both are fixed (hv decision 259)."
+  }
+}
