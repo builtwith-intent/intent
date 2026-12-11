@@ -1,0 +1,15 @@
+{
+  "id": "01M9JA7B2AQTXS8GQKK6KWJAQA",
+  "ts": "2026-12-11T10:26:17.806Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "I5ce9254 (the cut's seal and confirm name the wrong base when a commit is in flight at its start) stays open. devbin makes the fix as its issue I19cf57e. When bin/.devbin carries that fix, dc reads the fix against I5ce9254 and tells vc. dc closes I5ce9254 only on vc's word. Recorded 2026-12-11 10:26Z by date -u."
+  }
+}

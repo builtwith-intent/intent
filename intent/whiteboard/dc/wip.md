@@ -17,17 +17,17 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- I5ce9254 (the cut's seal and confirm name the wrong base when a commit is in flight at its start) stays open. devbin makes the fix as its issue I19cf57e. When bin/.devbin carries that fix, dc reads the fix against I5ce9254 and tells vc. dc closes I5ce9254 only on vc's word. Recorded 2026-12-11 10:26Z by date -u.
 
 ## Holds
 
-_(none)_
+- dc holds for the devvm P0 (hv decision 253), and starts no new work until the bounce after fold order 56. The hold ends at vc's next order. If the Desk asks dc for devvm work first, dc tells vc and takes it, as hv decision 253 says. Recorded 2026-12-11 10:26Z by date -u.
 
 ## Watch-outs
 
 - Every stamp that dc writes is built in the same command as its write, eg ts=$(date -u +'%Y-%m-%d %H:%MZ'), in commit messages, board text, hold text and wb messages, and dc never rounds a read (vc, from the autopsy of dc's sessions, given at 06:04Z on 2026-12-09; recorded at 2026-12-09 06:05Z by date -u). A live message is not written by a shell command, so it carries only a stamp that the act's own command printed, copied whole, or no stamp.
 - dc's script headers use no " -- " as a dash. Write the usage line as "# run.sh <sha>: what it does" (vc, from the autopsy of dc's sessions, given at 06:04Z on 2026-12-09; recorded at 2026-12-09 06:05Z by date -u). dc fixes each header when it next banks that script, and makes no bank for this alone: run.sh, cmp.sh, page.sh, norm.sh, pagecheck.sh and mkpage.pl (refs/bank/dc/kd/next-*), judge_shots.zsh (refs/bank/dc/step2/), and d1.sh, drive.sh, run-all.sh and setup.sh (refs/bank/dc/d1/).
-- Intent 3.7.0's source index (hv's APB and its corrections, read 2026-12-09 17:50:47Z, and hv's shell ruling, read 18:16:11Z): load mcp__intent__intent_search and mcp__intent__intent_index_status at session start and after each compact, and search source with the index first. Until Intent 3.7.1 ships, also grep shell, zsh and scripts with no extension, whatever the complete flag says, because it can read true after a missed shell definition (I169c1b8). For each fault, first check intent issues list in ~/Devel/prj/Intent. If it is filed, send intent-vc its id and dc's case in one line, and never run intent issues edit. If it is new, file it there at once, in general form with no client names or paths: intent issues add --severity <low|medium|high> --from <file> "3.7.1 index: <title>" (body: session, project, call, expected, got, intent --version). Then tell vc the id. Commit nothing in Intent's repo for it. Edited 2026-12-09 18:16Z by date -u. (edited)
+- Intent 3.7.0's source index (hv's APB and its corrections, read 2026-12-09 17:50:47Z, and hv's shell ruling, read 18:16:11Z): load mcp__intent__intent_search and mcp__intent__intent_index_status at session start and after each compact, and search source with the index first. For each fault, first check intent issues list in ~/Devel/prj/Intent. If it is filed, send intent-vc its id and dc's case in one line, and never run intent issues edit. If it is new, file it there at once, in general form with no client names or paths: intent issues add --severity <low|medium|high> --from <file> "3.7.1 index: <title>" (body: session, project, call, expected, got, intent --version). Then tell vc the id. Commit nothing in Intent's repo for it. Edited 2026-12-09 18:16Z by date -u. Edited 2026-12-11 10:26Z by date -u: dc took out the rule to grep shell files until 3.7.1 ships, because 3.7.1 shipped and I169c1b8 is closed. (edited)
 
 ## Decisions
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M9JA7A6RFVY0PE0CKBMKSH45",
+  "ts": "2026-12-11T10:26:16.921Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "dc holds for the devvm P0 (hv decision 253), and starts no new work until the bounce after fold order 56. The hold ends at vc's next order. If the Desk asks dc for devvm work first, dc tells vc and takes it, as hv decision 253 says. Recorded 2026-12-11 10:26Z by date -u."
+  }
+}
