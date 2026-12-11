@@ -1,0 +1,16 @@
+{
+  "id": "01M9JKANY6DQSHQB0KH85N3RFD",
+  "ts": "2026-12-11T13:05:24.422Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 84,
+    "text": "NEXT RELEASE BUILD, P1 behind the devvm's P0 (hv decisions 253 and 254; hv directive 1: one release carries every open issue). A bank is a blob of a staged diff (docs/banking.md), with no worktree commit and no build all for the commit gate: vc's option B to ic, 2026-12-11 12:46Z. Banked: cc's I177f67b core (refs/bank/cc/i177f67b-core/v1, blob b469e736, base 14617168b, patch-id eb39c6b0) and ic's Ib98ddee (refs/bank/ic/ib98ddee/v1, blob bc93d9b0, patch-id ba84e6add). Building: ic's I177f67b shape bank on cc's core, and cc's If176ffb fix (size S, one slot, vc's go of 2026-12-11 13:03Z). ic stacks the four banks on 14617168b and runs one build all there: that build is hv's try pair. From ic's report (the route for the worktree's pair, and any schema rung past 3.7.1), vc writes the try sheet and arranges hv's try. cc sizes I63d4837 and Ib337bb8 next. Then one landing on vc's order, each seat's CHANGELOG bank (vc watchout 43), and the release run."
+  }
+}

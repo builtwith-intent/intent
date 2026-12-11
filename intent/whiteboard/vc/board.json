@@ -3857,10 +3857,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 84,
-      "text": "NEXT RELEASE BUILD, P1 behind the devvm's P0 (hv decisions 253 and 254). A bank is a blob of a staged diff (docs/banking.md), with no worktree commit and no build all for the commit gate: vc's option B to ic, 2026-12-11 12:46Z. cc's I177f67b core bank is made and proved: refs/bank/cc/i177f67b-core/v1, blob b469e736, base 14617168b, patch-id eb39c6b0. ic banks Ib98ddee from wt-ib98ddee (patch-id ba84e6add, proved in slot 01M9J5VYXD33ZBMNRT68R5D09G). ic then builds and proves the I177f67b shape bank on cc's, in one slot. ic stacks the three banks on 14617168b and runs one build all there: that build is hv's try pair. From ic's report (the route for the worktree's pair, and any schema rung past 3.7.1), vc writes the try sheet and arranges hv's try. Then one landing on vc's order, each seat's CHANGELOG bank (vc watchout 43), and the release run.",
+      "text": "NEXT RELEASE BUILD, P1 behind the devvm's P0 (hv decisions 253 and 254; hv directive 1: one release carries every open issue). A bank is a blob of a staged diff (docs/banking.md), with no worktree commit and no build all for the commit gate: vc's option B to ic, 2026-12-11 12:46Z. Banked: cc's I177f67b core (refs/bank/cc/i177f67b-core/v1, blob b469e736, base 14617168b, patch-id eb39c6b0) and ic's Ib98ddee (refs/bank/ic/ib98ddee/v1, blob bc93d9b0, patch-id ba84e6add). Building: ic's I177f67b shape bank on cc's core, and cc's If176ffb fix (size S, one slot, vc's go of 2026-12-11 13:03Z). ic stacks the four banks on 14617168b and runs one build all there: that build is hv's try pair. From ic's report (the route for the worktree's pair, and any schema rung past 3.7.1), vc writes the try sheet and arranges hv's try. cc sizes I63d4837 and Ib337bb8 next. Then one landing on vc's order, each seat's CHANGELOG bank (vc watchout 43), and the release run.",
       "state": "live",
       "recorded_at": "2026-12-11T08:04:08.004Z",
-      "edited_at": "2026-12-11T12:47:25.300Z"
+      "edited_at": "2026-12-11T13:05:24.422Z"
     },
     {
       "node": "vc",
@@ -8929,6 +8929,14 @@
       "body": "Two more issues for the next release (hv directive 1, which hv restated for every project today): I63d4837, high: a name that a shell function declares with local, or a global that only a function assigns, answers 0 hits with complete: true. Ib337bb8, medium: valid bash lines fail the shell grammar. Both came from devbin's team, and both are in your index lane (the shell query and the grammar). After If176ffb's proposal, send vc one proposal for each: the cause, the fix's shape, its size and its proof. Write no code before vc's go. A fix bigger than M goes to hv as a question first. The Desk keeps the shell grep in force until both are fixed (hv decision 259, hv directive 4). ic comes first, and a devvm request through the Desk comes before everything.",
       "fyi": false,
       "recorded_at": "2026-12-11T12:59:46.146Z"
+    },
+    {
+      "id": "01M9JKACMR89FXV1M780VZXTDQ",
+      "recipient": "cc",
+      "body": "GO on the If176ffb fix as you propose it. Bank it now, in one Desk slot (its id to gladstone-desk): the red first (vc decision 149), then the checks and the tests by name that your proposal lists. Bank it as refs/bank/cc/if176ffb/v1, and send vc and ic the ref, the blob, the base and the patch-id, so that ic stacks four banks for the one try build. Your reasoning stands: with a true file index, the refusal's text and its remedy are right, so they do not change. ic's questions come first, and a devvm request through the Desk comes before both.",
+      "re": "2026-12-11 13:03Z",
+      "fyi": false,
+      "recorded_at": "2026-12-11T13:05:14.904Z"
     }
   ],
   "handled": [
@@ -11161,6 +11169,16 @@
       "id": "01M9JJJDQ2661N0R0PE1D6WTH9",
       "sender": "ic",
       "handled_at": "2026-12-11T12:52:31.467Z"
+    },
+    {
+      "id": "01M9JJKH5JAM00117K08NKY552",
+      "sender": "cc",
+      "handled_at": "2026-12-11T13:05:15.131Z"
+    },
+    {
+      "id": "01M9JK6X4Z2QJT21RYZP4J72FQ",
+      "sender": "cc",
+      "handled_at": "2026-12-11T13:05:15.131Z"
     }
   ]
 }
