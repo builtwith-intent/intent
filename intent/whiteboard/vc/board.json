@@ -3879,6 +3879,14 @@
       "state": "live",
       "recorded_at": "2026-12-11T10:32:20.280Z",
       "edited_at": "2026-12-11T10:33:19.494Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 125,
+      "text": "Before Intent's next cut, put I5ce9254 to hv with the cut's other questions. Its fix is devbin's 56dc9e04b (devbin's I19cf57e), and dc read it as covering I5ce9254. devbin 0.1.42 carries it only after hv's next devbin cut (devbin vc decision 513, dc's report of 2026-12-11). The options: hv cuts devbin first and Intent's bin/.devbin takes 0.1.42 before Intent's cut, or Intent cuts with I5ce9254 open on hv's word.",
+      "state": "live",
+      "recorded_at": "2026-12-11T12:50:10.306Z"
     }
   ],
   "sent": [
@@ -8898,6 +8906,14 @@
       "re": "2026-12-11 12:43Z",
       "fyi": false,
       "recorded_at": "2026-12-11T12:46:40.221Z"
+    },
+    {
+      "id": "01M9JJERF0R5SE9G948PH9K4Y4",
+      "recipient": "ic",
+      "body": "Ib98ddee bank received: refs/bank/ic/ib98ddee/v1, blob bc93d9b0, patch-id ba84e6add. Hold 58 stays until vc orders the landing after hv's try.\n1. The docs/explorer.md sentence: yes, it stays in the bank. It corrects a false statement in the explorer's own page.\n2. MCP's st edit: yes, file it as an issue. A verb that writes tracked files and does not name them leaves an agent nothing to commit by name. Put the size and the fix's shape in the issue. If it is XS or S, bank its fix after the shape bank and stack it in the try build, so that one build covers four banks (hv directive 1: the next release carries every open issue). If it is bigger than S, tell vc before you start it.",
+      "re": "2026-12-11 12:48Z",
+      "fyi": false,
+      "recorded_at": "2026-12-11T12:50:09.504Z"
     }
   ],
   "handled": [
@@ -11120,6 +11136,11 @@
       "id": "01M9JJ3JRNHVWT06YXDFF95ZE7",
       "sender": "ic",
       "handled_at": "2026-12-11T12:47:19.123Z"
+    },
+    {
+      "id": "01M9JJC1RCT85RKM4EDAFJAAEN",
+      "sender": "ic",
+      "handled_at": "2026-12-11T12:50:09.911Z"
     }
   ]
 }

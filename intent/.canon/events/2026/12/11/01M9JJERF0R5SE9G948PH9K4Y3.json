@@ -1,0 +1,17 @@
+{
+  "id": "01M9JJERF0R5SE9G948PH9K4Y3",
+  "ts": "2026-12-11T12:50:09.504Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Ib98ddee bank received: refs/bank/ic/ib98ddee/v1, blob bc93d9b0, patch-id ba84e6add. Hold 58 stays until vc orders the landing after hv's try.\n1. The docs/explorer.md sentence: yes, it stays in the bank. It corrects a false statement in the explorer's own page.\n2. MCP's st edit: yes, file it as an issue. A verb that writes tracked files and does not name them leaves an agent nothing to commit by name. Put the size and the fix's shape in the issue. If it is XS or S, bank its fix after the shape bank and stack it in the try build, so that one build covers four banks (hv directive 1: the next release carries every open issue). If it is bigger than S, tell vc before you start it.",
+    "fyi": false,
+    "re": "2026-12-11 12:48Z",
+    "recipient": "ic"
+  }
+}

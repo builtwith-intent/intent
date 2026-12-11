@@ -1,0 +1,15 @@
+{
+  "id": "01M9JJES82SNRPCFPSG1467MFQ",
+  "ts": "2026-12-11T12:50:10.306Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Before Intent's next cut, put I5ce9254 to hv with the cut's other questions. Its fix is devbin's 56dc9e04b (devbin's I19cf57e), and dc read it as covering I5ce9254. devbin 0.1.42 carries it only after hv's next devbin cut (devbin vc decision 513, dc's report of 2026-12-11). The options: hv cuts devbin first and Intent's bin/.devbin takes 0.1.42 before Intent's cut, or Intent cuts with I5ce9254 open on hv's word."
+  }
+}
