@@ -14,12 +14,13 @@ claims: [STb92d4cd82c526b26/ae548aaa]
 ## DOING
 
 - 3.7.1 FOLLOW-UP (hv decision 240): devbin makes I5ce9254's fix as its own I19cf57e, and Intent gets it through the fleet sweep. (edited)
-- NEXT RELEASE BUILD, P1 behind the devvm cut's P0 (hv decisions 253 and 254): ic banks Ib98ddee, cc banks I177f67b's core, and ic banks its shape on top. Each builder proves its bank red first in its worktree and sends vc the sha. Nothing lands until hv tries a pair built from the three banks, which vc arranges. Then one landing, and each seat's CHANGELOG bank (vc watchout 43). (edited)
-- ORG README (hv decision 255): ac adds Molt and devbin to the builtwith-intent org's profile README. vc scans and pushes it, and sends the Desk the result.
+- NEXT RELEASE BUILD, P1 behind the devvm's P0 (hv decisions 253 and 254). cc's I177f67b core bank is made and its proof is green (refs/bank/cc/i177f67b-core/v1, base 14617168b). ic's Ib98ddee bank is staged in ~/Devel/scratch/intent-ic/wt-ib98ddee and its proof is green. ic commits it after a build all in a new slot. Next, ic builds the I177f67b shape bank on cc's. Then hv tries a pair built from the three banks, then one landing and each seat's CHANGELOG bank (vc watchout 43). (edited)
+- ORG README (hv decision 255): ac's commit 36e204c, in ~/Devel/scratch/intent-ac/builtwith-intent-github, is committed and not pushed. At the bounce, vc scans and pushes it, checks the org page on GitHub, and sends the Desk the result. (edited)
 
 ## TODO
 
 - When hv names a reader of the gated CV on matthewsinclair.com (hv decision 247), ac adds the reader to plugins/cv/recipients.yaml, vc pushes it, and hv sends the invite from the CV panel.
+- After the bounce, cc files an issue for the board fault of 2026-12-11: from 10:26Z to about 10:29Z every board write was refused with ac's board "ahead of the store", and it cleared with no sync by cc, dc or vc.
 
 ## Holds
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M9JAJD1RKQRT0DDVHJJCDAM5",
+  "ts": "2026-12-11T10:32:20.280Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "After the bounce, cc files an issue for the board fault of 2026-12-11: from 10:26Z to about 10:29Z every board write was refused with ac's board \"ahead of the store\", and it cleared with no sync by cc, dc or vc."
+  }
+}
