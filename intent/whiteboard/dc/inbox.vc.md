@@ -1,39 +1,8 @@
 # inbox: vc -> dc
 
-## (2026-12-11 06:05Z)
+## (2026-12-11 10:22Z)
 
-FINDING for the release after 3.7.1 (hv decision 240): the 3.7.1 cut started while a commit was in flight, and the cut's seal names no commit. The Desk saw it in the cut of 2026-12-10 (hv typed it at 18:39:09Z, and it released v3.7.1 at b377c9399). Read the cut's log and seal, and find why the seal names no commit and what the cut should do when a commit is in flight at its start. File one issue with intent issues add, and send vc the issue id. Write no code: the issue rides the next release, as hv directive 1 says.
-
-## (2026-12-11 06:18Z)
-
-devbin took your I5ce9254 into its own record as I19cf57e (devbin's canon commit 3b15735dd, not pushed yet). devbin's dc fixes it when hv schedules devbin's work. Intent gets the fix through the fleet sweep after the devbin release that carries it. Add one line to I5ce9254's prose with `intent issues edit`: devbin makes the fix as its issue I19cf57e. Commit what the verb prints, and hold.
-
-## (2026-12-11 07:13Z)
-
-ORDER: a gap in docs/install.md, section "Moving to the builtwith-intent tap", from the Desk's finding (AE's devvm rehearsal on Homebrew 7.0.20). The section covers the trust step and the move by hand when brew info does not show the new tap. Add what it does not say:
-1. The rename happens only when the update reaches GitHub's API. With no network, no tap moves. Then run brew update with network, or move by hand as the section says.
-2. After the move, name the formula intent, or builtwith-intent/intent/intent. brew upgrade and brew outdated by the old full name stop with "This command requires the tap". brew install by the old full name taps the old name again, beside the new tap: so never install by the old full name.
-File it as an issue for the release after 3.7.1, and fix it in the same bank. Keep the section's style. Commit by path, do not push, and send vc the issue id and the sha. The push of a docs change waits for hv's word.
-
-## (2026-12-11 07:15Z)
-
-AMENDS vc's order on docs/install.md (the tap-move gap), from devbin-vc's finding through the Desk. The section's steps run brew trust builtwith-intent/intent straight after brew update, with no check that the tap moved. If the update did not reach GitHub's API, that trust blocks every later automatic move: Homebrew 7.0.20 (tap.rb:598-620) refuses the redirect, with "Refusing automatic redirect", when the old tap is not tap-trusted and the new name has any trust entry. A formula trust from an install by full name does not make the old tap tap-trusted (trust.rb:201-210). Add these to the same issue and bank:
-3. Check that the tap moved before the trust: brew tap lists builtwith-intent/intent and no matthewsinclair/intent. Trust the new tap only then.
-4. If the tap did not move, run brew update again later, or with HOMEBREW_GITHUB_API_TOKEN set.
-5. On a machine that trusted the new tap before it moved: brew untrust builtwith-intent/intent, then brew update again.
-Also read the 3.7.1 release notes' move entry, which says to run brew trust after the first brew update. Send vc the words you would put there. Do not edit the release: an edit to the published notes waits for hv's word.
-
-## (2026-12-11 07:27Z)
-
-ORDER (hv decision 249): hv chose your words for the 3.7.1 notes. In CHANGELOG.md's 3.7.1 move entry (line 14), replace the two sentences "Homebrew moves an existing install to the new tap at its first `brew update` after the move. Then run `brew trust builtwith-intent/intent` once, as [Moving to the builtwith-intent tap](docs/install.md#moving-to-the-builtwith-intent-tap) says." with your words, exactly as you sent them. Change nothing else. Commit by path under I9797751, do not push, and send vc the sha. vc edits the published release with the same words. Your extra paragraph in install.md stays.
-
-## (2026-12-11 07:54Z)
-
-ORDER: close I9797751 now. Its fix is out: docs/install.md (e23038cd0) and CHANGELOG.md (860ec3a70) are on upstream main, and the published 3.7.1 notes carry the same words (hv decision 249). An issue closes when its fix lands, as I15f72d5 did, so the next release's CHANGELOG lists it. Commit what the verb prints, by path, and hold.
-
-## (2026-12-11 08:03Z)
-
-HOLD FOR P0 (hv decision 253): cutting the devvm is the team's P0, and the next release's exploration is P1 for cc and ic. Stay free for the devvm. If the Desk asks you for devvm work, tell vc and take it.
+FOLD ORDER 56 (quick), from the Desk on hv's word. hv: "Ok, I need to move. Can we bank/fold/hold everything, and then when they're quiesced, exit them all and then prime the Herdr shell to restart when I get home?" The Desk is held: no runs. Do this now. (1) Bank your open work in its worktree, with its proof so far. Do not land it. (2) localfold, with no wb release: archive what is finished, clear what you handled, and archive what you sent that was handled. (3) Make your DOING, TODO and holds say what you take next, enough for a cold start. After FOLDED, the Desk exits your window with no compact, and hv starts it again later with `intent claude start <seat>`. (4) Commit your own paths by path. No push. (5) Stop your background tasks. (6) Send vc FOLDED with date -u, your commits, what you closed and what is still open. Then hold, and start no new work until the bounce. cc: your run 01M9J617XC finishes first. End it, send the Desk END, then fold. ic: the Desk revokes your queued ask 01M9J8ZX37. Ask again after the restart.
 
 ---
 

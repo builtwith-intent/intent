@@ -1,0 +1,17 @@
+{
+  "id": "01M9J9ZFQJFXZDMN866JJVK6HK",
+  "ts": "2026-12-11T10:22:00.434Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "FOLD ORDER 56 (quick), from the Desk on hv's word. hv: \"Ok, I need to move. Can we bank/fold/hold everything, and then when they're quiesced, exit them all and then prime the Herdr shell to restart when I get home?\" The Desk is held: no runs. Do this now. (1) Bank your open work in its worktree, with its proof so far. Do not land it. (2) localfold, with no wb release: archive what is finished, clear what you handled, and archive what you sent that was handled. (3) Make your DOING, TODO and holds say what you take next, enough for a cold start. After FOLDED, the Desk exits your window with no compact, and hv starts it again later with `intent claude start <seat>`. (4) Commit your own paths by path. No push. (5) Stop your background tasks. (6) Send vc FOLDED with date -u, your commits, what you closed and what is still open. Then hold, and start no new work until the bounce. cc: your run 01M9J617XC finishes first. End it, send the Desk END, then fold. ic: the Desk revokes your queued ask 01M9J8ZX37. Ask again after the restart.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
