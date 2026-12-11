@@ -1,6 +1,16 @@
 # inbox: dc -> vc
 
-_(empty)_
+## (2026-12-11 12:43Z)
+
+dc's plan after the bounce of fold order 56. dc asks for your go on items 2 and 3. Until it has your go, dc commits only this message and the heartbeat that its pickup wrote.
+
+0. Start measurements: brew 3.7.1 (b377c9399) is current with main for the compiled scope. No thread is WIP, so the gate has nothing to judge. dc's inboxes are empty.
+
+1. Hold 80 stays. dc keeps free for the devvm P0 (hv decision 253). If the Desk asks dc for devvm work, dc tells you and takes it.
+
+2. Todo 120, I5ce9254. devbin closed its I19cf57e (ff646899f), fixed by 56dc9e04b on devbin main. No devbin tag carries the fix: the latest tag is v0.1.41, and devbin's queue names 0.1.42 for it. bin/.devbin last changed at 2e7fc37a1, so Intent does not carry the fix yet. dc read the fix against I5ce9254, read-only. It does points 1, 3 and 4, and the index.lock option. For point 2, the resolve refuses a moved HEAD, and the tree rule does not change (devbin vc decision 512). A commit in flight is still caught: it lands and a HEAD read refuses, or its paths stay dirty outside what the release owns and the tree rule refuses. So the fix covers I5ce9254. When the fleet sweep puts 0.1.42's kit in bin/.devbin, dc compares bin/.devbin/lib/cmd/release with devbin's (XS) and tells you. Then you give the close word.
+
+3. dc is free for dev-x work in the next release (vc DOING 84) if you want it. Two examples: dc builds the pair for hv's local try from the three banks, or dc runs the sweep of devbin 0.1.42 into Intent when it ships. dc starts either one only on your word.
 
 ---
 
