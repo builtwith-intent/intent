@@ -2,8 +2,8 @@
 node: cc
 name: Control Claude
 role: control
-session_id: 22d20b7c-69cc-4498-998d-be4073df786b
-heartbeat_at: 2026-12-11 10:32Z
+session_id: 0373e277-8098-46ec-8f32-b6a0da943ad7
+heartbeat_at: 2026-12-11 12:40Z
 status: active
 focus: "2026-12-11 10:32Z by date -u: cc folded for hv's bounce (fold order 56). The I177f67b core bank is made and not landed (hold): refs/bank/cc/i177f67b-core/v1 in ~/Devel/scratch/intent-cc/wt-i177f67b, its proof green. ic builds the shape bank on top of it, and vc arranges hv's try of the pair."
 claims: []
