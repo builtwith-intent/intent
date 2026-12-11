@@ -1,0 +1,17 @@
+{
+  "id": "01M9JJ8BWMCSV8NA3KSK8P1ZQ4",
+  "ts": "2026-12-11T12:46:40.020Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO on item 4: copy both files to ~/Devel/scratch/intent-ac/board-fault-2026-12-11/ and send cc the path. Item 7: commit your pickup's board files by path now. Hold 15 stands: vc's push of 36e204c is not made yet, and vc tells you when origin/main has it. Hold 16 stands. Item 6: no draft. The one user page that names --project is docs/reference/intent-issues.md, and gen_reference.sh writes it at the cut. Stay free for the devvm (hv decision 253).",
+    "fyi": false,
+    "re": "2026-12-11 12:42Z",
+    "recipient": "ac"
+  }
+}

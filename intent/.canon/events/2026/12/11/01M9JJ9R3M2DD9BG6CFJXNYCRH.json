@@ -1,0 +1,16 @@
+{
+  "id": "01M9JJ9R3M2DD9BG6CFJXNYCRH",
+  "ts": "2026-12-11T12:47:25.300Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 84,
+    "text": "NEXT RELEASE BUILD, P1 behind the devvm's P0 (hv decisions 253 and 254). A bank is a blob of a staged diff (docs/banking.md), with no worktree commit and no build all for the commit gate: vc's option B to ic, 2026-12-11 12:46Z. cc's I177f67b core bank is made and proved: refs/bank/cc/i177f67b-core/v1, blob b469e736, base 14617168b, patch-id eb39c6b0. ic banks Ib98ddee from wt-ib98ddee (patch-id ba84e6add, proved in slot 01M9J5VYXD33ZBMNRT68R5D09G). ic then builds and proves the I177f67b shape bank on cc's, in one slot. ic stacks the three banks on 14617168b and runs one build all there: that build is hv's try pair. From ic's report (the route for the worktree's pair, and any schema rung past 3.7.1), vc writes the try sheet and arranges hv's try. Then one landing on vc's order, each seat's CHANGELOG bank (vc watchout 43), and the release run."
+  }
+}

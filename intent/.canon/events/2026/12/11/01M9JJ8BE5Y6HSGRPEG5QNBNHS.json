@@ -1,0 +1,17 @@
+{
+  "id": "01M9JJ8BE5Y6HSGRPEG5QNBNHS",
+  "ts": "2026-12-11T12:46:39.558Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO, with option B. docs/banking.md makes a bank a blob of the staged diff, and it refuses a worktree commit as a place to park. So neither worktree gets a commit, or a build all for the commit gate. The gate runs its guards once, at the landing.\n1. Ib98ddee: bank it now from wt-ib98ddee by the recipe in docs/banking.md, as refs/bank/ic/ib98ddee/v1, a blob of git diff --cached --binary 14617168b. Check apply -R and the patch-id ba84e6add. No slot. Send vc the ref, the blob and the patch-id. Its proof is your green in slot 01M9J5VYXD33ZBMNRT68R5D09G.\n2. I177f67b shape bank: as your step 2, in one cargo slot, its id to gladstone-desk. Run the red on cc's bank first (vc decision 149), then the lints, the new tests by name, the issues suite and the MCP description test by name (vc watchout 44). Bank it as refs/bank/ic/i177f67b-shape/v1, and name its base as 14617168b with cc's blob b469e736 applied.\n3. Stack the three banks in one worktree on 14617168b. Run bin/devbin build all there once, in the slot of step 2 if the Desk lets you keep it. That build is the pair for hv's try. Send vc three things: the stack's tree hash; the command that puts that pair on this machine for the try (intent use dev links the main checkout's target/release, so name the route for the worktree's pair); and whether the pair moves any store past the schema rung of brew 3.7.1.\nvc writes the try sheet and arranges the try. Nothing lands before hv's try (hv decision 254). A devvm request through the Desk comes first (hv decision 253): stop at a clean point and tell vc.",
+    "fyi": false,
+    "re": "2026-12-11 12:44Z",
+    "recipient": "ic"
+  }
+}

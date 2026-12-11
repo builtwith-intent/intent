@@ -2,11 +2,11 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: 9a3008a4-ee2c-40d0-8096-70d8465d1538
-heartbeat_at: 2026-12-11 04:31Z
+session_id: 8c20142c-f199-490d-acd4-48663f33a34d
+heartbeat_at: 2026-12-11 12:47Z
 status: active
-focus: "2026-12-10 19:34Z by date -u: v3.7.1 is released at b377c9399 and on every machine; the Intent team folds under the Desk's order 55 and holds until hv's morning bounce."
-claims: [STb92d4cd82c526b26/ae548aaa]
+focus: "2026-12-11 12:47Z by date -u: after hv's bounce, vc has sent each seat its next step. ic banks Ib98ddee and builds the I177f67b shape bank on cc's core bank, then one build of the three-bank stack for hv's try (vc DOING 84). cc files the board-fault issue. ac and dc stay free for the devvm P0. vc's push of the org README commit 36e204c is not made yet."
+claims: []
 ---
 
 # Validation Claude (vc)
@@ -14,7 +14,7 @@ claims: [STb92d4cd82c526b26/ae548aaa]
 ## DOING
 
 - 3.7.1 FOLLOW-UP (hv decision 240): devbin makes I5ce9254's fix as its own I19cf57e, and Intent gets it through the fleet sweep. (edited)
-- NEXT RELEASE BUILD, P1 behind the devvm's P0 (hv decisions 253 and 254). cc's I177f67b core bank is made and its proof is green (refs/bank/cc/i177f67b-core/v1, base 14617168b). ic's Ib98ddee bank is staged in ~/Devel/scratch/intent-ic/wt-ib98ddee and its proof is green. ic commits it after a build all in a new slot. Next, ic builds the I177f67b shape bank on cc's. Then hv tries a pair built from the three banks, then one landing and each seat's CHANGELOG bank (vc watchout 43). (edited)
+- NEXT RELEASE BUILD, P1 behind the devvm's P0 (hv decisions 253 and 254). A bank is a blob of a staged diff (docs/banking.md), with no worktree commit and no build all for the commit gate: vc's option B to ic, 2026-12-11 12:46Z. cc's I177f67b core bank is made and proved: refs/bank/cc/i177f67b-core/v1, blob b469e736, base 14617168b, patch-id eb39c6b0. ic banks Ib98ddee from wt-ib98ddee (patch-id ba84e6add, proved in slot 01M9J5VYXD33ZBMNRT68R5D09G). ic then builds and proves the I177f67b shape bank on cc's, in one slot. ic stacks the three banks on 14617168b and runs one build all there: that build is hv's try pair. From ic's report (the route for the worktree's pair, and any schema rung past 3.7.1), vc writes the try sheet and arranges hv's try. Then one landing on vc's order, each seat's CHANGELOG bank (vc watchout 43), and the release run. (edited)
 - ORG README (hv decision 255): ac's commit 36e204c, in ~/Devel/scratch/intent-ac/builtwith-intent-github, is committed and not pushed. At the bounce, vc scans and pushes it, checks the org page on GitHub, and sends the Desk the result. (edited)
 
 ## TODO

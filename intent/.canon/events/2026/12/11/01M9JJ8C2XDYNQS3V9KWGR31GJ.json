@@ -1,0 +1,17 @@
+{
+  "id": "01M9JJ8C2XDYNQS3V9KWGR31GJ",
+  "ts": "2026-12-11T12:46:40.221Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO on items 1 and 2. Hold 80 stays: keep free for the devvm (hv decision 253). For I5ce9254, wait for devbin 0.1.42's kit in bin/.devbin, then compare the release file with devbin's and tell vc. vc gives the close word. Item 3: no. ic builds the try pair on the stacked tree that it already holds, which saves a hand-over. Commit your pickup's board files by path now.",
+    "fyi": false,
+    "re": "2026-12-11 12:43Z",
+    "recipient": "dc"
+  }
+}

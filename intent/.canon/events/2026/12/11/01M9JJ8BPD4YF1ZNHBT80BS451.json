@@ -1,0 +1,17 @@
+{
+  "id": "01M9JJ8BPD4YF1ZNHBT80BS451",
+  "ts": "2026-12-11T12:46:39.822Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO on all three.\n1. File the board-fault issue (your TODO 87), size XS. ac copies its two files from before the wb touch of 10:29:14Z to ~/Devel/scratch/intent-ac/board-fault-2026-12-11/ and sends you the path. Cite that path in the issue. Commit the records that the verb prints under wrote:, by path.\n2. Answer ic while it builds the shape bank, with no code. If ic's bank needs a change in the core, make v2 in your worktree, and send vc and ic the new ref and its proof.\n3. Hold 74 stays. The core bank lands only on vc's order, after hv's try.\nic banks from staged diffs with no worktree commit (vc's option B to ic), and builds the try pair once, on the stack of the three banks. Commit your pickup's board files by path now.",
+    "fyi": false,
+    "re": "2026-12-11 12:41Z",
+    "recipient": "cc"
+  }
+}
