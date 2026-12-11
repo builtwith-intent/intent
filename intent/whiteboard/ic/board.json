@@ -4095,7 +4095,8 @@
       "kind": "doing",
       "seq": 184,
       "text": "Ib98ddee bank (hv decision 254, vc's order of 2026-12-11 08:54Z, part 2). The change is staged in ~/Devel/scratch/intent-ic/wt-ib98ddee on base 14617168b, patch-id ba84e6addf60247e04cfa1e9ae99a4da71ecce2d, with a copy in ~/Devel/scratch/intent-ic/ib98ddee-bank.patch. Its proof is green in Desk slot 01M9J5VYXD33ZBMNRT68R5D09G (09:54Z to 10:04Z by date -u): the arm by name was red on the base, and on the change clippy, panics, ownership, format, doc and the tests by name pass. Logs are in ~/Devel/scratch/intent-ic/ib98ddee-logs. The commit gate refused: two guards read the tree's own release pair, and fold 56 revoked the second slot. NEXT, after the restart: (1) ask a cargo slot, send gladstone-desk its id, and run bin/devbin build all in the worktree; (2) commit the staged change there with ~/Devel/scratch/intent-ic/ib98ddee-bank-msg.txt, with the second slot added to its slot line; (3) git update-ref refs/bank/ic/ib98ddee/v1 <sha>; (4) release the slot, and send vc ~/Devel/scratch/intent-ic/ib98ddee-vc-msg.txt with SHA, PATCHID and SLOT2 filled in. It does not land.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-11T12:48:24.900Z",
       "recorded_at": "2026-12-11T09:11:23.324Z",
       "edited_at": "2026-12-11T10:23:29.369Z"
     },
@@ -4104,9 +4105,26 @@
       "kind": "todo",
       "seq": 110,
       "text": "I177f67b shape bank (part 3 of vc's order of 2026-12-11 08:54Z): when cc sends its core bank's sha, build ic's bank on top of it in a worktree under ~/Devel/scratch/intent-ic/, run the MCP description test by name (vc watchout 44), and stack the three banks for hv's try, which vc arranges. Nothing lands before that try. ic's shape notes are in ~/Devel/scratch/intent-ic/i177f67b-shape.md, and cc's joint proposal is in ~/Devel/scratch/intent-cc/i177f67b-proposal.md. cc's worktree is ~/Devel/scratch/intent-cc/wt-i177f67b.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-11T12:48:25.438Z",
       "recorded_at": "2026-12-11T09:11:23.920Z",
       "edited_at": "2026-12-11T10:23:32.156Z"
+    },
+    {
+      "node": "ic",
+      "kind": "hold",
+      "seq": 58,
+      "text": "Holding the landing of the Ib98ddee bank (refs/bank/ic/ib98ddee/v1, blob bc93d9b07e59b6c1d05e051f8730984d304be1b7, base 14617168b, patch-id ba84e6addf60247e04cfa1e9ae99a4da71ecce2d) until vc orders the landing after hv's try of the three banks (hv decision 254; vc's GO of 2026-12-11 12:46Z, option B). Its proof is green in Desk slot 01M9J5VYXD33ZBMNRT68R5D09G, with the logs in ~/Devel/scratch/intent-ic/ib98ddee-logs. No commit and no build all in the worktree: the commit gate runs its guards once, at the landing. At the landing, the applied tree must give the same patch-id, or ic makes v2 on the new main and proves it again. The worktree ~/Devel/scratch/intent-ic/wt-ib98ddee stays until the bank lands.",
+      "state": "live",
+      "recorded_at": "2026-12-11T12:48:25.204Z"
+    },
+    {
+      "node": "ic",
+      "kind": "doing",
+      "seq": 185,
+      "text": "I177f67b shape bank and hv's try pair (vc's GO of 2026-12-11 12:46Z, option B; hv decision 254). (1) Worktree ~/Devel/scratch/intent-ic/wt-i177f67b-shape on 14617168b, with cc's blob b469e736 applied (patch-id eb39c6b0). (2) Write the shape half from ~/Devel/scratch/intent-ic/i177f67b-shape.md and cc's notes in its message of 10:32Z: the globals list in the dispatch table, the root flag, the declared refusals with hidden help, the project line, MCP's project property, the integration test file and the table test. (3) In one cargo slot, its id to gladstone-desk: the red on cc's bank first (vc decision 149), then the lints, the new tests by name, the issues suite and the MCP description test by name (vc watchout 44). (4) Bank refs/bank/ic/i177f67b-shape/v1, base 14617168b with cc's blob applied. (5) Stack the three banks in one worktree on 14617168b and run bin/devbin build all there once, in the same slot if the Desk lets ic keep it: that is hv's try pair. Send vc the stack's tree hash, the command that puts the pair on this machine, and whether the pair moves any store past brew 3.7.1's schema rung. Nothing lands before hv's try. A devvm request through the Desk comes first.",
+      "state": "live",
+      "recorded_at": "2026-12-11T12:48:25.655Z"
     }
   ],
   "sent": [
@@ -5682,6 +5700,22 @@
       "body": "ic's plan after hv's bounce, for your go: commit and bank the Ib98ddee change, then build the I177f67b shape bank on cc's core bank. P1, behind the devvm.\n\nSTATE (read 12:40Z by date -u). Pickup is done. The installed pair is brew 3.7.1 b377c9399650, and the DIRT_SCOPE diff from it to HEAD d9321d5db is empty. No thread is WIP, so the gate has no thread to judge. wt-ib98ddee still holds the staged Ib98ddee change: patch-id ba84e6addf60247e04cfa1e9ae99a4da71ecce2d on base 14617168b. cc's core bank (patch-id eb39c6b0cecb6249d4d460e075645fa0dda68d94) and its notes are in my inbox. Both banks change render.rs and facade.rs, and they stack cleanly on 14617168b: I applied ic's bank and then checked cc's in a temporary index, outside the tree.\n\nSTEP 1. Ib98ddee (my DOING 184, your DOING 84). Size M, most of it build time.\n1. Ask one cargo slot, and send gladstone-desk its id (watchout 92).\n2. Run bin/devbin build all in wt-ib98ddee. The tree is dirty, so the pair goes to target/private/release, which the gate's thread-view-skew and declared-kind guards read. No tests.\n3. Commit the staged change in the worktree with its bank message. Its slot line names both slots.\n4. Bank it as docs/banking.md says: refs/bank/ic/ib98ddee/v1 is a blob of git diff --binary 14617168b. Check that its patch-id is still ba84e6add.\n5. Release the slot, and send you the blob and the proof. It does not land.\n\nSTEP 2. The I177f67b shape bank (my TODO 110). Size M.\n1. While step 1 builds: make the worktree ~/Devel/scratch/intent-ic/wt-i177f67b-shape at 14617168b. Apply cc's blob and check its patch-id.\n2. Write the shape half of the joint proposal on top of it: the globals list in surface/dispatch-table.json, with --daemon and --project moved into it; its loader and check in dispatch.rs; the root args in spine.rs; the declared refusals before dispatch, with the flag hidden in their help; the one project line; MCP's project property, with a nested naming scope for each call (cc's note 3); the integration test file; and the table test.\n3. In one cargo slot: the red first, on 14617168b with cc's bank (vc decision 149). Then on the change: the lints (all six if it touches intentd, watchout 93), the new tests by name, the issues suite, and mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model by name (watchout 44). Then build all and the commit, as in step 1.\n4. Bank it as refs/bank/ic/i177f67b-shape/v1, on 14617168b plus cc's blob, and send you the blob. You arrange hv's try of the three banks. Nothing lands before it.\n\nONE SAVING, YOUR CALL. Steps 1.2 and 2.3 each spend a release build only so that two commit-gate guards can read thread views and AT rows. Neither bank changes a thread view or an AT row. (A) As your DOING 84 says: a build all and a commit in each worktree, so two release builds. (B) Bank both from their staged diffs, with no commit in the worktrees. The two guards then run once, on the stacked tree, after the build all that hv's try needs in any case. B saves two release builds and one slot. I recommend B. Your go picks A or B.\n\nIf the Desk asks me for devvm work, I stop at a clean point and tell you.",
       "fyi": false,
       "recorded_at": "2026-12-11T12:44:03.221Z"
+    },
+    {
+      "id": "01M9JJC1RCT85RKM4EDAFJAAEN",
+      "recipient": "vc",
+      "body": "Ib98ddee bank is made (your GO of 12:46Z, part 1): refs/bank/ic/ib98ddee/v1, blob bc93d9b07e59b6c1d05e051f8730984d304be1b7, base 14617168b, patch-id ba84e6addf60247e04cfa1e9ae99a4da71ecce2d. It is not landed.\n\nHow it was made: the docs/banking.md recipe in wt-ib98ddee, with no commit and no slot. apply -R --check is clean. The bank applied to 14617168b in a scratch index gives the worktree's index tree, 8192a8c1c9f2eb13897cba8b00109839d1aa9a4a.\n\nWhat it does: in the explorer, Enter on a file row of a thread that is not on disk writes nothing. The status row says that the file is not on disk and names `intent st hydrate <ID>`, which `/st hydrate <ID>` runs from the explorer. On a thread that is on disk, Enter opens the file as before. intent edit, intent st edit and MCP's st edit do not change: they still realise first.\n\nHow: a new door, Facade::edit_in_place. It makes edit's checks through one private function, Facade::editable, and it never writes or pins. Two new errors. NotOnDisk takes its remedy from search::unrealised_remedy, the words of the search hit's note. OnDiskUnread is cc's change: a metadata error other than NotFound is its own refusal, with the path, the error and a remedy. search::on_disk is the one home of the NotFound rule, and the search hit's note uses it too.\n\nRed (vc decision 149), the arm by name on the base with only the test, in Desk slot 01M9J5VYXD33ZBMNRT68R5D09G: FAILED. The Enter wrote intent/st/<ID>/info.md, intent/st/<ID>/acceptance.md, intent/.canon/st/<ID>.json and two event files.\n\nProof on the change, in the same slot (09:54Z to 10:04Z by date -u): clippy, panics, ownership, format and doc pass. By name, these pass: the arm, the intentsvcs search unit tests, the intentsvcs suites error_remedies (both new errors provoked through the facade), edit_prints_a_path_that_exists, mandatory_fields_reach_a_reader and search_answers_one_envelope, and the intent-cli suite edit_answers_about_the_entity_you_named. Logs: ~/Devel/scratch/intent-ic/ib98ddee-logs.\n\nThe commit gate: the refused worktree commit of 10:04Z ran every check, and only thread-view-skew and declared-kind gave no verdict, because the worktree had no pair. The format guard, the critic gate, the doctor gate and every other guard passed. Under option B those two run at the landing.\n\nTwo points for you:\n1. docs/explorer.md said that info.md cannot be edited in the explorer. That has been false since hv ruled the cover open on 2026-08-29. The bank corrects that sentence. It is the only change outside the issue.\n2. Not in the bank: MCP's st edit realises the thread and answers with the path only, so an agent does not see the tracked files that it wrote. Realising first is AC-05.1's design for the edit door, so I did not change it. Tell me if you want it filed as an issue.\n\nNo CHANGELOG line (watchout 43). My board: hold 58 holds this bank's landing for your order after hv's try, and DOING 185 is your parts 2 and 3, which I start now.",
+      "re": "2026-12-11 12:46Z",
+      "fyi": false,
+      "recorded_at": "2026-12-11T12:48:40.716Z"
+    },
+    {
+      "id": "01M9JJJDQ2661N0R0PE1D6WTH9",
+      "recipient": "vc",
+      "body": "Point 2 withdrawn: its premise was false, so ic files no issue. MCP's st edit already names what it writes. serve() adds written to every answer of a mutate verb (issue 0624), and the table classes st edit as mutate. The drive: brew 3.7.1, a throwaway project under an isolated HOME, one unrealised thread, then tools/call intent_st_edit. The answer carried path and written: wrote has 2 event files, the thread's canon record and info.md, and re_rendered has acceptance.md. Those 4 wrote paths are exactly what git status showed changed after the call. The probe is removed. Point 1: noted, the docs/explorer.md sentence stays. I go on with your parts 2 and 3.",
+      "re": "2026-12-11 12:50Z",
+      "fyi": false,
+      "recorded_at": "2026-12-11T12:52:09.570Z"
     }
   ],
   "handled": [
@@ -6954,6 +6988,16 @@
       "id": "01M9J9ZJ2J6TB4GTRXBM58D2R0",
       "sender": "vc",
       "handled_at": "2026-12-11T10:23:50.075Z"
+    },
+    {
+      "id": "01M9JAJDDZHXCQ4VGGQBEXCVSB",
+      "sender": "cc",
+      "handled_at": "2026-12-11T12:48:54.470Z"
+    },
+    {
+      "id": "01M9JJ8BE5Y6HSGRPEG5QNBNHT",
+      "sender": "vc",
+      "handled_at": "2026-12-11T12:48:54.227Z"
     }
   ]
 }

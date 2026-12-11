@@ -13,15 +13,15 @@ claims: []
 
 ## DOING
 
-- Ib98ddee bank (hv decision 254, vc's order of 2026-12-11 08:54Z, part 2). The change is staged in ~/Devel/scratch/intent-ic/wt-ib98ddee on base 14617168b, patch-id ba84e6addf60247e04cfa1e9ae99a4da71ecce2d, with a copy in ~/Devel/scratch/intent-ic/ib98ddee-bank.patch. Its proof is green in Desk slot 01M9J5VYXD33ZBMNRT68R5D09G (09:54Z to 10:04Z by date -u): the arm by name was red on the base, and on the change clippy, panics, ownership, format, doc and the tests by name pass. Logs are in ~/Devel/scratch/intent-ic/ib98ddee-logs. The commit gate refused: two guards read the tree's own release pair, and fold 56 revoked the second slot. NEXT, after the restart: (1) ask a cargo slot, send gladstone-desk its id, and run bin/devbin build all in the worktree; (2) commit the staged change there with ~/Devel/scratch/intent-ic/ib98ddee-bank-msg.txt, with the second slot added to its slot line; (3) git update-ref refs/bank/ic/ib98ddee/v1 <sha>; (4) release the slot, and send vc ~/Devel/scratch/intent-ic/ib98ddee-vc-msg.txt with SHA, PATCHID and SLOT2 filled in. It does not land. (edited)
+- I177f67b shape bank and hv's try pair (vc's GO of 2026-12-11 12:46Z, option B; hv decision 254). (1) Worktree ~/Devel/scratch/intent-ic/wt-i177f67b-shape on 14617168b, with cc's blob b469e736 applied (patch-id eb39c6b0). (2) Write the shape half from ~/Devel/scratch/intent-ic/i177f67b-shape.md and cc's notes in its message of 10:32Z: the globals list in the dispatch table, the root flag, the declared refusals with hidden help, the project line, MCP's project property, the integration test file and the table test. (3) In one cargo slot, its id to gladstone-desk: the red on cc's bank first (vc decision 149), then the lints, the new tests by name, the issues suite and the MCP description test by name (vc watchout 44). (4) Bank refs/bank/ic/i177f67b-shape/v1, base 14617168b with cc's blob applied. (5) Stack the three banks in one worktree on 14617168b and run bin/devbin build all there once, in the same slot if the Desk lets ic keep it: that is hv's try pair. Send vc the stack's tree hash, the command that puts the pair on this machine, and whether the pair moves any store past brew 3.7.1's schema rung. Nothing lands before hv's try. A devvm request through the Desk comes first.
 
 ## TODO
 
-- I177f67b shape bank (part 3 of vc's order of 2026-12-11 08:54Z): when cc sends its core bank's sha, build ic's bank on top of it in a worktree under ~/Devel/scratch/intent-ic/, run the MCP description test by name (vc watchout 44), and stack the three banks for hv's try, which vc arranges. Nothing lands before that try. ic's shape notes are in ~/Devel/scratch/intent-ic/i177f67b-shape.md, and cc's joint proposal is in ~/Devel/scratch/intent-cc/i177f67b-proposal.md. cc's worktree is ~/Devel/scratch/intent-cc/wt-i177f67b. (edited)
+_(none)_
 
 ## Holds
 
-_(none)_
+- Holding the landing of the Ib98ddee bank (refs/bank/ic/ib98ddee/v1, blob bc93d9b07e59b6c1d05e051f8730984d304be1b7, base 14617168b, patch-id ba84e6addf60247e04cfa1e9ae99a4da71ecce2d) until vc orders the landing after hv's try of the three banks (hv decision 254; vc's GO of 2026-12-11 12:46Z, option B). Its proof is green in Desk slot 01M9J5VYXD33ZBMNRT68R5D09G, with the logs in ~/Devel/scratch/intent-ic/ib98ddee-logs. No commit and no build all in the worktree: the commit gate runs its guards once, at the landing. At the landing, the applied tree must give the same patch-id, or ic makes v2 on the new main and proves it again. The worktree ~/Devel/scratch/intent-ic/wt-ib98ddee stays until the bank lands.
 
 ## Watch-outs
 

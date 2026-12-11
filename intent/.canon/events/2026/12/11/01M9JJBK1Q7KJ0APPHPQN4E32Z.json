@@ -1,0 +1,15 @@
+{
+  "id": "01M9JJBK1Q7KJ0APPHPQN4E32Z",
+  "ts": "2026-12-11T12:48:25.655Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I177f67b shape bank and hv's try pair (vc's GO of 2026-12-11 12:46Z, option B; hv decision 254). (1) Worktree ~/Devel/scratch/intent-ic/wt-i177f67b-shape on 14617168b, with cc's blob b469e736 applied (patch-id eb39c6b0). (2) Write the shape half from ~/Devel/scratch/intent-ic/i177f67b-shape.md and cc's notes in its message of 10:32Z: the globals list in the dispatch table, the root flag, the declared refusals with hidden help, the project line, MCP's project property, the integration test file and the table test. (3) In one cargo slot, its id to gladstone-desk: the red on cc's bank first (vc decision 149), then the lints, the new tests by name, the issues suite and the MCP description test by name (vc watchout 44). (4) Bank refs/bank/ic/i177f67b-shape/v1, base 14617168b with cc's blob applied. (5) Stack the three banks in one worktree on 14617168b and run bin/devbin build all there once, in the same slot if the Desk lets ic keep it: that is hv's try pair. Send vc the stack's tree hash, the command that puts the pair on this machine, and whether the pair moves any store past brew 3.7.1's schema rung. Nothing lands before hv's try. A devvm request through the Desk comes first."
+  }
+}
