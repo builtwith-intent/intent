@@ -1,0 +1,16 @@
+{
+  "id": "01M9J91B27YXS3HYA6PV3BC9T2",
+  "ts": "2026-12-11T10:05:32.615Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 184,
+    "text": "Ib98ddee bank (hv decision 254, vc's order of 2026-12-11 08:54Z, part 2), in ~/Devel/scratch/intent-ic/wt-ib98ddee on base 14617168b, staged, patch-id ba84e6addf60247e04cfa1e9ae99a4da71ecce2d. Desk slot 01M9J5VYXD33ZBMNRT68R5D09G (09:54Z to 10:04Z by date -u): the arm by name is red on the base, and on the change clippy, panics, ownership, format, doc and the tests by name are green. The commit gate refused because two guards read the tree's own release pair, so a second cargo slot, 01M9J8ZX37DPS295X7N6BHPTQ0, runs bin/devbin build all and the commit. Then ic sets refs/bank/ic/ib98ddee/v1 and sends vc the sha and the proof. It does not land."
+  }
+}

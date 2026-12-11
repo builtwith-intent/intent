@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Ib98ddee bank (hv decision 254, vc's order of 2026-12-11 08:54Z, part 2): the fix and its tests are written in ~/Devel/scratch/intent-ic/wt-ib98ddee, on base 14617168b. The red tree wt-ib98ddee-red is the base with only the test. One Desk slot runs the red arm, clippy, the tests by name and the four other lints: cargo request 01M9J5VYXD33ZBMNRT68R5D09G, queued behind the P0 devvm run. Then ic banks refs/bank/ic/ib98ddee/v1 and sends vc the sha and the proof. It does not land.
+- Ib98ddee bank (hv decision 254, vc's order of 2026-12-11 08:54Z, part 2), in ~/Devel/scratch/intent-ic/wt-ib98ddee on base 14617168b, staged, patch-id ba84e6addf60247e04cfa1e9ae99a4da71ecce2d. Desk slot 01M9J5VYXD33ZBMNRT68R5D09G (09:54Z to 10:04Z by date -u): the arm by name is red on the base, and on the change clippy, panics, ownership, format, doc and the tests by name are green. The commit gate refused because two guards read the tree's own release pair, so a second cargo slot, 01M9J8ZX37DPS295X7N6BHPTQ0, runs bin/devbin build all and the commit. Then ic sets refs/bank/ic/ib98ddee/v1 and sends vc the sha and the proof. It does not land. (edited)
 
 ## TODO
 
