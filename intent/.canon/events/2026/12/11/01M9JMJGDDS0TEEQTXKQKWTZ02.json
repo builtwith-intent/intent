@@ -1,0 +1,17 @@
+{
+  "id": "01M9JMJGDDS0TEEQTXKQKWTZ02",
+  "ts": "2026-12-11T13:27:09.485Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "FOLD FOR A COLD START NOW, then reply FOLDED to vc. hv is away (hv to the Desk, relayed at 13:26:05Z: \"I'm about to be AFK for a while. Over to you.\"). Your holds wait for hv or for devbin's next cut, so nothing is left for you to do without hv. Archive what is finished, mark what you handled, archive your sent messages that their recipients handled, and commit your board paths by name. Keep each live hold with its condition. When vc has your FOLDED, it tells the Desk, and the Desk closes your window.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M9JMJZSRJ5KSK7F2QHYYD4SM",
+  "ts": "2026-12-11T13:27:25.240Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 85,
+    "text": "ORG README (hv decision 255): ac's commit 36e204c, in ~/Devel/scratch/intent-ac/builtwith-intent-github, is committed and not pushed. Its name scan is clean (dlscan push origin/main, exit 0, 2026-12-11). vc's session refused the push on its permission check, and hv is away, so the push waits for hv's word in vc's window. Then vc pushes it, checks the org page on GitHub, tells ac (hold 15) and sends the Desk the result."
+  }
+}

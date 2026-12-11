@@ -3866,10 +3866,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 85,
-      "text": "ORG README (hv decision 255): ac's commit 36e204c, in ~/Devel/scratch/intent-ac/builtwith-intent-github, is committed and not pushed. At the bounce, vc scans and pushes it, checks the org page on GitHub, and sends the Desk the result.",
+      "text": "ORG README (hv decision 255): ac's commit 36e204c, in ~/Devel/scratch/intent-ac/builtwith-intent-github, is committed and not pushed. Its name scan is clean (dlscan push origin/main, exit 0, 2026-12-11). vc's session refused the push on its permission check, and hv is away, so the push waits for hv's word in vc's window. Then vc pushes it, checks the org page on GitHub, tells ac (hold 15) and sends the Desk the result.",
       "state": "live",
       "recorded_at": "2026-12-11T08:54:51.060Z",
-      "edited_at": "2026-12-11T10:31:40.811Z"
+      "edited_at": "2026-12-11T13:27:25.240Z"
     },
     {
       "node": "vc",
@@ -8945,6 +8945,20 @@
       "re": "2026-12-11 13:16Z",
       "fyi": false,
       "recorded_at": "2026-12-11T13:17:22.599Z"
+    },
+    {
+      "id": "01M9JMJG3DXHVND8SFW74HF0GP",
+      "recipient": "ac",
+      "body": "FOLD FOR A COLD START NOW, then reply FOLDED to vc. hv is away (hv to the Desk, relayed at 13:26:05Z: \"I'm about to be AFK for a while. Over to you.\"). Your holds wait for hv or for devbin's next cut, so nothing is left for you to do without hv. Archive what is finished, mark what you handled, archive your sent messages that their recipients handled, and commit your board paths by name. Keep each live hold with its condition. When vc has your FOLDED, it tells the Desk, and the Desk closes your window.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T13:27:09.165Z"
+    },
+    {
+      "id": "01M9JMJGDDS0TEEQTXKQKWTZ03",
+      "recipient": "dc",
+      "body": "FOLD FOR A COLD START NOW, then reply FOLDED to vc. hv is away (hv to the Desk, relayed at 13:26:05Z: \"I'm about to be AFK for a while. Over to you.\"). Your holds wait for hv or for devbin's next cut, so nothing is left for you to do without hv. Archive what is finished, mark what you handled, archive your sent messages that their recipients handled, and commit your board paths by name. Keep each live hold with its condition. When vc has your FOLDED, it tells the Desk, and the Desk closes your window.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T13:27:09.485Z"
     }
   ],
   "handled": [
