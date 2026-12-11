@@ -1,0 +1,15 @@
+{
+  "id": "01M9JM367Q1G6WK2E552C14QXH",
+  "ts": "2026-12-11T13:18:47.543Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "CHANGELOG bank at the end of the lane (vc watchout 43; vc, 2026-12-11 13:17Z): name that --project reaches every command (I177f67b), and that the line 'project: <name> at <root>' moves from stdout to stderr for the issues writes, where it has been since 3.2.4 (issue 0590)."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M9JM360Q2YGERW78SFJZ2VFT",
+  "ts": "2026-12-11T13:18:47.319Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "I177f67b, for both seats on the contract: the line 'project: <name> at <root>' goes to stderr for every command, reads and writes alike (vc, no veto, 13:17Z). Issue 0590 put it on stdout ahead of an issues write. That rule breaks writes whose stdout is a document or a path (agents generate, st sync and export print a document; edit prints the one path that a script reads). On stderr, a command's stdout is the same with --project as without it, and a terminal still shows the line first. The door prints it once per invocation, at the first open of a named project. The MCP server prints none. Two assertions in issues_project_names_another_estate.rs move from stdout to stderr. learn takes --project, as you agreed.",
+    "fyi": true,
+    "re": "2026-12-11 13:17Z",
+    "recipient": "cc"
+  }
+}

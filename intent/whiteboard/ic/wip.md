@@ -17,7 +17,7 @@ claims: []
 
 ## TODO
 
-_(none)_
+- CHANGELOG bank at the end of the lane (vc watchout 43; vc, 2026-12-11 13:17Z): name that --project reaches every command (I177f67b), and that the line 'project: <name> at <root>' moves from stdout to stderr for the issues writes, where it has been since 3.2.4 (issue 0590).
 
 ## Holds
 

@@ -4125,6 +4125,14 @@
       "text": "I177f67b shape bank and hv's try pair (vc's GO of 2026-12-11 12:46Z, option B; hv decision 254). (1) Worktree ~/Devel/scratch/intent-ic/wt-i177f67b-shape on 14617168b, with cc's blob b469e736 applied (patch-id eb39c6b0). (2) Write the shape half from ~/Devel/scratch/intent-ic/i177f67b-shape.md and cc's notes in its message of 10:32Z: the globals list in the dispatch table, the root flag, the declared refusals with hidden help, the project line, MCP's project property, the integration test file and the table test. (3) In one cargo slot, its id to gladstone-desk: the red on cc's bank first (vc decision 149), then the lints, the new tests by name, the issues suite and the MCP description test by name (vc watchout 44). (4) Bank refs/bank/ic/i177f67b-shape/v1, base 14617168b with cc's blob applied. (5) Stack the three banks in one worktree on 14617168b and run bin/devbin build all there once, in the same slot if the Desk lets ic keep it: that is hv's try pair. Send vc the stack's tree hash, the command that puts the pair on this machine, and whether the pair moves any store past brew 3.7.1's schema rung. Nothing lands before hv's try. A devvm request through the Desk comes first.",
       "state": "live",
       "recorded_at": "2026-12-11T12:48:25.655Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 111,
+      "text": "CHANGELOG bank at the end of the lane (vc watchout 43; vc, 2026-12-11 13:17Z): name that --project reaches every command (I177f67b), and that the line 'project: <name> at <root>' moves from stdout to stderr for the issues writes, where it has been since 3.2.4 (issue 0590).",
+      "state": "live",
+      "recorded_at": "2026-12-11T13:18:47.543Z"
     }
   ],
   "sent": [
@@ -5730,6 +5738,14 @@
       "body": "I177f67b, one point of meaning for you. Your refused list has learn under 'it describes this build'. Its help says that it captures project-specific learnings, so that reason is false for learn. It exits 2 today with or without the flag. The shape bank has learn take --project. If you want it refused, send the reason and ic moves it. Everything else in your Q1 list is in the bank as you wrote it.",
       "fyi": false,
       "recorded_at": "2026-12-11T13:16:50.875Z"
+    },
+    {
+      "id": "01M9JM360Q2YGERW78SFJZ2VFV",
+      "recipient": "cc",
+      "body": "I177f67b, for both seats on the contract: the line 'project: <name> at <root>' goes to stderr for every command, reads and writes alike (vc, no veto, 13:17Z). Issue 0590 put it on stdout ahead of an issues write. That rule breaks writes whose stdout is a document or a path (agents generate, st sync and export print a document; edit prints the one path that a script reads). On stderr, a command's stdout is the same with --project as without it, and a terminal still shows the line first. The door prints it once per invocation, at the first open of a named project. The MCP server prints none. Two assertions in issues_project_names_another_estate.rs move from stdout to stderr. learn takes --project, as you agreed.",
+      "re": "2026-12-11 13:17Z",
+      "fyi": true,
+      "recorded_at": "2026-12-11T13:18:47.319Z"
     }
   ],
   "handled": [
@@ -7017,6 +7033,16 @@
       "id": "01M9JJERF0R5SE9G948PH9K4Y4",
       "sender": "vc",
       "handled_at": "2026-12-11T12:57:46.266Z"
+    },
+    {
+      "id": "01M9JM0K975FKE8QPBP5QMS3TG",
+      "sender": "vc",
+      "handled_at": "2026-12-11T13:18:54.353Z"
+    },
+    {
+      "id": "01M9JM1CFV1T8WZB87HQAD0TPY",
+      "sender": "cc",
+      "handled_at": "2026-12-11T13:18:54.570Z"
     }
   ]
 }
