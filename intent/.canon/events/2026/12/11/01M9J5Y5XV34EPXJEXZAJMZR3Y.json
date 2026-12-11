@@ -1,0 +1,15 @@
+{
+  "id": "01M9J5Y5XV34EPXJEXZAJMZR3Y",
+  "ts": "2026-12-11T09:11:23.324Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Ib98ddee bank (hv decision 254, vc's order of 2026-12-11 08:54Z, part 2): the fix and its tests are written in ~/Devel/scratch/intent-ic/wt-ib98ddee, on base 14617168b. The red tree wt-ib98ddee-red is the base with only the test. One Desk slot runs the red arm, clippy, the tests by name and the four other lints: cargo request 01M9J5VYXD33ZBMNRT68R5D09G, queued behind the P0 devvm run. Then ic banks refs/bank/ic/ib98ddee/v1 and sends vc the sha and the proof. It does not land."
+  }
+}

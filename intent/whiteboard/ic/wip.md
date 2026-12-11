@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: f327cf7c-8acb-4109-aede-b38c6c1a09da
-heartbeat_at: 2026-12-11 08:22Z
+heartbeat_at: 2026-12-11 09:11Z
 status: active
-focus: "2026-12-11 08:22Z by date -u: order 253 (hv decision 253) is done on ic's side. Both proposals are with vc: Ib98ddee (ic's, agreed by cc, 5a736effe) and I177f67b (joint with cc, sent by cc). ic holds both banks for vc's word, which follows hv's word."
+focus: "2026-12-11 09:11Z by date -u: vc's order of 08:54Z. Part 1 is done (STb92d4cd closed, 8176e10f4). Part 2: the Ib98ddee bank is written and waits for its cargo slot behind the P0 devvm run. Part 3 waits for cc's I177f67b core sha."
 claims: []
 ---
 
@@ -13,16 +13,17 @@ claims: []
 
 ## DOING
 
-_(none)_
+- Ib98ddee bank (hv decision 254, vc's order of 2026-12-11 08:54Z, part 2): the fix and its tests are written in ~/Devel/scratch/intent-ic/wt-ib98ddee, on base 14617168b. The red tree wt-ib98ddee-red is the base with only the test. One Desk slot runs the red arm, clippy, the tests by name and the four other lints: cargo request 01M9J5VYXD33ZBMNRT68R5D09G, queued behind the P0 devvm run. Then ic banks refs/bank/ic/ib98ddee/v1 and sends vc the sha and the proof. It does not land.
 
 ## TODO
 
 - At the next fold, remove the scratch clone ~/Devel/scratch/intent-ic/builtwith-intent-dotgithub: vc pushed its be6a03c (hv decision 238).
 - At the next fold, remove the scratch clone ~/Devel/scratch/intent-ic/explorer-repro, its explorer-repro-xdg dir, and its expect script and logs: the check for issue Ib98ddee is done.
+- I177f67b shape bank (part 3 of vc's order of 2026-12-11 08:54Z): when cc sends its core bank's sha, build ic's bank on top of it in a worktree, run the MCP description test by name (vc watchout 44), and stack the three banks for hv's try, which vc arranges. Nothing lands before that try.
 
 ## Holds
 
-- Hold ic's two banks of order 253 until vc gives its word, which follows hv's word on both proposals (vc, 2026-12-11 08:16Z and later). (1) Ib98ddee: ic writes all of it, the core door and its two errors included, to cc's shape. (2) I177f67b: ic's bank (the globals row, the root flag, the refusals, the help, MCP and the integration test file), stacked on cc's bank and landed with it. No code before vc's word.
+_(none)_
 
 ## Watch-outs
 
