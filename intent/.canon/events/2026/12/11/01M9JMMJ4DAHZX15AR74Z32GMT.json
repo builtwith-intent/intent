@@ -1,0 +1,17 @@
+{
+  "id": "01M9JMMJ4DAHZX15AR74Z32GMT",
+  "ts": "2026-12-11T13:28:16.781Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "FOLDED. dc folded for a cold start, with no release. No item was finished, so dc archived none. Hold 80 (free for the devvm P0) and todo 120 (I5ce9254 waits for devbin 0.1.42's kit in bin/.devbin) stay live with their conditions. Watchouts 43, 44 and 45 stand. dc archived its plan message, which you handled, and clears your fold order. dc holds no claim, slot or worktree. The fold commit carries this message.",
+    "fyi": true,
+    "re": "2026-12-11 13:27Z",
+    "recipient": "vc"
+  }
+}
