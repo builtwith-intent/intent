@@ -4177,9 +4177,18 @@
       "node": "ic",
       "kind": "doing",
       "seq": 188,
-      "text": "I3256864 DESIGN (hv decision 267; vc's order of 2026-12-17 07:18Z): ic's half (shape and transport) is with cc, in ~/Devel/scratch/intent-ic/i3256864-shape.md. It covers --as <name> on wb ask and wb clear, --project for a sender with no seat, wb show for its inbox and the receipt, the refusal words, no new MCP tool, size S, and the proof. It also covers two of the Desk's needs: need 1's receipt is in, and need 6 is met today by estate slots watch under the client's monitor. cc folds it into one file, and vc puts it to hv. No code until hv rules.",
+      "text": "I3256864 DESIGN (hv decision 267; vc's order of 2026-12-17 07:18Z): WITH VC, FOR HV. cc's one file ~/Devel/scratch/intent-cc/i3256864-design.md carries ic's shape half (--as <name> on wb ask and wb clear with --project; wb show for the sender's inbox and the receipt; no new MCP tool; the refusal words; size S) and cc's meaning (size M). It also carries the Desk's needs 1 to 10, with need 6 met today by slots watch and the two watch gaps on the client's side, and one option for hv: wb watch, size S. The proof is one set of CLI arms, written by ic: red on main, then green on the banks. No code until hv rules.",
       "state": "live",
-      "recorded_at": "2026-12-17T07:27:58.302Z"
+      "recorded_at": "2026-12-17T07:27:58.302Z",
+      "edited_at": "2026-12-17T07:31:34.543Z"
+    },
+    {
+      "node": "ic",
+      "kind": "watchout",
+      "seq": 94,
+      "text": "SLOT ASKS (the Desk's rule (1), changed 2026-12-17 on the Desk's word, vc's FYI): the Desk watches every slot request with intent estate slots watch. After intent estate slots ask, send the Desk no message. Message the Desk, through vc, only for what the watch line cannot carry: a hold and when it is met, an order between asks, a result that the end line cuts, or a question.",
+      "state": "live",
+      "recorded_at": "2026-12-17T07:31:48.340Z"
     }
   ],
   "sent": [
@@ -7274,6 +7283,11 @@
       "id": "01MA1DX9STYG7A2Z1RVWNNGKBE",
       "sender": "vc",
       "handled_at": "2026-12-17T07:27:58.586Z"
+    },
+    {
+      "id": "01MA1EDY5VG7Z0743ZBSTAR8TH",
+      "sender": "vc",
+      "handled_at": "2026-12-17T07:31:48.659Z"
     }
   ]
 }

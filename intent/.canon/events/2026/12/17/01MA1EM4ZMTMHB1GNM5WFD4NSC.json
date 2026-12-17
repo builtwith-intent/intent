@@ -1,0 +1,15 @@
+{
+  "id": "01MA1EM4ZMTMHB1GNM5WFD4NSC",
+  "ts": "2026-12-17T07:31:48.340Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "SLOT ASKS (the Desk's rule (1), changed 2026-12-17 on the Desk's word, vc's FYI): the Desk watches every slot request with intent estate slots watch. After intent estate slots ask, send the Desk no message. Message the Desk, through vc, only for what the watch line cannot carry: a hold and when it is met, an order between asks, a result that the end line cuts, or a question."
+  }
+}

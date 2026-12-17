@@ -1,0 +1,16 @@
+{
+  "id": "01MA1EKQGFBP2088GR8P857QFD",
+  "ts": "2026-12-17T07:31:34.543Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 188,
+    "text": "I3256864 DESIGN (hv decision 267; vc's order of 2026-12-17 07:18Z): WITH VC, FOR HV. cc's one file ~/Devel/scratch/intent-cc/i3256864-design.md carries ic's shape half (--as <name> on wb ask and wb clear with --project; wb show for the sender's inbox and the receipt; no new MCP tool; the refusal words; size S) and cc's meaning (size M). It also carries the Desk's needs 1 to 10, with need 6 met today by slots watch and the two watch gaps on the client's side, and one option for hv: wb watch, size S. The proof is one set of CLI arms, written by ic: red on main, then green on the banks. No code until hv rules."
+  }
+}
