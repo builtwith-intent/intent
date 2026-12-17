@@ -275,6 +275,21 @@ fn no_generated_view_names_a_generated_artefact_as_truth() {
     }
   }
 
+  // **EACH SENDER WITH NO SEAT, BY THE GENERATOR'S OWN RULE (issue
+  // I3256864).** Such a sender has no board, so the walk above never meets its
+  // two views: its messages to the mediator and the mediator's messages to it.
+  // The walk asks the generator for them and keeps no rule of its own. The
+  // first renders from the sender's record and the second from the mediator's
+  // board, so both records are authored text here.
+  let authored = serde_json::to_string(&(&canon.no_seat, &canon.boards))
+    .expect("the senders' records and the boards serialise");
+  for view in views::no_seat_views(&project, &canon, &context) {
+    examined += 1;
+    for claim in generator_truth_claims(&view.content, &artefacts, &authored) {
+      findings.push(format!("{}: {claim}", project.relative(&view.path)));
+    }
+  }
+
   // The two estate-level views have no single authoring thread, so they are
   // checked against the whole canon.
   let estate_authored = serde_json::to_string(&canon.threads).expect("canon serialises");

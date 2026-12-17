@@ -2862,8 +2862,9 @@ pub fn render_all(project: &Project, canon: &Canon, ctx: &RenderContext<'_>) -> 
 /// declares a team: its messages to the mediator, `<mediator>/inbox.<name>.md`,
 /// which opens with who the sender is, and the mediator's messages to it,
 /// `<name>/inbox.<mediator>.md`. Each renders from the store's rows as an inbox
-/// does, so a fresh checkout reads them clean.
-fn no_seat_views(project: &Project, canon: &Canon, ctx: &RenderContext<'_>) -> Vec<View> {
+/// does, so a fresh checkout reads them clean. Read by `render_all` and by
+/// whatever must account for every view it renders.
+pub fn no_seat_views(project: &Project, canon: &Canon, ctx: &RenderContext<'_>) -> Vec<View> {
   let Some(declaration) = canon.declaration.as_ref() else {
     return Vec::new();
   };
