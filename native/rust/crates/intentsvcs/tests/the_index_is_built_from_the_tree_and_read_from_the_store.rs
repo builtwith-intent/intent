@@ -716,6 +716,48 @@ fn a_source_file_is_found_lexically_and_its_corpus_is_named() {
   assert!(code.files >= 1);
 }
 
+/// Issue I2d3e618: the survey reads only the first block of a file to find a
+/// NUL (`BINARY_SAMPLE_BYTES`), so a file with a NUL after that block is
+/// indexed as text. FTS5's `highlight()` stops each copy at a NUL, so the
+/// marked text of such a body lacks bytes that the body holds. The place
+/// counted in it then fell inside a character of the body: the snippet
+/// panicked, and through MCP the server closed. The file is still found, and
+/// its hit claims no place in it.
+#[test]
+fn a_nul_after_the_binary_sample_gives_no_place() {
+  use intentsvcs::index::corpus::BINARY_SAMPLE_BYTES;
+  use intentsvcs::search::{SearchQuery, Tier};
+
+  let fx = Fixture::new();
+  git_init(&fx, "");
+  // The sample holds no NUL, so the survey takes the file as text.
+  let filler = "// filler\n";
+  let mut bytes = filler
+    .repeat(BINARY_SAMPLE_BYTES / filler.len() + 1)
+    .into_bytes();
+  // After the sample, a NUL before the first match: highlight() drops the
+  // bytes from the NUL to that match. The next line holds both terms, so it
+  // is the best line, and the bytes dropped above it move its place into the
+  // two-byte letters before its first match.
+  bytes.extend_from_slice("// \0lost quokka\n// ééé quokka wombat\n".as_bytes());
+  write(&fx, "src/lib.rs", &bytes);
+
+  let mut facade = fx.facade();
+  facade.index_rebuild().expect("rebuild");
+
+  let answer = facade
+    .search_all("quokka wombat", &SearchQuery::default())
+    .expect("the search answered");
+  let hit = answer
+    .groups
+    .iter()
+    .filter(|g| g.tier == Tier::Lexical)
+    .flat_map(|g| &g.hits)
+    .find(|h| h.path == "src/lib.rs")
+    .unwrap_or_else(|| panic!("the file is found: {answer:?}"));
+  assert_eq!(hit.at, None, "and its hit claims no place in it: {hit:?}");
+}
+
 #[test]
 fn a_declared_language_that_names_no_symbols_says_why() {
   // **THREE FACTS PRODUCE AN EMPTY STRUCTURAL ANSWER** -- no grammar compiled

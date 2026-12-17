@@ -8947,11 +8947,12 @@ impl Store {
   /// **THE ENGINE LOCATES IT, THROUGH `highlight()` ON THE SAME QUERY.** A
   /// Rust re-match of the operator's expression would be a second matcher
   /// that agrees with FTS5's tokenizer, stemming and operators only until it
-  /// does not. `highlight` puts a mark before and after each matched token
-  /// and changes nothing else, and [`crate::search::best_match`] reads the
-  /// line and the offset from the marks (issue I16012ca). The marks are
-  /// private-use characters; a body that already carries one gets no offset
-  /// rather than a guessed one.
+  /// does not. `highlight` puts a mark before and after each matched token,
+  /// and [`crate::search::best_match`] reads the line and the offset from the
+  /// marks (issue I16012ca). The marks are private-use characters; a body
+  /// that already carries one gets no offset rather than a guessed one. So
+  /// does a body that holds a NUL, where `highlight` drops text as well as
+  /// adding marks (issue I2d3e618).
   pub fn search_hits(&self, query: &str) -> Result<Vec<SearchRow>, StoreError> {
     let mut stmt = self.conn.prepare(
       "SELECT owner_type, owner_id, file, seq, heading, level, body, \

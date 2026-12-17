@@ -2419,9 +2419,23 @@ pub const MATCH_CLOSE: char = '\u{E001}';
 /// include a common one named the first line that held that one word.
 ///
 /// `None` when nothing in the body is marked (the match is in another
-/// column), or when the body itself holds a mark.
+/// column), when the body itself holds a mark, or when `marked` without its
+/// marks is not `body`.
+///
+/// **AN OFFSET IS COUNTED ONLY WHERE THE ENGINE CHANGED NOTHING BUT THE
+/// MARKS** (issue I2d3e618). `highlight()` copies the text between its marks
+/// with SQLite's `%.*s`, which stops at a NUL. So the marked text of a body
+/// that holds a NUL lacks bytes that the body has, and an offset counted in
+/// it points at another place in the body: inside a character, where the
+/// snippet panicked, or on a wrong line.
 pub fn best_match(body: &str, marked: &str) -> Option<usize> {
   if body.contains([MATCH_OPEN, MATCH_CLOSE]) {
+    return None;
+  }
+  let unmarked = marked
+    .chars()
+    .filter(|c| !matches!(*c, MATCH_OPEN | MATCH_CLOSE));
+  if !unmarked.eq(body.chars()) {
     return None;
   }
   // The best line so far: its distinct matched tokens, and the byte offset in
