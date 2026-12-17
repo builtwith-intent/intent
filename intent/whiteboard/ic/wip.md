@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- I2d3e618 MCP GUARD (vc's GO of 2026-12-17 06:10Z, with option (a): resources/list and resources/read too). Worktree ~/Devel/scratch/intent-ic/wt-i2d3e618-mcp, base 70155cbf3. Red arms banked, test only: refs/bank/ic/i2d3e618-mcp/red-v1 (the tools and resources arms) and refs/bank/ic/i64bbe42-mcp/red-v1 (the MCP note arm). The fix alone is refs/bank/ic/i2d3e618-mcp/fix-on-red-v1. Next: the shared red run of ic's and cc's arms in Desk slot 01MA1AR0Y26TY93R3E1WJ6NYGN (cargo, after dc's asks), then ic's green, cc's yes on the words, and the bank refs/bank/ic/i2d3e618-mcp/v1. After cc banks its I64bbe42 fix, ic writes the MCP note hunk on it and sends cc a ref to fold in. Nothing lands before vc's order.
+- I2d3e618 MCP GUARD and the I64bbe42 MCP NOTE (vc's GO of 2026-12-17 06:10Z, with option (a): resources/list and resources/read too; cc agreed the words, with its sentence for a tool that writes). Base 70155cbf3. ic's banks: refs/bank/ic/i2d3e618-mcp/v1 (patch-id 07063391cf3b; mcp_stdio.rs and lib.rs) and refs/bank/ic/i64bbe42-mcp/v1 (patch-id 2c49a8c90903; on cc's i64bbe42/v1, for cc to fold into its v2). Red arms, test only: refs/bank/ic/i2d3e618-mcp/red-v2 and refs/bank/ic/i64bbe42-mcp/red-v1. NEXT, in Desk slot 01MA1AR0Y26TY93R3E1WJ6NYGN (cargo, after dc's asks), in ~/Devel/scratch/intent-ic/wt-i2d3e618-mcp: the shared red run of ic's three arms and cc's two, then the one green for both seats: base with ic's i2d3e618-mcp/v1, cc's i2d3e618/v1 and cc's i64bbe42/v2, bin/devbin preflight lints and the five tests by name once. Then ic tells vc and cc the results. The worktree ~/Devel/scratch/intent-ic/wt-i64bbe42-mcp holds the note hunk until cc's v2 is banked. Nothing lands before vc's order. (edited)
 
 ## TODO
 
