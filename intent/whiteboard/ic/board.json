@@ -4159,10 +4159,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 187,
-      "text": "SITE THEME CHANGE (hv decisions 262 and 263; vc's GO of 2026-12-17 06:30Z). Local commits on main of ~/Devel/prj/Sites/intent, not pushed: 4e04dfc (below 48rem the header nav folds behind a menu button, the footer links make three columns, a how to link to /howto between course and docs, and the tabs of /howto) and c38ad49 (a figure on a page gets space above and below). ac's page is 5b48301 on top, with no theme file. ac relays hv's words on /howto: \"Yep, perfect.\" ic asked vc whether they cover the menu and the footer too. The push waits for hv's word, after a dlscan. After hv's pass of the menu: change section 6.1 of docs/design/design-system.md in the Intent repo to the new rule (vc's GO, size XS, commit --only that path on Intent's main, no push; draft in ~/Devel/scratch/intent-ic/design-system-6.1-draft.md), and tell vc the sha.",
+      "text": "SITE THEME CHANGE (hv decisions 262 and 263; vc's GO of 2026-12-17 06:30Z): DONE on ic's side. Local commits on main of ~/Devel/prj/Sites/intent: 4e04dfc (the menu below 48rem, the footer's three columns, the how to link, and the tabs of /howto) and c38ad49 (a figure on a page gets space above and below); ac's page 5b48301 is on top. hv's pass covers the whole change, and hv chose \"Push now\" (hv decision 266); the push is not ic's unless vc names ic. Design-system section 6.1 says the new rule: commit 73b054cd6 on Intent's main, not pushed (vc's GO of 06:59Z). Open finding sent to vc: section 5 still says the top bar is a wordmark and three links. At the next fold: remove the site worktree ~/Devel/scratch/intent-ic/wt-site-phone-nav once main holds c38ad49.",
       "state": "live",
       "recorded_at": "2026-12-17T06:43:57.620Z",
-      "edited_at": "2026-12-17T06:55:34.639Z"
+      "edited_at": "2026-12-17T07:01:01.199Z"
     },
     {
       "node": "ic",
@@ -7211,6 +7211,16 @@
       "id": "01MA1B6RKCCTVTK2HYFMZYJQ45",
       "sender": "cc",
       "handled_at": "2026-12-17T06:44:05.024Z"
+    },
+    {
+      "id": "01MA1CBQPYF75EDD2Y1KASPVZJ",
+      "sender": "cc",
+      "handled_at": "2026-12-17T07:01:01.809Z"
+    },
+    {
+      "id": "01MA1CRKAAKT813ZS5WAX199KE",
+      "sender": "vc",
+      "handled_at": "2026-12-17T07:01:01.638Z"
     }
   ]
 }
