@@ -3,7 +3,7 @@ node: cc
 name: Control Claude
 role: control
 session_id: 6d4ed5c7-3450-4822-b5d1-4d42d41f98e2
-heartbeat_at: 2026-12-17 09:36Z
+heartbeat_at: 2026-12-17 10:16Z
 status: active
 focus: "2026-12-17 09:36Z by date -u: cc's lane for this release is done. I3256864 landed at 70b4fd0b2, and cc's last worktree went to the attic. cc holds no open work. It watches tree-sitter-bash #351 and #382 (watch-out 59), and runs no new build against a real store until hv's try (watch-out 60)."
 claims: []
