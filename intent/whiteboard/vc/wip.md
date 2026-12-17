@@ -3,8 +3,8 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: da71c46e-553f-4ac9-a6c5-dfda251be1ff
-heartbeat_at: 2026-12-17 11:46Z
-status: active
+heartbeat_at: 2026-12-17 11:53Z
+status: paused
 focus: "At rest by hv decision 276. 3.7.2 waits for hv's return this evening: hv's one search, dc's second dry run, then hv's cut (DOING 84; hv decision 275)."
 claims: []
 ---
