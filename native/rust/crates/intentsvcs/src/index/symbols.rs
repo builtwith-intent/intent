@@ -18,6 +18,12 @@
 //! same way for every grammar**, so there is still no per-language branch here
 //! for the next person to forget.
 //!
+//! **THE FAULT READER BRANCHES BY GRAMMAR IN TWO PLACES** (`Faults::read`),
+//! because a query names symbols and not faults: an error node in the body of
+//! a HEEx `<script>` or `<style>` tag is no fault, and a shell command that the
+//! grammar made of two lines is one, though no error node marks it (issue
+//! Ib40af0c).
+//!
 //! **PURE OVER BYTES.** No store, no disk, no clock: the caller hands over the
 //! bytes it already has and gets rows back. So the whole module is driven from
 //! fixture strings, and the walk that decides WHICH files to hand over lives
@@ -763,6 +769,10 @@ impl Faults {
   /// no fault. An error node anywhere else counts, the tag's own start and end
   /// included. So does an error in the Elixir of a directive in one of those
   /// bodies, because that Elixir parses in a region of its own.
+  ///
+  /// **A SHELL COMMAND THAT THE GRAMMAR MADE OF TWO LINES IS A FAULT**
+  /// (issue Ib40af0c, hv decision 267), though its parse has no error node
+  /// ([`merged`]).
   fn read(&mut self, grammar: &Grammar, tree: &tree_sitter::Tree, bytes: &[u8]) {
     let root = tree.root_node();
     let heex = grammar.name == "heex";
@@ -805,8 +815,72 @@ impl Faults {
       );
     }
     spread(root, &mut rows);
+    if grammar.lang == "shell" {
+      merged(root, bytes, &mut rows);
+    }
     self.rows.extend(rows);
   }
+}
+
+/// Add to `rows` the rows of each shell command that the grammar made of two
+/// lines or more (issue Ib40af0c).
+///
+/// **A LINE OF TWO OR MORE ASSIGNMENTS AND THE COMMAND ON THE NEXT LINE CAN
+/// PARSE AS ONE COMMAND, WITH NO ERROR NODE.** tree-sitter-bash 0.25.1 reads
+/// `A=1 B=2`, a newline and `echo x` as `echo x` with `A` and `B` in its
+/// environment (upstream #365), so the two names give no variable row.
+/// Measured with tree-sitter 0.27.3, it does so in a function's body and at
+/// the end of a file. In a body it also reads a `for` or an `if` on the next
+/// line as the command's name (upstream #228 and #342). bash ends a command
+/// at each newline that no backslash escapes, so a command with such a
+/// newline before its name is two commands that the grammar merged, and its
+/// rows are a fault. `LC_ALL=C \`, a newline and `sort` are one command, and
+/// no fault. The rows do not spread ([`spread`]): a merge opens no string
+/// that runs on.
+fn merged(root: tree_sitter::Node<'_>, bytes: &[u8], rows: &mut std::collections::BTreeSet<usize>) {
+  let mut cursor = root.walk();
+  let mut pending = vec![root];
+  while let Some(node) = pending.pop() {
+    if node.kind() == "command" && split_before_its_name(node, bytes) {
+      rows.extend(rows_between(node.start_position(), node.end_position()));
+    }
+    pending.extend(node.children(&mut cursor));
+  }
+}
+
+/// Whether the text between two parts of `command`, before its name, holds a
+/// newline that no backslash escapes (issue Ib40af0c). Only the text between
+/// the parts is read, so a newline in a part, eg in a quoted value, does not
+/// count. A comment is a part, so a backslash at its end escapes nothing, as
+/// in bash.
+fn split_before_its_name(command: tree_sitter::Node<'_>, bytes: &[u8]) -> bool {
+  let Some(name) = command.child_by_field_name("name") else {
+    return false;
+  };
+  let mut cursor = command.walk();
+  let mut end = None;
+  for part in command.children(&mut cursor) {
+    if let Some(from) = end
+      && bytes.get(from..part.start_byte()).is_some_and(ends_a_line)
+    {
+      return true;
+    }
+    if part.id() == name.id() {
+      return false;
+    }
+    end = Some(part.end_byte());
+  }
+  false
+}
+
+/// Whether `gap`, the text between two parts of a shell command, holds a
+/// newline that no backslash escapes.
+fn ends_a_line(gap: &[u8]) -> bool {
+  gap
+    .split(|byte| *byte == b'\n')
+    .rev()
+    .skip(1)
+    .any(|line| !line.strip_suffix(b"\r").unwrap_or(line).ends_with(b"\\"))
 }
 
 /// Add to `rows`, which holds the rows of the faults of the parse whose root
@@ -2599,6 +2673,45 @@ run_words() {
       "the string hides the head of nonempty_lines, as at helpers:562: {found:?}"
     );
     each_head_is_named_or_on_an_error_line(QUOTE, &found, &lines);
+  }
+
+  /// Lines that tree-sitter-bash 0.25.1 merges into one command, with no error
+  /// node, as measured with tree-sitter 0.27.3: two assignments and the
+  /// command on the next line, in a function's body and at the end of the
+  /// file, and in a body a `for` whose keyword the grammar reads as the
+  /// command's name. A prefix on the line of its command, and a prefix that a
+  /// backslash carries to the next line, give one command each.
+  const MERGED: &str = r#"#!/usr/bin/env bash
+LC_ALL=C LANG=C \
+  sort /dev/null
+f() {
+  C=1 D=2
+  echo y
+}
+g() {
+  E=1 F=2
+  for i in a b; do echo "$i"; done
+}
+TZ=UTC date
+A=1 B=2
+echo x
+"#;
+
+  /// Issue Ib40af0c: a command that the grammar made of two lines is a fault
+  /// on each of its lines, so an answer that reaches the file is not complete
+  /// and names them. A prefix that a backslash carries to the next line is no
+  /// fault.
+  #[cfg(feature = "lang-bash")]
+  #[test]
+  fn a_command_that_the_grammar_made_of_two_lines_is_on_the_error_lines() {
+    let shell =
+      extract_symbols("shell", "bin/merged", MERGED.as_bytes()).expect("a bash file is read");
+    assert!(shell.parse_errors, "a merged command is a fault");
+    assert_eq!(
+      shell.error_lines,
+      Some(vec![[5, 6], [9, 10], [13, 14]]),
+      "the lines of each merged command, and no line of a command that bash reads as written"
+    );
   }
 
   /// Each `name() {` head in `text` is in `found`, or it is on one of `lines`.
