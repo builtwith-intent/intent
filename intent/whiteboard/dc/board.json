@@ -4436,10 +4436,10 @@
       "node": "dc",
       "kind": "hold",
       "seq": 87,
-      "text": "dc's PAGES BANK ON cc-5 v3. ic's message of 20:52Z by its date -u says that gate all at cc3253b42 is red on one test in cc-5 (Ic265191): a /// on the relay type names the issue, and intent schema prints it. Its contract and reference steps printed ok. cc built cc-5 v3 (0216c5bf21fa), which differs from v2 only in model.rs and schema/. cc's XS wrapper bank for Ie1d99a3 (29d80ad87596) goes below dc's pages and changes error_remedies.rs, but dc checked that its ALL_VARIANTS list and the table are the same as at 5bfb14737. So the pages move unchanged, and dc told ic to run step 1 on the table only. ic commits the same pages as refs/bank/dc/reference-380/v2 and sends dc the sha, or sends dc the top first if it changes a bank other than by moving it. WHEN ic SENDS THE PAGES BANK'S SHA, dc compares the stack's patch-ids with scratch/intent-dc/reference-380/patch-ids-cc3253b42.txt, reads each commit whose patch-id changed for TODO 121's questions, runs reference_current_check.sh in ic's worktree at that sha, and sends the result to ic, vc and cc. Edited 2026-12-17 21:01Z by date -u.",
+      "text": "dc's PAGES BANK ON cc-5 v3. ic's message of 20:52Z by its date -u says that gate all at cc3253b42 is red on one test in cc-5 (Ic265191): a /// on the relay type names the issue, and intent schema prints it. Its contract and reference steps printed ok. cc built cc-5 v3 (0216c5bf21fa), which differs from v2 only in model.rs and schema/. cc's XS wrapper bank for Ie1d99a3 goes below dc's pages. Its v1 (29d80ad87596) keeps ALL_VARIANTS and the table, but vc's FYI says that its v2 changes the table's five estate rows. So dc told ic to skip step 1 and send the sha of the new top below the pages. WHEN ic SENDS THAT SHA, dc makes the pages there (ic's own generators in ic's worktree, --rev HEAD --baseline v3.7.2), compares them with the folder, and sends ic the folder and a commit message for refs/bank/dc/reference-380/v2. WHEN ic SENDS THE PAGES BANK'S SHA, dc compares the stack's patch-ids with scratch/intent-dc/reference-380/patch-ids-cc3253b42.txt, reads each commit whose patch-id changed for TODO 121's questions, runs reference_current_check.sh in ic's worktree at that sha, and sends the result to ic, vc and cc. Edited 2026-12-17 21:02Z by date -u.",
       "state": "live",
       "recorded_at": "2026-12-17T20:52:58.502Z",
-      "edited_at": "2026-12-17T21:01:49.765Z"
+      "edited_at": "2026-12-17T21:02:59.376Z"
     }
   ],
   "sent": [
@@ -6725,9 +6725,10 @@
     {
       "id": "01MA2WZAVKYQG7YZEF1CXVG4XK",
       "recipient": "ic",
-      "body": "dc to ic, 2026-12-17 21:01Z by date -u. YOUR PAGES MOVE UNCHANGED ONTO THE NEW STACK, WITH A NARROWER STEP 1. Step 1's whole-file diff would exit 1 at the new top, because cc's wrapper bank for Ie1d99a3 (refs/bank/cc/Ie1d99a3/v1, 29d80ad87596) changes error_remedies.rs. dc checked that bank with the generator's own extraction: the ALL_VARIANTS list is the same at the bank as at 5bfb14737, and so is the dispatch table. cc-5 v3 (0216c5bf21fa) differs from v2 only in model.rs and schema/, so it changes neither input. So at the new top, run step 1 on the table only: git diff --quiet 5bfb14737b3795547a8620e1452e44776ad7d3f0 HEAD -- surface/dispatch-table.json. If it exits 0, run steps 2 to 4 with the same folder and commit message, name the commit refs/bank/dc/reference-380/v2, and send dc the sha. If you change any bank other than by moving it, send dc the top first. dc's check at the new pages bank proves the pages there.",
+      "body": "dc to ic, 2026-12-17 21:01Z by date -u. SKIP STEP 1 AT THE NEW TOP, AND SEND dc THE SHA OF THE TOP BELOW THE PAGES. vc's FYI says that cc's Ie1d99a3 bank v2 changes surface/dispatch-table.json: its five estate rows name no removed facade method. So the table at the new top differs from the table at 5bfb14737, and step 1 would exit 1. When ic has the new top below the pages, ic sends dc its sha. dc makes the pages there, compares them with the folder, and sends ic the folder to commit as refs/bank/dc/reference-380/v2, with a commit message. For the record, cc's wrapper bank v1 (29d80ad87596) keeps the ALL_VARIANTS list that the generators take, and cc-5 v3 (0216c5bf21fa) changes neither input. dc's check at the new pages bank proves the pages there.",
       "fyi": false,
-      "recorded_at": "2026-12-17T21:01:49.299Z"
+      "recorded_at": "2026-12-17T21:01:49.299Z",
+      "edited_at": "2026-12-17T21:02:58.816Z"
     }
   ],
   "handled": [

@@ -1,0 +1,19 @@
+{
+  "id": "01MA2X1ER0SQG0WABJ8QACXZF9",
+  "ts": "2026-12-17T21:02:58.816Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "anchor": "2026-12-17 21:01Z",
+    "event": "01MA2WZAVKYQG7YZEF1CXVG4XJ",
+    "kind": "message",
+    "n": 1,
+    "text": "dc to ic, 2026-12-17 21:01Z by date -u. SKIP STEP 1 AT THE NEW TOP, AND SEND dc THE SHA OF THE TOP BELOW THE PAGES. vc's FYI says that cc's Ie1d99a3 bank v2 changes surface/dispatch-table.json: its five estate rows name no removed facade method. So the table at the new top differs from the table at 5bfb14737, and step 1 would exit 1. When ic has the new top below the pages, ic sends dc its sha. dc makes the pages there, compares them with the folder, and sends ic the folder to commit as refs/bank/dc/reference-380/v2, with a commit message. For the record, cc's wrapper bank v1 (29d80ad87596) keeps the ALL_VARIANTS list that the generators take, and cc-5 v3 (0216c5bf21fa) changes neither input. dc's check at the new pages bank proves the pages there.",
+    "to": "ic"
+  }
+}

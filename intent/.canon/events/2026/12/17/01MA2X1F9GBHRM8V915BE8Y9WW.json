@@ -1,0 +1,16 @@
+{
+  "id": "01MA2X1F9GBHRM8V915BE8Y9WW",
+  "ts": "2026-12-17T21:02:59.376Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 87,
+    "text": "dc's PAGES BANK ON cc-5 v3. ic's message of 20:52Z by its date -u says that gate all at cc3253b42 is red on one test in cc-5 (Ic265191): a /// on the relay type names the issue, and intent schema prints it. Its contract and reference steps printed ok. cc built cc-5 v3 (0216c5bf21fa), which differs from v2 only in model.rs and schema/. cc's XS wrapper bank for Ie1d99a3 goes below dc's pages. Its v1 (29d80ad87596) keeps ALL_VARIANTS and the table, but vc's FYI says that its v2 changes the table's five estate rows. So dc told ic to skip step 1 and send the sha of the new top below the pages. WHEN ic SENDS THAT SHA, dc makes the pages there (ic's own generators in ic's worktree, --rev HEAD --baseline v3.7.2), compares them with the folder, and sends ic the folder and a commit message for refs/bank/dc/reference-380/v2. WHEN ic SENDS THE PAGES BANK'S SHA, dc compares the stack's patch-ids with scratch/intent-dc/reference-380/patch-ids-cc3253b42.txt, reads each commit whose patch-id changed for TODO 121's questions, runs reference_current_check.sh in ic's worktree at that sha, and sends the result to ic, vc and cc. Edited 2026-12-17 21:02Z by date -u."
+  }
+}
