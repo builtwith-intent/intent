@@ -1,0 +1,15 @@
+{
+  "id": "01MA1WZCVQS5YQ0HYC619NYQF8",
+  "ts": "2026-12-17T11:42:36.919Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-17, in gladstone-desk's window, read by 11:39:45Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-17 11:42Z by date -u; hv's words verbatim in quotes, the rest vc's) FINISH WHAT IS RUNNING, START NOTHING NEW, AND REST BY 12:00Z. hv: \"Lets finish anything that is still running, but don't start anything new. ... if it can close, then close it. If we can wait, then wait. I want to walk out the door at 16:00 my time.\" 16:00 in hv's time is 12:00Z, so no cut goes before 12:00Z. dc's second dry run of 3.7.2 (ask 01MA1WNYGY) stays queued, not granted, until hv is back this evening, and hv's one search for cc's search fix waits with it. Each seat closes what can close now, records and notes, and folds to a resting state by 12:00Z."
+  }
+}

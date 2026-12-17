@@ -1,0 +1,15 @@
+{
+  "id": "01MA1WZCMEFDK0PSYGFJ18NKAR",
+  "ts": "2026-12-17T11:42:36.686Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-17, in gladstone-desk's window, read by 11:39:45Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-17 11:42Z by date -u; hv's words verbatim in quotes, the rest vc's) THE 3.7.2 CUT HOLDS A HEAVY SLOT, AND kovacs-sysadm CLEARS KOVACS. hv, on the Desk's two questions about the cut: \"Cut held on heavy, no STOP; kovacs-sysadm clears kovacs\". When hv types the cut, it asks for heavy and cargo with --hold and runs with no other heavy slot beside it, and no STOP goes to other teams. kovacs-sysadm clears the cut's kovacs leg in place of devbin-vc, which does not run (vc's watchout 38)."
+  }
+}

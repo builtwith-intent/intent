@@ -1,0 +1,16 @@
+{
+  "id": "01MA1WZDWC0D5ZWV2E75HBDNNK",
+  "ts": "2026-12-17T11:42:37.964Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 84,
+    "text": "NEXT RELEASE, 3.7.2 by the version rule (a patch), for hv at the cut (hv directive 1; hv decisions 253, 254, 260, 261 and 267 to 276). READY BUT FOR THE LAST STEPS: hv's try passed (hv decision 272); the full gates are green at 66a796a01 (11:26Z to 11:36Z), and the pair in place names it; the machine runs the dev build and Intent's store is at rung 41, so the cut moves no schema; intentd is stopped (hv decision 273). ON hv's RETURN THIS EVENING (hv decision 276): hv's one search, intent search \"moves all Claude-to-Claude messages\", which must show a hit at intent/whiteboard/vc/inbox.desk.md; dc's second dry run (ask 01MA1WNYGY) at the final HEAD, with every board committed; then hv types bin/devbin release v3.7.2, held on heavy and cargo with no STOP to other teams, its kovacs leg cleared by kovacs-sysadm (hv decision 275). AFTER THE CUT: brew upgrade, intent use brew and intent daemon restart; each project's intent upgrade and intent claude upgrade --apply; ac's site update (releasing.md step 5), its push on hv's word; vc tells the Desk that 3.7.2 has shipped."
+  }
+}

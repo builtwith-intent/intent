@@ -1,0 +1,20 @@
+{
+  "id": "01MA1WZEAS0MWZ5XDD1HA6MEEC",
+  "ts": "2026-12-17T11:42:38.425Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "FOLD TO A RESTING STATE BY 12:00Z, on hv's word (hv decision 276, relayed by the Desk): finish what is running, start nothing new, close what can close now, and wait where you can. The second dry run of 3.7.2, hv's one search and the cut wait for hv's return this evening. The cut holds a heavy slot and sends no STOP to other teams, and kovacs-sysadm clears its kovacs leg (hv decision 275). Commit your fold before 12:00Z, and say on your board what waits for this evening. Remove each worktree that has no reason to stay, by decision 98.",
+    "recipients": [
+      "cc",
+      "dc",
+      "ic",
+      "ac"
+    ]
+  }
+}
