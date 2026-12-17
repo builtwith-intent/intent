@@ -249,3 +249,74 @@ fn a_question_under_a_path_that_holds_no_indexed_file_says_so() {
     read.index
   );
 }
+
+/// Issue I64bbe42: **A LANGUAGE THAT THE INDEX CANNOT GIVE TO A FILE IS A GAP
+/// THAT THE ANSWER NAMES.** The index gives a file a language only from the
+/// list that it knows, eg rust or elixir. A question with lang php, in a
+/// project with php files, found nothing and said `complete`, so a reader
+/// concluded that the name did not exist. The answer now names the language
+/// and no file, because the index can name none, and its words send the
+/// reader to grep. The reason is pinned as the wire spells it. The control: a
+/// language that the index knows answers whole when no file of it holds the
+/// name.
+#[test]
+fn a_question_in_a_language_the_index_cannot_give_to_a_file_says_so() {
+  let fx = Fixture::new();
+  git_init_at(fx.root());
+  fx.write_file(".gitignore", "intent/.cache/\n");
+  fx.write_file("lib/live.ex", "defmodule Live do\nend\n");
+  fx.write_file(
+    "web/index.php",
+    "<?php\nfunction start_async() { return 1; }\n",
+  );
+  let mut f = fx.facade_on_disk();
+  f.index_rebuild().expect("rebuild");
+  let in_lang = |lang: &str| SearchQuery {
+    langs: vec![lang.to_string()],
+    ..SearchQuery::default()
+  };
+
+  let php = in_lang("php");
+  for answer in [
+    f.search_all("start_async", &php)
+      .expect("the text door answered"),
+    f.context("start_async", &php)
+      .expect("the context door answered"),
+  ] {
+    let named: Vec<_> = answer
+      .index
+      .unindexed
+      .iter()
+      .filter(|entry| entry.lang.as_deref() == Some("php"))
+      .collect();
+    let [entry] = named.as_slice() else {
+      panic!(
+        "one entry names the language that the index cannot give to a file: {:?}",
+        answer.index.unindexed
+      );
+    };
+    assert_eq!(entry.reason, "unknown-language", "{entry:?}");
+    assert!(
+      entry.paths.is_empty() && entry.paths_total == 0,
+      "the index can name no php file, so the entry names none: {entry:?}"
+    );
+    assert!(
+      entry.words().contains("Grep the php files"),
+      "{}",
+      entry.words()
+    );
+    assert!(
+      !answer.index.complete(),
+      "an answer in a language that the index cannot give to a file is not complete"
+    );
+  }
+
+  let known = f
+    .context("start_async", &in_lang("elixir"))
+    .expect("the context door answered");
+  assert!(
+    known.index.complete(),
+    "the control: the index knows elixir, and no elixir file holds the name: {:?}",
+    known.index
+  );
+}

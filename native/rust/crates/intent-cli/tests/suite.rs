@@ -358,6 +358,8 @@ mod the_mint_verbs_say_their_id;
 mod the_search_pane_is_resident;
 #[path = "the_search_tool_and_json_are_one_envelope.rs"]
 mod the_search_tool_and_json_are_one_envelope;
+#[path = "the_search_tool_names_a_language_the_index_cannot_give.rs"]
+mod the_search_tool_names_a_language_the_index_cannot_give;
 #[path = "the_sql_door_is_read_only.rs"]
 mod the_sql_door_is_read_only;
 #[path = "the_structural_doors_answer_in_the_envelope.rs"]

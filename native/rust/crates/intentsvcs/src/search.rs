@@ -842,7 +842,9 @@ impl IndexFreshness {
   /// decisions 162 and 166, [`unindexed_for`]). A question whose path filter
   /// matches no file that the index holds, and an outline of a file that it
   /// does not hold, are not answered whole either ([`not_held`] and
-  /// [`not_held_outline`], issue I169c1b8).
+  /// [`not_held_outline`], issue I169c1b8). Nor is a question in a language
+  /// that the index cannot give to a file
+  /// ([`IndexFreshness::mark_unknown_languages`], issue I64bbe42).
   ///
   /// **A SKIP BY POLICY IS NOT INCOMPLETENESS** (issue 0430). Every whole-tree
   /// query on this repository answered `complete: false` for its binaries and
@@ -903,6 +905,31 @@ impl IndexFreshness {
   pub fn mark_unindexed(&mut self, unindexed: Unindexed) {
     if !self.unindexed.contains(&unindexed) {
       self.unindexed.push(unindexed);
+    }
+  }
+
+  /// Record each language that the question's `lang` filter names and that
+  /// the index cannot give to a file (issue I64bbe42).
+  ///
+  /// **THE INDEX GIVES A FILE ONLY A LANGUAGE THAT IT HAS A NAME FOR**, from
+  /// [`crate::index::symbols::LANGUAGES`], by the file's extension or first
+  /// line ([`crate::index::corpus::lang_of_file`]). A question in another
+  /// language, eg php, could find no file of it, so it found nothing and said
+  /// `complete`, and a reader concluded that the name did not exist. The entry
+  /// names no file, because the index can name none, and its words send the
+  /// reader to grep. A language that the index has a name for needs no entry:
+  /// where no file of it holds the name, the answer is whole.
+  pub fn mark_unknown_languages(&mut self, ask: &SearchQuery) {
+    for lang in &ask.langs {
+      if crate::index::symbols::feature_of(lang).is_none() {
+        self.mark_unindexed(Unindexed {
+          lang: Some(lang.clone()),
+          reason: Unindexed::UNKNOWN_LANGUAGE.to_string(),
+          paths: Vec::new(),
+          paths_total: 0,
+          error_lines: BTreeMap::new(),
+        });
+      }
     }
   }
 }
@@ -1062,8 +1089,8 @@ fn the_rest(total: usize, named: usize) -> Option<String> {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Unindexed {
   pub lang: Option<String>,
-  /// A [`crate::index::symbols::reason`] spelling, [`Unindexed::NO_LANGUAGE`]
-  /// or [`Unindexed::NOT_HELD`].
+  /// A [`crate::index::symbols::reason`] spelling, [`Unindexed::NO_LANGUAGE`],
+  /// [`Unindexed::NOT_HELD`] or [`Unindexed::UNKNOWN_LANGUAGE`].
   pub reason: String,
   /// The files that the question counts ([`unindexed_for`]) with this
   /// language and this reason, in path order, up to [`PATHS_NAMED`] of them.
@@ -1095,6 +1122,11 @@ impl Unindexed {
   /// an outline, it names the file.
   pub const NOT_HELD: &'static str = "not-held";
 
+  /// A language that the question's `lang` filter names and that the index
+  /// cannot give to a file (issue I64bbe42). The entry names the language and
+  /// no file, because the index can name none.
+  pub const UNKNOWN_LANGUAGE: &'static str = "unknown-language";
+
   /// How many files in all have this language and this reason: `paths_total`,
   /// or the length of `paths` where that is more.
   pub fn paths_count(&self) -> usize {
@@ -1109,7 +1141,9 @@ impl Unindexed {
   /// reader greps those and trusts the index for every other file. A count
   /// that the words do not name points to `intent index status --all`, which
   /// lists every file. An entry for [`Unindexed::NOT_HELD`] that names no
-  /// file sends the reader to the path filter.
+  /// file sends the reader to the path filter, and an entry for
+  /// [`Unindexed::UNKNOWN_LANGUAGE`] sends the reader to the files of its
+  /// language.
   pub fn words(&self) -> String {
     // The reason decides first: both of the entries with no language have one.
     if self.reason == Self::NOT_HELD {
@@ -1124,6 +1158,20 @@ impl Unindexed {
     let Some(lang) = &self.lang else {
       return "the index gives this file no language: neither its extension nor its first line names a language that the index knows. Read the file.".to_string();
     };
+    if self.reason == Self::UNKNOWN_LANGUAGE {
+      // The languages that the index has a name for, read from its one list.
+      let names: Vec<&str> = crate::index::symbols::LANGUAGES
+        .iter()
+        .map(|(name, _)| *name)
+        .collect();
+      let known = match names.as_slice() {
+        [rest @ .., last] if !rest.is_empty() => format!("{} or {last}", rest.join(", ")),
+        _ => names.join(", "),
+      };
+      return format!(
+        "the index gives no file the language {lang}. It names a file's language only as {known}, from the file's extension or first line. Grep the {lang} files: a search without lang finds their text, but no symbol in them."
+      );
+    }
     let reason = &self.reason;
     // `parse-errors` is the one reason where the index holds part of a file.
     let reads = if reason == crate::index::symbols::reason::PARSE_ERRORS {

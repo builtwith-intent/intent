@@ -7186,6 +7186,7 @@ impl Facade {
       self.mark_unindexed(&mut index, ask, Some(query))?;
     }
     self.mark_not_held(&mut index, ask)?;
+    index.mark_unknown_languages(ask);
     // Issue 0356: a semantic tier asked for BY NAME that cannot answer says why,
     // rather than leaving an absent group to be read as "found nothing".
     let (semantic, unanswered) = if Tier::Semantic.asked(&ask.tiers) {
@@ -7912,6 +7913,7 @@ impl Facade {
       Asked::Filters => self.mark_unindexed(&mut index, ask, None)?,
     }
     self.mark_not_held(&mut index, ask)?;
+    index.mark_unknown_languages(ask);
     let mut groups = vec![TierGroup {
       tier: Tier::Structural,
       hits,

@@ -2063,6 +2063,12 @@ fn with_repair(mut envelope: Value, repaired: Option<intentsvcs::index::IndexRep
 /// the note names where level 3 could not answer only for an answer that asks
 /// references, as every face does (issue I58ea971), and an outline names its
 /// file once, as the terminal's `--json` does (issue Ie844c4a).
+///
+/// **THE NOTE CARRIES THE WORDS OF A LANGUAGE THAT THE INDEX GIVES TO NO
+/// FILE** (issue I64bbe42). The envelope names each such language in
+/// `index.unindexed`, but the entry names no file, so the lists give an agent
+/// nothing to grep. The terminal prints the entry's words, which say what to
+/// grep, so the note carries the same words.
 fn search_json(
   path: &str,
   answer: &intentsvcs::search::SearchAnswer,
@@ -2083,6 +2089,14 @@ fn search_json(
     .into_iter()
     .collect();
   parts.extend(answer.resolution_notes(ask, by_context));
+  parts.extend(
+    answer
+      .index
+      .unindexed
+      .iter()
+      .filter(|entry| entry.reason == intentsvcs::search::Unindexed::UNKNOWN_LANGUAGE)
+      .map(intentsvcs::search::Unindexed::words),
+  );
   if !parts.is_empty()
     && let Some(object) = envelope.as_object_mut()
   {
