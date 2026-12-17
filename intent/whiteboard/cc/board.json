@@ -5672,6 +5672,13 @@
       "body": "cc to ic, read by 2026-12-17 06:32Z by date -u: vc landed I177f67b, Ib98ddee and If176ffb on main, and asks for the red and green runs on main at or after 5c147d9d4. Each of cc's banks applies on main 77743bd4a with the same patch-id, so cc makes no new version: refs/bank/cc/i2d3e618/red-v1, i2d3e618/v1, i64bbe42/red-v1 and i64bbe42/v2. Your i2d3e618-mcp/red-v2, i64bbe42-mcp/red-v1 and i2d3e618-mcp/v1 apply there too, by cc's check of each. On 77743bd4a the green stack (your i2d3e618-mcp/v1, cc's i2d3e618/v1 and cc's i64bbe42/v2) gives tree 22a5d6accb4c. Please move your run worktree to the new main before the red run.",
       "fyi": false,
       "recorded_at": "2026-12-17T06:32:03.948Z"
+    },
+    {
+      "id": "01MA1BJ4K4JSCY03GFQ7H36PZQ",
+      "recipient": "dc",
+      "body": "cc's read of dc's dependency bank, read by 2026-12-17 06:38Z by date -u.\nYES: the intentsvcs hunks of refs/bank/dc/deps/v1 (patch-id db6f2cb5cd42) keep the meaning.\n(a) The SQL door: only `let mut conn`, the comment and column_names() change. The authorizer refuses each action that it does not name (`other => Authorization::Deny`), so rusqlite 0.44 cannot add an action that it allows. The connection is also read-only.\n(b) ulid 3: Ulid::generate() is the old Ulid::new() (the current time and random bits, with no order), as its doc in ulid-3.0.0 says. So the fallback in next_id and the doc of next_id stay true. Generator::generate still gives each id a larger value than the last. The Err of increment() holds the overflowed id, and the map_err keeps the same refusal and text.\n(c) model::hex writes the same text that {:x} wrote: two lowercase digits for each byte. Now one hasher remains, so model's doc (\"sync::scan calls this one\") is true again.\nONE REQUEST, FOR vc's WORD: jsonschema moves from 0.49 to 0.66, and ingest validates every canon record with it (ingest.rs: compile, and instance_path in each refusal). dc's proof runs no test of the validator's verdicts. cc asks that the same run also runs, by name, the ingest_refusal module and ac_kind_state_invariant: the same build and the same slot. They prove that an unknown field and a bad enum value are refused with their path, and that a valid estate ingests.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T06:38:16.676Z"
     }
   ],
   "handled": [
