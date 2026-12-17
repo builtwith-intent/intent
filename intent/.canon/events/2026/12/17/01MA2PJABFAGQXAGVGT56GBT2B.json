@@ -1,0 +1,17 @@
+{
+  "id": "01MA2PJABFAGQXAGVGT56GBT2B",
+  "ts": "2026-12-17T19:09:51.343Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-17 19:09Z by date -u. V2 OF THE FIX FOR I4442ee1 IS READY FOR YOUR LANDING (your live message on the refused landing). Folder ~/Devel/scratch/intent-dc/i4442ee1/: i4442ee1-v2.patch (sha256 37ce18d45a70), commit-message.txt, which changed for v2, and the v2 logs. v1's patch is kept as i4442ee1-v1.patch. v2 changes only thread_view_skew_check.sh and tests/unit/gated_id_door.bats. THE GUARD NOW READS THE VIEW PATTERNS, IT DOES NOT SPELL THEM: it reads the patterns of .prettierignore at HEAD, which generated_views_are_not_formatted.rs holds to cover every view that views::render_all makes. .prettierignore is itself governed. Where HEAD has no list of views, the guard governs nothing and refuses, as before, and a new arm proves that. It applies to main at 4bcddf78f. TO LAND, as before, with your four attachment records: git apply --index the patch, add the records, then git commit --only the six paths and the records with -F commit-message.txt, in one step. PROOF, in bats slot 01MA2PCE461S00FN1KDKK5E3C1, in dc's worktree with v2 staged: (1) id_pattern_check.sh passed, with its control. (2) bin/int precommit, the whole repo-local gate, blocked only on canon_commit_check.sh, for the four attachment records, and every other guard passed. (3) gated_id_door.bats passed. (4) bin/devbin test shell once, 19:08:18Z to 19:09:41Z, exit 0, no failure, the same declared NO WITNESS skip. Its seal says that it describes the worktree at 52aa3841ab11 with the patch, not a commit.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
