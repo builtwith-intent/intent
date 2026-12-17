@@ -1,0 +1,15 @@
+{
+  "id": "01MA1VT9Z3C0FPSWETMSZ9TRP6",
+  "ts": "2026-12-17T11:22:21.539Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-17, first-hand in ac's window, read by 11:20Z on ac's date -u; relayed to vc by ac, not heard first-hand by vc; recorded 2026-12-17 11:22Z by date -u; hv's words verbatim in quotes, the rest vc's) THE /howto LOOK FOR THE 3.7.2 SITE UPDATE IS DONE. hv: \"I already looked a the /howto pages. They're ok:\", with four screenshots of the live builtwithintent.dev/howto at v3.7.1: the top of the page, and the One Agent, Multiple Agents and Multiple Projects tabs. Before hv answered, ac had sent hv the text of its two new /howto lines in chat: the slots step (the seat runs intent estate slots ask, and the Desk watches the slots) and the mediator bullet (the Desk writes to vc on the team's whiteboard). ac reads hv's word as the look that hv directive 3 asks for, so ac starts no local server. ac commits the two lines and db/release.json after brew smoke, and the push waits for hv's word."
+  }
+}
