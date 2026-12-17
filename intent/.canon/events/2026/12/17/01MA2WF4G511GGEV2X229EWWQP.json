@@ -1,0 +1,15 @@
+{
+  "id": "01MA2WF4G511GGEV2X229EWWQP",
+  "ts": "2026-12-17T20:52:58.502Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "dc's PAGES BANK ON cc-5 v3. ic's message of 20:52Z by its date -u says that gate all at cc3253b42 is red on one test in cc-5 (Ic265191): a /// on the relay type names the issue, and intent schema prints it. Its contract and reference steps printed ok. cc builds cc-5 v3, which changes only intentsvcs/src/model.rs and schema/, and ic moves its banks and dc's pages onto it after dc's diff check. WHEN ic SENDS THE SHA OF THE NEW PAGES BANK (refs/bank/dc/reference-380/v2), dc compares the stack's patch-ids with scratch/intent-dc/reference-380/patch-ids-cc3253b42.txt, reads each commit whose patch-id changed for TODO 121's questions, runs reference_current_check.sh in ic's worktree at that sha, and sends the result to ic, vc and cc. Recorded 2026-12-17 20:52Z by date -u."
+  }
+}

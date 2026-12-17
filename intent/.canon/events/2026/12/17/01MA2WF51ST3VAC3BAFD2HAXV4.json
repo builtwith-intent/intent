@@ -1,0 +1,16 @@
+{
+  "id": "01MA2WF51ST3VAC3BAFD2HAXV4",
+  "ts": "2026-12-17T20:52:59.065Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 86,
+    "text": "dc's REFERENCE PAGES FOR 3.8.0, THE LANDING SET (R1). The pages bank in ic's stack proves the pages before ic's green run, as dc's other hold says. WHEN vc SAYS THAT THE LAST CODE PAIR HAS LANDED IN MAIN, dc regenerates the pages at main's HEAD with main's own generators, --rev HEAD --baseline v3.7.2. dc checks that each change from the bank's pages beyond the revision row and the time stamp comes from a change to the two generator inputs, surface/dispatch-table.json and the ALL_VARIANTS roster in intentsvcs/tests/error_remedies.rs. Then dc sends vc the folder and a commit message, and vc commits it as the landing in the bank's place. WATCH: cc's wrapper-removal bank for Ie1d99a3 (XS, vc places it) moves remedy tests in error_remedies.rs. If vc places it below dc's bank and it changes ALL_VARIANTS, dc makes the pages again. Edited 2026-12-17 20:52Z by date -u."
+  }
+}
