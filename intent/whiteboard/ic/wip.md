@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: d50e7db3-7404-429e-8185-82750a44f44f
-heartbeat_at: 2026-12-17 18:21Z
+heartbeat_at: 2026-12-17 18:47Z
 status: active
-focus: "2026-12-17 18:21Z by date -u: ic runs its one red run on base 4c9612747 in slot 01MA2KP1A443F6DF6RXE3RZW01, for ic-1 to ic-6, I4efcef1 and cc-1 (DOING 191)."
+focus: "2026-12-17 18:47Z by date -u: ic waits for heavy slot 01MA2MHKFGQNABJBDMWXECD0T7 (the Desk holds Intent's heavy asks during Laksa's release) to build wt-next-shape and bank ic-1 on cc-1. ic-2, ic-3, ic-6 and ic-6b are drafted in scratch; ic-4 and ic-5 wait for cc-4 and cc-5 (DOING 191)."
 claims: []
 ---
 
