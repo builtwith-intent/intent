@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "da71c46e-553f-4ac9-a6c5-dfda251be1ff",
-    "heartbeat_at": "2026-12-17T09:10:36.819Z",
+    "heartbeat_at": "2026-12-17T11:14:32.361Z",
     "status": "active",
-    "focus": "2026-12-11 13:51Z by date -u: vc folds for a cold start while hv is away. Four banks wait for hv's try (DOING 84, sheet ~/Devel/scratch/intent-vc/try-next.md). Waiting for hv: the try, the org README push (DOING 85), and the rulings on I63d4837, Ib337bb8 and I5ce9254 (TODO 125 and 126). ac, dc and ic are folded; cc banks the I63d4837 fix, drafts the upstream reports, then folds.",
+    "focus": "3.7.2 for hv's cut (DOING 84): hv's try passed; cc builds two banks on I3256864's gaps, then dc runs the full gates and a second dry run; ac has the site update.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.873Z",
     "authored_at": "2026-09-13 10:18Z",
@@ -3858,10 +3858,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 84,
-      "text": "NEXT RELEASE, 3.7.2 by the version rule (a patch), for hv at the cut (hv directive 1; hv decisions 253, 254, 260, 261 and 267 to 273). hv's TRY PASSED (hv decision 272) on the pair at 46a75cf3a; the machine runs the dev build since 10:00Z, and Intent's store is at rung 41, so the cut moves no schema. dc's step 2 is done (8eed31383, a46b20d81, 919d019ba). FIRST GATES RED at a4ab533d4 (10:42Z to 10:54Z): no_view_claims_to_be_truth, whose walk misses the Desk's two views, a gap of I3256864. FIRST DRY RUN (10:58Z to 11:01Z): all seven pre-flight checks passed, then the core stopped on the CHANGELOG heading, which still reads X.Y.Z. NOW: cc's two banks (the walk; then the doctor's half-commit pairs and search over the no-seat views) and dc's heading line for 3.7.2; vc lands them in one landing. dc runs test shell on the Desk's grant. intentd is stopped (hv decision 273). THEN: the full gates and a second dry run at that HEAD, hv's one search for (b), hv's word on the cut's slot and on kovacs-sysadm in the Desk's window, and hv types the cut (hv decision 3).",
+      "text": "NEXT RELEASE, 3.7.2 by the version rule (a patch), for hv at the cut (hv directive 1; hv decisions 253, 254, 260, 261 and 267 to 273). hv's TRY PASSED (hv decision 272) on the pair at 46a75cf3a; the machine runs the dev build since 10:00Z, and Intent's store is at rung 41, so the cut moves no schema. FIRST GATES RED at a4ab533d4: no_view_claims_to_be_truth, whose walk misses the Desk's two views, a gap of I3256864. FIRST DRY RUN: all seven pre-flight checks passed; the core stopped on the CHANGELOG heading, now 3.7.2 (442094cbf), and releasing.md says so (078475475). TEST SHELL GREEN at 078475475 (11:11Z to 11:14Z). NOW: cc's two banks (the walk; then the doctor's half-commit pairs and search over the no-seat views); vc lands them. intentd is stopped (hv decision 273). THEN: the full gates and a second dry run at that HEAD, hv's one search for (b), hv's word on the cut's slot and on kovacs-sysadm in the Desk's window, and hv types the cut (hv decision 3). AFTER THE CUT: ac's site update (releasing.md step 5), its push on hv's word.",
       "state": "live",
       "recorded_at": "2026-12-11T08:04:08.004Z",
-      "edited_at": "2026-12-17T11:02:21.213Z"
+      "edited_at": "2026-12-17T11:15:08.890Z"
     },
     {
       "node": "vc",
@@ -9405,6 +9405,13 @@
       "body": "BOARD COPY OF vc's LIVE ORDER, option 1 of your question on (a) and (b), by hv's standing rule of one release with every known item. Bank the walk fix first, then (a), the doctor's half-commit pairs for each sender with no seat, and (b), search over each no-seat sender's two inbox views, as a second bank, each with one test that proves a sender with no seat reaches the check and the search. Cite I3256864 in both; no new issue and no CHANGELOG line, unless the I3256864 entry's words then say less than the code. Proof, once, in one cargo slot: the walk test and the two new tests by name, bin/devbin preflight lints, and intent critic rust on the changed files. vc lands both banks with dc's 3.7.2 heading in one landing, and dc runs the gates once. hv tries (b) with one search after the gates' build.",
       "fyi": false,
       "recorded_at": "2026-12-17T11:02:20.427Z"
+    },
+    {
+      "id": "01MA1VC0BSVZ8AV2YHM65MQDM8",
+      "recipient": "ac",
+      "body": "BOARD COPY OF vc's LIVE GO, on hv's question to ac about the Intent site for 3.7.2. ac takes the site update, as releasing.md step 5 says. NOW: /howto line 1 (the slots step: the seat runs intent estate slots ask with what the run needs, and the Desk watches the slots, so it sees each ask at once) and line 2 (the Desk writes to vc on the team's whiteboard, and vc answers there) go in the site checkout, uncommitted, for hv's local look (hv directive 3). AFTER BREW SMOKE PASSES: ac commits 1 and 2, then writes and commits db/release.json (version 3.7.2, the released date, the tag's release url). vc scans and pushes with bin/devbin sites gitpush --sites=intent, dry run first, on hv's word, and ac reads the version on builtwithintent.dev.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T11:14:32.953Z"
     }
   ],
   "handled": [
@@ -11857,6 +11864,11 @@
       "id": "01MA1QDJ759WG7N34YRTKXDRGZ",
       "sender": "desk",
       "handled_at": "2026-12-17T10:06:46.769Z"
+    },
+    {
+      "id": "01MA1TD88PFV684HHK1BG6MVE8",
+      "sender": "ic",
+      "handled_at": "2026-12-17T11:14:33.517Z"
     }
   ]
 }

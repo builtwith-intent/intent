@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: da71c46e-553f-4ac9-a6c5-dfda251be1ff
-heartbeat_at: 2026-12-17 09:10Z
+heartbeat_at: 2026-12-17 11:14Z
 status: active
-focus: "2026-12-11 13:51Z by date -u: vc folds for a cold start while hv is away. Four banks wait for hv's try (DOING 84, sheet ~/Devel/scratch/intent-vc/try-next.md). Waiting for hv: the try, the org README push (DOING 85), and the rulings on I63d4837, Ib337bb8 and I5ce9254 (TODO 125 and 126). ac, dc and ic are folded; cc banks the I63d4837 fix, drafts the upstream reports, then folds."
+focus: "3.7.2 for hv's cut (DOING 84): hv's try passed; cc builds two banks on I3256864's gaps, then dc runs the full gates and a second dry run; ac has the site update."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- NEXT RELEASE, 3.7.2 by the version rule (a patch), for hv at the cut (hv directive 1; hv decisions 253, 254, 260, 261 and 267 to 273). hv's TRY PASSED (hv decision 272) on the pair at 46a75cf3a; the machine runs the dev build since 10:00Z, and Intent's store is at rung 41, so the cut moves no schema. dc's step 2 is done (8eed31383, a46b20d81, 919d019ba). FIRST GATES RED at a4ab533d4 (10:42Z to 10:54Z): no_view_claims_to_be_truth, whose walk misses the Desk's two views, a gap of I3256864. FIRST DRY RUN (10:58Z to 11:01Z): all seven pre-flight checks passed, then the core stopped on the CHANGELOG heading, which still reads X.Y.Z. NOW: cc's two banks (the walk; then the doctor's half-commit pairs and search over the no-seat views) and dc's heading line for 3.7.2; vc lands them in one landing. dc runs test shell on the Desk's grant. intentd is stopped (hv decision 273). THEN: the full gates and a second dry run at that HEAD, hv's one search for (b), hv's word on the cut's slot and on kovacs-sysadm in the Desk's window, and hv types the cut (hv decision 3). (edited)
+- NEXT RELEASE, 3.7.2 by the version rule (a patch), for hv at the cut (hv directive 1; hv decisions 253, 254, 260, 261 and 267 to 273). hv's TRY PASSED (hv decision 272) on the pair at 46a75cf3a; the machine runs the dev build since 10:00Z, and Intent's store is at rung 41, so the cut moves no schema. FIRST GATES RED at a4ab533d4: no_view_claims_to_be_truth, whose walk misses the Desk's two views, a gap of I3256864. FIRST DRY RUN: all seven pre-flight checks passed; the core stopped on the CHANGELOG heading, now 3.7.2 (442094cbf), and releasing.md says so (078475475). TEST SHELL GREEN at 078475475 (11:11Z to 11:14Z). NOW: cc's two banks (the walk; then the doctor's half-commit pairs and search over the no-seat views); vc lands them. intentd is stopped (hv decision 273). THEN: the full gates and a second dry run at that HEAD, hv's one search for (b), hv's word on the cut's slot and on kovacs-sysadm in the Desk's window, and hv types the cut (hv decision 3). AFTER THE CUT: ac's site update (releasing.md step 5), its push on hv's word. (edited)
 
 ## TODO
 

@@ -1,0 +1,17 @@
+{
+  "id": "01MA1VC0BSVZ8AV2YHM65MQDM7",
+  "ts": "2026-12-17T11:14:32.953Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "BOARD COPY OF vc's LIVE GO, on hv's question to ac about the Intent site for 3.7.2. ac takes the site update, as releasing.md step 5 says. NOW: /howto line 1 (the slots step: the seat runs intent estate slots ask with what the run needs, and the Desk watches the slots, so it sees each ask at once) and line 2 (the Desk writes to vc on the team's whiteboard, and vc answers there) go in the site checkout, uncommitted, for hv's local look (hv directive 3). AFTER BREW SMOKE PASSES: ac commits 1 and 2, then writes and commits db/release.json (version 3.7.2, the released date, the tag's release url). vc scans and pushes with bin/devbin sites gitpush --sites=intent, dry run first, on hv's word, and ac reads the version on builtwithintent.dev.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ac"
+  }
+}
