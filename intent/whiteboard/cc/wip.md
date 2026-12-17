@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: f726870b-44e0-4728-9268-6f04fd189935
-heartbeat_at: 2026-12-17 21:00Z
+heartbeat_at: 2026-12-17 21:08Z
 status: active
-focus: "2026-12-17 21:00Z by date -u: cc banked cc-5 v3 (Ic265191, 0216c5bf2), the fix for the red in ic's green run, and its bank for Ie1d99a3 (29d80ad87), where the facade keeps no estate methods. Each is green on clippy and doc in slot 01MA2WF8MN, which cc released at 21:00Z. ic picks both onto the moved stack after Laksa's release frees the heavy slots. A devvm request through the Desk comes first."
+focus: "2026-12-17 21:08Z by date -u: cc banked v2 of its bank for Ie1d99a3 (4538b784a). The facade keeps no estate methods, and the table's five estate rows name the estate::host_* function that serves each on MCP. Its clippy, doc and the table's tests wait in heavy slot 01MA2XAPHY, behind Laksa's release. cc-5 v3 (0216c5bf2) is green. A devvm request through the Desk comes first."
 claims: []
 ---
 
