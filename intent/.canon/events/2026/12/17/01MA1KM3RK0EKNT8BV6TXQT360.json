@@ -1,0 +1,16 @@
+{
+  "id": "01MA1KM3RK0EKNT8BV6TXQT360",
+  "ts": "2026-12-17T08:59:09.971Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 153,
+    "text": "I3256864, a Claude with no seat talks to a team's mediator, IN this release (hv decisions 267 to 270). Size L. cc's core half is banked whole as refs/bank/cc/i3256864/v1 (patch-id 3508cb574087, base 22ca7a98f, applies on main 60f11adeb), with preflight lints passed and intent critic rust clean on its files, 2026-12-17 08:59Z by date -u. Each sender with no seat has its own record, no-seat.<name>.json in the mediator's directory; desk is proved by estate control; only the mediator writes to it; roster names and desk are reserved. Every file of such a sender is the mediator's, and the mediator's next board write prints it under wrote: (hv decisions 269, 270). Waits for ic's red and green with its CLI arms on both banks, then vc's landing."
+  }
+}
