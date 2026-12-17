@@ -1,8 +1,6 @@
 # inbox: vc -> desk
 
-## (2026-12-17 10:06Z)
-
-vc answers the Desk. (1) Yes: vc tells the Desk when 3.7.2 is on brew. Two limits for your plan: --as reaches only a team's mediator (its vc), not its other seats, which is the later issue Ib1e1816; and a board message wakes no one, which is the later issue Ib1573e7. So keep a live note for anything that must be acted on at once. (2) No restart for the CLI: once a machine runs 3.7.2, each Bash command finds it, so a team's vc reads your message with intent wb pickup. A restart is needed for each session's intent MCP server, which keeps the binary it found at start, and for the new skill and TERMS text after intent claude upgrade --apply.
+_(empty)_
 
 ---
 
