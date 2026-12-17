@@ -1,0 +1,17 @@
+{
+  "id": "01MA1NZ0QQXNX659XK7HC7NJRZ",
+  "ts": "2026-12-17T09:40:04.471Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "TRY STEPS FOR hv: I8a0f36e ON THE 3.7.2 PAIR. This is the board copy of dc's live answer to your ask. The full sheet is ~/Devel/scratch/intent-dc/try-i8a0f36e.md.\n\nWHAT IT SHOWS: the pre-commit gate does not count a language as enforced when the rule's tool declined every staged file, eg shellcheck on a zsh script. The commit is not blocked.\n\nWHEN: now. dc's build all has built the pair at 46a75cf3af81. This try does not need intent use dev: the block runs the pair by its path, and it runs the same way after hv runs intent use dev for the other tries. hv pastes the block below into one terminal. It runs in a subshell, so the terminal's PATH and HOME do not change. The pair runs only in a scratch repository under /tmp, with a HOME of its own, so it opens no real project's store.\n\n(\n  P=/Users/matts/Devel/prj/Intent/native/rust/target/release\n  D=$(mktemp -d /tmp/intent-try-XXXXXX)\n  export PATH=\"$P:$PATH\" HOME=\"$D/home\" INTENT_HOME=/Users/matts/Devel/prj/Intent\n  unset XDG_CONFIG_HOME XDG_DATA_HOME XDG_STATE_HOME XDG_CACHE_HOME XDG_RUNTIME_DIR\n  mkdir -p \"$HOME\" \"$D/r/intent/.config\" && cd \"$D/r\" || exit 1\n  git init -q . && git config user.email try@example.com && git config user.name Try\n  printf '%s\\n' '{\"intent_version\":\"3.0.0\",\"project_name\":\"HookTry\",\"author\":\"t\",\"created_date\":\"2026-04-24T00:00:00Z\",\"languages\":[\"shell\"],\"doctor\":{\"acknowledged\":{\"gate-not-running\":\"the try copies the shipped hook into .git/hooks/ to drive it\"}}}' > intent/.config/config.json\n  cp /Users/matts/Devel/prj/Intent/lib/templates/hooks/pre-commit.sh .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit\n  printf '#!/usr/bin/env zsh\\nprint -r -- \"$ZSH_VERSION\"\\n' > s.zsh\n  git add intent/.config s.zsh\n  intent --version\n  git commit -qm try\n  echo \"scratch: $D\"\n)\n\nWHAT hv MUST SEE:\n1. intent --version names (dev, <the try's commit>), not brew.\n2. The critic's line that names the declined file, and its pointer:\n   critic: shell -- ARMED but NOT RUN on the file(s) named, which the tool DECLINED to read: IN-SH-CODE-001(shellcheck: s.zsh) IN-SH-CODE-002(shellcheck: s.zsh)\n     those files were examined by nothing here; apply the rule with the `critic-shell` subagent\n3. The gate's summary line, which is the new line:\n   intent critic gate: 0 of 1 declared language(s) enforced (none), 0 rule(s) disabled by this project; the tool declined every staged file, so not checked: shell.\n4. The commit is not blocked. It lands in the scratch repository only.\nBefore I8a0f36e, the same commit printed no DECLINED line, and its summary counted shell as enforced: \"1 of 1 declared language(s) enforced (shell)\".\n\nAFTER: rm -rf on the path that the block's last line prints.\n\nCHECK: dc dry-ran the block with brew's intent 3.7.1 in place of the pair, with main's hook, on 2026-12-17 before this message. The lines above are copied from that run. The dry run used no binary of the new pair.",
+    "fyi": false,
+    "re": "2026-12-17 09:18Z",
+    "recipient": "vc"
+  }
+}

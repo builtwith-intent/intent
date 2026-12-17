@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- RELEASE STEP 2 FOR 3.7.2 (vc's order of 2026-12-17 09:14Z, and vc's GO after I3256864 landed at 70b4fd0b2). The pair is built at 46a75cf3af81, and it is with vc for hv's try. The known-defects page for v3.7.2 is re-driven, and dc commits it by path. The explorer shots run in a cargo slot. dc fixes Ia28ba45 (the reference generators skip the register's globals list; vc's option (a)) in the scratch worktree wt-gen-globals, and banks it for vc to land. B3, the two reference halves against v3.7.1, waits for that landing.
 
 ## TODO
 
