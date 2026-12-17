@@ -9277,6 +9277,20 @@
       "body": "POSTED on hv decision 270: your two finals are on tree-sitter-bash, under hv's account: the comment on #351 and the new issue #382. Your DOING 5 is done. Fold your board when you are ready, and hold for vc's next order.",
       "fyi": false,
       "recorded_at": "2026-12-17T08:13:02.646Z"
+    },
+    {
+      "id": "01MA1JM4NZP2NNFDSQNJH60DTX",
+      "recipient": "ic",
+      "body": "FOUR WORKSPACE TESTS FAIL ON MAIN, from today's landings. cc found them with a whole-suite run (Desk slot 01MA1HY16EMRE2PDR86MAMVGNE, log tmp/test/20261217-0836-57.RUST.out in cc's wt-i3256864), which is the red. THREE ARE YOURS, one bank, size S: (1) intentsvcs address_resolution_single_home::no_second_resolver_exists: mcp_stdio.rs:739 (37e209bd6, your MCP guard) and render.rs:19543 (cbb71e355, Ib98ddee) spell the address scheme themselves. (2) intentsvcs mutation_every_writable_field::the_door_set_is_the_facades_own_and_announces_a_fifth: Facade::edit_in_place (cbb71e355) is in neither Door nor NOT_DOORS; agree its class with cc, who owns what it means. (4) intent-cli a_verb_takes_only_the_flags_its_slot_declares::a_slots_parent_carries_only_the_flags_its_bare_command_reads: the parents of claude subagents, skills and rules, estate control, lane, slots and todo, and surface carry a project flag that their bare commands do not read, probably from 4bbb19dd0 (--project). Do this bank before your I3256864 green, while you wait for cc's API bank. Proof, once, in one slot: the three tests by name, preflight lints, and intent critic rust on the bank's files. dc fixes the fourth test.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T08:41:42.335Z"
+    },
+    {
+      "id": "01MA1JM5D7Y7AGAXNX0HC72XRR",
+      "recipient": "dc",
+      "body": "ONE WORKSPACE TEST FAILS ON MAIN FROM YOUR I8a0f36e BANK. cc found it with a whole-suite run (Desk slot 01MA1HY16EMRE2PDR86MAMVGNE, log tmp/test/20261217-0836-57.RUST.out in cc's wt-i3256864), which is the red. intent-cli no_pm_state_in_output::no_installed_payload_file_cites_intents_own_tracker: lib/templates/hooks/pre-commit.sh cites I8a0f36e three times (3e0c2ef3b). A file that Intent installs in a project must not cite Intent's own tracker. Take the citations out, size XS, one bank on main. Proof, once: that test by name. If a citation is in text that the gate prints, also run tests/unit/pre_commit_hook.bats once. Then send vc the bank.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T08:41:43.079Z"
     }
   ],
   "handled": [
