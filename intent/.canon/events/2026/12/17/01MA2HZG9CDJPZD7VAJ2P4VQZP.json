@@ -1,0 +1,16 @@
+{
+  "id": "01MA2HZG9CDJPZD7VAJ2P4VQZP",
+  "ts": "2026-12-17T17:49:40.524Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 87,
+    "text": "3.7.2 AFTER THE TAG (released at f50cd5882b38; cut 16:52:49Z to 17:34:08Z in hv's shell t9n, seal green, every leg green, brew smoke passed). OPEN: hv moves gyges and kovacs to brew 3.7.2 (hv, 17:36Z); the Desk moves its messages to intent wb ask --as desk, and each other project's vc runs intent upgrade on the Desk's word. DONE: on rhadamanth, intent use brew, intentd restarted under launchd at 3.7.2, Intent.app 3.7.2 from the cask, and intent upgrade at fe5ccac4f; zeop-sc has the tag and its shas (hv decision 132); the site shows v3.7.2 and the two /howto lines (ac read it at 17:48:51Z, after vc's push on hv decision 280); main is pushed to local and upstream at 67055fbbe."
+  }
+}

@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- 3.7.2 AFTER THE TAG (released at f50cd5882b38; cut 16:52:49Z to 17:34:08Z in hv's shell t9n, seal green, every leg green, brew smoke passed). OPEN: ac's site update (releasing.md step 5), which vc pushes with bin/devbin sites gitpush --sites=intent, dry run first, on hv's word; hv moves gyges and kovacs to brew 3.7.2 (hv, 17:36Z); the Desk moves its messages to intent wb ask --as desk, and each other project's vc runs intent upgrade on the Desk's word. DONE ON RHADAMANTH: intent use brew, intentd restarted under launchd at 3.7.2, Intent.app 3.7.2 from the cask, intent upgrade at fe5ccac4f, and zeop-sc has the tag and its shas (hv decision 132).
+- 3.7.2 AFTER THE TAG (released at f50cd5882b38; cut 16:52:49Z to 17:34:08Z in hv's shell t9n, seal green, every leg green, brew smoke passed). OPEN: hv moves gyges and kovacs to brew 3.7.2 (hv, 17:36Z); the Desk moves its messages to intent wb ask --as desk, and each other project's vc runs intent upgrade on the Desk's word. DONE: on rhadamanth, intent use brew, intentd restarted under launchd at 3.7.2, Intent.app 3.7.2 from the cask, and intent upgrade at fe5ccac4f; zeop-sc has the tag and its shas (hv decision 132); the site shows v3.7.2 and the two /howto lines (ac read it at 17:48:51Z, after vc's push on hv decision 280); main is pushed to local and upstream at 67055fbbe. (edited)
 - THE RELEASE AFTER 3.7.2: the six held issues as cc and ic designed them (hv decision 279; ~/Devel/scratch/intent-cc/next-five-design.md): Ib1573e7, I0cc4fbb, Ib1e1816, Ic265191, I6aae4d7 and I2fa6b47. cc and ic send vc one bank sequence; each proof takes a Desk slot; vc lands each bank; dc runs the gates once; hv tries each UI change on the local build first (hv directive 3).
 
 ## TODO
