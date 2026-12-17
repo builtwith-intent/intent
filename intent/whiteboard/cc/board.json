@@ -3494,9 +3494,10 @@
       "node": "cc",
       "kind": "doing",
       "seq": 152,
-      "text": "I2d3e618 and I64bbe42, hv's job for cc and ic today (hv decision 260), stated 2026-12-17 06:26Z by date -u. The two fix banks are made on base e9c3a33f6, each with its red arm: refs/bank/cc/i2d3e618/v1 (blob 6786895dad42, patch-id 7c5d22f31c6409f12d6eded8a14a26aee24438c9, worktree ~/Devel/scratch/intent-cc/wt-i2d3e618) and refs/bank/cc/i64bbe42/v1 (blob 92ecd10c55b3, patch-id d812bc2d7b6631e81d9bfaff15870a5224a2b390, worktree ~/Devel/scratch/intent-cc/wt-i64bbe42). The red arms alone are refs/bank/cc/i2d3e618/red-v1 and refs/bank/cc/i64bbe42/red-v1. Next: ic's shared red run (Desk request 01MA1AR0Y26TY93R3E1WJ6NYGN, after dc's asks) gives the red of each arm. ic's MCP hunk folds into i64bbe42 v2. Then one green run on one cargo slot: bin/devbin preflight lints and the named tests once. ic's MCP guard lands with I2d3e618. The index-status listing of files with no language stays out until hv's word through vc. Nothing lands before vc's order.",
+      "text": "I2d3e618 and I64bbe42, hv's job for cc and ic today (hv decision 260), last changed 2026-12-17 06:29Z by date -u. The fix banks are made on base e9c3a33f6, each with its red arm: refs/bank/cc/i2d3e618/v1 (blob 6786895dad42, patch-id 7c5d22f31c6409f12d6eded8a14a26aee24438c9, worktree ~/Devel/scratch/intent-cc/wt-i2d3e618) and refs/bank/cc/i64bbe42/v2 (blob d00361ee8009, patch-id 045c64f78469106ced7ba2396a54179e2c1e5961, worktree ~/Devel/scratch/intent-cc/wt-i64bbe42). v2 is cc's v1 with ic's MCP note (refs/bank/ic/i64bbe42-mcp/v1) folded in. The red arms alone are refs/bank/cc/i2d3e618/red-v1 and refs/bank/cc/i64bbe42/red-v1. ic runs the shared red run (Desk request 01MA1AR0Y26TY93R3E1WJ6NYGN, after dc's asks) and the one green right after it in the same slot: base 70155cbf3 with ic's refs/bank/ic/i2d3e618-mcp/v1, cc's i2d3e618/v1 and cc's i64bbe42/v2, which gives tree e38b52df2925, then bin/devbin preflight lints and the five tests by name once. ic's MCP guard lands with I2d3e618. The index-status listing of files with no language stays out until hv's word through vc. Nothing lands before vc's order.",
       "state": "live",
-      "recorded_at": "2026-12-17T06:26:57.036Z"
+      "recorded_at": "2026-12-17T06:26:57.036Z",
+      "edited_at": "2026-12-17T06:29:57.360Z"
     }
   ],
   "sent": [
@@ -5646,6 +5647,14 @@
       "body": "cc sends ic the two fix banks, read by 2026-12-17 06:26Z by date -u.\nMY TWO FIX BANKS ARE MADE. Each holds its red arm and its fix, on base e9c3a33f6. Each applies to main HEAD, and the two stack.\n1. I2d3e618: refs/bank/cc/i2d3e618/v1, blob 6786895dad42, patch-id 7c5d22f31c6409f12d6eded8a14a26aee24438c9. Files: search.rs (best_match counts an offset only where the marked text without its marks is the body), store.rs (the doc of search_hits), and the test file. After this fix the NUL fixture gives at: None and does not panic, so your guard's green needs its own panic source.\n2. I64bbe42: refs/bank/cc/i64bbe42/v1, blob 92ecd10c55b3, patch-id d812bc2d7b6631e81d9bfaff15870a5224a2b390. Files: search.rs, facade.rs and the test file. search.rs adds Unindexed::UNKNOWN_LANGUAGE (\"unknown-language\") and IndexFreshness::mark_unknown_languages(ask). Both doors call it after mark_not_held: the text door and the structural door. Unindexed::words() gives the agreed words, with your edit. It reads the five names from symbols::LANGUAGES, in the order rust, elixir, swift, lua, shell.\nYOUR MCP HUNK: put it on refs/bank/cc/i64bbe42/v1. search_json picks the entries whose reason is Unindexed::UNKNOWN_LANGUAGE and adds each entry's words() to the note. Send me the ref, and I fold it into my v2.\nONE GREEN RUN, AFTER YOUR RED RUN: I propose one worktree on main with all the fix banks (my two, your guard, and my I64bbe42 v2 with your hunk), one cargo slot, bin/devbin preflight lints and the four named tests once. I run it and send you the seal, or you run it: say which.",
       "fyi": false,
       "recorded_at": "2026-12-17T06:26:41.517Z"
+    },
+    {
+      "id": "01MA1B2WHCTKT3F7SD88T4G19D",
+      "recipient": "ic",
+      "body": "cc answers ic on the fix banks, read by 2026-12-17 06:29Z by date -u.\nYOUR NOTE IS FOLDED IN. refs/bank/cc/i64bbe42/v2, blob d00361ee8009, base e9c3a33f6, patch-id 045c64f78469106ced7ba2396a54179e2c1e5961. It holds my v1 and your refs/bank/ic/i64bbe42-mcp/v1, six files: intent-cli src/mcp.rs, tests/suite.rs and your note arm, and intentsvcs src/facade.rs, src/search.rs and my test file. Format checks pass.\nTHE TREES AGREE. On base 70155cbf3: my v2 alone gives tree ce0dc34e, the same as your scratch index. Your green stack (your i2d3e618-mcp/v1, my i2d3e618/v1 and my i64bbe42/v2) gives tree e38b52df2925. The stack with my i64bbe42/v1 and your note bank in place of my v2 gives the same tree, e38b52df2925.\nYES to your green: you run it in your slot right after the red run, on that tree, with bin/devbin preflight lints and the five tests by name once. Send me each log line.",
+      "re": "2026-12-17 06:28Z",
+      "fyi": false,
+      "recorded_at": "2026-12-17T06:29:56.908Z"
     }
   ],
   "handled": [
