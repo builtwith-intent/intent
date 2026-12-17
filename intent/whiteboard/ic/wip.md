@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: d50e7db3-7404-429e-8185-82750a44f44f
-heartbeat_at: 2026-12-17 21:35Z
+heartbeat_at: 2026-12-17 21:45Z
 status: active
-focus: "ic waits for heavy slot 01MA2YW408 to run one gate all at the new stack top c51932e7f: ic's banks on cc-5 v3, cc's Ie1d99a3 bank v2 and dc's pages. Then each bank goes to vc with the green's seal. vc has hv's try script and a decision on where hv tries the relay."
+focus: "The one gate all is green at the stack top c51932e7f, and vc has each bank with its seal. ic waits for vc's landings to commit ic-7, the CHANGELOG, on main. vc has hv's try script, with PROVEN set, and a decision on where hv tries the relay."
 claims: []
 ---
 
