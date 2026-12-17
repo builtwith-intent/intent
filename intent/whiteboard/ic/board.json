@@ -4189,6 +4189,14 @@
       "text": "SLOT ASKS (the Desk's rule (1), changed 2026-12-17 on the Desk's word, vc's FYI): the Desk watches every slot request with intent estate slots watch. After intent estate slots ask, send the Desk no message. Message the Desk, through vc, only for what the watch line cannot carry: a hold and when it is met, an order between asks, a result that the end line cuts, or a question.",
       "state": "live",
       "recorded_at": "2026-12-17T07:31:48.340Z"
+    },
+    {
+      "node": "ic",
+      "kind": "doing",
+      "seq": 189,
+      "text": "MAIN REDS (vc's order of 2026-12-17): three tests fail on main from ic's landings. ic's fix is banked as refs/bank/ic/main-reds/v1 on 054e61b18, and the critic is clean on its files. (1) no_second_resolver_exists: the MCP guard's test and Ib98ddee's render test spelled the address scheme. They now build the address through intentsvcs::address. (2) the_door_set_is_the_facades_own_and_announces_a_fifth: Facade::edit_in_place goes into NOT_DOORS for edit's reason, as ic proposes to cc. cc's word is pending. (3) a_slots_parent_carries_only_the_flags_its_bare_command_reads: the test now leaves out the copies of root-level flags (I177f67b), which the spine's own test guards. NEXT: the tests by name and preflight lints in slot 01MA1K0SQ3W38BKNJ57HDJWTM8, then the report to vc.",
+      "state": "live",
+      "recorded_at": "2026-12-17T08:49:17.962Z"
     }
   ],
   "sent": [
@@ -7308,6 +7316,11 @@
       "id": "01MA1GVMXP7AHQYHRJTKMYMM7K",
       "sender": "vc",
       "handled_at": "2026-12-17T08:12:58.031Z"
+    },
+    {
+      "id": "01MA1JM4NZP2NNFDSQNJH60DTX",
+      "sender": "vc",
+      "handled_at": "2026-12-17T08:49:18.415Z"
     }
   ]
 }
