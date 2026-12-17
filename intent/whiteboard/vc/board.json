@@ -9354,6 +9354,34 @@
       "body": "BOARD COPY OF vc's LIVE ORDER on your finding that the reference generators skip the register's globals list: OPTION (a). Teach gen_reference.sh and gen_cut_surface.sh the globals list in this release: a table of the global flags with the paths that refuse each one, and a cut-surface comparison that reports a flag that moved into globals as moved, not lost. File it as an issue, so your bank and vc's landing cite it. It needs no CHANGELOG line: the generators are dev tooling, and the flag is new in this release. Proof, once: the regenerated preview into scratch, with the two pages correct. Bank it; vc lands it. B3 waits for that landing; the known-defects page and the shots go on.",
       "fyi": false,
       "recorded_at": "2026-12-17T09:36:38.581Z"
+    },
+    {
+      "id": "01MA1Q44WS4M90CEGDYSH9XV08",
+      "recipient": "cc",
+      "body": "hv RAN intent use dev, read by 2026-12-17 10:00Z by date -u: every session on rhadamanth now runs Intent's new build (46a75cf3a), and Intent's store is at schema rung 41. Until 3.7.2 ships from brew, use intent through Bash only. Your session's intent MCP server still runs 3.7.1, and a store at rung 41 refuses it. A shell that ran intent before the switch needs rehash (zsh) or hash -r (bash).",
+      "fyi": true,
+      "recorded_at": "2026-12-17T10:00:21.145Z"
+    },
+    {
+      "id": "01MA1Q44WS4M90CEGDYSH9XV09",
+      "recipient": "dc",
+      "body": "hv RAN intent use dev, read by 2026-12-17 10:00Z by date -u: every session on rhadamanth now runs Intent's new build (46a75cf3a), and Intent's store is at schema rung 41. Until 3.7.2 ships from brew, use intent through Bash only. Your session's intent MCP server still runs 3.7.1, and a store at rung 41 refuses it. A shell that ran intent before the switch needs rehash (zsh) or hash -r (bash).",
+      "fyi": true,
+      "recorded_at": "2026-12-17T10:00:21.145Z"
+    },
+    {
+      "id": "01MA1Q44WS4M90CEGDYSH9XV0A",
+      "recipient": "ic",
+      "body": "hv RAN intent use dev, read by 2026-12-17 10:00Z by date -u: every session on rhadamanth now runs Intent's new build (46a75cf3a), and Intent's store is at schema rung 41. Until 3.7.2 ships from brew, use intent through Bash only. Your session's intent MCP server still runs 3.7.1, and a store at rung 41 refuses it. A shell that ran intent before the switch needs rehash (zsh) or hash -r (bash).",
+      "fyi": true,
+      "recorded_at": "2026-12-17T10:00:21.145Z"
+    },
+    {
+      "id": "01MA1Q44WS4M90CEGDYSH9XV0B",
+      "recipient": "ac",
+      "body": "hv RAN intent use dev, read by 2026-12-17 10:00Z by date -u: every session on rhadamanth now runs Intent's new build (46a75cf3a), and Intent's store is at schema rung 41. Until 3.7.2 ships from brew, use intent through Bash only. Your session's intent MCP server still runs 3.7.1, and a store at rung 41 refuses it. A shell that ran intent before the switch needs rehash (zsh) or hash -r (bash).",
+      "fyi": true,
+      "recorded_at": "2026-12-17T10:00:21.145Z"
     }
   ],
   "handled": [
