@@ -1,0 +1,15 @@
+{
+  "id": "01MA2HBBVTWB69HZ1823M5VGZZ",
+  "ts": "2026-12-17T17:38:40.634Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-17, in gladstone-desk's window, read by 17:32:30Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-17 17:38Z by date -u; hv's words verbatim in quotes, the options' wording vc's from cc and ic's design, the choice hv's) THE RELEASE AFTER 3.7.2 CARRIES THE SIX HELD ISSUES AS cc AND ic DESIGNED THEM: THE DESK AND EVERY SEAT WRITE TO EACH OTHER, AND A RELAY'S TIME IS ITS OWN STAMP. hv: \"go with the rec on both Intent questions\". (1) Who writes to whom (Ib1e1816, with Ic265191), option A: the proved Desk and every seat write to each other directly; a declared name writes only to the mediator; a relay of hv's words goes only to vc, or from vc to the Desk; vc stops passing on the Desk's slot business when vc and the Desk agree. Size cc S, ic XS. (2) The time on a relay (Ic265191), option A: the relay's own stamp, which Intent reads at the write, so hv said the words at or before it, and the terms say \"the time Intent recorded them\". No extra cost. The other four issues needed no decision: the wake watch (Ib1573e7), the Desk's inbox across projects (I0cc4fbb), the MCP send tool (I6aae4d7) and the index-status roster (I2fa6b47), which also names eex. All six ride the release after 3.7.2 (hv directive 1). The design: ~/Devel/scratch/intent-cc/next-five-design.md."
+  }
+}

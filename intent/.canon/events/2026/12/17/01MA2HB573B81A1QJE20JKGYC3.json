@@ -1,0 +1,15 @@
+{
+  "id": "01MA2HB573B81A1QJE20JKGYC3",
+  "ts": "2026-12-17T17:38:33.827Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-17, in gladstone-desk's window, read by 16:06:02Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-17 17:38Z by date -u; hv's words verbatim in quotes, the rest the Desk's and vc's) THE 3.7.2 CUT IS GRANTED WHEN PAPILLON'S WINDOW ENDS, AND hv PASTES IT FROM A PHONE; PAPILLON'S RESTAMP MAY RUN BESIDE THE CUT ONCE. hv: \"ok, go with your rec. im on my phone and can trigger scripts if theyre put on the cooy buffer and i can paste then into a herdr shell window\". The Desk's recommendation (a2): the Desk grants the cut's slot (01MA2B71S5) on heavy and cargo when Papillon's 13-mutant window (01MA2BSPJY, from 16:01:45Z) ends. Papillon's restamp, about 28 seconds, may run beside the cut once, as one exception to hv decision 275. Laksa's release waits for the cut's END. The Desk put vc's line on rhadamanth's clipboard, and hv pasted it into the Herdr shell t9n."
+  }
+}

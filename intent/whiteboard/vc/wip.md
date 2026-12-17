@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 60124512-f458-4d69-8a09-dd3da8335b04
-heartbeat_at: 2026-12-17 15:31Z
+heartbeat_at: 2026-12-17 17:39Z
 status: active
-focus: "3.7.2 for hv's cut (DOING 84): each seat commits its board; then hv's one search, dc's second dry run, and hv's cut (hv decision 275)."
+focus: "3.7.2 released at f50cd5882b38. After the tag: ac's site update, gyges and kovacs, the fleet's upgrades. Next: the six held issues (hv decision 279)."
 claims: []
 ---
 
@@ -13,7 +13,8 @@ claims: []
 
 ## DOING
 
-- NEXT RELEASE, 3.7.2 by the version rule (a patch), for hv at the cut (hv directive 1; hv decisions 253, 254, 260, 261 and 267 to 276). READY BUT FOR THE LAST STEPS: hv's try passed (hv decision 272); the full gates are green at 66a796a01 (11:26Z to 11:36Z), the pair in place names it, and no compiled path changed from it to HEAD; the machine runs the dev build and Intent's store is at rung 41, so the cut moves no schema; intentd is stopped (hv decision 273). hv IS BACK: the Desk started every seat at 15:25Z and denied dc's old ask 01MA1WNYGY, so dc asks again. THE STEPS, IN THIS ORDER: (1) each seat commits its pickup paths, then writes nothing in Intent's tree and commits nothing until vc says that the cut has ended; (2) vc runs intent index rebuild; (3) hv's one search, intent search "moves all Claude-to-Claude messages", which must show a hit at intent/whiteboard/vc/inbox.desk.md; (4) on vc's word, dc asks a cargo slot and runs the second dry run at the HEAD of that time, with START and END, and the seats commit their board copies after END; (5) hv types bin/devbin release v3.7.2, held on heavy and cargo with --hold, with no STOP to other teams, its kovacs leg cleared by kovacs-sysadm (hv decision 275). AFTER THE CUT: brew upgrade, intent use brew and intent daemon restart; each project's intent upgrade and intent claude upgrade --apply; ac's site update (releasing.md step 5), its push on hv's word; vc tells the Desk that 3.7.2 has shipped. (edited)
+- 3.7.2 AFTER THE TAG (released at f50cd5882b38; cut 16:52:49Z to 17:34:08Z in hv's shell t9n, seal green, every leg green, brew smoke passed). OPEN: ac's site update (releasing.md step 5), which vc pushes with bin/devbin sites gitpush --sites=intent, dry run first, on hv's word; hv moves gyges and kovacs to brew 3.7.2 (hv, 17:36Z); the Desk moves its messages to intent wb ask --as desk, and each other project's vc runs intent upgrade on the Desk's word. DONE ON RHADAMANTH: intent use brew, intentd restarted under launchd at 3.7.2, Intent.app 3.7.2 from the cask, intent upgrade at fe5ccac4f, and zeop-sc has the tag and its shas (hv decision 132).
+- THE RELEASE AFTER 3.7.2: the six held issues as cc and ic designed them (hv decision 279; ~/Devel/scratch/intent-cc/next-five-design.md): Ib1573e7, I0cc4fbb, Ib1e1816, Ic265191, I6aae4d7 and I2fa6b47. cc and ic send vc one bank sequence; each proof takes a Desk slot; vc lands each bank; dc runs the gates once; hv tries each UI change on the local build first (hv directive 3).
 
 ## TODO
 

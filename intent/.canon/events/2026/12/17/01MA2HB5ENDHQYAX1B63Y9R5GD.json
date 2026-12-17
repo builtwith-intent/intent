@@ -1,0 +1,15 @@
+{
+  "id": "01MA2HB5ENDHQYAX1B63Y9R5GD",
+  "ts": "2026-12-17T17:38:34.069Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-17, in gladstone-desk's window, read by 16:11:31Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-17 17:38Z by date -u; hv's words verbatim in quotes, the rest the Desk's and vc's) LAKSA'S LOOK MAY RUN ONE FULL COMPILE OF LAKSA BESIDE THE 3.7.2 CUT. hv: \"go with your rec on the Laksa look build\". This is a second exception to hv decision 275, after Papillon's restamp (hv decision 277). The Desk also granted Papillon's run 3 (01MA2ETQQH) beside the cut on hv's word, which Papillon's own decision 531 records."
+  }
+}
