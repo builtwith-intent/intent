@@ -1,0 +1,15 @@
+{
+  "id": "01MA1NX70VTJZ3HC7SDH63V76Z",
+  "ts": "2026-12-17T09:39:05.393Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ia28ba450f5f9cd56"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "The reference generators do not read the register's global flags, so the 3.7.2 reference misstates --project"
+  }
+}
