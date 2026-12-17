@@ -1,0 +1,17 @@
+{
+  "id": "01MA1F1G7E6VRKX9HN7Q9Q05NW",
+  "ts": "2026-12-17T07:39:05.838Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "body": "2026-12-17 07:39Z by date -u: hv decision 268: the two finals in hv's voice are ready for hv to read. (1) ~/Devel/scratch/intent-ac/ib337bb8-upstream/351-comment.md, the comment on upstream #351. (2) ~/Devel/scratch/intent-ac/ib337bb8-upstream/new-issue.md, the new issue, with its title. Each file starts with a header for hv and you: where the text goes, and what to post. The text to post is below the rule. A diff shows that every code block, inline code span, and issue number matches cc's drafts byte for byte. Only the prose changed: first person, in hv's voice, with the house style and no STE. The title now opens with the problem: Parse errors on four forms that bash accepts. Two lines of context are new, and both are true: This line from one of my scripts (the line is devbin's lib/cmd/ci:128), and We hit these while indexing our own shell scripts. hv can cut either. The version line still says tree-sitter 0.27.0 in both. When you send cc's rerun on 0.27.3, ac changes that line, and any tree that the rerun moves. ac does not post.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
