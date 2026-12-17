@@ -1,0 +1,15 @@
+{
+  "id": "01MA2NW4HGKE41MCPS6F25CAH5",
+  "ts": "2026-12-17T18:57:44.498Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.edit",
+  "subject": {
+    "type": "issue",
+    "id": "I4442ee138ad30bbe"
+  },
+  "payload": {
+    "bytes": 3821,
+    "title": "devbin precommit: in a tree never built, thread_view_skew_check and rulings_check refuse a commit that changes nothing their verdicts read"
+  }
+}
