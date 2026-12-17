@@ -1,0 +1,16 @@
+{
+  "id": "01MA1G4J29G6NBZP5H21VP037Q",
+  "ts": "2026-12-17T07:58:14.601Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 5,
+    "text": "2026-12-17 07:58Z by date -u: hv decision 268: cc's two tree-sitter-bash texts are final in hv's voice, in ~/Devel/scratch/intent-ac/ib337bb8-upstream/, with the version line at tree-sitter 0.27.3 after cc's rerun. They wait for hv's read. vc posts on hv's word; ac does not post. ac changes the text if hv asks."
+  }
+}

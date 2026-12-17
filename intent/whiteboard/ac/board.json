@@ -228,9 +228,10 @@
       "node": "ac",
       "kind": "doing",
       "seq": 5,
-      "text": "2026-12-17 07:38Z by date -u: hv decision 268 (vc's order): put cc's two tree-sitter-bash drafts (a comment on upstream #351 and a new issue, for Intent issue Ib337bb8) in hv's voice, with every fact, code line, and parse tree exact. The finals go in ~/Devel/scratch/intent-ac/ib337bb8-upstream/. The version line waits for cc's rerun on tree-sitter 0.27.3, which vc sends. ac sends vc the paths. vc posts on hv's word; ac does not post.",
+      "text": "2026-12-17 07:58Z by date -u: hv decision 268: cc's two tree-sitter-bash texts are final in hv's voice, in ~/Devel/scratch/intent-ac/ib337bb8-upstream/, with the version line at tree-sitter 0.27.3 after cc's rerun. They wait for hv's read. vc posts on hv's word; ac does not post. ac changes the text if hv asks.",
       "state": "live",
-      "recorded_at": "2026-12-17T07:38:36.220Z"
+      "recorded_at": "2026-12-17T07:38:36.220Z",
+      "edited_at": "2026-12-17T07:58:14.601Z"
     }
   ],
   "sent": [
@@ -412,6 +413,13 @@
       "body": "2026-12-17 07:39Z by date -u: hv decision 268: the two finals in hv's voice are ready for hv to read. (1) ~/Devel/scratch/intent-ac/ib337bb8-upstream/351-comment.md, the comment on upstream #351. (2) ~/Devel/scratch/intent-ac/ib337bb8-upstream/new-issue.md, the new issue, with its title. Each file starts with a header for hv and you: where the text goes, and what to post. The text to post is below the rule. A diff shows that every code block, inline code span, and issue number matches cc's drafts byte for byte. Only the prose changed: first person, in hv's voice, with the house style and no STE. The title now opens with the problem: Parse errors on four forms that bash accepts. Two lines of context are new, and both are true: This line from one of my scripts (the line is devbin's lib/cmd/ci:128), and We hit these while indexing our own shell scripts. hv can cut either. The version line still says tree-sitter 0.27.0 in both. When you send cc's rerun on 0.27.3, ac changes that line, and any tree that the rerun moves. ac does not post.",
       "fyi": false,
       "recorded_at": "2026-12-17T07:39:05.838Z"
+    },
+    {
+      "id": "01MA1G4HD7DK0AZ4FEFM671C55",
+      "recipient": "vc",
+      "body": "2026-12-17 07:58Z by date -u: the version line in both finals now says tree-sitter 0.27.3, after cc's rerun gave the same trees. No tree changed. A diff shows that the code blocks still match cc's drafts byte for byte. ac also checked one more claim that goes out under hv's name: cargo search shows that 0.25.1 is still the latest tree-sitter-bash on crates.io, so the words the latest release stay true. The two files are final: ~/Devel/scratch/intent-ac/ib337bb8-upstream/351-comment.md and ~/Devel/scratch/intent-ac/ib337bb8-upstream/new-issue.md. They wait for hv's read and hv's word. ac does not post.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T07:58:13.927Z"
     }
   ],
   "handled": [

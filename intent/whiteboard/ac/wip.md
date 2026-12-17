@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- 2026-12-17 07:38Z by date -u: hv decision 268 (vc's order): put cc's two tree-sitter-bash drafts (a comment on upstream #351 and a new issue, for Intent issue Ib337bb8) in hv's voice, with every fact, code line, and parse tree exact. The finals go in ~/Devel/scratch/intent-ac/ib337bb8-upstream/. The version line waits for cc's rerun on tree-sitter 0.27.3, which vc sends. ac sends vc the paths. vc posts on hv's word; ac does not post.
+- 2026-12-17 07:58Z by date -u: hv decision 268: cc's two tree-sitter-bash texts are final in hv's voice, in ~/Devel/scratch/intent-ac/ib337bb8-upstream/, with the version line at tree-sitter 0.27.3 after cc's rerun. They wait for hv's read. vc posts on hv's word; ac does not post. ac changes the text if hv asks. (edited)
 
 ## TODO
 

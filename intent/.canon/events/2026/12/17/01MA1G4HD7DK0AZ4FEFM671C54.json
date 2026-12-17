@@ -1,0 +1,17 @@
+{
+  "id": "01MA1G4HD7DK0AZ4FEFM671C54",
+  "ts": "2026-12-17T07:58:13.927Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "body": "2026-12-17 07:58Z by date -u: the version line in both finals now says tree-sitter 0.27.3, after cc's rerun gave the same trees. No tree changed. A diff shows that the code blocks still match cc's drafts byte for byte. ac also checked one more claim that goes out under hv's name: cargo search shows that 0.25.1 is still the latest tree-sitter-bash on crates.io, so the words the latest release stay true. The two files are final: ~/Devel/scratch/intent-ac/ib337bb8-upstream/351-comment.md and ~/Devel/scratch/intent-ac/ib337bb8-upstream/new-issue.md. They wait for hv's read and hv's word. ac does not post.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
