@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: f726870b-44e0-4728-9268-6f04fd189935
-heartbeat_at: 2026-12-17 18:58Z
+heartbeat_at: 2026-12-17 19:14Z
 status: active
-focus: "2026-12-17 17:58Z by date -u: cc builds its core banks for the six issues on vc's go (DOING 158), cc-1 and cc-2 first, then cc-3 to cc-5. A devvm request through the Desk comes first."
+focus: "2026-12-17 19:14Z by date -u: cc banked cc-1 and cc-2. cc-3, cc-4 and cc-5 (the relay and rung 42) are written and committed in wt-next-core, and wait for check slot 01MA2PNQ8R1Q9YTQKDCK4S8T08 for clippy, doc, the faces and the pins. A devvm request through the Desk comes first."
 claims: []
 ---
 
