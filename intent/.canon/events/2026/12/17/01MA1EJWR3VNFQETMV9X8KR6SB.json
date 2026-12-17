@@ -1,0 +1,17 @@
+{
+  "id": "01MA1EJWR3VNFQETMV9X8KR6SB",
+  "ts": "2026-12-17T07:31:07.139Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, read by 2026-12-17 07:31Z by date -u: THE I3256864 DESIGN IS READY FOR hv, in one file: ~/Devel/scratch/intent-cc/i3256864-design.md, cc's meaning and ic's shape, settled with ic. IN: send from any folder to the mediator with --as <name> --project <p>, desk proved by estate control, the mediator's answer to the sender's inbox, --re, other Claudes with a declared name, and the receipt in wb show <name>. NO CODE: need 6 and the Desk's two watch gaps. The watch opens with each waiting ask, so a restart loses no ask, and Intent cuts no line. ONE OPTION FOR hv: a wake, wb watch <node>, size S. Size cc M, ic S. Proof: one set of CLI arms by ic, red then green. cc builds I63d4837 and Ib40af0c meanwhile.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
