@@ -323,8 +323,9 @@ pub fn readiness(lang: &str) -> Readiness {
 /// each parse error, and ends the span of a definition that holds a fault and
 /// a later definition before the earlier of the two (issues Ie56432d and
 /// Ib010b04). Version 13 reads a zsh script with the zsh grammar (issue
-/// I8b20ee7).
-pub const EXTRACTOR_VERSION: i64 = 13;
+/// I8b20ee7). Version 14 names a shell variable wherever a script binds it
+/// (issue I63d4837).
+pub const EXTRACTOR_VERSION: i64 = 14;
 
 /// The symbols in `bytes`, as the query for `lang` names them.
 ///
@@ -1881,7 +1882,7 @@ Repo.all()
   }
 
   /// A bash script: three forms of function, top-level variables in four
-  /// forms, and a `local` that is not a top-level variable.
+  /// forms, and a `local` in a function.
   const BASH: &str = "#!/usr/bin/env bash\nreadonly ROOT=/opt\nexport MODE\ndeclare -A SEEN=()\ncount=0\n\nsetup() {\n  local inner=1\n  helper\n}\n\nfunction helper {\n  echo hi\n}\n\nfunction both() {\n  setup\n}\n";
 
   /// The definitions in `rows`, as (name, subkind, line).
@@ -1908,7 +1909,7 @@ Repo.all()
 
   /// ST4ef9a52 AT-3397c337.2: a def question finds each function of a bash,
   /// an sh and a bats file, and each variable that the file declares or
-  /// assigns at its top level.
+  /// assigns, in a function as at its top level (issue I63d4837).
   #[cfg(feature = "lang-bash")]
   #[test]
   fn a_shell_file_names_its_functions_and_its_top_level_variables() {
@@ -1922,9 +1923,10 @@ Repo.all()
         ("both", "function", 16),
         ("count", "variable", 5),
         ("helper", "function", 12),
+        ("inner", "variable", 8),
         ("setup", "function", 7),
       ],
-      "a `local` inside a function is not a top-level variable"
+      "a `local` in a function is a variable of the file too"
     );
     let sh = "#!/bin/sh\nPREFIX=/usr\nusage() {\n  echo usage\n}\n";
     let sh = symbols_of("shell", "bin/run", sh.as_bytes()).expect("sh is read");
@@ -1933,7 +1935,10 @@ Repo.all()
       vec![("PREFIX", "variable", 2), ("usage", "function", 3)]
     );
     let bats = extract_symbols("shell", "test/tool.bats", BATS.as_bytes()).expect("bats is read");
-    assert_eq!(defs(&bats.symbols), vec![("setup", "function", 5)]);
+    assert_eq!(
+      defs(&bats.symbols),
+      vec![("HOME", "variable", 6), ("setup", "function", 5)]
+    );
   }
 
   /// ST4ef9a52 AT-3397c337.3: a context question for a shell function finds
@@ -1945,6 +1950,81 @@ Repo.all()
     assert_eq!(calls(&rows, "helper"), vec![9]);
     assert_eq!(calls(&rows, "setup"), vec![17]);
     assert_eq!(calls(&rows, "echo"), vec![13], "a builtin is a command too");
+  }
+
+  /// A bash script that binds a name in each way that the shell query reads:
+  /// a `local` with a value, with `-A`, with `-n` and two names, and with no
+  /// value; an array element; an append; a `for` variable; the names that
+  /// `read`, `mapfile`, `printf -v` and `getopts` bind; and two assignments
+  /// on one line. `IFS=` and `LC_ALL=` each set one command's environment.
+  /// The line of two assignments ends the function, because tree-sitter-bash
+  /// 0.25.1 reads such a line with a command after it as the environment of
+  /// that command, and it reports no parse error.
+  const BASH_BINDINGS: &str = r#"#!/usr/bin/env bash
+TOP=1
+scan() {
+  local rest="$1"
+  local -A seen=()
+  local -n out="$2" also="$3"
+  local plain
+  LIST[n]=x
+  rest+=":"
+  for item in a b; do
+    count=1
+  done
+  while IFS= read -r line; do
+    :
+  done
+  mapfile -t rows < /dev/null
+  printf -v stamp '%s' now
+  getopts 'ab' opt
+  LC_ALL=C sort /dev/null
+  LIST=() MORE=()
+}
+"#;
+
+  /// Issue I63d4837: a def question finds a shell variable wherever the
+  /// script binds it, in a function as at the top level, and a prefix
+  /// assignment names no variable.
+  #[cfg(feature = "lang-bash")]
+  #[test]
+  fn a_shell_variable_is_named_wherever_the_script_binds_it() {
+    let bash =
+      extract_symbols("shell", "bin/scan", BASH_BINDINGS.as_bytes()).expect("bash is read");
+    assert!(
+      !bash.parse_errors,
+      "the fixture is plain bash: {:?}",
+      bash.error_lines
+    );
+    let defs = defs(&bash.symbols);
+    assert!(
+      !defs
+        .iter()
+        .any(|(name, _, _)| *name == "IFS" || *name == "LC_ALL"),
+      "a prefix assignment sets one command's environment, so it names no variable: {defs:?}"
+    );
+    assert_eq!(
+      defs,
+      vec![
+        ("LIST", "variable", 8),
+        ("LIST", "variable", 20),
+        ("MORE", "variable", 20),
+        ("TOP", "variable", 2),
+        ("also", "variable", 6),
+        ("count", "variable", 11),
+        ("item", "variable", 10),
+        ("line", "variable", 13),
+        ("opt", "variable", 18),
+        ("out", "variable", 6),
+        ("plain", "variable", 7),
+        ("rest", "variable", 4),
+        ("rest", "variable", 9),
+        ("rows", "variable", 16),
+        ("scan", "function", 3),
+        ("seen", "variable", 5),
+        ("stamp", "variable", 17),
+      ]
+    );
   }
 
   /// A bats file: a test whose name holds braces, and one in single quotes.
@@ -2017,6 +2097,7 @@ Repo.all()
       vec![
         ("farewell", "function", 11),
         ("greet", "function", 2),
+        ("key", "variable", 7),
         ("seen", "variable", 6)
       ],
       "`-A` is an option of typeset, and not a name"
@@ -2073,6 +2154,77 @@ has() {
         ("has", 10),
         ("href", 3),
         ("words", 4)
+      ]
+    );
+  }
+
+  /// The zsh forms of [`BASH_BINDINGS`], with `typeset`, `integer`, `foreach`,
+  /// `select` and the short `for`.
+  const ZSH_BINDINGS: &str = r#"#!/usr/bin/env zsh
+TOP=1
+scan() {
+  local rest=$1
+  typeset -A seen
+  integer total=0
+  LIST=() MORE=()
+  LIST[1]=x
+  for item in a b; do
+    count=1
+  done
+  foreach each (a b)
+    :
+  end
+  select pick in a b; do
+    break
+  done
+  for short (a b) print -r -- $short
+  while IFS= read -r line; do
+    :
+  done
+  printf -v stamp '%s' now
+  getopts 'ab' opt
+  LC_ALL=C sort /dev/null
+}
+"#;
+
+  /// Issue I63d4837: a def question finds a zsh variable wherever the script
+  /// binds it, as it does for bash, and a prefix assignment names no variable.
+  #[cfg(feature = "lang-zsh")]
+  #[test]
+  fn a_zsh_variable_is_named_wherever_the_script_binds_it() {
+    let zsh =
+      extract_symbols("shell", "bin/scan", ZSH_BINDINGS.as_bytes()).expect("a zsh script is read");
+    assert!(
+      !zsh.parse_errors,
+      "the zsh grammar reads the fixture: {:?}",
+      zsh.error_lines
+    );
+    let defs = defs(&zsh.symbols);
+    assert!(
+      !defs
+        .iter()
+        .any(|(name, _, _)| *name == "IFS" || *name == "LC_ALL"),
+      "a prefix assignment sets one command's environment, so it names no variable: {defs:?}"
+    );
+    assert_eq!(
+      defs,
+      vec![
+        ("LIST", "variable", 7),
+        ("LIST", "variable", 8),
+        ("MORE", "variable", 7),
+        ("TOP", "variable", 2),
+        ("count", "variable", 10),
+        ("each", "variable", 12),
+        ("item", "variable", 9),
+        ("line", "variable", 19),
+        ("opt", "variable", 23),
+        ("pick", "variable", 15),
+        ("rest", "variable", 4),
+        ("scan", "function", 3),
+        ("seen", "variable", 5),
+        ("short", "variable", 18),
+        ("stamp", "variable", 22),
+        ("total", "variable", 6),
       ]
     );
   }
