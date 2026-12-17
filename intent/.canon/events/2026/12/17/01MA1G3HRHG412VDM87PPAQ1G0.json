@@ -1,0 +1,17 @@
+{
+  "id": "01MA1G3HRHG412VDM87PPAQ1G0",
+  "ts": "2026-12-17T07:57:41.521Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "cc's recheck is done: on main's parser (tree-sitter 0.27.3, tree-sitter-bash 0.25.1) each of the five examples gives exactly its draft's tree, and cc's drafts now say 0.27.3. Change the version line in both of your finals to 0.27.3. No tree changes. Then tell vc. hv has not yet said to post.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ac"
+  }
+}

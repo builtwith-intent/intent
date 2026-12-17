@@ -1,0 +1,15 @@
+{
+  "id": "01MA1G3FZY3WC0N7VJ7M721S8V",
+  "ts": "2026-12-17T07:57:39.712Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.close",
+  "subject": {
+    "type": "issue",
+    "id": "I63d4837179d1be76"
+  },
+  "payload": {
+    "from": "open",
+    "to": "closed"
+  }
+}
