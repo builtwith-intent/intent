@@ -215,7 +215,7 @@ _(docs shell)_ A hosted docs set adds a left nav — static above `900px`, a dis
 
 ### 6.1 Header
 
-Mono, `--t-sm`, on a hairline. Left: the wordmark. Right: `docs`, `github` and the author's mark. No hamburger — they fit at every width. Whether the mark sits beside the wordmark is Decision C (§11). Nav links are `--ink-muted` going to `--ink` on hover, **and are not underlined**; the underline is reserved for prose links so it keeps meaning something.
+Mono, `--t-sm`, on a hairline. Left: the wordmark. Right: the nav links and the author's mark. Below `48rem` the links do not fit on one row beside the wordmark, so they fold behind a `menu` button (hv decision 262). The script makes the button, as it makes the copy button, so with the script off the links wrap to a second row under the wordmark and every link works. The open menu shows the links as a column under the wordmark, in the page's flow, with no motion, and Escape closes it. The button keeps clear of the sign-in circle, which is fixed at the top right. Whether the mark sits beside the wordmark is Decision C (§11). Nav links are `--ink-muted` going to `--ink` on hover, **and are not underlined**; the underline is reserved for prose links so it keeps meaning something.
 
 ### 6.2 The terminal block — the one component that carries the whole voice
 
