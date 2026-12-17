@@ -2545,6 +2545,14 @@
       "text": "(hv, 2026-12-17, first-hand in vc's window: hv's answers to vc's two questions in one dialog; recorded 2026-12-17 07:35Z by date -u; hv's chosen options verbatim in quotes, the rest vc's) THE I3256864 DESIGN IS APPROVED WITHOUT THE WAKE, AND ac WRITES THE UPSTREAM REPORTS IN hv's VOICE. (1) I3256864: hv chose \"Approve, no wake\" for cc and ic's design in ~/Devel/scratch/intent-cc/i3256864-design.md. A Claude with no seat sends to a team's mediator from any folder with intent wb ask <mediator> \"<body>\" --as <name> --project <p>. The name desk is proved by estate control, and any other name is marked as not proved. The mediator's answer goes to the sender's inbox in that project, and wb show <name> is the read receipt. The sender commits its own message files. There is no wake: a message that must be acted on is also sent live, as today, and the wake (wb watch <node>) is a later issue. The other later issues: a relay kind for hv's words, one inbox for the Desk across all projects, messages between a sender with no seat and a seat that is not the mediator, and one MCP send tool. Size: cc M, ic S. The release waits for it. (2) Ib337bb8's upstream reports: hv chose \"ac writes it, I check (Recommended)\". ac puts cc's two drafts in hv's voice, after cc reruns their examples on tree-sitter 0.27.3. hv reads them, and vc posts them to tree-sitter-bash on GitHub, under hv's account, on hv's word.",
       "state": "live",
       "recorded_at": "2026-12-17T07:35:35.135Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 269,
+      "text": "(hv, 2026-12-17, first-hand in the Desk's window, read by the Desk at 07:44:22Z and relayed to vc by the Desk by live message; not heard first-hand by vc; a Desk relay of hv's word is hv's word (hv decision 137); recorded 2026-12-17 07:45Z by date -u; hv's words verbatim in quotes, the rest the Desk's and vc's) EACH PROJECT'S vc COMMITS THE DESK'S MESSAGE FILES, AND THE DESK COMMITS NOTHING IN ANY PROJECT. hv: \"send intent-vc the option where each vc commits the Desk's files\". The Desk's reading: intent wb ask --as desk writes the files, and the recipient project's vc commits them with its own board records, through that project's commit gate. The Desk's reason: the Desk owns no project, and each change to a project goes through its vc. This changes hv decision 268, where the sender committed its own message files. vc asks hv whether the same rule covers every other sender with no seat.",
+      "state": "live",
+      "recorded_at": "2026-12-17T07:45:02.026Z"
     }
   ],
   "sent": [],

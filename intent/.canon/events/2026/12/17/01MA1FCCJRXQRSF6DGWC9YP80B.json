@@ -1,0 +1,17 @@
+{
+  "id": "01MA1FCCJRXQRSF6DGWC9YP80B",
+  "ts": "2026-12-17T07:45:02.553Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "hv decision 269, a Desk relay of hv's word (hv decision 137), CHANGES THE I3256864 DESIGN BEFORE ic WRITES THAT PART. hv, verbatim: \"send intent-vc the option where each vc commits the Desk's files\". So intent wb ask --as desk writes the files, and the Desk commits nothing in any project. The recipient project's mediator commits them with its own board records, through that project's commit gate. The verbs must tell the mediator which paths to commit, eg pickup or show names them on a line that the mediator commits by name. The Desk's own answer must not tell the Desk to commit. vc puts one question to hv now: does the same rule cover every other sender with no seat? vc recommends one rule for all. Build the Desk's case now, and keep the other senders' case open until hv's word. If this changes your sizes, tell vc.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

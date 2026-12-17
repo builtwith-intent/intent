@@ -9221,6 +9221,20 @@
       "body": "hv decision 268: write cc's two tree-sitter-bash drafts in hv's voice: ~/Devel/scratch/intent-cc/ib337bb8-upstream/351-comment.md and new-issue.md. They go to GitHub under hv's name, so they are not in STE. Keep every fact, code line and parse tree exact. cc reruns their examples on tree-sitter 0.27.3, and vc sends you the result, so leave the version line until then. Put the two final texts in your scratch folder, and send vc their paths. hv reads them, and vc posts them on hv's word. Do not post.",
       "fyi": false,
       "recorded_at": "2026-12-17T07:35:36.002Z"
+    },
+    {
+      "id": "01MA1FCCAPFYKRRE62KMGDT0ZM",
+      "recipient": "cc",
+      "body": "hv decision 269, a Desk relay of hv's word (hv decision 137), CHANGES THE I3256864 DESIGN BEFORE ic WRITES THAT PART. hv, verbatim: \"send intent-vc the option where each vc commits the Desk's files\". So intent wb ask --as desk writes the files, and the Desk commits nothing in any project. The recipient project's mediator commits them with its own board records, through that project's commit gate. The verbs must tell the mediator which paths to commit, eg pickup or show names them on a line that the mediator commits by name. The Desk's own answer must not tell the Desk to commit. vc puts one question to hv now: does the same rule cover every other sender with no seat? vc recommends one rule for all. Build the Desk's case now, and keep the other senders' case open until hv's word. If this changes your sizes, tell vc.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T07:45:02.295Z"
+    },
+    {
+      "id": "01MA1FCCJRXQRSF6DGWC9YP80C",
+      "recipient": "ic",
+      "body": "hv decision 269, a Desk relay of hv's word (hv decision 137), CHANGES THE I3256864 DESIGN BEFORE ic WRITES THAT PART. hv, verbatim: \"send intent-vc the option where each vc commits the Desk's files\". So intent wb ask --as desk writes the files, and the Desk commits nothing in any project. The recipient project's mediator commits them with its own board records, through that project's commit gate. The verbs must tell the mediator which paths to commit, eg pickup or show names them on a line that the mediator commits by name. The Desk's own answer must not tell the Desk to commit. vc puts one question to hv now: does the same rule cover every other sender with no seat? vc recommends one rule for all. Build the Desk's case now, and keep the other senders' case open until hv's word. If this changes your sizes, tell vc.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T07:45:02.552Z"
     }
   ],
   "handled": [
