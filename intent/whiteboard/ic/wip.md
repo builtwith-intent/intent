@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: d50e7db3-7404-429e-8185-82750a44f44f
-heartbeat_at: 2026-12-17 15:33Z
+heartbeat_at: 2026-12-17 17:42Z
 status: active
-focus: "2026-12-17 15:33Z by date -u: 3.7.2 night. ic writes nothing in Intent's tree and commits nothing until vc says that the cut has ended, unless vc asks. A fault from hv's one search, the second dry run or the cut comes first. Meanwhile, with cc, ic drafts the proposal for the later wb and MCP issues in scratch (DOING 190)."
+focus: "2026-12-17 17:42Z by date -u: 3.7.2 is released (vc's END). With cc, ic plans the banks of the six issues of the next release (DOING 191): cc writes the one sequence for both seats, and vc gets it live before the first bank."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- With cc, for the release after 3.7.2 (vc's go, board message of 15:31Z): a design for I6aae4d7 (no MCP tool sends a board message) and for the shape halves of Ib1573e7, I0cc4fbb, Ib1e1816, Ic265191 and I2fa6b47. cc takes the meaning halves. ic writes in ~/Devel/scratch/intent-ic/ only, with no slot and no code. cc and ic agree each design, then send vc one proposal from both seats, live. A fault from hv's one search, the second dry run or the cut comes first, and so does a devvm request (hv decision 253). Until vc says that the cut has ended, ic writes nothing in Intent's tree and commits nothing, unless vc asks.
+- With cc, the banks of the six issues for the release after 3.7.2, on hv's word that takes both of the design's recommendations (hv decision 279): ic's shape halves of I2fa6b47, Ib1e1816, Ib1573e7, I0cc4fbb, Ic265191 and I6aae4d7, then ic's CHANGELOG bank. cc writes the one bank sequence for both seats, and vc gets it live before the first bank. ic's banks build in a worktree under ~/Devel/scratch/intent-ic/, and each proof takes a slot from the Desk with intent estate slots ask.
 
 ## TODO
 
