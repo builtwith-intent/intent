@@ -1,0 +1,14 @@
+{
+  "id": "01MA2JE7YWVRNK18GKPAXFXZ61",
+  "ts": "2026-12-17T17:57:43.517Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.clear",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "sender": "cc"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01MA2JDAT7JGQ88TNZXZW1X1AP",
+  "ts": "2026-12-17T17:57:13.671Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "seq": 43,
+    "text": "CHANGELOG lines: a code bank carries none, because each one collides with the last. A release has one CHANGELOG bank, with the words of every seat that banked, made by the last builder in the stack on the main of that time (vc, 2026-12-17, for the release after 3.7.2: ic-7 with cc's words). It replaces one bank from each seat (vc's announcement of 2026-12-10)."
+  }
+}

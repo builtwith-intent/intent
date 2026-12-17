@@ -1,5 +1,5 @@
 ---
-verblock: "17 Dec 2026:v5.20: vc - DOING and TODO only"
+verblock: "17 Dec 2026:v5.21: vc - DOING and TODO only"
 intent_version: 3.7.2
 ---
 
@@ -7,8 +7,8 @@ intent_version: 3.7.2
 
 ## DOING
 
-- After the 3.7.2 tag: the site's push on hv's word, gyges and kovacs on brew 3.7.2, and each other project's `intent upgrade` on the Desk's word (vc's DOING after the tag).
-- The release after 3.7.2: the six held issues as cc and ic designed them (hv decision 279).
+- After the 3.7.2 tag: hv moves gyges and kovacs to brew 3.7.2, and each other project runs `intent upgrade` on the Desk's word.
+- The release after 3.7.2: cc and ic bank the six held issues from main 4c9612747 (hv decision 279); the version waits for hv.
 - The devvm cut is P0 (hv decision 253): a devvm request through the Desk comes before the next release's work.
 
 ## TODO
