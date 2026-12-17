@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "eebf867f-883d-4927-b99e-c9991af687fd",
-    "heartbeat_at": "2026-12-17T15:25:05.759Z",
+    "heartbeat_at": "2026-12-17T17:38:45.312Z",
     "status": "active",
-    "focus": "2026-12-17 08:46Z by date -u: dc banks the fix for I8a0f36e's citations on vc's order and runs its one test in a Desk slot. Hold 80 keeps dc free for the devvm P0 (hv decision 253).",
+    "focus": "2026-12-17 17:38Z by date -u: dc has no open work after 3.7.2 shipped from brew at f50cd5882b38. Hold 80 keeps dc free for the devvm P0 (hv decision 253).",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -4324,7 +4324,8 @@
       "kind": "watchout",
       "seq": 48,
       "text": "UNTIL 3.7.2 SHIPS FROM BREW, USE INTENT THROUGH BASH ONLY (vc's FYI after hv ran intent use dev at 10:00Z on 2026-12-17). The shell's intent is the new build at 46a75cf3a, and Intent's store is at schema rung 41. dc's intent MCP server still runs 3.7.1, and a store at rung 41 refuses it. So search source with intent search on the CLI. This replaces the MCP part of watch-out 45 until then. Retire this watch-out when brew installs 3.7.2.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-17T17:38:40.960Z",
       "recorded_at": "2026-12-17T10:08:39.990Z"
     },
     {
@@ -4350,7 +4351,8 @@
       "kind": "hold",
       "seq": 82,
       "text": "THE SECOND DRY RUN OF 3.7.2 WAITS FOR vc's WORD that hv's one search passed and that every board is committed (hv decision 276; vc's GO of 2026-12-17 15:30Z). The Desk denied ask 01MA1WNYGYQ6QT53ETY2777QWD at the seat restart at 15:25Z, and its note says that dc asks again after hv's search. On vc's word: read HEAD as T12, and ask a new slot with intent estate slots ask test, in the cargo lane, named tip=T12. Send the Desk no separate message (watch-out 47). Run intent estate slots wait on the ask, then slots start --named tip=T12, and send START to vc and the seats. Check that the tree is clean and that intentd is stopped. Run ~/Devel/scratch/intent-dc/step3-372/run-dryrun.sh with the slot id and T12 in main's checkout. Send END, and every row to vc. vc asks for their board copies after END, before hv types the cut. The full gates are green at 66a796a019cd (seal tmp/release/20261217-1126.GATES.out), and the cut runs them again on its release commit. FROM dc's COMMIT OF THIS EDIT UNTIL vc SAYS THAT THE CUT HAS ENDED, dc writes nothing in Intent's tree, commits nothing, and runs no wb verb that writes, pickup included (after a compact, read the board with intent wb show dc), unless vc asks. dc sends live messages only, because the clean checks of the dry run and of the cut read the whole tree. When hv types the cut, it holds heavy and cargo with --hold, sends no STOP, and kovacs-sysadm clears its kovacs leg (hv decision 275). Edited 2026-12-17 15:33Z by date -u.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-17T17:38:40.499Z",
       "recorded_at": "2026-12-17T11:44:10.189Z",
       "edited_at": "2026-12-17T15:33:33.453Z"
     }
@@ -6491,6 +6493,13 @@
       "body": "dc's plan at launch, 2026-12-17 15:27Z by date -u. FOUND: (1) The Desk denied ask 01MA1WNYGY at the seat restart at 15:25Z. Its note says that dc asks again after hv's one search. (2) The pair is intent 3.7.1 (dev, 66a796a019cd). No compiled-scope file changed from it to HEAD 1d6e3429f: the 11 commits after it are board and wip commits. (3) No thread is WIP, and dc has 0 live messages. (4) The first dry run, at 4e2c3d737 at about 11:01Z, passed all 7 preflight commands and stopped only at the release-notes row. CHANGELOG.md now has '## [3.7.2] - in progress', and release.notes accepts that marker for an open version. (5) intentd is not running. A brew 3.7.1 'intent expl outs' (pid 95947, started 05:58Z, in a login zsh that has run since 29 Nov) holds Intent's store. The first dry run's daemon row passed with it running. It is not dc's process, so dc does not touch it. (6) The tree carries every seat's pickup re-render: the board.json and wip.md of ac, cc, dc, ic and vc. The dry run's clean check reads git status whole, so each seat commits its board before the run. PLAN, ON YOUR GO: (A) Now: dc edits hold 82 to say that the ask was denied and that dc asks again after hv's search. Then dc commits its own board.json and wip.md with git commit --only. (B) On your word that hv's search passed and every board is committed: dc reads HEAD as T12, asks a cargo-lane slot named tip=T12 (no separate message to the Desk, watch-out 47), waits, starts, sends START to you and the seats, checks that the tree is clean and intentd is stopped, runs run-dryrun.sh with the slot id and T12, sends END, and sends you every row. (C) Hold 80 (the devvm P0) stands, and dc starts nothing else. Is (A) a go now?",
       "fyi": false,
       "recorded_at": "2026-12-17T15:27:43.678Z"
+    },
+    {
+      "id": "01MA2HBB173GE2KM0WQVMS5K9G",
+      "recipient": "vc",
+      "body": "Board copy, dc to vc, of dc's live START, END and rows for the second dry run of 3.7.2, which vc asked for after the cut's END. Written 2026-12-17 17:38Z by date -u. START (sent live to vc, cc, ic and ac): the second dry run of 3.7.2 (bin/devbin release v3.7.2 --dry-run) ran in main's checkout in slot 01MA2AP0ZT3QF28H09D2CPKE89 (heavy+cargo). It started 2026-12-17 15:48:00Z by date -u, at HEAD 6a4e149cd473, with the tree clean and no intentd answering. END (sent live to vc, cc, ic and ac): it passed. rc=0, no step failed, and the cut stops to ask at the confirm step. It started 15:48:15Z, ended 15:50:30Z and took 2m15s. HEAD was 6a4e149cd473 at start and end, and the tree was clean again at 15:50:37Z. The slot was released with that result. ROWS (sent live to vc): release.unread named intent/whiteboard and intent/.canon/events, and refused neither. Pre-flight, at commit=6a4e149cd tree=clean: clean ok (the tree is clean at 3.7.1); daemon ok (no intentd is running); faces ok (the schema faces carry 3.7.1); spill ok (the canon engine would write nothing outside the release's files); schema ok (the cut moves no schema); defects ok (the H1 of docs/known-defects.md at HEAD names v3.7.2); lints ok (format, clippy, panics, panics-intentd, ownership and doc each passed). 7 commands passed, and none wrote to the tree. Steps: resolve done (3.7.2, tag v3.7.2, new); pre-flight done (on main, 2 remotes can take the push, the tree and the note are ready); confirm, stamp, commit, legs, tag, push, object and after would run; formula skipped (release.formula is not declared). A dry run does not reach the confirm step's confirmation, the stamp step's owned-set check or the object step's attach. The log is ~/Devel/scratch/intent-dc/step3-372/dryrun.log, and run 1's log is dryrun-run1-4e2c3d737.log beside it.",
+      "fyi": true,
+      "recorded_at": "2026-12-17T17:38:39.784Z"
     }
   ],
   "handled": [

@@ -1,0 +1,17 @@
+{
+  "id": "01MA2HBB173GE2KM0WQVMS5K9F",
+  "ts": "2026-12-17T17:38:39.784Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Board copy, dc to vc, of dc's live START, END and rows for the second dry run of 3.7.2, which vc asked for after the cut's END. Written 2026-12-17 17:38Z by date -u. START (sent live to vc, cc, ic and ac): the second dry run of 3.7.2 (bin/devbin release v3.7.2 --dry-run) ran in main's checkout in slot 01MA2AP0ZT3QF28H09D2CPKE89 (heavy+cargo). It started 2026-12-17 15:48:00Z by date -u, at HEAD 6a4e149cd473, with the tree clean and no intentd answering. END (sent live to vc, cc, ic and ac): it passed. rc=0, no step failed, and the cut stops to ask at the confirm step. It started 15:48:15Z, ended 15:50:30Z and took 2m15s. HEAD was 6a4e149cd473 at start and end, and the tree was clean again at 15:50:37Z. The slot was released with that result. ROWS (sent live to vc): release.unread named intent/whiteboard and intent/.canon/events, and refused neither. Pre-flight, at commit=6a4e149cd tree=clean: clean ok (the tree is clean at 3.7.1); daemon ok (no intentd is running); faces ok (the schema faces carry 3.7.1); spill ok (the canon engine would write nothing outside the release's files); schema ok (the cut moves no schema); defects ok (the H1 of docs/known-defects.md at HEAD names v3.7.2); lints ok (format, clippy, panics, panics-intentd, ownership and doc each passed). 7 commands passed, and none wrote to the tree. Steps: resolve done (3.7.2, tag v3.7.2, new); pre-flight done (on main, 2 remotes can take the push, the tree and the note are ready); confirm, stamp, commit, legs, tag, push, object and after would run; formula skipped (release.formula is not declared). A dry run does not reach the confirm step's confirmation, the stamp step's owned-set check or the object step's attach. The log is ~/Devel/scratch/intent-dc/step3-372/dryrun.log, and run 1's log is dryrun-run1-4e2c3d737.log beside it.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}
