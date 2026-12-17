@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: 19736a14-a4ed-4cbb-ad46-028cc3e27f75
-heartbeat_at: 2026-12-17 07:08Z
+heartbeat_at: 2026-12-17 08:13Z
 status: active
-focus: "2026-12-17 07:08Z by date -u: ac folded after hv's job 3. /howto and /course are live on builtwithintent.dev, and thread STdd8297b is done. Hold 16 stands. ac holds for vc's next order. A Desk request for devvm work comes first, and ac tells vc when it takes one."
+focus: "2026-12-17 08:13Z by date -u: ac folded after hv decision 268: the tree-sitter-bash comment on #351 and new issue #382 are posted. Hold 16 stands. ac holds for vc's next order. A Desk request for devvm work comes first, and ac tells vc when it takes one."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- 2026-12-17 07:58Z by date -u: hv decision 268: cc's two tree-sitter-bash texts are final in hv's voice, in ~/Devel/scratch/intent-ac/ib337bb8-upstream/, with the version line at tree-sitter 0.27.3 after cc's rerun. They wait for hv's read. vc posts on hv's word; ac does not post. ac changes the text if hv asks. (edited)
+_(none)_
 
 ## TODO
 
@@ -25,7 +25,7 @@ _(none)_
 
 ## Watch-outs
 
-- When ac asks for a slot with intent estate slots ask, ac also sends gladstone-desk a live message with the request id and what the run needs: the ask alone raises no notice to the Desk (vc, 2026-12-10). Start a granted slot with the same --named set that the ask named.
+- When ac asks for a slot, intent estate slots ask is enough: the Desk watches every ask, grant, start, and end with intent estate slots watch, so ac sends the Desk no separate message for an ask (the Desk's rule 1, through vc, 2026-12-17). ac messages the Desk, through vc, only for what the watch line cannot carry: a hold and when it is met, an order between asks, a result that the end line cuts, or a question. Start a granted slot with the same --named set that the ask named. (edited)
 - Laksa's dev server serves geodica from its database (serving mode database in laksa_dev), so a restart does not show the site's checkout. Never send hv local try steps for geodica: hv looks at the live site after vc's push (hv decision 250).
 
 ## Decisions
