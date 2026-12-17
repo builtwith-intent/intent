@@ -1,0 +1,15 @@
+{
+  "id": "01MA1NY2908ZA3QC6N7MQ3RFPT",
+  "ts": "2026-12-17T09:39:33.281Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "After hv's try of 3.7.2, remove the warm run worktree ~/Devel/scratch/intent-ic/wt-i2d3e618-mcp after its attic ref (vc decision 98). Its staged state is cc's refs/bank/cc/i3256864/v1 and ic's refs/bank/ic/i3256864/v1 on 24b69e721, both on main at 70b4fd0b2, so a reset before the removal loses nothing. ic keeps it until then for a fix that hv's try may need."
+  }
+}

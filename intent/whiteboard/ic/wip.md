@@ -17,7 +17,7 @@ claims: []
 
 ## TODO
 
-- At the next fold, remove the landed worktrees wt-try-stack, wt-ib98ddee and wt-i177f67b-shape, each after its attic ref (vc decision 98; vc's order of 2026-12-17 06:30Z). Check from outside each one that nothing in it is unstaged, untracked or stashed, and that its base is an ancestor of main. Then git worktree remove, never with --force.
+- After hv's try of 3.7.2, remove the warm run worktree ~/Devel/scratch/intent-ic/wt-i2d3e618-mcp after its attic ref (vc decision 98). Its staged state is cc's refs/bank/cc/i3256864/v1 and ic's refs/bank/ic/i3256864/v1 on 24b69e721, both on main at 70b4fd0b2, so a reset before the removal loses nothing. ic keeps it until then for a fix that hv's try may need.
 
 ## Holds
 
