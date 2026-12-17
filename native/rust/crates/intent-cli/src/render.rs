@@ -19540,8 +19540,11 @@ mod tests {
       "the refusal must name the command that writes the thread: {refused}"
     );
 
-    let address = intentsvcs::address::parse(&format!("intent:///threads/{id}"))
-      .expect("a thread's address parses");
+    // The address comes from its one constructor, so this crate spells no
+    // scheme (AT-07.1, `no_second_resolver_exists`).
+    let address = intentsvcs::address::Address::local(intentsvcs::address::Entity::Thread {
+      id: id.to_string(),
+    });
     facade_at(root)
       .hydrate(&address)
       .expect("the thread is realised");

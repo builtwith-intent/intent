@@ -733,10 +733,23 @@ mod tests {
   /// message, and the next request is answered.
   #[test]
   fn a_resource_request_that_panics_is_an_internal_error_and_the_next_request_is_answered() {
+    // The address comes from its one home, so this crate spells no scheme
+    // (AT-07.1, `no_second_resolver_exists`).
+    let uri = intentsvcs::address::Entity::Issue {
+      id: "I0000000".into(),
+    }
+    .local_url();
+    let read = serde_json::json!({
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "resources/read",
+      "params": { "uri": uri },
+    })
+    .to_string();
     let out = drive_with(
       &[
         r#"{"jsonrpc":"2.0","id":1,"method":"resources/list"}"#,
-        r#"{"jsonrpc":"2.0","id":2,"method":"resources/read","params":{"uri":"intent:///issues/I0000000"}}"#,
+        &read,
         r#"{"jsonrpc":"2.0","id":3,"method":"ping"}"#,
       ],
       &mut never,

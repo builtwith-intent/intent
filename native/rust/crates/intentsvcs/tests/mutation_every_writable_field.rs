@@ -1236,6 +1236,11 @@ fn the_door_needles_still_match_what_the_surface_says() {
 /// keep: a door arriving unannounced is the failure, and a door named here is
 /// a decision somebody can read.
 ///
+/// `edit_in_place` is `edit` without the realisation (issue Ib98ddee). It
+/// writes nothing and sets no field of the addressed entity: it returns the
+/// path of a file that is on disk, or refuses with `NotOnDisk` or
+/// `OnDiskUnread`.
+///
 /// **`detach_attachment` DOES change canon at the addressed entity, and is still
 /// not a door for this criterion.** It removes the attachment's record from its
 /// thread, so no field of anything is left to have been set: the matrix these
@@ -1244,13 +1249,14 @@ fn the_door_needles_still_match_what_the_surface_says() {
 /// `attachment_path_must_name_a_place_in_the_thread.rs` (0394).
 #[test]
 fn the_door_set_is_the_facades_own_and_announces_a_fifth() {
-  const NOT_DOORS: [&str; 7] = [
+  const NOT_DOORS: &[&str] = &[
     "hydrate",
     "hydration",
     "hydration_overwriting",
     "dehydrate",
     "dehydrate_announcing",
     "edit",
+    "edit_in_place",
     "detach_attachment",
   ];
 
@@ -1298,7 +1304,7 @@ fn the_door_set_is_the_facades_own_and_announces_a_fifth() {
   let declared: BTreeSet<&str> = Door::ALL
     .iter()
     .map(|d| d.name())
-    .chain(NOT_DOORS)
+    .chain(NOT_DOORS.iter().copied())
     .collect();
   let unaccounted: Vec<&String> = found
     .iter()

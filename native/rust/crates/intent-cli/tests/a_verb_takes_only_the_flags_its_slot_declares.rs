@@ -58,14 +58,31 @@ fn ids_of(entry: &dispatch::Entry, spellings: &serde_json::Value) -> BTreeSet<St
     .collect()
 }
 
-/// The ids of the flags a built command carries: its args that are not
-/// positionals, without clap's own `help` and `version`.
-fn flags_on(cmd: &Command) -> BTreeSet<String> {
+/// The ids of the root-level flags, the table's `globals` (issue I177f67b). A
+/// command that refuses one carries a hidden copy of it, so that clap parses
+/// the flag and `render::run` refuses it with the table's reason, and the
+/// command's help does not offer it. That copy is the root's flag, not the
+/// row's. The spine's own test,
+/// `every_command_takes_each_root_level_flag_and_hides_it_where_it_refuses_it`,
+/// guards where each copy is.
+fn root_level_flags(table: &dispatch::Table) -> BTreeSet<String> {
+  table
+    .globals
+    .iter()
+    .filter(|g| g.flag.ships())
+    .filter_map(|g| g.flag.arg_id())
+    .collect()
+}
+
+/// The ids of the flags a built command carries from its row: its args that
+/// are not positionals, without clap's own `help` and `version`, and without
+/// a copy of a root-level flag.
+fn flags_on(cmd: &Command, root_level: &BTreeSet<String>) -> BTreeSet<String> {
   cmd
     .get_arguments()
     .filter(|a| !a.is_positional())
     .map(|a| a.get_id().to_string())
-    .filter(|id| id != "help" && id != "version")
+    .filter(|id| id != "help" && id != "version" && !root_level.contains(id))
     .collect()
 }
 
@@ -96,6 +113,7 @@ fn every_verb_leaf_carries_exactly_the_flags_its_slot_declares() {
   let table = dispatch::table();
   let raw: serde_json::Value = serde_json::from_str(dispatch::TABLE).expect("the table parses");
   let root = spine::build(&table);
+  let root_level = root_level_flags(&table);
   let rows = slot_rows(&table);
   assert!(
     rows.iter().any(|e| e.path == "estate slots"),
@@ -116,7 +134,7 @@ fn every_verb_leaf_carries_exactly_the_flags_its_slot_declares() {
       let leaf = parent
         .find_subcommand(verb)
         .unwrap_or_else(|| panic!("`{} {verb}` is built", entry.path));
-      let built = flags_on(leaf);
+      let built = flags_on(leaf, &root_level);
       if built != declared {
         wrong.push(format!(
           "`{} {verb}` carries {built:?} where its slot declares {declared:?}",
@@ -133,6 +151,7 @@ fn a_slots_parent_carries_only_the_flags_its_bare_command_reads() {
   let table = dispatch::table();
   let raw: serde_json::Value = serde_json::from_str(dispatch::TABLE).expect("the table parses");
   let root = spine::build(&table);
+  let root_level = root_level_flags(&table);
   let mut wrong = Vec::new();
   for entry in slot_rows(&table) {
     let slot = raw_row(&raw, &entry.path)["args"]
@@ -151,7 +170,7 @@ fn a_slots_parent_carries_only_the_flags_its_bare_command_reads() {
     let declared = bare_runs.map_or_else(BTreeSet::new, |verb| {
       ids_of(entry, &slot["value_flags"][verb])
     });
-    let built = flags_on(command_at(&root, &entry.path));
+    let built = flags_on(command_at(&root, &entry.path), &root_level);
     if built != declared {
       wrong.push(format!(
         "`{}` carries {built:?} where its bare command reads {declared:?}",
