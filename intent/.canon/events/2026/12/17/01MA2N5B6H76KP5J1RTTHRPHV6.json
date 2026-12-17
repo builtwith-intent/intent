@@ -1,0 +1,15 @@
+{
+  "id": "01MA2N5B6H76KP5J1RTTHRPHV6",
+  "ts": "2026-12-17T18:45:17.649Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "dc BUILDS THE FIX FOR I4442ee1 (vc's go, it rides 3.8.0). In a worktree under ~/Devel/scratch/intent-dc/: thread_view_skew_check.sh names in RO_GOVERNS the paths whose change can make its verdict block, rulings_check.sh governs the ratified rows and its own scripts, not the whole table and tools folder, and bats arms prove both directions. dc runs bin/devbin test shell once in a slot, and sends vc the patch in scratch with that proof. vc lands it from main's checkout at the next landing point. Recorded 2026-12-17 18:45Z by date -u."
+  }
+}

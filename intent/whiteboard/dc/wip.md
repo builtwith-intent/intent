@@ -3,7 +3,7 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: eebf867f-883d-4927-b99e-c9991af687fd
-heartbeat_at: 2026-12-17 17:38Z
+heartbeat_at: 2026-12-17 18:44Z
 status: active
 focus: "2026-12-17 17:38Z by date -u: dc has no open work after 3.7.2 shipped from brew at f50cd5882b38. Hold 80 keeps dc free for the devvm P0 (hv decision 253)."
 claims: []
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- dc BUILDS THE FIX FOR I4442ee1 (vc's go, it rides 3.8.0). In a worktree under ~/Devel/scratch/intent-dc/: thread_view_skew_check.sh names in RO_GOVERNS the paths whose change can make its verdict block, rulings_check.sh governs the ratified rows and its own scripts, not the whole table and tools folder, and bats arms prove both directions. dc runs bin/devbin test shell once in a slot, and sends vc the patch in scratch with that proof. vc lands it from main's checkout at the next landing point. Recorded 2026-12-17 18:45Z by date -u.
 
 ## TODO
 
@@ -22,7 +22,7 @@ _(none)_
 ## Holds
 
 - dc stays free for the devvm P0 (hv decision 253): a Desk request for devvm work comes first, at a clean point in other work, and dc tells vc when it takes one. The hold ends when the devvm is cut, or on hv's word through vc. Recorded 2026-12-11 10:26Z by date -u. Edited 2026-12-17 08:46Z by date -u: vc's next order came at 08:41Z, so the clause that held dc until that order is met. (edited)
-- dc's REFERENCE BANK FOR 3.8.0 (vc's option A on ic's finding of 18:27Z, vc DOING 88) waits until ic sends the sha of the stack's top after ic-6b. Then dc makes its own worktree at that sha under ~/Devel/scratch/intent-dc/, runs gen_reference.sh and gen_cut_surface.sh with --rev HEAD --baseline v3.7.2 into scratch, syncs both halves over docs/reference, commits them as refs/bank/dc/reference-380/v1, proves it with reference_current_check.sh (exit 0 at the bank's tip), and sends the ref to ic, who puts it on top for the green run. If the bank touches a .rs file, dc runs clippy before it sends it (vc). v1 IS FOR THE GREEN RUN ONLY. vc CHOSE R1: after vc lands the last code pair, dc runs the two generators again at main's HEAD in its own worktree, checks that the diff from v1 is the revision row and the time stamp alone, and banks that as refs/bank/dc/reference-380/v2. vc lands v2 in place of v1, one landing, then ic-7, so the pages name a commit that main holds. dc regenerates again only if a later landing changes the surface. Edited 2026-12-17 18:32Z by date -u. (edited)
+- dc's REFERENCE BANK FOR 3.8.0 (vc's option A and P1, vc DOING 88) waits until ic sends the sha of the stack's top after ic-6b. Then dc makes no worktree. dc runs gen_reference.sh and gen_cut_surface.sh with --rev <that sha> --baseline v3.7.2 into a scratch folder, and sends ic the folder and a commit message. ic syncs the folder over docs/reference in its built worktree and commits it as dc's bank v1, before the green run. dc proves v1 through git: it runs both generators at the bank's sha and compares their output with the committed pages, with the masks of reference_current_check.sh. Under R1, after the last code pair lands, dc runs both at main's HEAD, checks that the diff from v1 is the revision row and the time stamp alone, and sends vc the folder. vc commits it in main's checkout as the landing in v1's place, then ic-7. Before each run, dc checks whether the stack changes a file under intent/st/ST0056/parity/tools, and uses the stack's copies if it does. Edited 2026-12-17 18:45Z by date -u: vc chose P1. (edited)
 
 ## Watch-outs
 
