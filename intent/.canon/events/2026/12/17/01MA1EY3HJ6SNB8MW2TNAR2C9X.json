@@ -1,0 +1,15 @@
+{
+  "id": "01MA1EY3HJ6SNB8MW2TNAR2C9X",
+  "ts": "2026-12-17T07:37:14.558Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I6aae4d7e012b5021"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "mcp: no MCP tool sends a board message"
+  }
+}

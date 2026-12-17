@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I6aae4d7e012b5021",
+  "origin": "01MA1EY3HJ6SNB8MW2TNAR2C9X",
+  "realised": true,
+  "slug": "mcp-no-mcp-tool-sends-a-board-message",
+  "title": "mcp: no MCP tool sends a board message",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-17",
+  "reporter": "Matthew Sinclair",
+  "body": "Deferred from issue I3256864 by hv decision 268.\n\n- Today: `intent wb ask` has no MCP tool, for a seat or for a sender with no seat. Each sender runs the CLI.\n- The gap: a client that has the MCP server and no shell cannot send a board message.\n- The option: one MCP send tool for seats and for senders with no seat. It proves `desk` as the CLI does."
+}

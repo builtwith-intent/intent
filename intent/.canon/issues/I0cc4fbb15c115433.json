@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I0cc4fbb15c115433",
+  "origin": "01MA1EY31TPBK8ZB0E86TAWXBY",
+  "realised": true,
+  "slug": "wb-the-desk-reads-each-project-s-inbox-one-at-a",
+  "title": "wb: the Desk reads each project's inbox one at a time",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-12-17",
+  "reporter": "Matthew Sinclair",
+  "body": "Deferred from issue I3256864 by hv decision 268.\n\n- Today: a sender with no seat reads its inbox in each project with `intent wb show <name> --project <p>`.\n- The gap: the Desk works with each project on the host, so it asks each project in turn.\n- The option: an estate verb that gathers a sender's inbox from each registered project."
+}

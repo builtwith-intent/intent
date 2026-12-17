@@ -1,0 +1,15 @@
+{
+  "id": "01MA1EY2KB1YE7KW0BKQ0BWS5V",
+  "ts": "2026-12-17T07:37:13.590Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ib1573e71c5860344"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "wb: a Claude is not woken when a board message reaches it"
+  }
+}

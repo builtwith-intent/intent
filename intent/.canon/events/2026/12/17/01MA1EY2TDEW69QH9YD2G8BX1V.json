@@ -1,0 +1,15 @@
+{
+  "id": "01MA1EY2TDEW69QH9YD2G8BX1V",
+  "ts": "2026-12-17T07:37:13.816Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ic2651917c87454b3"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "wb: a relay of hv's words has no kind of its own"
+  }
+}
