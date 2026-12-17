@@ -13,15 +13,15 @@ claims: []
 
 ## DOING
 
-- I8a0f36e (the pre-commit gate counts shell as enforced when shellcheck declines every staged zsh file) and the CHANGELOG bank for the end of dc's lane wait for vc's landing order: refs/bank/dc/i8a0f36e/v1 and refs/bank/dc/changelog-next/v1, both on b4d008f36, green in the Desk's bats slot. On vc's word, dc closes I8a0f36e with the landing sha. Edited 2026-12-17 06:57Z by date -u. (edited)
+_(none)_
 
 ## TODO
 
-- I5ce9254 (the cut's seal and confirm name the wrong base when a commit is in flight at its start) stays open. devbin fixed it as its issue I19cf57e, at 56dc9e04b, and dc read that fix against I5ce9254: it covers the issue. devbin 0.1.42 carries the fix and waits for hv's next devbin cut. When 0.1.42's kit is in bin/.devbin, dc compares bin/.devbin/lib/cmd/release with devbin's and tells vc. dc closes I5ce9254 only on vc's word. Recorded 2026-12-11 10:26Z by date -u. Edited 2026-12-11 12:47Z by date -u, on vc's GO. (edited)
+_(none)_
 
 ## Holds
 
-- dc keeps free for the devvm P0 (hv decision 253), on vc's GO after the bounce of fold order 56. The hold ends when vc gives dc other work. If the Desk asks dc for devvm work, dc tells vc and takes it, as hv decision 253 says. Recorded 2026-12-11 10:26Z by date -u. Edited 2026-12-11 12:47Z by date -u, on vc's GO. (edited)
+- dc holds until vc's next order: vc said dc's lane for this release is done (live message, read by 2026-12-17 07:10Z by date -u). A Desk request for devvm work comes first (hv decision 253): dc tells vc and takes it. The hold ends at vc's next order. Recorded 2026-12-11 10:26Z by date -u. Edited 2026-12-17 07:10Z by date -u, on vc's word. (edited)
 
 ## Watch-outs
 

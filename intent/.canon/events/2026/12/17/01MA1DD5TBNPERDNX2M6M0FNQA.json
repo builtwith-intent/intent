@@ -1,0 +1,16 @@
+{
+  "id": "01MA1DD5TBNPERDNX2M6M0FNQA",
+  "ts": "2026-12-17T07:10:31.243Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 80,
+    "text": "dc holds until vc's next order: vc said dc's lane for this release is done (live message, read by 2026-12-17 07:10Z by date -u). A Desk request for devvm work comes first (hv decision 253): dc tells vc and takes it. The hold ends at vc's next order. Recorded 2026-12-11 10:26Z by date -u. Edited 2026-12-17 07:10Z by date -u, on vc's word."
+  }
+}

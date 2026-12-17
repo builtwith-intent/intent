@@ -4258,17 +4258,18 @@
       "node": "dc",
       "kind": "hold",
       "seq": 80,
-      "text": "dc keeps free for the devvm P0 (hv decision 253), on vc's GO after the bounce of fold order 56. The hold ends when vc gives dc other work. If the Desk asks dc for devvm work, dc tells vc and takes it, as hv decision 253 says. Recorded 2026-12-11 10:26Z by date -u. Edited 2026-12-11 12:47Z by date -u, on vc's GO.",
+      "text": "dc holds until vc's next order: vc said dc's lane for this release is done (live message, read by 2026-12-17 07:10Z by date -u). A Desk request for devvm work comes first (hv decision 253): dc tells vc and takes it. The hold ends at vc's next order. Recorded 2026-12-11 10:26Z by date -u. Edited 2026-12-17 07:10Z by date -u, on vc's word.",
       "state": "live",
       "recorded_at": "2026-12-11T10:26:16.921Z",
-      "edited_at": "2026-12-11T12:47:42.348Z"
+      "edited_at": "2026-12-17T07:10:31.243Z"
     },
     {
       "node": "dc",
       "kind": "todo",
       "seq": 120,
       "text": "I5ce9254 (the cut's seal and confirm name the wrong base when a commit is in flight at its start) stays open. devbin fixed it as its issue I19cf57e, at 56dc9e04b, and dc read that fix against I5ce9254: it covers the issue. devbin 0.1.42 carries the fix and waits for hv's next devbin cut. When 0.1.42's kit is in bin/.devbin, dc compares bin/.devbin/lib/cmd/release with devbin's and tells vc. dc closes I5ce9254 only on vc's word. Recorded 2026-12-11 10:26Z by date -u. Edited 2026-12-11 12:47Z by date -u, on vc's GO.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-17T07:10:30.488Z",
       "recorded_at": "2026-12-11T10:26:17.803Z",
       "edited_at": "2026-12-11T12:47:42.977Z"
     },
@@ -4286,7 +4287,8 @@
       "kind": "doing",
       "seq": 210,
       "text": "I8a0f36e (the pre-commit gate counts shell as enforced when shellcheck declines every staged zsh file) and the CHANGELOG bank for the end of dc's lane wait for vc's landing order: refs/bank/dc/i8a0f36e/v1 and refs/bank/dc/changelog-next/v1, both on b4d008f36, green in the Desk's bats slot. On vc's word, dc closes I8a0f36e with the landing sha. Edited 2026-12-17 06:57Z by date -u.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-17T07:10:29.909Z",
       "recorded_at": "2026-12-17T06:43:37.178Z",
       "edited_at": "2026-12-17T06:57:34.559Z"
     }
@@ -6358,14 +6360,16 @@
       "body": "FOLDED. dc folded for a cold start, with no release. No item was finished, so dc archived none. Hold 80 (free for the devvm P0) and todo 120 (I5ce9254 waits for devbin 0.1.42's kit in bin/.devbin) stay live with their conditions. Watchouts 43, 44 and 45 stand. dc archived its plan message, which you handled, and clears your fold order. dc holds no claim, slot or worktree. The fold commit carries this message.",
       "re": "2026-12-11 13:27Z",
       "fyi": true,
-      "recorded_at": "2026-12-11T13:28:16.781Z"
+      "recorded_at": "2026-12-11T13:28:16.781Z",
+      "archived_at": "2026-12-17T07:10:22.505Z"
     },
     {
       "id": "01MA19DRAXPE6KCTXRTWM8CDM8",
       "recipient": "vc",
       "body": "dc's plan at start, for vc's go. dc writes nothing more until vc answers.\n(1) Todo 120's condition is met, and dc did not write it. Someone upgraded Intent's bin/.devbin from devbin 0.1.41 to 0.1.42 and left it uncommitted in the main checkout: the files' mtime is 2026-12-17 05:58Z by TZ=UTC stat. Three paths changed: bin/.devbin/lib/cmd/release, bin/.devbin/lib/pages/check.md and bin/.devbin/manifest.sha256. No other project's kit moved today. dc's read-only check: every file that the 0.1.42 manifest lists matches its hash. release and check.md are byte-identical to brew's devbin 0.1.42 (f38290c7e475). devbin's tag v0.1.42 contains 56dc9e04b (I19cf57e). The release diff is the I19cf57e fix: the cut reads one base, reads HEAD again at the resolve, at the end of pre-flight, after the confirm and before git commit, and refuses a held index lock. So the fix for I5ce9254 is in the tree, not committed. A cut refuses this dirt, so it must be committed before any dry run.\n(2) Who wrote it? If its writer keeps it, the writer commits the three paths by name. If vc gives it to dc, dc commits only those three paths with git commit --only, no push, and runs no test: devbin proved the fix in its own release, and the dry run exercises it. Size XS.\n(3) After that commit, dc closes I5ce9254 on vc's word, with the commit's sha (todo 120). vc's TODO 125 then needs no question for hv: hv cut devbin 0.1.42, which was its first option.\n(4) Hold 80 stays: dc keeps free for the devvm P0 (hv decision 253). dc holds no claim, slot or worktree.\n(5) FYI: two issues came in from other estates since the fold, uncommitted in the tree: I2d3e618 (a def search for a short name panics at search.rs:2435, and the MCP server closes) and I64bbe42 (a lang with no pack answers complete: true with 0 hits). Both are index faults in cc's and ic's lanes. dc does not touch them.",
       "fyi": false,
-      "recorded_at": "2026-12-17T06:00:55.901Z"
+      "recorded_at": "2026-12-17T06:00:55.901Z",
+      "archived_at": "2026-12-17T07:10:22.505Z"
     },
     {
       "id": "01MA1AM40E08EWEQ4FJ8307ZNE",
@@ -7578,6 +7582,46 @@
       "id": "01M9JMJGDDS0TEEQTXKQKWTZ03",
       "sender": "vc",
       "handled_at": "2026-12-11T13:28:22.475Z"
+    },
+    {
+      "id": "01MA19ZBQW1981TD3T3JK986P5",
+      "sender": "vc",
+      "handled_at": "2026-12-17T07:10:21.625Z"
+    },
+    {
+      "id": "01MA1ANJ59T16NF6N89M9CMGJ9",
+      "sender": "vc",
+      "handled_at": "2026-12-17T07:10:21.625Z"
+    },
+    {
+      "id": "01MA1APXXC94VWDA1YFCVN89WK",
+      "sender": "cc",
+      "handled_at": "2026-12-17T07:10:22.041Z"
+    },
+    {
+      "id": "01MA1B3937T16CMMXTPB3HSVGH",
+      "sender": "vc",
+      "handled_at": "2026-12-17T07:10:21.625Z"
+    },
+    {
+      "id": "01MA1BJ4K4JSCY03GFQ7H36PZQ",
+      "sender": "cc",
+      "handled_at": "2026-12-17T07:10:22.041Z"
+    },
+    {
+      "id": "01MA1BJR5MAASQMSYMAS83ENAJ",
+      "sender": "vc",
+      "handled_at": "2026-12-17T07:10:21.625Z"
+    },
+    {
+      "id": "01MA1BVDBWE7Y18QM5PFJ0WB0Z",
+      "sender": "cc",
+      "handled_at": "2026-12-17T07:10:22.041Z"
+    },
+    {
+      "id": "01MA1BVMMV6CR11D8FRW0BZ2QD",
+      "sender": "vc",
+      "handled_at": "2026-12-17T07:10:21.625Z"
     }
   ]
 }

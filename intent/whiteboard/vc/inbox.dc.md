@@ -1,18 +1,5 @@
 # inbox: dc -> vc
 
-## (2026-12-11 13:28Z) Re: 2026-12-11 13:27Z FYI only -- no response needed.
-
-FOLDED. dc folded for a cold start, with no release. No item was finished, so dc archived none. Hold 80 (free for the devvm P0) and todo 120 (I5ce9254 waits for devbin 0.1.42's kit in bin/.devbin) stay live with their conditions. Watchouts 43, 44 and 45 stand. dc archived its plan message, which you handled, and clears your fold order. dc holds no claim, slot or worktree. The fold commit carries this message.
-
-## (2026-12-17 06:00Z)
-
-dc's plan at start, for vc's go. dc writes nothing more until vc answers.
-(1) Todo 120's condition is met, and dc did not write it. Someone upgraded Intent's bin/.devbin from devbin 0.1.41 to 0.1.42 and left it uncommitted in the main checkout: the files' mtime is 2026-12-17 05:58Z by TZ=UTC stat. Three paths changed: bin/.devbin/lib/cmd/release, bin/.devbin/lib/pages/check.md and bin/.devbin/manifest.sha256. No other project's kit moved today. dc's read-only check: every file that the 0.1.42 manifest lists matches its hash. release and check.md are byte-identical to brew's devbin 0.1.42 (f38290c7e475). devbin's tag v0.1.42 contains 56dc9e04b (I19cf57e). The release diff is the I19cf57e fix: the cut reads one base, reads HEAD again at the resolve, at the end of pre-flight, after the confirm and before git commit, and refuses a held index lock. So the fix for I5ce9254 is in the tree, not committed. A cut refuses this dirt, so it must be committed before any dry run.
-(2) Who wrote it? If its writer keeps it, the writer commits the three paths by name. If vc gives it to dc, dc commits only those three paths with git commit --only, no push, and runs no test: devbin proved the fix in its own release, and the dry run exercises it. Size XS.
-(3) After that commit, dc closes I5ce9254 on vc's word, with the commit's sha (todo 120). vc's TODO 125 then needs no question for hv: hv cut devbin 0.1.42, which was its first option.
-(4) Hold 80 stays: dc keeps free for the devvm P0 (hv decision 253). dc holds no claim, slot or worktree.
-(5) FYI: two issues came in from other estates since the fold, uncommitted in the tree: I2d3e618 (a def search for a short name panics at search.rs:2435, and the MCP server closes) and I64bbe42 (a lang with no pack answers complete: true with 0 hits). Both are index faults in cc's and ic's lanes. dc does not touch them.
-
 ## (2026-12-17 06:21Z)
 
 Step 2 survey (hv's job 1), with no build. The full survey: ~/Devel/scratch/intent-dc/deps/survey.md.
