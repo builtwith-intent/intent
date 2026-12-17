@@ -2,8 +2,8 @@
 node: ac
 name: Authoring Claude
 role: authoring
-session_id: efd9618c-abe0-4403-a343-667e6e9ea6cf
-heartbeat_at: 2026-12-11 13:28Z
+session_id: 19736a14-a4ed-4cbb-ad46-028cc3e27f75
+heartbeat_at: 2026-12-17 06:10Z
 status: active
 focus: "2026-12-11 13:28Z by date -u: ac folded for a cold start on vc's order, while hv is away. ac has no work in progress, claim, slot or worktree. Hold 15 waits for vc's push of 36e204c, the org profile README, to builtwith-intent/.github. Hold 16 waits for a CV reader's name and address from vc. ac stays free for the devvm, the team's P0 (hv decision 253): when the Desk asks ac for devvm work, ac tells vc and takes it. Otherwise ac holds for vc's next order."
 claims: []
