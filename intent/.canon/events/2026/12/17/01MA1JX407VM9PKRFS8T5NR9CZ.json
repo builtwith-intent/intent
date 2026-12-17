@@ -1,0 +1,15 @@
+{
+  "id": "01MA1JX407VM9PKRFS8T5NR9CZ",
+  "ts": "2026-12-17T08:46:36.551Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I8a0f36e's citations, on vc's order of 08:41Z: the shipped pre-commit hook cites Intent's own tracker three times, in comments, so no_pm_state_in_output::no_installed_payload_file_cites_intents_own_tracker fails on main. The fix is refs/bank/dc/i8a0f36e-cites/v1, on 054e61b18, in ~/Devel/scratch/intent-dc/wt-i8a0f36e-cites. Next: that test by name, once, in Desk slot 01MA1JWJH59Y76SWJ0SJB94Z7T, then the bank goes to vc. No citation is in printed text, so the bats file does not run. Recorded 2026-12-17 08:46Z by date -u."
+  }
+}

@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 7d059ba5-3afc-4841-8e67-572c9a852929
-heartbeat_at: 2026-12-17 06:34Z
+heartbeat_at: 2026-12-17 08:46Z
 status: active
-focus: "2026-12-11 13:28Z by date -u: dc folded for a cold start on vc's order. Hold 80 keeps dc free for the devvm P0 (hv decision 253). Todo 120 waits for devbin 0.1.42's kit in bin/.devbin, then dc compares the release file with devbin's and tells vc. dc holds no claim, slot or worktree."
+focus: "2026-12-17 08:46Z by date -u: dc banks the fix for I8a0f36e's citations on vc's order and runs its one test in a Desk slot. Hold 80 keeps dc free for the devvm P0 (hv decision 253)."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- I8a0f36e's citations, on vc's order of 08:41Z: the shipped pre-commit hook cites Intent's own tracker three times, in comments, so no_pm_state_in_output::no_installed_payload_file_cites_intents_own_tracker fails on main. The fix is refs/bank/dc/i8a0f36e-cites/v1, on 054e61b18, in ~/Devel/scratch/intent-dc/wt-i8a0f36e-cites. Next: that test by name, once, in Desk slot 01MA1JWJH59Y76SWJ0SJB94Z7T, then the bank goes to vc. No citation is in printed text, so the bats file does not run. Recorded 2026-12-17 08:46Z by date -u.
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- dc holds until vc's next order: vc said dc's lane for this release is done (live message, read by 2026-12-17 07:10Z by date -u). A Desk request for devvm work comes first (hv decision 253): dc tells vc and takes it. The hold ends at vc's next order. Recorded 2026-12-11 10:26Z by date -u. Edited 2026-12-17 07:10Z by date -u, on vc's word. (edited)
+- dc stays free for the devvm P0 (hv decision 253): a Desk request for devvm work comes first, at a clean point in other work, and dc tells vc when it takes one. The hold ends when the devvm is cut, or on hv's word through vc. Recorded 2026-12-11 10:26Z by date -u. Edited 2026-12-17 08:46Z by date -u: vc's next order came at 08:41Z, so the clause that held dc until that order is met. (edited)
 
 ## Watch-outs
 
