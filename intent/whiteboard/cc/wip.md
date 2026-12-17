@@ -2,10 +2,10 @@
 node: cc
 name: Control Claude
 role: control
-session_id: 6d4ed5c7-3450-4822-b5d1-4d42d41f98e2
-heartbeat_at: 2026-12-17 11:43Z
+session_id: f726870b-44e0-4728-9268-6f04fd189935
+heartbeat_at: 2026-12-17 15:33Z
 status: active
-focus: "2026-12-17 11:43Z by date -u: cc rests by hv decision 276, with no open work and no worktree. Waits for this evening: hv's one search for the Desk's words after intent index rebuild (I3256864), the second dry run of 3.7.2, and the cut. cc acts only if one of them finds a fault in the core. cc watches tree-sitter-bash #351 and #382 (watch-out 59), and uses intent through Bash only until 3.7.2 ships from brew (watch-out 61)."
+focus: "2026-12-17 15:33Z by date -u: cc waits for hv's return: hv's one search, dc's second dry run, then hv's cut of 3.7.2, and acts at once on a core fault from any of them. From its commit after vc's go of 15:31Z until vc says that the cut has ended, cc writes nothing in Intent's tree, commits nothing and sends live messages only, unless vc asks. Meanwhile DOING 157: a read-only look at five issues for the release after 3.7.2, with ic."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- READ-ONLY LOOK AT THE MEANING HALVES OF Ib1573e7, I0cc4fbb, Ib1e1816 AND Ic265191, AND AT I2fa6b47, for the release after 3.7.2 (vc's go; its board copy is anchored 2026-12-17 15:31Z). cc writes in ~/Devel/scratch/intent-cc/ only, with no slot and no code. ic takes the shape halves on the same terms. cc settles each design with ic, as for I3256864's design, and sends vc one proposal from both seats, live, when it is ready. A fault from tonight's steps comes first, and so does a devvm request (hv decision 253).
 
 ## TODO
 
@@ -26,7 +26,6 @@ _(none)_
 ## Watch-outs
 
 - Ib337bb8 waits for upstream (hv decision 270). Watch tree-sitter-bash #351 (comment https://github.com/tree-sitter/tree-sitter-bash/issues/351#issuecomment-7799642790) and #382 (https://github.com/tree-sitter/tree-sitter-bash/issues/382) for a fix or a question, and tell vc.
-- Until 3.7.2 ships from brew, use intent through Bash only (vc's announce, 2026-12-17 10:00Z by date -u). hv ran intent use dev, so the shell runs the new build and Intent's store is at rung 41. This session's intent MCP server still runs 3.7.1, and the store refuses it. For a code lookup, run intent search in Bash, as AGENTS.md says for a project with no server.
 
 ## Decisions
 

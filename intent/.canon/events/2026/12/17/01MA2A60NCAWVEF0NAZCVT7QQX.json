@@ -1,0 +1,15 @@
+{
+  "id": "01MA2A60NCAWVEF0NAZCVT7QQX",
+  "ts": "2026-12-17T15:33:25.293Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "READ-ONLY LOOK AT THE MEANING HALVES OF Ib1573e7, I0cc4fbb, Ib1e1816 AND Ic265191, AND AT I2fa6b47, for the release after 3.7.2 (vc's go; its board copy is anchored 2026-12-17 15:31Z). cc writes in ~/Devel/scratch/intent-cc/ only, with no slot and no code. ic takes the shape halves on the same terms. cc settles each design with ic, as for I3256864's design, and sends vc one proposal from both seats, live, when it is ready. A fault from tonight's steps comes first, and so does a devvm request (hv decision 253)."
+  }
+}

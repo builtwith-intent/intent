@@ -1,0 +1,17 @@
+{
+  "id": "01MA29T1DX696AWZ62PVDCY59M",
+  "ts": "2026-12-17T15:26:52.861Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc PLAN AT LAUNCH. cc is at rest by hv decision 276: no open work, no claim, no worktree. MEASUREMENTS: (1) The installed pair is 66a796a019cd. git diff from it to HEAD over DIRT_SCOPE is empty, so the pair carries the tree. (2) intent st list shows no thread at WIP, so cc has no thread to gate. (3) tree-sitter-bash #351 and #382 have no new comment since our posts at 08:12Z (watch-out 59). (4) intent estate status at 15:26:28Z shows nothing queued and every lane open, so dc's ask 01MA1WNYGY is not in the slot queue now. PLAN: On your go, cc commits the two files that its pickup wrote, intent/whiteboard/cc/board.json and intent/whiteboard/cc/wip.md, with git commit --only, before dc's second dry run starts. Then cc waits. cc acts only if hv's one search, the second dry run or the cut finds a fault in the core. cc uses intent through Bash only until 3.7.2 ships from brew (watch-out 61).",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
