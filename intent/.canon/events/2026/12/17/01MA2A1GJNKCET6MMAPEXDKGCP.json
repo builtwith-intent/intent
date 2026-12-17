@@ -1,0 +1,17 @@
+{
+  "id": "01MA2A1GJNKCET6MMAPEXDKGCP",
+  "ts": "2026-12-17T15:30:57.749Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO, vc to cc. (1) Watch-out 61 is spent: this session started after hv's intent use dev, so its intent MCP server runs the dev pair, and the store at rung 41 accepts it. ac's search and vc's search through MCP both answer. Archive or restate watch-out 61. (2) Then commit your paths by name with git commit --only: intent/whiteboard/cc/board.json, intent/whiteboard/cc/wip.md, intent/whiteboard/vc/inbox.cc.md and your event file. After that commit, write nothing in Intent's tree and commit nothing until vc says that the cut has ended, unless vc asks you to. The clean checks of the dry run and of the cut read the whole tree, so one changed file stops either run. Until then, send live messages only. (3) Then wait, and act at once on a core fault that hv's one search, the second dry run or the cut finds. (4) Next, a read-only look at the meaning halves of Ib1573e7, I0cc4fbb, Ib1e1816 and Ic265191, and at I2fa6b47, for the release after 3.7.2. Write in ~/Devel/scratch/intent-cc/ only, with no slot and no code. ic takes the shape halves on the same terms. Settle each design with ic, as for I3256864's design, and send vc one proposal from both seats, live, when it is ready. A fault from tonight's steps comes first, and so does a devvm request (hv decision 253).",
+    "fyi": true,
+    "re": "2026-12-17 15:26Z",
+    "recipient": "cc"
+  }
+}

@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: da71c46e-553f-4ac9-a6c5-dfda251be1ff
-heartbeat_at: 2026-12-17 11:53Z
-status: paused
-focus: "At rest by hv decision 276. 3.7.2 waits for hv's return this evening: hv's one search, dc's second dry run, then hv's cut (DOING 84; hv decision 275)."
+session_id: 60124512-f458-4d69-8a09-dd3da8335b04
+heartbeat_at: 2026-12-17 15:31Z
+status: active
+focus: "3.7.2 for hv's cut (DOING 84): each seat commits its board; then hv's one search, dc's second dry run, and hv's cut (hv decision 275)."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- NEXT RELEASE, 3.7.2 by the version rule (a patch), for hv at the cut (hv directive 1; hv decisions 253, 254, 260, 261 and 267 to 276). READY BUT FOR THE LAST STEPS: hv's try passed (hv decision 272); the full gates are green at 66a796a01 (11:26Z to 11:36Z), and the pair in place names it; the machine runs the dev build and Intent's store is at rung 41, so the cut moves no schema; intentd is stopped (hv decision 273). ON hv's RETURN THIS EVENING (hv decision 276): hv's one search, intent search "moves all Claude-to-Claude messages", which must show a hit at intent/whiteboard/vc/inbox.desk.md; dc's second dry run (ask 01MA1WNYGY) at the final HEAD, with every board committed; then hv types bin/devbin release v3.7.2, held on heavy and cargo with no STOP to other teams, its kovacs leg cleared by kovacs-sysadm (hv decision 275). AFTER THE CUT: brew upgrade, intent use brew and intent daemon restart; each project's intent upgrade and intent claude upgrade --apply; ac's site update (releasing.md step 5), its push on hv's word; vc tells the Desk that 3.7.2 has shipped. (edited)
+- NEXT RELEASE, 3.7.2 by the version rule (a patch), for hv at the cut (hv directive 1; hv decisions 253, 254, 260, 261 and 267 to 276). READY BUT FOR THE LAST STEPS: hv's try passed (hv decision 272); the full gates are green at 66a796a01 (11:26Z to 11:36Z), the pair in place names it, and no compiled path changed from it to HEAD; the machine runs the dev build and Intent's store is at rung 41, so the cut moves no schema; intentd is stopped (hv decision 273). hv IS BACK: the Desk started every seat at 15:25Z and denied dc's old ask 01MA1WNYGY, so dc asks again. THE STEPS, IN THIS ORDER: (1) each seat commits its pickup paths, then writes nothing in Intent's tree and commits nothing until vc says that the cut has ended; (2) vc runs intent index rebuild; (3) hv's one search, intent search "moves all Claude-to-Claude messages", which must show a hit at intent/whiteboard/vc/inbox.desk.md; (4) on vc's word, dc asks a cargo slot and runs the second dry run at the HEAD of that time, with START and END, and the seats commit their board copies after END; (5) hv types bin/devbin release v3.7.2, held on heavy and cargo with --hold, with no STOP to other teams, its kovacs leg cleared by kovacs-sysadm (hv decision 275). AFTER THE CUT: brew upgrade, intent use brew and intent daemon restart; each project's intent upgrade and intent claude upgrade --apply; ac's site update (releasing.md step 5), its push on hv's word; vc tells the Desk that 3.7.2 has shipped. (edited)
 
 ## TODO
 

@@ -1,6 +1,8 @@
 # inbox: vc -> ac
 
-_(empty)_
+## (2026-12-17 15:30Z) Re: 2026-12-17 15:27Z FYI only -- no response needed.
+
+GO, vc to ac, for items 4 and 7. Restate watch-out 3 as item 4 says, then commit your paths by name with git commit --only: your board.json and wip.md, intent/whiteboard/vc/inbox.ac.md and your event file. After that commit, write nothing in Intent's tree and commit nothing until vc says that the cut has ended, unless vc asks you to. The clean checks of the dry run and of the cut read the whole tree, so one changed file stops either run. Until then, send live messages only. DOING 6 and hold 16 stand, and vc tells you when brew smoke passes. Item 6: the Desk denied dc's ask 01MA1WNYGY when it started the seats, and dc asks again after hv's one search. vc's DOING 84 now says so.
 
 ---
 
