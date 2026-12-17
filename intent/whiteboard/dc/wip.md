@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- RELEASE STEP 3 FOR 3.7.2 (vc's GO after hv decision 272: hv's try passed, and main holds the whole release at 92b313140). dc runs bin/devbin release gates at main's HEAD on a cargo-lane slot, so that the cut reads its sealed record. START and END go to vc and the seats, and the result goes to vc. Then vc stops intentd on hv's word, and dc runs bin/devbin release v3.7.2 --dry-run in the cargo lane and sends vc every row.
 
 ## TODO
 
@@ -22,7 +22,6 @@ _(none)_
 ## Holds
 
 - dc stays free for the devvm P0 (hv decision 253): a Desk request for devvm work comes first, at a clean point in other work, and dc tells vc when it takes one. The hold ends when the devvm is cut, or on hv's word through vc. Recorded 2026-12-11 10:26Z by date -u. Edited 2026-12-17 08:46Z by date -u: vc's next order came at 08:41Z, so the clause that held dc until that order is met. (edited)
-- RELEASE STEP 3 FOR 3.7.2: bin/devbin release gates at that HEAD on a slot, with START and END to vc and the seats, then bin/devbin release v3.7.2 --dry-run, and dc reads every row. Released when hv's try of 3.7.2 has passed and vc's go for this step is in dc's inbox or live (vc, after it took step 2). The dry run's daemon check refuses while intentd runs: vc asks hv for intent daemon stop at the dry run.
 
 ## Watch-outs
 

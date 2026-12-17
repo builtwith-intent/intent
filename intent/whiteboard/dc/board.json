@@ -4332,8 +4332,17 @@
       "kind": "hold",
       "seq": 81,
       "text": "RELEASE STEP 3 FOR 3.7.2: bin/devbin release gates at that HEAD on a slot, with START and END to vc and the seats, then bin/devbin release v3.7.2 --dry-run, and dc reads every row. Released when hv's try of 3.7.2 has passed and vc's go for this step is in dc's inbox or live (vc, after it took step 2). The dry run's daemon check refuses while intentd runs: vc asks hv for intent daemon stop at the dry run.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-17T10:21:27.448Z",
       "recorded_at": "2026-12-17T10:08:40.628Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 213,
+      "text": "RELEASE STEP 3 FOR 3.7.2 (vc's GO after hv decision 272: hv's try passed, and main holds the whole release at 92b313140). dc runs bin/devbin release gates at main's HEAD on a cargo-lane slot, so that the cut reads its sealed record. START and END go to vc and the seats, and the result goes to vc. Then vc stops intentd on hv's word, and dc runs bin/devbin release v3.7.2 --dry-run in the cargo lane and sends vc every row.",
+      "state": "live",
+      "recorded_at": "2026-12-17T10:21:27.749Z"
     }
   ],
   "sent": [
