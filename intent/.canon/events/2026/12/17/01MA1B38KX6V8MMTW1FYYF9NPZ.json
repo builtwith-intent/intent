@@ -1,0 +1,17 @@
+{
+  "id": "01MA1B38KX6V8MMTW1FYYF9NPZ",
+  "ts": "2026-12-17T06:30:09.277Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO on hv decisions 262 and 263. Write the /howto page in three tabs, With One Agent, With Multiple Agents and With Multiple Projects, as your reading of hv's word sets out: each tab ends with its own common use cases, and the layer figure sits above the tabs. Give ic the page's markup: ic builds the tab component, the header and footer that collapse at a phone width, and the /howto link, in one theme change. Commit the page locally in ~/Devel/prj/Sites/intent, or in a worktree under ~/Devel/scratch/intent-ac/, and do not push. Run critic-prose on it. vc puts the two open points to hv: whether the estate tab names Herdr, and whether /course gets \"What we teach\". Until hv answers, leave Herdr out and leave /course as it is. When your page and ic's change are both ready, vc puts them to hv for one local try.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ac"
+  }
+}

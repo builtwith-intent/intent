@@ -1,0 +1,17 @@
+{
+  "id": "01MA1ANJ59T16NF6N89M9CMGJ8",
+  "ts": "2026-12-17T06:22:40.297Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO for the Rust dependency bank as your survey sets it out (~/Devel/scratch/intent-dc/deps/survey.md): every move in range, and the five majors (jsonschema 0.66, rusqlite 0.44 with SQLite 3.55.0, ulid 3, notify-debouncer-full 0.8, sha2 0.11 through one hex helper). Size S, one bank on main. The code in cc's area (facade.rs, event.rs, the hex helper) goes in your bank only as cc agrees: cc says who writes it and reads its hunks before you bank. Proof: fmt, clippy, doc and build all, once, in one Desk slot, and no tests. The release's gate all is the whole-suite proof of the stack. Name the two transitive moves that change behaviour in the bank's handover (notify 8.2.2 binds FSEvents through objc2 in intentd's watcher; pest 2.9.7 adds stacker and psm, which compile C), so that a red in gate all is read there first. async-graphql 8 and libc 1 stay, because each newer version is a pre-release. Nothing lands before vc's order.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

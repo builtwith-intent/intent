@@ -1,0 +1,15 @@
+{
+  "id": "01MA1B2GVHKXEJWA6EVRB0FM82",
+  "ts": "2026-12-17T06:29:44.945Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-17, first-hand in ac's window with two screenshots of builtwithintent.dev at a phone width, read by ac by 06:25Z on ac's date -u and relayed to vc by ac; and first-hand in ic's window, relayed to vc by ic; not heard first-hand by vc; recorded 2026-12-17 06:29Z by date -u; hv's words verbatim in quotes, the rest vc's) THE INTENT SITE'S HEADER AND FOOTER WORK AT A PHONE WIDTH, WITH A MENU THAT COLLAPSES, AND ic BUILDS IT FROM ac's BRIEF. hv to ac: \"TODO: We also need to fix the header and footer for constrained widths: [Image #1] [Image #2]. They need to support mobile with some kind of collapsible hamburger thingamagig.\" hv to ic: \"HEADSUP: AC will give you some design work for the ../Sites/intent site to handle constrained widths.\" The screenshots show the header's links on a second row under the brand, and the footer's links on two rows. vc's reading: ic changes theme/layout.liquid in ~/Devel/prj/Sites/intent, size S, in one theme change with the how-to link and the tab component of hv decision 263. hv looks at it on a local Laksa server (hv directive 3), and the push waits for hv's word."
+  }
+}

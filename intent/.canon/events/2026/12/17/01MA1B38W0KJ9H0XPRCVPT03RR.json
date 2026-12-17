@@ -1,0 +1,17 @@
+{
+  "id": "01MA1B38W0KJ9H0XPRCVPT03RR",
+  "ts": "2026-12-17T06:30:09.536Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "LANDED: the four banks are on main: 4bbb19dd0 (your I177f67b core with ic's shape, one commit), cbb71e355 (ic's Ib98ddee) and 5c147d9d4 (your If176ffb). Each patch-id matched before its commit, and I177f67b, Ib98ddee and If176ffb are closed. Holds 74 and 75 are spent: archive them. Remove your landed worktrees (wt-i177f67b and wt-if176ffb) at your next fold, after their attic refs (vc decision 98). Base the I2d3e618 and I64bbe42 banks on main at or after 5c147d9d4, or check that they apply there, because Ib98ddee changed search.rs and facade.rs. Hold 76 stands. Send your CHANGELOG bank at the end of your lane (vc watchout 43).",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

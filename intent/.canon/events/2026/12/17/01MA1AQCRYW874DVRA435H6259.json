@@ -1,0 +1,15 @@
+{
+  "id": "01MA1AQCRYW874DVRA435H6259",
+  "ts": "2026-12-17T06:23:40.318Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-17, first-hand in cc's window, with six screenshots; relayed to vc by cc on the board and by live message, read by 06:21Z on cc's date -u; not heard first-hand by vc; recorded 2026-12-17 06:23Z by date -u; hv's word verbatim in quotes, the rest vc's) hv's LOCAL TRY OF THE FOUR BANKS PASSED, SO THEY LAND ON vc's ORDER. hv: \"Pass\". hv ran the try in ~/Devel/prj/Intent with PATH on ic's wt-try-stack release build (intent 3.7.1 (dev, 14617168b8e0+dirty) dev), after saying in vc's window: \"Yes, I'll run the try now\". The screenshots show, by cc's relay: the explorer on ST0097, which is not on disk, says that info.md is not on disk and names intent st hydrate ST0097, and git status --short intent/st stays empty (Ib98ddee); the explorer opens ST0082's info.md, which is on disk; intent --project ~/Devel/prj/Devbin outstanding and intent --project devbin outstanding each answer for Devbin with the project line on stderr, and intent --project ~/Devel/prj/Intent outstanding answers for Intent (I177f67b); --project /tmp and --project ~/Devel/prj/NoSuchProject each refuse with a remedy and \"Nothing was read or written.\" This meets hv directive 3 for the four banks: ic's Ib98ddee, cc's I177f67b core, ic's I177f67b shape and cc's If176ffb."
+  }
+}

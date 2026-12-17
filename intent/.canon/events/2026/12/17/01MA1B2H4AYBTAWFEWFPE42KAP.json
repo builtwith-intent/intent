@@ -1,0 +1,15 @@
+{
+  "id": "01MA1B2H4AYBTAWFEWFPE42KAP",
+  "ts": "2026-12-17T06:29:45.226Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-17, first-hand in ac's window, read by ac by 06:28Z on ac's date -u and relayed to vc by ac; not heard first-hand by vc; recorded 2026-12-17 06:29Z by date -u; hv's words verbatim in quotes, the rest vc's) THE HOW-TO SECTION IS ONE PAGE AT /howto, IN THREE TABS THAT BUILD IN COMPLEXITY. hv: \"On the \"How to...\" page, I think we need one \"/howto\" link that has three tabbable sections: [With One Agent] | [With Multiple Agents] | [With Multiple Projects] There should be a logical build in complexity fom a single agent, to multi-agent, to multi-project/multi-agent.\" This replaces the five pages of ac's proposal (thread STdd8297b). vc's reading: the nav link goes to /howto. ac writes the content of the three tabs, each with its own common use cases, and gives ic the page's markup. ic builds the tab component (CSS, a short script and ARIA tab roles; with no script, the three sections show in order) in the same theme change as hv decision 262. Still open: whether the estate tab names Herdr, and whether /course gets the deck's \"What we teach\"."
+  }
+}

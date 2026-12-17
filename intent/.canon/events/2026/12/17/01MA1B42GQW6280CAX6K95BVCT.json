@@ -1,0 +1,16 @@
+{
+  "id": "01MA1B42GQW6280CAX6K95BVCT",
+  "ts": "2026-12-17T06:30:35.799Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 84,
+    "text": "NEXT RELEASE BUILD (hv directive 1; hv decisions 253, 254, 260 and 261). LANDED on main after hv's try passed (hv decision 261): 4bbb19dd0 (I177f67b, cc's core and ic's shape in one commit), cbb71e355 (Ib98ddee) and 5c147d9d4 (If176ffb), each at its judged patch-id; the three issues are closed. IN FLIGHT, each a bank on main at or after 5c147d9d4, landing on vc's order: dc's Rust dependency bank (hv decision 260; fmt, clippy, doc, build all, the_sql_door_is_read_only by name and a seeded-ids clippy pass, in one slot), cc's I2d3e618 core and I64bbe42 answer fix, ic's I2d3e618 MCP guard for tools and resources (one shared red slot with cc), dc's I8a0f36e (being sized), and cc's I63d4837 after hv's ruling (TODO 126). THEN each seat's CHANGELOG bank (vc watchout 43), then build all, gate all and the dry run, and hv types the cut (hv decision 3)."
+  }
+}

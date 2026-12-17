@@ -1,9 +1,10 @@
 ---
 issue: If176ffb
 title: wb: a board write that lands its row but not its views stops every board write, and the refusal says the file is ahead of the store
-status: OPEN
+status: CLOSED
 severity: medium
 created: 2026-12-11
+closed: 2026-12-17
 reporter: Matthew Sinclair
 ---
 
@@ -51,6 +52,8 @@ No seat could write its board for three minutes, during a fold. The remedy's fir
 - Make a board that the store is ahead of read as a render that is owed, and not as a file that is ahead.
 - Let the next board write land the owed render, as `land_board_write` does for a write behind the store, in place of a refusal for every seat.
 - A test drives a board row write whose render fails on a lock that another connection holds, then a board write by a second seat.
+
+Resolution: Landed at 5c147d9d4 (cc's bank): a resync keeps each file-index row that another connection changed after its caller read it, so a board write that lands its row but not its views no longer stops later board writes. It rode hv's try pair (hv decision 261).
 
 ---
 

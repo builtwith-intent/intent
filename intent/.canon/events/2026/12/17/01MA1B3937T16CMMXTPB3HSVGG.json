@@ -1,0 +1,17 @@
+{
+  "id": "01MA1B3937T16CMMXTPB3HSVGG",
+  "ts": "2026-12-17T06:30:09.767Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "LANDED: the four banks are on main at 5c147d9d4 (4bbb19dd0, cbb71e355 and 5c147d9d4). facade.rs moved in all three. Base the Rust dependency bank on main at or after 5c147d9d4, or check that it applies there, before your slot.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}
