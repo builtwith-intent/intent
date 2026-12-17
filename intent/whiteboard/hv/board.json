@@ -2562,6 +2562,14 @@
       "state": "live",
       "recorded_at": "2026-12-17T08:10:50.163Z",
       "edited_at": "2026-12-17T08:28:30.812Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 271,
+      "text": "(hv, 2026-12-17 09:44Z by date -u, first-hand in vc's window; hv's words: \"yes, send the Desk its B2 steps\") THE DESK RUNS ITS PART OF B2 IN hv's TRY OF 3.7.2. After hv runs intent use dev, the Desk sends vc one real message with intent wb ask vc --as desk --project ~/Devel/prj/Intent, reads vc's answer with intent wb show desk, and marks it handled with intent wb clear vc --as desk. vc answers with --node vc and commits the Desk's files (hv decision 270). The steps are section B2 of ~/Devel/scratch/intent-vc/try-372.md.",
+      "state": "live",
+      "recorded_at": "2026-12-17T09:44:45.340Z"
     }
   ],
   "sent": [],

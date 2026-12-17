@@ -1,0 +1,15 @@
+{
+  "id": "01MA1P7K0W6SEW12T2VAF0YMC5",
+  "ts": "2026-12-17T09:44:45.340Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-17 09:44Z by date -u, first-hand in vc's window; hv's words: \"yes, send the Desk its B2 steps\") THE DESK RUNS ITS PART OF B2 IN hv's TRY OF 3.7.2. After hv runs intent use dev, the Desk sends vc one real message with intent wb ask vc --as desk --project ~/Devel/prj/Intent, reads vc's answer with intent wb show desk, and marks it handled with intent wb clear vc --as desk. vc answers with --node vc and commits the Desk's files (hv decision 270). The steps are section B2 of ~/Devel/scratch/intent-vc/try-372.md."
+  }
+}
