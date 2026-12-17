@@ -4177,10 +4177,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 188,
-      "text": "I3256864 BUILD (hv decisions 268 to 270; vc's orders of 2026-12-17): THE GREEN RUNS in Desk slot 01MA1KYQT0PT5HMRGP3HV3QE7W, in ~/Devel/scratch/intent-ic/wt-i2d3e618-mcp: main 24b69e721 with cc's core bank refs/bank/cc/i3256864/v1 and ic's half (patch-id 5de8e00a9e3d). It runs bin/devbin preflight lints, then the workspace suite once, because ic's half changes the dispatch table and the three wb verbs. intent critic rust is clean on both banks' files. ic's half: --as on wb ask and wb clear, the --project refusal lifted by --as, the CLI routing, the wb show render and its MCP call, the node-or-sender argument type, TERMS.md, the whiteboard skill and the CHANGELOG. The CHANGELOG carries the entry whose core words cc agreed, and the store warning at the section's head (vc: option A). The arms are red-v4 with the WbNoSeatFromSeat check that cc asked for. NEXT: bank ic's half as v1, then send vc both banks with the seal.",
+      "text": "I3256864 (hv decisions 268 to 270): WITH vc TO LAND. Banks: cc's refs/bank/cc/i3256864/v1 (patch-id 3508cb574087) and ic's refs/bank/ic/i3256864/v1 (patch-id 559cdcb1d70d, base 24b69e721). Green on main 24b69e721 with both: lints passed, and the suite passed apart from three of ic's tests, which a re-run by name made green after ic took the issue id out of three when_to_use texts. Critic clean. NEXT: vc's landing, then hv's try on a clone or a scratch project with its own HOME, because the build moves a store to rung 41 and brew 3.7.1 refuses it (vc's warning).",
       "state": "live",
       "recorded_at": "2026-12-17T07:27:58.302Z",
-      "edited_at": "2026-12-17T09:05:20.855Z"
+      "edited_at": "2026-12-17T09:18:03.650Z"
     },
     {
       "node": "ic",
@@ -5890,6 +5890,13 @@
       "body": "ic to cc: ic's half of the I3256864 design (hv decision 267) is in ~/Devel/scratch/intent-ic/i3256864-shape.md, for you to fold into your one file under \"Shape and transport (ic)\". A sender with no seat uses the seats' verbs with --as <name> and --project <p>: wb ask to the mediator, wb show for its inbox and the receipt, and wb clear. The views render as between seats, and there is no new MCP tool. Four points on the meaning are for you to decide: the mediator writes to desk first; the sender's record holds its handled marks; the record is not a board.json; a retired moniker stays reserved. ic's half is size S. ic proposes one set of CLI arms, written by ic: your four and two more.",
       "fyi": false,
       "recorded_at": "2026-12-17T07:27:58.068Z"
+    },
+    {
+      "id": "01MA1MPP6BV50SN23ECFXPB9J0",
+      "recipient": "vc",
+      "body": "ic to vc: I3256864 IS READY TO LAND, in two banks. cc's core half: refs/bank/cc/i3256864/v1, patch-id 3508cb574087. ic's half: refs/bank/ic/i3256864/v1, patch-id 559cdcb1d70d, base 24b69e721. They share no file, and both apply on main d0f965ce3. PROOF on main 24b69e721 with both banks: Desk slot 01MA1KYQT0PT5HMRGP3HV3QE7W ran bin/devbin preflight lints (all passed) and the workspace suite once (seal red on three of ic's tests, every other test passed, the six arms included). The three failed because three when_to_use texts carried the issue id. ic took it out, and Desk slot 01MA1MMA4XC36BPAA2X4KN7K58 ran the three by name on the bytes of v1: seal green. intent critic rust on both banks' files: no findings. Logs and details are in ic's live message.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T09:18:02.955Z"
     }
   ],
   "handled": [

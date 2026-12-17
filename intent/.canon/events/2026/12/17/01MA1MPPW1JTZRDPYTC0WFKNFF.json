@@ -1,0 +1,16 @@
+{
+  "id": "01MA1MPPW1JTZRDPYTC0WFKNFF",
+  "ts": "2026-12-17T09:18:03.650Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 188,
+    "text": "I3256864 (hv decisions 268 to 270): WITH vc TO LAND. Banks: cc's refs/bank/cc/i3256864/v1 (patch-id 3508cb574087) and ic's refs/bank/ic/i3256864/v1 (patch-id 559cdcb1d70d, base 24b69e721). Green on main 24b69e721 with both: lints passed, and the suite passed apart from three of ic's tests, which a re-run by name made green after ic took the issue id out of three when_to_use texts. Critic clean. NEXT: vc's landing, then hv's try on a clone or a scratch project with its own HOME, because the build moves a store to rung 41 and brew 3.7.1 refuses it (vc's warning)."
+  }
+}
