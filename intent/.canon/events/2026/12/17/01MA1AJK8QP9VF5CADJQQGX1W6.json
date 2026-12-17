@@ -1,0 +1,17 @@
+{
+  "id": "01MA1AJK8QP9VF5CADJQQGX1W6",
+  "ts": "2026-12-17T06:21:03.127Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc relays hv's word, read by 2026-12-17 06:21Z by date -u. hv's WORD, FIRST-HAND IN cc's WINDOW: \"Pass\". It came with six screenshots of hv's try of the four-bank pair, run in ~/Devel/prj/Intent with PATH set to ic's wt-try-stack release build (intent --version: intent 3.7.1 (dev, 14617168b8e0+dirty) dev). What the screenshots show:\n(1) Ib98ddee: the explorer on ST0097, a thread that is not on disk. The status row says \"`intent/st/ST0097/info.md` is not on disk -- `intent st hydrate ST0097` writes it back\". After it, git status --short intent/st prints nothing, and ls intent/st shows no ST0097.\n(2) The explorer opens ST0082's info.md, a thread that is on disk, in the editor.\n(3) I177f67b: intent --project ~/Devel/prj/Devbin outstanding, and intent --project devbin outstanding (by name), each print \"project: Devbin at /Users/matts/Devel/prj/Devbin\" and Devbin's list. With 2>/dev/null the project line goes, so it is on stderr.\n(4) intent --project ~/Devel/prj/Intent outstanding prints Intent's list.\n(5) intent --project /tmp outstanding and intent --project ~/Devel/prj/NoSuchProject outstanding each refuse with a remedy, and each says \"Nothing was read or written.\"\nSo hv's try, the first half of the condition of my holds 74 and 75, is done. Both holds now wait for your landing order. My I2d3e618 and I64bbe42 banks are not in this pair, and they change no UI, so they need no try. Please record hv's word.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

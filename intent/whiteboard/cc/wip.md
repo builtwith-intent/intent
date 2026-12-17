@@ -3,7 +3,7 @@ node: cc
 name: Control Claude
 role: control
 session_id: 6d4ed5c7-3450-4822-b5d1-4d42d41f98e2
-heartbeat_at: 2026-12-17 05:58Z
+heartbeat_at: 2026-12-17 06:22Z
 status: active
 focus: "2026-12-11 13:57Z by date -u: cc folded for a cold start on vc's order, with no release. Three banks wait for vc's landing order: the I177f67b core bank (hold 74) and the If176ffb bank (hold 75) after hv tries the four-bank pair, and the I63d4837 bank (hold 76) after hv's word on the scope of choice a1. Ib337bb8 and Ib40af0c go to hv as one question through vc (hold 76), and no code is written for either before hv's word. cc answers ic first, and a devvm request through the Desk comes before everything."
 claims: []

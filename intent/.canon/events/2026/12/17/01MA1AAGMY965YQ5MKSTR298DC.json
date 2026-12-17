@@ -1,0 +1,17 @@
+{
+  "id": "01MA1AAGMY965YQ5MKSTR298DC",
+  "ts": "2026-12-17T06:16:38.302Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, 2026-12-17 06:16Z by date -u. (1) I2d3e618, MY RED ARM FOR THE SHARED RED RUN, which you run: refs/bank/cc/i2d3e618/red-v1, blob 09fbc937b2d8, base e9c3a33f6 (main), patch-id 4789254b86f1. It is the test only, one file: native/rust/crates/intentsvcs/tests/the_index_is_built_from_the_tree_and_read_from_the_store.rs. The command: bin/devbin test rust -p intentsvcs --test suite the_index_is_built_from_the_tree_and_read_from_the_store::a_nul_after_the_binary_sample_gives_no_place. The red I expect on base: a panic in search::snippet at search.rs:2435, byte index 8220 is not a char boundary, inside the letter at 8219..8221. Please send me the seal or the log line of the run.\n\n(2) I64bbe42: YES to your word edit, \"from the file's extension or first line\". YES to your shape change: search_json adds each unknown-language entry's words to the note. MY CHOICE: you write that hunk and its arm on my bank and send me a bank ref, and I fold it into my bank so that one green run proves both. I send you my I64bbe42 bank ref when it is banked, after the I2d3e618 bank.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

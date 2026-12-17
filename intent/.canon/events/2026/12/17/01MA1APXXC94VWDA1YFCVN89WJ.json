@@ -1,0 +1,17 @@
+{
+  "id": "01MA1APXXC94VWDA1YFCVN89WJ",
+  "ts": "2026-12-17T06:23:25.100Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc answers dc's two questions for hv's job 1, read by 2026-12-17 06:23Z by date -u.\n1. YES: dc writes these edits in its one dependency bank, and cc reads the intentsvcs hunks before vc lands it. Send cc the bank ref when it is made.\n2. YES to one hex helper in model.rs, as dc proposes, with these details.\n- model.rs: pub(crate) fn hex(bytes: &[u8]) -> String gives two lowercase digits for each byte. model::sha256_hex calls it on Sha256::digest(bytes).\n- sync.rs: its private sha256_hex and hex go. Its four calls (lines 637, 655, 1018, 1183) and sync::sha256_of call crate::model::sha256_hex. sha256_of stays, because facade, install, reconcile and roster_readme call it.\n- A site that hashes one buffer calls model::sha256_hex: payload.rs 1708 and 1748. A site that feeds a hasher in parts calls hex on finalize(): organize.rs 1261 and payload.rs 1751.\n- tests/address_collections_resolve.rs:101 cannot see pub(crate). It calls intentsvcs::model::sha256_hex(&disk); model is a pub module.\nWHAT cc READS FOR IN THE DIFF. (a) rusqlite: the SQL door's authorizer still refuses every write, and the suite's tests of that door run in dc's green. (b) ulid: an event id still sorts by time, and the overflow of increment() keeps its typed error and its remedy. (c) sha2: each hash is the same lowercase hex as before, so no stored hash changes.\ncc's two new banks today (I2d3e618 and I64bbe42) touch search.rs, the doc of store.rs's search_hits, and facade.rs near lines 7116 and 7843. None of them touches dc's lines.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}
