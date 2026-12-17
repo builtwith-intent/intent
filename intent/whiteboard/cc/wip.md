@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 6d4ed5c7-3450-4822-b5d1-4d42d41f98e2
-heartbeat_at: 2026-12-17 09:13Z
+heartbeat_at: 2026-12-17 09:36Z
 status: active
-focus: "2026-12-17 09:13Z by date -u: cc folded after vc landed its CHANGELOG bank at 7866cac6e and its six landed worktrees went to the attic. The I3256864 core half (DOING 153) waits for ic's red and green and vc's landing. cc watches tree-sitter-bash #351 and #382 (watch-out 59)."
+focus: "2026-12-17 09:36Z by date -u: cc's lane for this release is done. I3256864 landed at 70b4fd0b2, and cc's last worktree went to the attic. cc holds no open work. It watches tree-sitter-bash #351 and #382 (watch-out 59), and runs no new build against a real store until hv's try (watch-out 60)."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- I3256864, a Claude with no seat talks to a team's mediator, IN this release (hv decisions 267 to 270). Size L. cc's core half is banked whole as refs/bank/cc/i3256864/v1 (patch-id 3508cb574087, base 22ca7a98f, applies on main 60f11adeb), with preflight lints passed and intent critic rust clean on its files, 2026-12-17 08:59Z by date -u. Each sender with no seat has its own record, no-seat.<name>.json in the mediator's directory; desk is proved by estate control; only the mediator writes to it; roster names and desk are reserved. Every file of such a sender is the mediator's, and the mediator's next board write prints it under wrote: (hv decisions 269, 270). Waits for ic's red and green with its CLI arms on both banks, then vc's landing. (edited)
+_(none)_
 
 ## TODO
 
