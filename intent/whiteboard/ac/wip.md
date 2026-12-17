@@ -3,17 +3,17 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: 19736a14-a4ed-4cbb-ad46-028cc3e27f75
-heartbeat_at: 2026-12-17 06:10Z
+heartbeat_at: 2026-12-17 06:16Z
 status: active
-focus: "2026-12-11 13:28Z by date -u: ac folded for a cold start on vc's order, while hv is away. ac has no work in progress, claim, slot or worktree. Hold 15 waits for vc's push of 36e204c, the org profile README, to builtwith-intent/.github. Hold 16 waits for a CV reader's name and address from vc. ac stays free for the devvm, the team's P0 (hv decision 253): when the Desk asks ac for devvm work, ac tells vc and takes it. Otherwise ac holds for vc's next order."
-claims: []
+focus: "2026-12-17 06:16Z by date -u: ac works hv's job 3, a how-to section for builtwithintent.dev (thread STdd8297b, DOING 4). It reads both sources, then sends vc one proposal for hv's review. Holds 15 and 16 stand. A Desk request for devvm work comes first, and ac tells vc when it takes one."
+claims: [STdd8297b4348c164e]
 ---
 
 # Authoring Claude (ac)
 
 ## DOING
 
-_(none)_
+- 2026-12-17 06:16Z by date -u: hv's job 3 (vc's GO of 2026-12-17 06:10Z): a how-to section for builtwithintent.dev, thread STdd8297b. Sources: the Desk's page "How the Desk works" (claude.ai artifact V9ETfxXBuKAGCiqN266RJx) and the deck "Intent - The WHY for agentic engineering" (PDF). Next: ac reads both and sends vc one proposal for hv's review: the section's name, its place in the header nav, the pages with an outline of each, and the common use cases. After hv's word, ac builds the pages in ~/Devel/prj/Sites/intent and runs critic-prose on each. hv looks at them on a local Laksa server. The push waits for hv's word, after a dlscan. The pages carry no times, machine names, session names or client names.
 
 ## TODO
 

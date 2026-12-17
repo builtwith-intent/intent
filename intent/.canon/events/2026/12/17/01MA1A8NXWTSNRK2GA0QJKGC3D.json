@@ -1,0 +1,14 @@
+{
+  "id": "01MA1A8NXWTSNRK2GA0QJKGC3D",
+  "ts": "2026-12-17T06:15:38.182Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "st.new",
+  "subject": {
+    "type": "thread",
+    "id": "STdd8297b4348c164e"
+  },
+  "payload": {
+    "title": "builtwithintent.dev: a how-to section for work with one Claude, a team and an estate"
+  }
+}

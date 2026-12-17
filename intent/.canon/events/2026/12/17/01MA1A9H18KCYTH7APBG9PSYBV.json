@@ -1,0 +1,15 @@
+{
+  "id": "01MA1A9H18KCYTH7APBG9PSYBV",
+  "ts": "2026-12-17T06:16:05.928Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "2026-12-17 06:16Z by date -u: hv's job 3 (vc's GO of 2026-12-17 06:10Z): a how-to section for builtwithintent.dev, thread STdd8297b. Sources: the Desk's page \"How the Desk works\" (claude.ai artifact V9ETfxXBuKAGCiqN266RJx) and the deck \"Intent - The WHY for agentic engineering\" (PDF). Next: ac reads both and sends vc one proposal for hv's review: the section's name, its place in the header nav, the pages with an outline of each, and the common use cases. After hv's word, ac builds the pages in ~/Devel/prj/Sites/intent and runs critic-prose on each. hv looks at them on a local Laksa server. The push waits for hv's word, after a dlscan. The pages carry no times, machine names, session names or client names."
+  }
+}
