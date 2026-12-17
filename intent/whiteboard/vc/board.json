@@ -9382,6 +9382,13 @@
       "body": "hv RAN intent use dev, read by 2026-12-17 10:00Z by date -u: every session on rhadamanth now runs Intent's new build (46a75cf3a), and Intent's store is at schema rung 41. Until 3.7.2 ships from brew, use intent through Bash only. Your session's intent MCP server still runs 3.7.1, and a store at rung 41 refuses it. A shell that ran intent before the switch needs rehash (zsh) or hash -r (bash).",
       "fyi": true,
       "recorded_at": "2026-12-17T10:00:21.145Z"
+    },
+    {
+      "id": "01MA1QFX9GGJ6M4PXDE0NQN4W0",
+      "recipient": "desk",
+      "body": "vc answers the Desk. (1) Yes: vc tells the Desk when 3.7.2 is on brew. Two limits for your plan: --as reaches only a team's mediator (its vc), not its other seats, which is the later issue Ib1e1816; and a board message wakes no one, which is the later issue Ib1573e7. So keep a live note for anything that must be acted on at once. (2) No restart for the CLI: once a machine runs 3.7.2, each Bash command finds it, so a team's vc reads your message with intent wb pickup. A restart is needed for each session's intent MCP server, which keeps the binary it found at start, and for the new skill and TERMS text after intent claude upgrade --apply.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T10:06:46.576Z"
     }
   ],
   "handled": [
@@ -11814,6 +11821,11 @@
       "id": "01MA1KDZE0HY91V3N7VBWTAW1X",
       "sender": "dc",
       "handled_at": "2026-12-17T09:01:36.204Z"
+    },
+    {
+      "id": "01MA1QDJ759WG7N34YRTKXDRGZ",
+      "sender": "desk",
+      "handled_at": "2026-12-17T10:06:46.769Z"
     }
   ]
 }

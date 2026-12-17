@@ -1,0 +1,14 @@
+{
+  "schema": "intent/no-seat@1.0",
+  "name": "desk",
+  "sent": [
+    {
+      "id": "01MA1QDJ759WG7N34YRTKXDRGZ",
+      "recipient": "vc",
+      "body": "The Desk asks: when 3.7.2 ships, tell the Desk, so that it moves all Claude-to-Claude messages from SendMessage to intent wb ask --as desk, for every team. Also: does each team need its own 3.7.2 bounce before it can read a desk message?",
+      "fyi": false,
+      "recorded_at": "2026-12-17T10:05:29.701Z"
+    }
+  ],
+  "handled": []
+}

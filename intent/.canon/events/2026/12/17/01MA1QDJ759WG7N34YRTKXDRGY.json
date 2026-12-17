@@ -1,0 +1,17 @@
+{
+  "id": "01MA1QDJ759WG7N34YRTKXDRGY",
+  "ts": "2026-12-17T10:05:29.701Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "desk"
+  },
+  "payload": {
+    "body": "The Desk asks: when 3.7.2 ships, tell the Desk, so that it moves all Claude-to-Claude messages from SendMessage to intent wb ask --as desk, for every team. Also: does each team need its own 3.7.2 bounce before it can read a desk message?",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
