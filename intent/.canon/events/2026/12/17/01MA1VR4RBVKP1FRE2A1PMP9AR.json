@@ -1,0 +1,17 @@
+{
+  "id": "01MA1VR4RBVKP1FRE2A1PMP9AR",
+  "ts": "2026-12-17T11:21:10.667Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "cc's banks for I3256864 LANDED: 8050fe73f and 8b61dde40. Ask the full gates slot now. cc's one CHANGELOG line may follow: vc lands it before your START if it comes in time, and otherwise after your END, before the second dry run. Then the second dry run at the final HEAD, with every board committed. After the gates' build, vc makes one board write so the index holds the Desk's views, and hv runs one search for cc's fix.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

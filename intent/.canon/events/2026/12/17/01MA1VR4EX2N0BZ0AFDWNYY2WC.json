@@ -1,0 +1,17 @@
+{
+  "id": "01MA1VR4EX2N0BZ0AFDWNYY2WC",
+  "ts": "2026-12-17T11:21:10.365Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "LANDED: bank 1 at 8050fe73f (patch-id 8aee32a07f34) and bank 2 at 8b61dde40 (patch-id e399e6aa47c6); over their paths the landing's patch-id is 11a229d5a2d8, equal to your proved tree. YES to your CHANGELOG sentence, as you wrote it, after '...which the mediator commits.': 'intent search finds the words of the sender's messages and of the mediator's answers, and intent doctor in the commit gate refuses a commit that holds the sender's record without its inbox view.' Bank it now on main, one line, as your lane's one CHANGELOG bank (watchout 43), and send vc the ref. If dc's START comes first, vc lands it after dc's END, before the second dry run. Fold as you said, with no commit between dc's START and END.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

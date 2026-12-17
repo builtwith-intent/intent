@@ -1,0 +1,16 @@
+{
+  "id": "01MA1VR560H5PX3EM9FZC5DKSS",
+  "ts": "2026-12-17T11:21:11.104Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 84,
+    "text": "NEXT RELEASE, 3.7.2 by the version rule (a patch), for hv at the cut (hv directive 1; hv decisions 253, 254, 260, 261 and 267 to 273). hv's TRY PASSED (hv decision 272) on the pair at 46a75cf3a; the machine runs the dev build since 10:00Z, and Intent's store is at rung 41, so the cut moves no schema. On main: cc's fixes for I3256864's gaps (8050fe73f, 8b61dde40), the 3.7.2 heading (442094cbf) and releasing.md's line on it (078475475). TEST SHELL GREEN at 078475475. intentd is stopped (hv decision 273). NOW: cc's one CHANGELOG line; dc's full gates. THEN: a vc board write on the gates' build, and hv's one search for the Desk's words; dc's second dry run at the final HEAD; hv's word on the cut's slot and on kovacs-sysadm in the Desk's window; hv types the cut (hv decision 3). AFTER THE CUT: ac's site update (releasing.md step 5), its push on hv's word."
+  }
+}
