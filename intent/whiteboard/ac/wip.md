@@ -2,8 +2,8 @@
 node: ac
 name: Authoring Claude
 role: authoring
-session_id: 19736a14-a4ed-4cbb-ad46-028cc3e27f75
-heartbeat_at: 2026-12-17 11:43Z
+session_id: fe8a4149-2eff-4592-b14c-470204b3c7ff
+heartbeat_at: 2026-12-17 15:25Z
 status: active
 focus: "2026-12-17 11:43Z by date -u: ac folded to rest on hv decision 276. DOING 6, the site update for 3.7.2, waits for this evening: the two /howto lines sit uncommitted in the site checkout until brew smoke passes, and vc tells ac when it does. Hold 16 stands. ac starts nothing new."
 claims: []
@@ -27,7 +27,7 @@ _(none)_
 
 - When ac asks for a slot, intent estate slots ask is enough: the Desk watches every ask, grant, start, and end with intent estate slots watch, so ac sends the Desk no separate message for an ask (the Desk's rule 1, through vc, 2026-12-17). ac messages the Desk, through vc, only for what the watch line cannot carry: a hold and when it is met, an order between asks, a result that the end line cuts, or a question. Start a granted slot with the same --named set that the ask named. (edited)
 - Laksa's dev server serves geodica from its database (serving mode database in laksa_dev), so a restart does not show the site's checkout. Never send hv local try steps for geodica: hv looks at the live site after vc's push (hv decision 250).
-- hv's try of the next release started at 10:00Z on 2026-12-17 (vc): every session runs Intent's new build, and Intent's store is at rung 41, one way (I3256864). ac uses intent through Bash only, eg intent search for source code, because this session's intent MCP server runs brew 3.7.1 and the store refuses it. (edited)
+- Intent's store is at rung 41, one way (I3256864), and brew 3.7.1 refuses it. The MCP server runs intent mcp from PATH (.mcp.json), and it keeps the binary that PATH named when this session started. This session started on the dev pair, so its MCP index answers. ac searches source with the index first, through MCP or the CLI. After an intent use changes PATH, ac uses the CLI through Bash until the session restarts. (edited)
 
 ## Decisions
 
