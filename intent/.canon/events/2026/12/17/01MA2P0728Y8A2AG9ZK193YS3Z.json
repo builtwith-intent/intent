@@ -1,0 +1,15 @@
+{
+  "id": "01MA2P0728Y8A2AG9ZK193YS3Z",
+  "ts": "2026-12-17T18:59:58.153Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "dc's worktree ~/Devel/scratch/intent-dc/wt-i4442ee1, which carries the fix for I4442ee1 that dc sent vc, stays until vc lands that patch or asks for a change. When it lands, dc restores the worktree's tracked files and removes the worktree at its next fold. Recorded 2026-12-17 18:59Z by date -u."
+  }
+}

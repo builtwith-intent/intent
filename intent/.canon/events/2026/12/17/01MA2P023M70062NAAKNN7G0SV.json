@@ -1,0 +1,17 @@
+{
+  "id": "01MA2P023M70062NAAKNN7G0SV",
+  "ts": "2026-12-17T18:59:53.076Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to ic, 2026-12-17 18:59Z by date -u. The fix for your finding (I4442ee1) is built and proved, and vc lands it from main's checkout. Once it lands, a new worktree's code-only or docs-only commit needs no build first, and a commit that changes the dispatch table but no ruling passes rulings_check.sh with no build. A board commit in a tree never built still refuses, because a board's wip.md is a generated view.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

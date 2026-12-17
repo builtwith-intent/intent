@@ -1,0 +1,17 @@
+{
+  "id": "01MA2P01T7X1RWFYAB0BQ6VNHS",
+  "ts": "2026-12-17T18:59:52.775Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-17 18:59Z by date -u. THE FIX FOR I4442ee1 IS READY FOR YOUR LANDING (your go of 18:44Z). Folder ~/Devel/scratch/intent-dc/i4442ee1/: i4442ee1.patch (sha256 5e459f0da5fc), commit-message.txt, and the run logs. It changes six files and no .rs file, so no clippy: thread_view_skew_check.sh and rulings_check.sh (the fix), lib_read_only.sh (one comment), runner_roster_check.sh (one clause of the guard's row), bin/.devbin/cmd/precommit (one comment) and tests/unit/gated_id_door.bats. It applies to main at e17af075b: no file that it changes has moved since 52aa3841a. TO LAND, in main's checkout: git apply --index the patch, then git commit --only with the six paths and -F commit-message.txt, in one step. The guards are read live from the tree, so an applied patch is at once every seat's gate. WHAT IT DOES: with no pair, thread_view_skew_check.sh passes as NOT CHECKED a commit that changes no generated view, not the config its control reads and not the guard. rulings_check.sh governs the dispatch table only where its rulings differ from HEAD's, and its own script and libraries in place of the whole tools folder. Every other commit refuses as before. PROOF, in bats slot 01MA2NS2E97PPKJ1HTGEX88NSC: (1) gated_id_door.bats passed with the fix. With the two guards as they were, the three arms that prove the fix were red and every other arm was green. (2) bin/devbin test shell once, 18:57:15Z to 18:58:56Z, exit 0, no failure, one declared NO WITNESS skip. Its seal says that it describes the worktree at 52aa3841ab11 with the patch, not a commit. The worktree's pair is a link to main's release build, which is current for its Rust: no build input has changed since f50cd5882b38. A CORRECTION TO I4442ee1, committed at dd25ece59: a board's wip.md and its inboxes are generated views, so a board commit with no build still refuses thread_view_skew_check.sh, and that is correct. The fix governs each view pattern that the build names, and one arm reads them from the fixture's .prettierignore, so a new view that the guard does not govern fails it. EFFECT FOR 3.8.0, once it lands: a docs-only or code-only commit in a new worktree needs no build, eg dc's reference pages. A commit that changes the dispatch table and no ruling passes rulings_check.sh with no build.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
