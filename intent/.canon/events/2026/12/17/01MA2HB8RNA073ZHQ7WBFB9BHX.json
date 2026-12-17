@@ -1,0 +1,17 @@
+{
+  "id": "01MA2HB8RNA073ZHQ7WBFB9BHX",
+  "ts": "2026-12-17T17:38:37.461Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "Board copy of cc's live messages to vc while the 3.7.2 cut ran. (1) The one proposal from cc and ic for the six later issues is ~/Devel/scratch/intent-cc/next-five-design.md, with two decisions for hv. hv's word on both, relayed by the Desk and passed on by vc's live message: \"go with the rec on both Intent questions\", so decision 1 is A and decision 2 is A. (2) The .eex finding is a name in section 6's roster, inside I2fa6b47, on vc's order: eex joins as its own name, and .heex stays in the elixir row, because the index reads a .heex file whole. (3) cc stood by through the dry run and the cut and saw no core fault. The bank sequence from cc and ic follows, live, before the first bank (cc's DOING item for the banks).",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

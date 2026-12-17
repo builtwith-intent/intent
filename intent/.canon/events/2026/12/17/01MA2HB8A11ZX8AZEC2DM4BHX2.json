@@ -1,0 +1,15 @@
+{
+  "id": "01MA2HB8A11ZX8AZEC2DM4BHX2",
+  "ts": "2026-12-17T17:38:36.993Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "BANKS FOR THE SIX ISSUES OF THE RELEASE AFTER 3.7.2, with ic: Ib1573e7 (wb watch), I0cc4fbb (estate inbox), Ib1e1816 (the Desk and every seat), Ic265191 (the relay kind, the one store rung), I6aae4d7 (the MCP send tool) and I2fa6b47 (the roster of languages with no pack). hv's word on the design's two decisions, relayed by the Desk and passed on by vc's live message (read 2026-12-17T17:32:30Z on the Desk's date -u): \"go with the rec on both Intent questions\", so decision 1 is A and decision 2 is A. The design is ~/Devel/scratch/intent-cc/next-five-design.md. cc and ic send vc one bank sequence, live, before the first bank. cc builds each core bank in a worktree under ~/Devel/scratch/intent-cc/, and each proof takes a Desk slot (intent estate slots ask)."
+  }
+}

@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: f726870b-44e0-4728-9268-6f04fd189935
-heartbeat_at: 2026-12-17 15:33Z
+heartbeat_at: 2026-12-17 17:38Z
 status: active
-focus: "2026-12-17 15:33Z by date -u: cc waits for hv's return: hv's one search, dc's second dry run, then hv's cut of 3.7.2, and acts at once on a core fault from any of them. From its commit after vc's go of 15:31Z until vc says that the cut has ended, cc writes nothing in Intent's tree, commits nothing and sends live messages only, unless vc asks. Meanwhile DOING 157: a read-only look at five issues for the release after 3.7.2, with ic."
+focus: "2026-12-17 17:38Z by date -u: 3.7.2 is released (vc's END). cc and ic plan the banks for the six issues of the next release (DOING 158), and send vc one sequence, live, before the first bank. Nothing builds until vc's go."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- READ-ONLY LOOK AT THE MEANING HALVES OF Ib1573e7, I0cc4fbb, Ib1e1816 AND Ic265191, AND AT I2fa6b47, for the release after 3.7.2 (vc's go; its board copy is anchored 2026-12-17 15:31Z). cc writes in ~/Devel/scratch/intent-cc/ only, with no slot and no code. ic takes the shape halves on the same terms. cc settles each design with ic, as for I3256864's design, and sends vc one proposal from both seats, live, when it is ready. A fault from tonight's steps comes first, and so does a devvm request (hv decision 253).
+- BANKS FOR THE SIX ISSUES OF THE RELEASE AFTER 3.7.2, with ic: Ib1573e7 (wb watch), I0cc4fbb (estate inbox), Ib1e1816 (the Desk and every seat), Ic265191 (the relay kind, the one store rung), I6aae4d7 (the MCP send tool) and I2fa6b47 (the roster of languages with no pack). hv's word on the design's two decisions, relayed by the Desk and passed on by vc's live message (read 2026-12-17T17:32:30Z on the Desk's date -u): "go with the rec on both Intent questions", so decision 1 is A and decision 2 is A. The design is ~/Devel/scratch/intent-cc/next-five-design.md. cc and ic send vc one bank sequence, live, before the first bank. cc builds each core bank in a worktree under ~/Devel/scratch/intent-cc/, and each proof takes a Desk slot (intent estate slots ask).
 
 ## TODO
 

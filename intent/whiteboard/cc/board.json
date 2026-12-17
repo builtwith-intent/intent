@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "f726870b-44e0-4728-9268-6f04fd189935",
-    "heartbeat_at": "2026-12-17T15:33:33.302Z",
+    "heartbeat_at": "2026-12-17T17:38:42.073Z",
     "status": "active",
-    "focus": "2026-12-17 15:33Z by date -u: cc waits for hv's return: hv's one search, dc's second dry run, then hv's cut of 3.7.2, and acts at once on a core fault from any of them. From its commit after vc's go of 15:31Z until vc says that the cut has ended, cc writes nothing in Intent's tree, commits nothing and sends live messages only, unless vc asks. Meanwhile DOING 157: a read-only look at five issues for the release after 3.7.2, with ic.",
+    "focus": "2026-12-17 17:38Z by date -u: 3.7.2 is released (vc's END). cc and ic plan the banks for the six issues of the next release (DOING 158), and send vc one sequence, live, before the first bank. Nothing builds until vc's go.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -3600,8 +3600,17 @@
       "kind": "doing",
       "seq": 157,
       "text": "READ-ONLY LOOK AT THE MEANING HALVES OF Ib1573e7, I0cc4fbb, Ib1e1816 AND Ic265191, AND AT I2fa6b47, for the release after 3.7.2 (vc's go; its board copy is anchored 2026-12-17 15:31Z). cc writes in ~/Devel/scratch/intent-cc/ only, with no slot and no code. ic takes the shape halves on the same terms. cc settles each design with ic, as for I3256864's design, and sends vc one proposal from both seats, live, when it is ready. A fault from tonight's steps comes first, and so does a devvm request (hv decision 253).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-17T17:38:36.649Z",
       "recorded_at": "2026-12-17T15:33:25.293Z"
+    },
+    {
+      "node": "cc",
+      "kind": "doing",
+      "seq": 158,
+      "text": "BANKS FOR THE SIX ISSUES OF THE RELEASE AFTER 3.7.2, with ic: Ib1573e7 (wb watch), I0cc4fbb (estate inbox), Ib1e1816 (the Desk and every seat), Ic265191 (the relay kind, the one store rung), I6aae4d7 (the MCP send tool) and I2fa6b47 (the roster of languages with no pack). hv's word on the design's two decisions, relayed by the Desk and passed on by vc's live message (read 2026-12-17T17:32:30Z on the Desk's date -u): \"go with the rec on both Intent questions\", so decision 1 is A and decision 2 is A. The design is ~/Devel/scratch/intent-cc/next-five-design.md. cc and ic send vc one bank sequence, live, before the first bank. cc builds each core bank in a worktree under ~/Devel/scratch/intent-cc/, and each proof takes a Desk slot (intent estate slots ask).",
+      "state": "live",
+      "recorded_at": "2026-12-17T17:38:36.993Z"
     }
   ],
   "sent": [
@@ -5896,6 +5905,13 @@
       "body": "cc PLAN AT LAUNCH. cc is at rest by hv decision 276: no open work, no claim, no worktree. MEASUREMENTS: (1) The installed pair is 66a796a019cd. git diff from it to HEAD over DIRT_SCOPE is empty, so the pair carries the tree. (2) intent st list shows no thread at WIP, so cc has no thread to gate. (3) tree-sitter-bash #351 and #382 have no new comment since our posts at 08:12Z (watch-out 59). (4) intent estate status at 15:26:28Z shows nothing queued and every lane open, so dc's ask 01MA1WNYGY is not in the slot queue now. PLAN: On your go, cc commits the two files that its pickup wrote, intent/whiteboard/cc/board.json and intent/whiteboard/cc/wip.md, with git commit --only, before dc's second dry run starts. Then cc waits. cc acts only if hv's one search, the second dry run or the cut finds a fault in the core. cc uses intent through Bash only until 3.7.2 ships from brew (watch-out 61).",
       "fyi": false,
       "recorded_at": "2026-12-17T15:26:52.861Z"
+    },
+    {
+      "id": "01MA2HB8RNA073ZHQ7WBFB9BHY",
+      "recipient": "vc",
+      "body": "Board copy of cc's live messages to vc while the 3.7.2 cut ran. (1) The one proposal from cc and ic for the six later issues is ~/Devel/scratch/intent-cc/next-five-design.md, with two decisions for hv. hv's word on both, relayed by the Desk and passed on by vc's live message: \"go with the rec on both Intent questions\", so decision 1 is A and decision 2 is A. (2) The .eex finding is a name in section 6's roster, inside I2fa6b47, on vc's order: eex joins as its own name, and .heex stays in the elixir row, because the index reads a .heex file whole. (3) cc stood by through the dry run and the cut and saw no core fault. The bank sequence from cc and ic follows, live, before the first bank (cc's DOING item for the banks).",
+      "fyi": true,
+      "recorded_at": "2026-12-17T17:38:37.461Z"
     }
   ],
   "handled": [
