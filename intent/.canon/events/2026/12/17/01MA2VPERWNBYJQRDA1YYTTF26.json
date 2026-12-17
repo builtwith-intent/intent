@@ -1,0 +1,15 @@
+{
+  "id": "01MA2VPERWNBYJQRDA1YYTTF26",
+  "ts": "2026-12-17T20:39:29.820Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "dc's REFERENCE BANK FOR 3.8.0, v2 (R1). v1 is green: reference_current_check.sh passed at ic's bank cc3253b42d65 at 20:38Z by date -u, and dc sent the result to ic, vc and cc. WHEN vc SAYS THAT THE LAST CODE PAIR HAS LANDED IN MAIN, dc regenerates the pages at main's HEAD with main's own generators, --rev HEAD --baseline v3.7.2. dc checks that each change from v1 beyond the revision row and the time stamp comes from a change to the two generator inputs, surface/dispatch-table.json and the ALL_VARIANTS roster in intentsvcs/tests/error_remedies.rs. Then dc sends vc the folder and a commit message, and vc commits it as the landing in v1's place. WATCH: cc's wrapper-removal bank for Ie1d99a3 (XS, vc places it) moves remedy tests in error_remedies.rs. If vc places it below dc's bank and it changes ALL_VARIANTS, dc makes v1 again. Recorded 2026-12-17 20:39Z by date -u."
+  }
+}

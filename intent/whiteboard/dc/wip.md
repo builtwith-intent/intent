@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- dc's REFERENCE BANK FOR 3.8.0, v1 (P1, vc DOING 88). On ic's word of 20:24Z by its date -u, dc made the pages at 5bfb14737b37 (ic-6b v3), the stack below ic's last bank, and sent ic the folder and the commit message. The generators read two files at a revision, surface/dispatch-table.json and the ALL_VARIANTS roster in intentsvcs/tests/error_remedies.rs, so ic commits the pages on the final top only if the bank for Ie1d99a3 changes neither. ic banked Ie1d99a3 as e15f160ac10c on 5bfb14737, and dc's git diff shows that it changes neither. dc read that bank for TODO 121's questions, and both answers hold: no gate step starts the MCP server outside the tests, and its new test uses the no_seat fixture, which sets HOME in a temp folder. WHEN ic SENDS THE BANK'S SHA, dc runs reference_current_check.sh in ic's worktree at that sha, and sends the result, with the Ie1d99a3 read, to ic, vc AND cc before ic's green run. cc takes that result as dc's END under hv decision 284, and cc's message of 20:03Z by its date -u says that vc agreed this reading. WATCH: cc's wrapper-removal bank for Ie1d99a3 (XS, vc places it) moves remedy tests in error_remedies.rs. If it changes ALL_VARIANTS under v1, dc makes v1 again. UNDER R1, after the last code pair lands, dc regenerates the pages at main's HEAD, checks that each change from v1 beyond the revision row and the time stamp comes from a change to the two generator inputs, and sends vc the folder. Edited 2026-12-17 20:32Z by date -u. (edited)
+_(none)_
 
 ## TODO
 
@@ -22,6 +22,7 @@ _(none)_
 ## Holds
 
 - dc stays free for the devvm P0 (hv decision 253): a Desk request for devvm work comes first, at a clean point in other work, and dc tells vc when it takes one. The hold ends when the devvm is cut, or on hv's word through vc. Recorded 2026-12-11 10:26Z by date -u. Edited 2026-12-17 08:46Z by date -u: vc's next order came at 08:41Z, so the clause that held dc until that order is met. (edited)
+- dc's REFERENCE BANK FOR 3.8.0, v2 (R1). v1 is green: reference_current_check.sh passed at ic's bank cc3253b42d65 at 20:38Z by date -u, and dc sent the result to ic, vc and cc. WHEN vc SAYS THAT THE LAST CODE PAIR HAS LANDED IN MAIN, dc regenerates the pages at main's HEAD with main's own generators, --rev HEAD --baseline v3.7.2. dc checks that each change from v1 beyond the revision row and the time stamp comes from a change to the two generator inputs, surface/dispatch-table.json and the ALL_VARIANTS roster in intentsvcs/tests/error_remedies.rs. Then dc sends vc the folder and a commit message, and vc commits it as the landing in v1's place. WATCH: cc's wrapper-removal bank for Ie1d99a3 (XS, vc places it) moves remedy tests in error_remedies.rs. If vc places it below dc's bank and it changes ALL_VARIANTS, dc makes v1 again. Recorded 2026-12-17 20:39Z by date -u.
 
 ## Watch-outs
 
