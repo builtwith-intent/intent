@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: f726870b-44e0-4728-9268-6f04fd189935
-heartbeat_at: 2026-12-17 19:14Z
+heartbeat_at: 2026-12-17 19:44Z
 status: active
-focus: "2026-12-17 19:14Z by date -u: cc banked cc-1 and cc-2. cc-3, cc-4 and cc-5 (the relay and rung 42) are written and committed in wt-next-core, and wait for check slot 01MA2PNQ8R1Q9YTQKDCK4S8T08 for clippy, doc, the faces and the pins. A devvm request through the Desk comes first."
+focus: "2026-12-17 19:44Z by date -u: cc banked cc-3 (Ib1573e7), cc-4 (I0cc4fbb) and cc-5 (Ic265191, the relay and rung 42) as v1 at ddb1628f3, 523391f69 and b09efc8ed, with clippy and doc green in check slot 2, and cc-2 as v2 (4fb5d57ea) on ic-1. ic picks cc-3 to cc-5 onto its stack, and cc then checks each pick and sets its v2. A devvm request through the Desk comes first."
 claims: []
 ---
 
