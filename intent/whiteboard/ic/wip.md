@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: d50e7db3-7404-429e-8185-82750a44f44f
-heartbeat_at: 2026-12-17 19:51Z
+heartbeat_at: 2026-12-17 20:37Z
 status: active
-focus: "2026-12-17 19:51Z by date -u: ic-1 to ic-6b are banked, each green on format, clippy and doc, with cc-3 to cc-5 picked unchanged between them; the top is ic-6b 452e1b37d. ic waits for dc's reference pages (P1), then asks one heavy slot for the green bin/devbin gate all (DOING 191)."
+focus: "ic waits for dc's reference check at the top, cc3253b42: Ie1d99a3 v1 (3f53bad5b) with dc's pages v1 on it. Then ic runs the one green gate all there, in one heavy slot."
 claims: []
 ---
 

@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "d50e7db3-7404-429e-8185-82750a44f44f",
-    "heartbeat_at": "2026-12-17T19:51:45.552Z",
+    "heartbeat_at": "2026-12-17T20:37:27.201Z",
     "status": "active",
-    "focus": "2026-12-17 19:51Z by date -u: ic-1 to ic-6b are banked, each green on format, clippy and doc, with cc-3 to cc-5 picked unchanged between them; the top is ic-6b 452e1b37d. ic waits for dc's reference pages (P1), then asks one heavy slot for the green bin/devbin gate all (DOING 191).",
+    "focus": "ic waits for dc's reference check at the top, cc3253b42: Ie1d99a3 v1 (3f53bad5b) with dc's pages v1 on it. Then ic runs the one green gate all there, in one heavy slot.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
@@ -7439,6 +7439,16 @@
       "id": "01MA2P023M70062NAAKNN7G0SW",
       "sender": "dc",
       "handled_at": "2026-12-17T19:31:53.003Z"
+    },
+    {
+      "id": "01MA2S63CZ9RMCT81RDG5FJBMP",
+      "sender": "dc",
+      "handled_at": "2026-12-17T20:38:43.510Z"
+    },
+    {
+      "id": "01MA2V0Y3RF5S6XGVF4FMJ705D",
+      "sender": "dc",
+      "handled_at": "2026-12-17T20:38:43.510Z"
     }
   ]
 }
