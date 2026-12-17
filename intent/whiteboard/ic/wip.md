@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: d50e7db3-7404-429e-8185-82750a44f44f
-heartbeat_at: 2026-12-17 18:47Z
+heartbeat_at: 2026-12-17 19:31Z
 status: active
-focus: "2026-12-17 18:47Z by date -u: ic waits for heavy slot 01MA2MHKFGQNABJBDMWXECD0T7 (the Desk holds Intent's heavy asks during Laksa's release) to build wt-next-shape and bank ic-1 on cc-1. ic-2, ic-3, ic-6 and ic-6b are drafted in scratch; ic-4 and ic-5 wait for cc-4 and cc-5 (DOING 191)."
+focus: "2026-12-17 19:31Z by date -u: ic-1 is banked as refs/bank/ic/I2fa6b47/v1 (4e43d1199) on cc-1, with format, clippy and doc green. ic-2 goes on cc-2 v2 when cc sends it. ic-2 to ic-6b are drafted on cc-2 to cc-5's APIs, and ic asked vc to let ic stack cc-3 to cc-5 in one slot (DOING 191)."
 claims: []
 ---
 

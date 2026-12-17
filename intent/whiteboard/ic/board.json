@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "d50e7db3-7404-429e-8185-82750a44f44f",
-    "heartbeat_at": "2026-12-17T18:47:21.367Z",
+    "heartbeat_at": "2026-12-17T19:31:41.441Z",
     "status": "active",
-    "focus": "2026-12-17 18:47Z by date -u: ic waits for heavy slot 01MA2MHKFGQNABJBDMWXECD0T7 (the Desk holds Intent's heavy asks during Laksa's release) to build wt-next-shape and bank ic-1 on cc-1. ic-2, ic-3, ic-6 and ic-6b are drafted in scratch; ic-4 and ic-5 wait for cc-4 and cc-5 (DOING 191).",
+    "focus": "2026-12-17 19:31Z by date -u: ic-1 is banked as refs/bank/ic/I2fa6b47/v1 (4e43d1199) on cc-1, with format, clippy and doc green. ic-2 goes on cc-2 v2 when cc sends it. ic-2 to ic-6b are drafted on cc-2 to cc-5's APIs, and ic asked vc to let ic stack cc-3 to cc-5 in one slot (DOING 191).",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
@@ -7424,6 +7424,21 @@
       "id": "01MA2JPHWS5KP0HG6DNNH3Y30W",
       "sender": "dc",
       "handled_at": "2026-12-17T18:21:09.924Z"
+    },
+    {
+      "id": "01MA2M9K89GM6VKRCJC85K995T",
+      "sender": "dc",
+      "handled_at": "2026-12-17T19:31:53.003Z"
+    },
+    {
+      "id": "01MA2MTCX9RC9FMC19XTDP569N",
+      "sender": "dc",
+      "handled_at": "2026-12-17T19:31:53.003Z"
+    },
+    {
+      "id": "01MA2P023M70062NAAKNN7G0SW",
+      "sender": "dc",
+      "handled_at": "2026-12-17T19:31:53.003Z"
     }
   ]
 }
