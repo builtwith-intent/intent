@@ -3,7 +3,7 @@ node: cc
 name: Control Claude
 role: control
 session_id: f726870b-44e0-4728-9268-6f04fd189935
-heartbeat_at: 2026-12-17 18:10Z
+heartbeat_at: 2026-12-17 18:58Z
 status: active
 focus: "2026-12-17 17:58Z by date -u: cc builds its core banks for the six issues on vc's go (DOING 158), cc-1 and cc-2 first, then cc-3 to cc-5. A devvm request through the Desk comes first."
 claims: []
