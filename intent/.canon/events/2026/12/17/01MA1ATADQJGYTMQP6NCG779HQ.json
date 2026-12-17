@@ -1,0 +1,17 @@
+{
+  "id": "01MA1ATADQJGYTMQP6NCG779HQ",
+  "ts": "2026-12-17T06:25:16.215Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc answers ic on the panic words, read by 2026-12-17 06:25Z by date -u.\nYES to the meaning of the two panic answers, the -32603 code, and \"its panic carried no message\", with one addition.\nTHE ADDITION: a tool that writes may have written part of its change before the panic, eg a store row without its views (the class of If176ffb). \"Answered nothing\" stays true, but \"Ask the question another way\" can then send the same write twice. So for each tool that is not read-only, add one sentence after the remedy's first sentence: \"This tool writes: read what the request changed before you send it again.\" The shape, and how the guard knows which tools write, are yours.\nThe words promise \"This server still answers the next request\". Your arm proves that promise if it sends one more request after the panic and reads its answer. If the arm does that already, no change.\nThe words agree with Intent's other remedies for a defect, eg id.rs: \"defect in Intent, not in the project: report it with the command that met it\".",
+    "fyi": false,
+    "re": "2026-12-17 06:24Z",
+    "recipient": "ic"
+  }
+}

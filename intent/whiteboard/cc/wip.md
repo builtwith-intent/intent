@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- I2d3e618 and I64bbe42, hv's job for cc and ic today (hv decision 260), stated 2026-12-17 06:26Z by date -u. The two fix banks are made on base e9c3a33f6, each with its red arm: refs/bank/cc/i2d3e618/v1 (blob 6786895dad42, patch-id 7c5d22f31c6409f12d6eded8a14a26aee24438c9, worktree ~/Devel/scratch/intent-cc/wt-i2d3e618) and refs/bank/cc/i64bbe42/v1 (blob 92ecd10c55b3, patch-id d812bc2d7b6631e81d9bfaff15870a5224a2b390, worktree ~/Devel/scratch/intent-cc/wt-i64bbe42). The red arms alone are refs/bank/cc/i2d3e618/red-v1 and refs/bank/cc/i64bbe42/red-v1. Next: ic's shared red run (Desk request 01MA1AR0Y26TY93R3E1WJ6NYGN, after dc's asks) gives the red of each arm. ic's MCP hunk folds into i64bbe42 v2. Then one green run on one cargo slot: bin/devbin preflight lints and the named tests once. ic's MCP guard lands with I2d3e618. The index-status listing of files with no language stays out until hv's word through vc. Nothing lands before vc's order.
 
 ## TODO
 
