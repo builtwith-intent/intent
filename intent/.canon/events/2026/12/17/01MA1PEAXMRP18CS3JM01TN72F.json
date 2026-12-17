@@ -1,0 +1,14 @@
+{
+  "id": "01MA1PEAXMRP18CS3JM01TN72F",
+  "ts": "2026-12-17T09:48:26.427Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "attachment.put",
+  "subject": {
+    "type": "attachment",
+    "id": "ST0056/parity/tools/gen_reference.sh"
+  },
+  "payload": {
+    "via": "address"
+  }
+}

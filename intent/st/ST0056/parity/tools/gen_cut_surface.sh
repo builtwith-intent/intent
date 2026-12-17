@@ -154,12 +154,15 @@ shipped_at "$TMP/rev.json" > "$TMP/rev.shipped"
 REV_N="$(wc -l < "$TMP/rev.shipped" | tr -d ' ')"
 DISPATCH_TABLE="$TMP/rev.json" surface_verbs > "$TMP/rev.verbs"
 DISPATCH_TABLE="$TMP/rev.json" surface_flags > "$TMP/rev.flags"
+DISPATCH_TABLE="$TMP/rev.json" surface_global_flags > "$TMP/rev.gflags"
+DISPATCH_TABLE="$TMP/rev.json" surface_global_pairs > "$TMP/rev.gpairs"
 
 if [ -n "$BASE_SHA" ]; then
   if table_at "$BASE_SHA" "$TMP/base.json" 2>/dev/null; then
     shipped_at "$TMP/base.json" > "$TMP/base.shipped"
     DISPATCH_TABLE="$TMP/base.json" surface_verbs > "$TMP/base.verbs"
     DISPATCH_TABLE="$TMP/base.json" surface_flags > "$TMP/base.flags"
+    DISPATCH_TABLE="$TMP/base.json" surface_global_flags > "$TMP/base.gflags"
   else
     echo "note: no register at ${BASELINE}; comparison omitted" >&2
     BASE_SHA=""
@@ -243,7 +246,7 @@ HDR
     # and that blind spot is why this section exists: the command list says
     # `at green` shipped at both revisions, which is true and hides that it
     # gained `--note` in between.
-    local fadded fgone fgone_with_cmd fgone_standalone
+    local fadded fgone fgone_with_cmd fgone_standalone fgone_moved
     fadded="$(LC_ALL=C comm -13 "$TMP/base.flags" "$TMP/rev.flags" || true)"
     fgone="$(LC_ALL=C comm -23 "$TMP/base.flags" "$TMP/rev.flags" || true)"
 
@@ -263,6 +266,13 @@ HDR
       # one decision and read as a regression nobody made.
       fgone_with_cmd="$(printf '%s\n' "$fgone" | awk -F'\t' 'NR==FNR{s[$0];next} !($1 in s)' "$TMP/rev.shipped" - || true)"
       fgone_standalone="$(printf '%s\n' "$fgone" | awk -F'\t' 'NR==FNR{s[$0];next} ($1 in s)' "$TMP/rev.shipped" - || true)"
+      # **A FLAG THAT MOVED INTO THE GLOBAL FLAGS IS NOT LOST** (issue
+      # Ia28ba45). I177f67b moved `--project` off the issues row into
+      # `.globals`, and this section called `issues` losing it a regression.
+      # A pair that a global flag reaches at the revision is one that the
+      # command still takes, so it is listed apart from the regressions.
+      fgone_moved="$(LC_ALL=C comm -12 <(printf '%s\n' "$fgone_standalone") "$TMP/rev.gpairs" || true)"
+      fgone_standalone="$(LC_ALL=C comm -23 <(printf '%s\n' "$fgone_standalone") "$TMP/rev.gpairs" || true)"
 
       printf '\nFlags `%s` has that `%s` does not, **partitioned by whether the command survived**:\n\n' "$BASELINE" "$REV"
 
@@ -270,13 +280,40 @@ HDR
         printf 'On a command that STILL SHIPS -- **an independent flag regression, and the only kind that is news here**:\n\n'
         printf '%s\n' "$fgone_standalone" | awk -F'\t' '{printf "- `%s` loses `%s`\n", $1, $2}'
       else
-        printf 'On a command that still ships: none.\n'
+        printf 'On a command that still ships, a regression: none.\n'
+      fi
+
+      if [ -n "$fgone_moved" ]; then
+        printf '\nOn a command that still ships, a flag that moved into the global flags. **The command still takes it, as a global flag, so this is not a regression**:\n\n'
+        printf '%s\n' "$fgone_moved" | awk -F'\t' '{printf "- `%s`: `%s` is a global flag now\n", $1, $2}'
       fi
 
       if [ -n "$fgone_with_cmd" ]; then
         printf '\nOn a command that was itself retired -- **already counted one section up; listed so the arithmetic closes, not as separate news**:\n\n'
         printf '%s\n' "$fgone_with_cmd" | awk -F'\t' '{printf "- `%s` (with `%s`)\n", $2, $1}'
       fi
+    fi
+
+    # **THE GLOBAL FLAGS THEMSELVES** (issue Ia28ba45). A flag that every
+    # command takes is in no (command, flag) pair above, so a global flag that
+    # a revision adds or drops is said here, once, and not once per command.
+    local gadded ggone
+    gadded="$(LC_ALL=C comm -13 "$TMP/base.gflags" "$TMP/rev.gflags" || true)"
+    ggone="$(LC_ALL=C comm -23 "$TMP/base.gflags" "$TMP/rev.gflags" || true)"
+
+    printf '\n### Global flags\n\n'
+    printf 'The flags that the register declares once, in `globals`, and that every command takes unless the command refuses one. They are not in the (command, flag) pairs above. The [index](index.md#global-flags) lists each one with the commands that refuse it.\n\n'
+
+    if [ -n "$gadded" ]; then
+      printf 'Global flags at `%s` that `%s` does NOT declare:\n\n' "$REV" "$BASELINE"
+      printf '%s\n' "$gadded" | sed 's/^/- `/; s/$/`/'
+    else
+      printf 'No global flag exists at `%s` that is absent from `%s`.\n' "$REV" "$BASELINE"
+    fi
+
+    if [ -n "$ggone" ]; then
+      printf '\nGlobal flags `%s` declares that `%s` does not:\n\n' "$BASELINE" "$REV"
+      printf '%s\n' "$ggone" | sed 's/^/- `/; s/$/`/'
     fi
   fi
 

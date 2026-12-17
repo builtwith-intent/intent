@@ -1,0 +1,14 @@
+{
+  "id": "01MA1PE9WP2NQ5RD1YMX8HS718",
+  "ts": "2026-12-17T09:48:25.373Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "attachment.put",
+  "subject": {
+    "type": "attachment",
+    "id": "ST0056/parity/tools/lib_surface.sh"
+  },
+  "payload": {
+    "via": "address"
+  }
+}

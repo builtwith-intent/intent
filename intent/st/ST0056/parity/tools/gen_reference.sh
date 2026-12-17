@@ -461,6 +461,29 @@ HDR
     # INV-04 IS READ FROM THE REGISTER AT THE PAGE'S REVISION, NEVER RE-TYPED:
     # one statement of the contract, and every verb section links here.
     jq -r '.invariants[] | select(.id == "INV-04") | "**" + .title + "** (INV-04). " + .rule' "$TMP/rev.json"
+    # **THE GLOBAL FLAGS ARE READ FROM THE REGISTER AT THE PAGE'S REVISION**
+    # (issue Ia28ba45). I177f67b declared `--project` once, in `globals`, for
+    # every command, and moved it off the issues row. Each page renders its
+    # rows' own flags, so the reference then listed the flag on no page. The
+    # flags here are the ones that lib_surface.sh's surface_global_flags
+    # reads, and each cell is made as in every flag table, through `takes` and
+    # `cell`. A register older than `globals` prints no section.
+    jq -r "$JQ_LIB"'
+      [ (.globals // [])[] | select(.disposition == "keep") ] as $g
+      | if ($g | length) == 0 then empty else
+          "", "## Global flags", "",
+          "Every command takes these flags, except a command that refuses one. A refused path covers its own command and every command under it. Where a cell says unless, the command takes the flag only together with the flag named there. A command'"'"'s own page lists only its own flags, and `intent <command> --help` lists the global flags that the command takes.",
+          "",
+          "| Flag | Takes | What it does | Commands that refuse it |",
+          "| --- | --- | --- | --- |",
+          ( $g[]
+            | "| " + ([ .spellings[] | bt ] | join(", ") | cell)
+              + " | " + (takes | cell)
+              + " | " + (.help | cell)
+              + " | " + ([ (.refused // [])[] as $r | $r.paths[] | bt + (if $r.unless then " (unless " + ($r.unless | bt) + ")" else "" end) ]
+                         | if length == 0 then "none" else join(", ") end | cell)
+              + " |" )
+        end' "$TMP/rev.json"
     cat <<HDR
 
 ## The surface, by family
@@ -503,9 +526,14 @@ HDR
       DISPATCH_TABLE="$TMP/base.json" surface_verbs > "$TMP/base.verbs"
       DISPATCH_TABLE="$TMP/rev.json" surface_flags > "$TMP/rev.flags"
       DISPATCH_TABLE="$TMP/base.json" surface_flags > "$TMP/base.flags"
+      # The global flags are no (command, flag) pair (issue Ia28ba45), so a
+      # global flag that changed is asked apart, and "identical" waits on it.
+      DISPATCH_TABLE="$TMP/rev.json" surface_global_flags > "$TMP/rev.gflags"
+      DISPATCH_TABLE="$TMP/base.json" surface_global_flags > "$TMP/base.gflags"
       vadded="$(LC_ALL=C comm -13 "$TMP/base.verbs" "$TMP/rev.verbs" | awk -F'\t' 'NR==FNR{s[$0];next} $1 in s' "$TMP/base.shipped" - | awk -F'\t' '{print "`" $1 " " $2 "`"}' | paste -sd, - | sed 's/,/, /g' || true)"
       vgone="$(LC_ALL=C comm -23 "$TMP/base.verbs" "$TMP/rev.verbs" | awk -F'\t' 'NR==FNR{s[$0];next} $1 in s' "$TMP/shipped" - | awk -F'\t' '{print "`" $1 " " $2 "`"}' | paste -sd, - | sed 's/,/, /g' || true)"
       fmoved="$(LC_ALL=C comm -3 "$TMP/base.flags" "$TMP/rev.flags" || true)"
+      gmoved="$(LC_ALL=C comm -3 "$TMP/base.gflags" "$TMP/rev.gflags" || true)"
       if [ -n "$vadded" ]; then
         printf -- '- **Verbs newer than `%s`, on commands it already had, so not in an installed copy of it:** %s\n' "$BASELINE" "$vadded"
       fi
@@ -515,7 +543,10 @@ HDR
       if [ -n "$fmoved" ]; then
         printf -- '- **Flags changed since `%s`:** the Flags section of [what Intent ships at this revision](cut-surface.md) names each one.\n' "$BASELINE"
       fi
-      if [ -z "$added" ] && [ -z "$removed" ] && [ -z "$vadded" ] && [ -z "$vgone" ] && [ -z "$fmoved" ]; then
+      if [ -n "$gmoved" ]; then
+        printf -- '- **Global flags changed since `%s`:** the Global flags section of [what Intent ships at this revision](cut-surface.md) names each one, and the [table above](#global-flags) lists the global flags at `%s`.\n' "$BASELINE" "$REV"
+      fi
+      if [ -z "$added" ] && [ -z "$removed" ] && [ -z "$vadded" ] && [ -z "$vgone" ] && [ -z "$fmoved" ] && [ -z "$gmoved" ]; then
         printf 'The surface at `%s` is identical to `%s`: no command, verb or flag was added or retired.\n' "$REV" "$BASELINE"
       fi
       printf '\n'

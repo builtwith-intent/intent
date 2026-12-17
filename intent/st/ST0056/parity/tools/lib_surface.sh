@@ -259,3 +259,62 @@ surface_flags() {
     | "\($p)\t\(.)"] | unique | .[]' "$t")" || return 1
   printf '%s\n' "$out" | awk -F'\t' 'NR==FNR{s[$0];next} $1 in s' <(printf '%s\n' "$shipped") - | LC_ALL=C sort
 }
+
+# ==========================================================================
+# THE GLOBAL FLAGS
+# ==========================================================================
+#
+# **A FLAG THAT EVERY COMMAND TAKES IS DECLARED ONCE, IN `.globals`, AND ON NO
+# ROW** (issue Ia28ba45). Issue I177f67b moved `--project` off the issues row
+# into `.globals`. A reader of the rows' flags alone then saw `issues` lose a
+# flag that every command takes: the cut surface called it a flag regression,
+# and the reference listed the flag on no page. These two readers are the one
+# answer both generators take to "which flags does every command take".
+#
+# **AN ABSENT LIST IS NOT A BROKEN ONE.** A register older than I177f67b
+# declares no `.globals`, so both readers print nothing for it. A `.globals`
+# that is not a list is broken, and both refuse it.
+#
+# A global flag ships as a row's flag does, by `disposition == "keep"` and
+# nothing else (`Flag::ships` in dispatch.rs). A refused path covers its own
+# command and every command under it, as `covers` in dispatch.rs reads it:
+# `wb` covers `wb ask`, and `wb ask` does not cover `wb asked`.
+
+# The jq that both readers start from: the global flags that ship, as a list,
+# and the `covers` rule.
+_surface_globals() {
+  printf '%s' 'def covers($d; $p): $p == $d or ($p | startswith($d + " "));
+    if has("globals") and ((.globals | type) != "array") then error("globals is not a list") else . end
+    | [ (.globals // [])[] | select(.disposition == "keep") ]'
+}
+
+# The global flags that ship, one `--` spelling per line, sorted.
+surface_global_flags() {
+  local t out
+  t="$(_surface_table)" || return 1
+  out="$(jq -r "$(_surface_globals)"' | [ .[] | .spellings[]? | select(startswith("--")) ] | unique | .[]' "$t" 2>&1)" || {
+    echo "error: cannot read \`globals\` from $t -- $out" >&2
+    return 1
+  }
+  [ -z "$out" ] || printf '%s\n' "$out" | LC_ALL=C sort
+}
+
+# (command, flag) pairs that a global flag reaches, tab-separated, sorted: each
+# shipped command with each global flag that no refusal covers it for, as
+# `Global::reaches` in dispatch.rs answers it. A refusal that a flag lifts
+# (`unless`) still covers its command, because the command takes the global
+# flag only with the lifting flag.
+surface_global_pairs() {
+  local t shipped out
+  t="$(_surface_table)" || return 1
+  shipped="$(surface_shipped)" || return 1
+  out="$(jq -r --argjson shipped "$(printf '%s\n' "$shipped" | jq -R . | jq -sc .)" "$(_surface_globals)"'
+    | [ .[] as $g | ($g.spellings[]? | select(startswith("--"))) as $f
+        | $shipped[] as $p
+        | select(any(($g.refused // [])[] | .paths[]?; covers(.; $p)) | not)
+        | "\($p)\t\($f)" ] | unique | .[]' "$t" 2>&1)" || {
+    echo "error: cannot read \`globals\` from $t -- $out" >&2
+    return 1
+  }
+  [ -z "$out" ] || printf '%s\n' "$out" | LC_ALL=C sort
+}
