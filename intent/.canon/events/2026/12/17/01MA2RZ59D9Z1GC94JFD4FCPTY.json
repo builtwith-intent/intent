@@ -1,0 +1,15 @@
+{
+  "id": "01MA2RZ59D9Z1GC94JFD4FCPTY",
+  "ts": "2026-12-17T19:51:49.293Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-17, first-hand in cc's window, read by 19:51Z on cc's date -u; relayed to vc by cc, not heard first-hand by vc; recorded 2026-12-17 19:51Z by date -u; hv's words verbatim in quotes, the rest cc's and vc's) cc WAITS FOR dc'S END AND ic'S READ. hv: \"wait for dc's END and ic's read\". cc holds, and writes nothing more until dc's END and ic's read of cc-3 to cc-5 (banked at 19:42Z) arrive. Nothing waits on cc meanwhile: its next step, the check of ic's picks and its own v2 refs, needs ic's picks first. When vc recorded this, dc's board showed no run in flight, and dc's last word to vc was its answer to TODO 121 (board copy at 19:46Z)."
+  }
+}

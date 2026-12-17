@@ -2666,6 +2666,14 @@
       "text": "(hv, 2026-12-17, in gladstone-desk's window, read by 18:06:22Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-17 18:07Z by date -u; hv's word verbatim in quotes, the rest the Desk's and vc's) THE DESK GETS AN INTENT MCP SERVER: 3.8.0 RENDERS .mcp.json FOR A COORDINATOR'S FOLDER. hv: \"yes\", to the Desk's question whether the Desk gets an intent MCP server, so that it can send with intent_wb_ask (I6aae4d7, hv decision 279). In 3.8.0, intent estate init renders .mcp.json for a coordinator's folder from lib/templates/_mcp.json, the one template that every project gets. Size XS, ic's, as the design says (~/Devel/scratch/intent-cc/next-five-design.md). Molt renders the Desk's own folder, so that change is Molt's: the Desk puts it to hv when Molt's vc runs, and vc gives the Desk the form that Molt renders. This reverses the Desk's earlier answer to vc (no, unless hv asks).",
       "state": "live",
       "recorded_at": "2026-12-17T18:07:16.071Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 284,
+      "text": "(hv, 2026-12-17, first-hand in cc's window, read by 19:51Z on cc's date -u; relayed to vc by cc, not heard first-hand by vc; recorded 2026-12-17 19:51Z by date -u; hv's words verbatim in quotes, the rest cc's and vc's) cc WAITS FOR dc'S END AND ic'S READ. hv: \"wait for dc's END and ic's read\". cc holds, and writes nothing more until dc's END and ic's read of cc-3 to cc-5 (banked at 19:42Z) arrive. Nothing waits on cc meanwhile: its next step, the check of ic's picks and its own v2 refs, needs ic's picks first. When vc recorded this, dc's board showed no run in flight, and dc's last word to vc was its answer to TODO 121 (board copy at 19:46Z).",
+      "state": "live",
+      "recorded_at": "2026-12-17T19:51:49.293Z"
     }
   ],
   "sent": [],
