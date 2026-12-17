@@ -1219,6 +1219,35 @@ fn provoked_errors() -> Vec<(&'static str, FacadeError)> {
       .wp_start(&triaged, package)
       .expect_err("the thread is not in WIP"),
   ));
+  // The door that opens a file in place and never realises (issue Ib98ddee).
+  // A new thread is not on disk, so its cover is refused by name.
+  let unrealised = facade.st_new("a thread not on disk").expect("a thread");
+  let address = |id: &str| {
+    intentsvcs::address::parse(&format!("intent:///threads/{id}")).expect("a thread's address")
+  };
+  out.push((
+    "a file of a thread that is not on disk",
+    facade
+      .edit_in_place(&address(&unrealised), "info")
+      .expect_err("the thread is not on disk"),
+  ));
+  // A regular file where the thread's directory goes: the metadata read fails
+  // with a reason other than NotFound, which says neither that the file is
+  // there nor that it is not (cc's rule).
+  let blocked = facade
+    .st_new("a thread whose directory is a file")
+    .expect("a thread");
+  // The facade's project, opened before an earlier case broke the fixture's
+  // config, so a fresh open here would fail.
+  let home = facade.project().thread_dir(&blocked);
+  std::fs::create_dir_all(home.parent().expect("the threads directory")).expect("mkdir st");
+  std::fs::write(&home, "").expect("a file where the directory goes");
+  out.push((
+    "a file whose presence on disk cannot be read",
+    facade
+      .edit_in_place(&address(&blocked), "info")
+      .expect_err("the read of its metadata fails"),
+  ));
 
   out
 }
@@ -1358,6 +1387,8 @@ fn variant(err: &FacadeError) -> &'static str {
     FacadeError::StoreNotThisCheckouts { .. } => "StoreNotThisCheckouts",
     FacadeError::CaseFoldUnread { .. } => "CaseFoldUnread",
     FacadeError::NoSuchEditable { .. } => "NoSuchEditable",
+    FacadeError::NotOnDisk { .. } => "NotOnDisk",
+    FacadeError::OnDiskUnread { .. } => "OnDiskUnread",
     FacadeError::FieldNotWritable { .. } => "FieldNotWritable",
     FacadeError::ValueNotRecordable { .. } => "ValueNotRecordable",
     FacadeError::NoteWouldBeLost { .. } => "NoteWouldBeLost",
@@ -1435,6 +1466,8 @@ const ALL_VARIANTS: &[&str] = &[
   "StoreNotThisCheckouts",
   "CaseFoldUnread",
   "NoSuchEditable",
+  "NotOnDisk",
+  "OnDiskUnread",
   "NoSuchAttachment",
   "NoSuchRelatedTarget",
   "RelatedToItself",

@@ -2665,6 +2665,26 @@ pub enum FacadeError {
   /// and nobody wants more of.
   #[error("`{path}` is not a file this artefact carries")]
   NoSuchEditable { path: String, present: Vec<String> },
+  /// A file that the artefact carries is not on disk, and the door that asked
+  /// for it opens what is on disk and never realises (issue Ib98ddee).
+  /// `path` is project-relative, and `file` is the path in the thread's
+  /// directory, which the remedy's words are chosen from.
+  #[error("`{path}` is not on disk")]
+  NotOnDisk {
+    thread: String,
+    path: String,
+    file: String,
+  },
+  /// Whether a file that the artefact carries is on disk could not be read
+  /// (issue Ib98ddee, cc's rule): a metadata read that fails for a reason
+  /// other than NotFound says neither that the file is there nor that it is
+  /// not, so the door refuses rather than guess. `path` is project-relative.
+  #[error("whether `{path}` is on disk could not be read")]
+  OnDiskUnread {
+    path: String,
+    #[source]
+    source: std::io::Error,
+  },
   /// **A CREATE LANDED ON AN ISSUE NUMBER THAT ALREADY EXISTS** (issue 0131,
   /// hv ruled 2026-08-28: a verb named `add`/`new` must FAIL on an existing key
   /// rather than replace it).
@@ -3695,6 +3715,16 @@ pub fn require_local(address: &Address) -> Result<(), FacadeError> {
   }
 }
 
+/// The refusal for an address that names no artefact, where a door wants a
+/// file of one to open. [`Facade::edit`] and [`Facade::edit_in_place`] both
+/// give it, so the two doors refuse in one voice.
+fn no_artefact_to_open(address: &Address) -> FacadeError {
+  FacadeError::NotHydratable {
+    form: address.entity.form(),
+    why: "the address names no artefact, so there is no file of it to open".to_string(),
+  }
+}
+
 impl FacadeError {
   /// **WHETHER THIS BUILD CANNOT ANSWER AT ALL**, as against a refusal of what
   /// was asked (INV-04): exit 2 rather than exit 1, which a consumer written
@@ -4456,6 +4486,8 @@ impl crate::remedy::Remedy for FacadeError {
       Self::NoSuchEditable { present, .. } => {
         format!("this artefact carries: {}", present.join(", "))
       }
+      Self::NotOnDisk { thread, file, .. } => crate::search::unrealised_remedy(thread, file),
+      Self::OnDiskUnread { .. } => "check that this process can read each directory on that path, eg its permissions, and try again. Nothing was written".to_string(),
       // **TWO ROUTES REACH THIS VARIANT AND THEY NEED OPPOSITE REMEDIES**
       // (0514, found by ic driving `intent edit intent:///issues/0514 --path`,
       // 2026-09-22). An ISSUE is an artefact -- `.intentfiles` names it and
@@ -7016,11 +7048,9 @@ impl Facade {
       // staleness, and its note says what reads it. Only a NotFound answer
       // says that the file is not on disk; any other answer claims nothing.
       let unrealised = attachment.and_then(|(thread, path)| {
-        match std::fs::metadata(self.project.root().join(&section.file)) {
-          Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
-            Some(crate::search::unrealised_note(thread, path))
-          }
-          _ => None,
+        match crate::search::on_disk(std::fs::metadata(self.project.root().join(&section.file))) {
+          crate::search::OnDisk::Absent => Some(crate::search::unrealised_note(thread, path)),
+          crate::search::OnDisk::Present | crate::search::OnDisk::Unread(_) => None,
         }
       });
       let located = match unrealised {
@@ -17296,6 +17326,85 @@ impl Facade {
   /// (hv, 2026-08-19). The disposition comes from [`Project::edit_disposition`]
   /// so there is no second answer to what a file is.
   pub fn edit(&mut self, address: &Address, file: &str) -> Result<std::path::PathBuf, FacadeError> {
+    let (whole, rel) = self.editable(address, file)?;
+    let address = &whole;
+    let realised = self.hydrate(address)?;
+    // `hydrate` refuses every non-artefact form before this point, so the
+    // address is known to name one.
+    let (_, id) = address
+      .entity
+      .artefact()
+      .ok_or_else(|| no_artefact_to_open(address))?;
+
+    let wanted = self.project.thread_dir(id).join(&rel);
+    if !realised.contains(&wanted) {
+      return Err(FacadeError::NoSuchEditable {
+        path: self.project.relative(&wanted),
+        present: self.carried_names(id, &realised),
+      });
+    }
+    Ok(wanted)
+  }
+
+  /// The path of an addressed artefact's file that is on disk, or a refusal:
+  /// [`Facade::edit`] without the realisation (issue Ib98ddee).
+  ///
+  /// **IT NEVER WRITES.** The explorer's file row opens a file in place, and an
+  /// Enter that only opens a file must not write. Through `edit`, it wrote the
+  /// thread's tree, set `realised` on its tracked record and logged two
+  /// events, and nothing said so. `intent edit` and `intent st edit` still
+  /// realise through `edit`, and each prints what it wrote.
+  ///
+  /// It makes the checks that `edit` makes, in the same order, from the same
+  /// function, `Facade::editable`. Then it asks the disk through
+  /// [`crate::search::on_disk`]. A file that is there opens. A file that is not
+  /// is refused with [`FacadeError::NotOnDisk`], whose remedy names the command
+  /// that writes it. A read that fails for another reason is refused with
+  /// [`FacadeError::OnDiskUnread`], and it is never read as either answer.
+  ///
+  /// **AND IT NEVER PINS.** A thread whose files are on disk and whose record
+  /// says not realised opens in place, with its record unchanged. organize's
+  /// dehydration gate refuses to remove a file whose bytes differ from the
+  /// store's render (AC-04.2), so an edit made in place is not lost.
+  pub fn edit_in_place(
+    &mut self,
+    address: &Address,
+    file: &str,
+  ) -> Result<std::path::PathBuf, FacadeError> {
+    let (whole, rel) = self.editable(address, file)?;
+    let (_, id) = whole
+      .entity
+      .artefact()
+      .ok_or_else(|| no_artefact_to_open(&whole))?;
+    let wanted = self.project.thread_dir(id).join(&rel);
+    match crate::search::on_disk(std::fs::metadata(&wanted)) {
+      crate::search::OnDisk::Present => Ok(wanted),
+      crate::search::OnDisk::Absent => Err(FacadeError::NotOnDisk {
+        thread: id.to_string(),
+        path: self.project.relative(&wanted),
+        file: rel.display().to_string(),
+      }),
+      crate::search::OnDisk::Unread(source) => Err(FacadeError::OnDiskUnread {
+        path: self.project.relative(&wanted),
+        source,
+      }),
+    }
+  }
+
+  /// What [`Facade::edit`] and [`Facade::edit_in_place`] decide before either
+  /// one writes or reads the disk: the whole address, and the file's path in
+  /// the artefact's directory.
+  ///
+  /// **ONE HOME FOR THE ORDER OF THE REFUSALS** (issue Ib98ddee). Each check is
+  /// a pure read and refuses before any write, and the comments below say why
+  /// each one is where it is. A non-artefact address falls through: `edit`'s
+  /// `hydrate` refuses it before its own first write, and `edit_in_place`
+  /// refuses it by name.
+  fn editable(
+    &mut self,
+    address: &Address,
+    file: &str,
+  ) -> Result<(Address, std::path::PathBuf), FacadeError> {
     // A prefix in the address is completed before anything is looked up, so
     // nothing below meets one (ST0095 WP-07, AC-07.2).
     let whole = self.whole_address(address)?;
@@ -17494,25 +17603,7 @@ impl Facade {
       }
     }
 
-    let realised = self.hydrate(address)?;
-    // `hydrate` refuses every non-artefact form before this point, so the
-    // address is known to name one.
-    let (_, id) = address
-      .entity
-      .artefact()
-      .ok_or_else(|| FacadeError::NotHydratable {
-        form: address.entity.form(),
-        why: "the address names no artefact, so there is no file of it to open".to_string(),
-      })?;
-
-    let wanted = self.project.thread_dir(id).join(&rel);
-    if !realised.contains(&wanted) {
-      return Err(FacadeError::NoSuchEditable {
-        path: self.project.relative(&wanted),
-        present: self.carried_names(id, &realised),
-      });
-    }
-    Ok(wanted)
+    Ok((whole, rel))
   }
 
   /// The remedy's list for [`FacadeError::NoSuchEditable`].

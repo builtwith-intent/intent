@@ -85,7 +85,9 @@ Enter on a prose field, such as an objective or a context, opens it in your edit
 
 An edit made here is written to the project's store like any other, so `intent st show` prints it at once.
 
-A thread's files have rows of their own, and each row says who writes that file. A generated one, such as `info.md` or `acceptance.md`, cannot be edited here: Enter says why, and the row names the command that writes it. An authored one, such as `design.md`, opens in your editor once the thread carries it, and `intent st attach` is how a thread gets one.
+A thread's files have rows of their own, and each row says who writes that file. A generated one, such as `acceptance.md`, cannot be edited here: Enter says why, and the row names the command that writes it. The cover, `info.md`, opens for its objective and context, and `intent sync --to-store <ID>` carries an edit of them into the store. An authored one, such as `design.md`, opens in your editor once the thread carries it, and `intent st attach` is how a thread gets one.
+
+Enter opens a file that is on disk, and it writes nothing. On a thread that is not on disk, the status row says so and names `intent st hydrate <ID>`. Type `/st hydrate <ID>` to run it from here: it prints each file that it writes, and then Enter opens the file.
 
 ## Run a command
 

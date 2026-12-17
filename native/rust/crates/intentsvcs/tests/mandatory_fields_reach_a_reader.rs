@@ -238,6 +238,11 @@ fn demanded_field(err: &FacadeError) -> Option<&'static str> {
     // was complete; the disk could not answer.
     | FacadeError::CaseFoldUnread { .. }
     | FacadeError::NoSuchEditable { .. }
+    // Issue Ib98ddee: the door that never realises refuses because of what is
+    // on disk, or because the disk could not answer. The caller's call was
+    // complete.
+    | FacadeError::NotOnDisk { .. }
+    | FacadeError::OnDiskUnread { .. }
     // The narrow setter's refusal. It is about WHICH DOOR writes a field, not
     // about a value left out of the call -- the caller supplied both the field
     // and the value, and every cause names the door that does open.

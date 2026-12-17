@@ -2286,19 +2286,25 @@ fn edited(m: &ArgMatches) -> Result<(), Failure> {
 /// the count.
 ///
 /// **The TUI's artefact rows (`AC-17.8`) made this file a second caller**, and
-/// the guard caught it on the first run. Routing both through here keeps the
-/// count at one and makes the shared question findable, which is what the
+/// the guard caught it on the first run. Routing both through here kept the
+/// count at one and made the shared question findable, which is what the
 /// criterion is actually about: `Facade::edit` applies
 /// `Project::edit_disposition`, refuses a generated view before writing
 /// anything, and names what authors it.
+///
+/// **Since issue Ib98ddee the TUI asks `Facade::edit_in_place`**, which never
+/// realises: an Enter that opens a file must not write. It makes `edit`'s
+/// checks from the same function, `Facade::editable`, so the question still
+/// has one home. This door's callers are `intent edit`, `intent st edit` and
+/// MCP's `st edit`.
 ///
 /// **The file-vocabulary check deliberately stays in `edit`**, because it
 /// produces a USAGE refusal naming the permitted set and the TUI cannot reach
 /// it: its rows come from `arg_values(table, "edit", "file")`, the same source
 /// that check validates against, asserted by
 /// `every_file_the_edit_surface_offers_is_a_row_on_the_entity`.
-// The facade's own error, unboxed: all three callers consume a `FacadeError`
-// (`fail`, the TUI's remedy-carrying map, MCP's `From`), so a box ripples.
+// The facade's own error, unboxed: both callers consume a `FacadeError`
+// (`fail` and MCP's `From`), so a box ripples.
 #[allow(clippy::result_large_err)]
 pub(crate) fn artefact_path(
   facade: &mut Facade,
@@ -7614,12 +7620,19 @@ impl tui::run::Source for Live {
 
 impl tui::edit::Model for Live {
   /// **`AC-17.8`: THE REALISER RESOLVES NOTHING AND CLASSIFIES NOTHING.**
-  /// `Facade::edit` is already the one door for *give me the path of this
-  /// artefact* -- it applies `Project::edit_disposition`, refuses a generated
-  /// view before it writes anything, and its refusal already names what authors
-  /// the file. A second resolution here would be the Highlander defect in the
-  /// place the criterion is explicitly about: *the authored/generated split is
-  /// READ from the model, never hard-coded in the realiser.*
+  /// `Facade::edit_in_place` is the one door for *give me the path of this
+  /// artefact's file on disk*. It applies `Project::edit_disposition`, it
+  /// refuses a generated view, and its refusal names what authors the file. A
+  /// second resolution here would be the Highlander defect in the place the
+  /// criterion is explicitly about: *the authored/generated split is READ from
+  /// the model, never hard-coded in the realiser.*
+  ///
+  /// **AN ENTER THAT OPENS A FILE WRITES NOTHING** (issue Ib98ddee). This
+  /// called `Facade::edit`, which realises the whole thread so that the path
+  /// exists: on a thread that was not on disk, an Enter wrote its tree, its
+  /// tracked record and two events, and nothing said so. The door asked now
+  /// refuses a file that is not on disk, and its remedy names the command that
+  /// writes it, which the operator can run from here as `/st hydrate <ID>`.
   ///
   /// **THE REFUSAL'S OWN WORDS REACH THE OPERATOR**, for the reason the editor
   /// launcher's do: somebody wrote that sentence carefully, in the module that
@@ -7631,22 +7644,18 @@ impl tui::edit::Model for Live {
     name: &str,
   ) -> Result<std::path::PathBuf, tui::edit::Refused> {
     let address = handed_address(kind, id)?;
-    let path = artefact_path(&mut self.facade, &address, name).map_err(|e| {
+    self.facade.edit_in_place(&address, name).map_err(|e| {
       // **THE REMEDY TRAVELS WITH THE REFUSAL, AND DROPPING IT WOULD LOSE THE
       // USEFUL HALF.** `FacadeError::NotEditable` says the view is generated
-      // AND names what authors it -- `author it with intent ac` -- and the
+      // AND names what authors it, eg `author it with intent ac`, and
+      // `FacadeError::NotOnDisk` names the command that writes the file. The
       // second half is the only part that tells the operator what to do next.
       // Same decision as `nav::Unlanded::Unreadable` carrying the address
       // parser's remedy: the module that knows the fact wrote both sentences,
       // and a caller that forwards one of them has quietly re-scoped the answer.
       let remedy = intentsvcs::remedy::Remedy::remedy(&e);
       tui::edit::Refused::new(format!("{e} -- {remedy}"))
-    });
-    // **DRAINED AND DROPPED** (issue 0624): this facade lives for the session,
-    // so what each realise landed is taken here or it grows until the explorer
-    // exits. The explorer commits nothing, so nothing reads it.
-    self.facade.take_landed();
-    path
+    })
   }
 
   /// **THE RAW BYTES, NOT THE ROW.** `intentsvcs::form::raw` exists precisely
@@ -7707,8 +7716,8 @@ impl tui::edit::Model for Live {
       )
       .map(|_| ())
       .map_err(|e| tui::edit::Refused::new(e.to_string()));
-    // Drained and dropped after every edit, refused or not, as `artefact` does
-    // (issue 0624): the edit's own line says what moved.
+    // Drained and dropped after every edit, refused or not (issue 0624): this
+    // facade lives for the session, and the edit's own line says what moved.
     self.facade.take_landed();
     written
   }
@@ -19441,6 +19450,114 @@ mod tests {
       app.index.iter().any(|e| e.id == shown),
       "the omnibox must hold {id}: {:?}",
       app.index.iter().map(|e| &e.id).collect::<Vec<_>>()
+    );
+  }
+
+  /// Every file under `root` with its bytes, except the store's own directory,
+  /// which git ignores and which each open of the store writes.
+  fn every_file_but_the_store(
+    root: &std::path::Path,
+  ) -> std::collections::BTreeMap<std::path::PathBuf, Vec<u8>> {
+    fn walk(
+      root: &std::path::Path,
+      dir: &std::path::Path,
+      store: &std::path::Path,
+      out: &mut std::collections::BTreeMap<std::path::PathBuf, Vec<u8>>,
+    ) {
+      for entry in std::fs::read_dir(dir).expect("a directory of the fixture reads") {
+        let path = entry.expect("a directory entry reads").path();
+        if path == store {
+          continue;
+        }
+        if path.is_dir() {
+          walk(root, &path, store, out);
+        } else {
+          let rel = path.strip_prefix(root).expect("a path under the root");
+          out.insert(
+            rel.to_path_buf(),
+            std::fs::read(&path).expect("a fixture file reads"),
+          );
+        }
+      }
+    }
+    let store = intentsvcs::project::Project::open(root)
+      .expect("the fixture opens")
+      .cache_dir();
+    let mut out = std::collections::BTreeMap::new();
+    walk(root, root, &store, &mut out);
+    out
+  }
+
+  /// The paths whose bytes differ between two snapshots, added and removed
+  /// ones included, so that a failure names the files and not their bytes.
+  fn written_between(
+    before: &std::collections::BTreeMap<std::path::PathBuf, Vec<u8>>,
+    after: &std::collections::BTreeMap<std::path::PathBuf, Vec<u8>>,
+  ) -> std::collections::BTreeSet<std::path::PathBuf> {
+    before
+      .keys()
+      .chain(after.keys())
+      .filter(|p| before.get(*p) != after.get(*p))
+      .cloned()
+      .collect()
+  }
+
+  /// **ISSUE Ib98ddee: ENTER ON A FILE ROW OF A THREAD THAT IS NOT ON DISK
+  /// WRITES NOTHING, AND ITS REFUSAL NAMES THE COMMAND THAT WRITES THE THREAD.**
+  /// The row went through the edit door, which realises the whole thread so
+  /// that the file's path exists. So an Enter that only opens a file wrote the
+  /// thread's tree, set `realised` on its tracked record and logged two events,
+  /// and nothing said so. The second arm is the control: on a thread that is on
+  /// disk the row opens its file, and the snapshot that saw no change there is
+  /// the one that sees the change in the first arm.
+  #[test]
+  fn a_file_row_of_a_thread_not_on_disk_writes_nothing_and_names_the_hydrate() {
+    use crate::tui::edit::Model;
+    let dir = fresh_project();
+    let root = dir.path();
+    let id = facade_at(root)
+      .st_new("Never realised")
+      .expect("a thread is made in the store");
+    let thread = intentsvcs::id::IdKind::Thread.wire();
+    let home = intentsvcs::project::Project::open(root)
+      .expect("the fixture opens")
+      .thread_dir(&id);
+    assert!(!home.exists(), "precondition: {id} is not on disk");
+
+    let mut live = live_at(root);
+    let before = every_file_but_the_store(root);
+    let answer = live.artefact(thread, &id, "info");
+    let written = written_between(&before, &every_file_but_the_store(root));
+    assert!(
+      written.is_empty(),
+      "Enter on a file row of a thread that is not on disk wrote to the tree: {written:?}"
+    );
+    let refused = answer.expect_err("a file row of a thread that is not on disk must not open");
+    assert!(
+      refused
+        .to_string()
+        .contains(&format!("intent st hydrate {id}")),
+      "the refusal must name the command that writes the thread: {refused}"
+    );
+
+    let address = intentsvcs::address::parse(&format!("intent:///threads/{id}"))
+      .expect("a thread's address parses");
+    facade_at(root)
+      .hydrate(&address)
+      .expect("the thread is realised");
+    let before = every_file_but_the_store(root);
+    let path = live
+      .artefact(thread, &id, "info")
+      .expect("a file row of a thread that is on disk opens");
+    let written = written_between(&before, &every_file_but_the_store(root));
+    assert!(
+      written.is_empty(),
+      "Enter on a file row of a thread that is on disk wrote to the tree: {written:?}"
+    );
+    assert!(
+      path.is_file(),
+      "the row must name a file that is there: {}",
+      path.display()
     );
   }
 

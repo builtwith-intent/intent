@@ -1647,14 +1647,49 @@ fn is_realised(realised: &bool) -> bool {
 /// the write that puts the file back. `attachment` is the path in the
 /// thread's directory.
 pub fn unrealised_note(thread: &str, attachment: &str) -> String {
+  format!("not on disk: {}", unrealised_remedy(thread, attachment))
+}
+
+/// What reads a thread's file that is not on disk, and what writes it back.
+///
+/// The one home for these words: the note on a search hit says them, and so
+/// does the remedy of the edit door that never realises (issue Ib98ddee).
+/// `attachment` is the path in the thread's directory.
+pub fn unrealised_remedy(thread: &str, attachment: &str) -> String {
   let shown = attachment
     .strip_suffix(".md")
     .filter(|stem| crate::project::SHOWN_ATTACHMENTS.contains(stem));
   match shown {
     Some(stem) => format!(
-      "not on disk: `intent st show {thread} {stem}` prints it, and `intent st hydrate {thread}` writes it back"
+      "`intent st show {thread} {stem}` prints it, and `intent st hydrate {thread}` writes it back"
     ),
-    None => format!("not on disk: `intent st hydrate {thread}` writes it back"),
+    None => format!("`intent st hydrate {thread}` writes it back"),
+  }
+}
+
+/// What a read of a file's metadata says about whether the file is on disk.
+#[derive(Debug)]
+pub enum OnDisk {
+  /// The read answered: the file is there.
+  Present,
+  /// The read answered NotFound: the file is not there.
+  Absent,
+  /// The read failed for another reason, eg permission denied. It says
+  /// neither that the file is there nor that it is not.
+  Unread(std::io::Error),
+}
+
+/// Whether a file is on disk, from a read of its metadata.
+///
+/// **ONLY A NotFound ANSWER SAYS THAT THE FILE IS NOT ON DISK** (issue
+/// I9d8d32c). Any other failure is [`OnDisk::Unread`], and a caller never reads
+/// it as present or absent (cc's rule for issue Ib98ddee). The search hit and
+/// the edit door that never realises both ask here.
+pub fn on_disk(answer: std::io::Result<std::fs::Metadata>) -> OnDisk {
+  match answer {
+    Ok(_) => OnDisk::Present,
+    Err(e) if e.kind() == std::io::ErrorKind::NotFound => OnDisk::Absent,
+    Err(e) => OnDisk::Unread(e),
   }
 }
 
@@ -2458,6 +2493,30 @@ const SNIPPET_CHARS: usize = 160;
 #[cfg(test)]
 mod tests {
   use super::*;
+
+  /// Issue Ib98ddee, cc's rule: a metadata read that fails for a reason other
+  /// than NotFound says neither that the file is there nor that it is not. The
+  /// other two answers are the control.
+  #[test]
+  fn only_not_found_says_a_file_is_not_on_disk() {
+    let denied = on_disk(Err(std::io::Error::from(
+      std::io::ErrorKind::PermissionDenied,
+    )));
+    assert!(
+      matches!(&denied, OnDisk::Unread(e) if e.kind() == std::io::ErrorKind::PermissionDenied),
+      "a denied read was read as an answer: {denied:?}"
+    );
+    let absent = on_disk(Err(std::io::Error::from(std::io::ErrorKind::NotFound)));
+    assert!(
+      matches!(absent, OnDisk::Absent),
+      "NotFound is the one answer that says the file is not there: {absent:?}"
+    );
+    let present = on_disk(std::fs::metadata(env!("CARGO_MANIFEST_DIR")));
+    assert!(
+      matches!(present, OnDisk::Present),
+      "a read that answers says the file is there: {present:?}"
+    );
+  }
 
   #[test]
   fn complete_is_derived_from_the_lists_beside_it() {
