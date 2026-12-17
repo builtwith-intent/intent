@@ -638,7 +638,7 @@ CHECKED=()
 UNARMED=()
 # Declared languages whose critic exited 0 with a rule armed, where the rule's
 # tool declined every staged file of the language, so no rule ran on any of
-# them (issue I8a0f36e): eg shellcheck on a zsh script. Nothing of them was
+# them: eg shellcheck on a zsh script. Nothing of them was
 # checked, so the gate does not count them as enforced.
 DECLINED=()
 # The languages this build can serve, from `intent lang list`, so the gate
@@ -700,7 +700,7 @@ if [ "${#LANGS[@]}" -gt 0 ]; then
     # exit alone counts the language.
     armed="$(printf '%s\n' "$out" | sed -n 's/^critic: .*; \([0-9][0-9]*\) armed in total\..*/\1/p' | head -1)"
     # **AN EXIT 0 WHERE THE TOOL DECLINED EVERY STAGED FILE CHECKED NOTHING
-    # EITHER** (issue I8a0f36e). The critic names the declined files on its
+    # EITHER**. The critic names the declined files on its
     # DECLINED line, and its own line says that it asked no rule of any file.
     # Both lines are read, for the reason above. Where a rule ran on some files
     # and the tool declined others, the language stays counted, and the arm
@@ -741,8 +741,8 @@ if [ "${#LANGS[@]}" -gt 0 ]; then
         # not block a commit, and the pass must not read as a judged clean one.
         # The exit carries no coverage; the line does.
         #
-        # **AND SO DOES THE CRITIC'S DECLINED LINE, WITH ITS POINTER** (issue
-        # I8a0f36e): a staged file that a rule's tool declined was examined by
+        # **AND SO DOES THE CRITIC'S DECLINED LINE, WITH ITS POINTER**: a
+        # staged file that a rule's tool declined was examined by
         # nothing, and the pointer names the subagent that can apply the rule.
         printf '%s\n' "$out" | grep -E '^critic: [a-z]+ -- ARMED but NOT RUN |^  those files were examined by nothing here; |^no [a-z]+ rule was asked of any ' >&2
         #
