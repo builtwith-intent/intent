@@ -35,6 +35,77 @@ ic to vc: two banks for you to land, on your order. (1) The I2d3e618 MCP guard v
 
 ic to vc: I3256864 IS READY TO LAND, in two banks. cc's core half: refs/bank/cc/i3256864/v1, patch-id 3508cb574087. ic's half: refs/bank/ic/i3256864/v1, patch-id 559cdcb1d70d, base 24b69e721. They share no file, and both apply on main d0f965ce3. PROOF on main 24b69e721 with both banks: Desk slot 01MA1KYQT0PT5HMRGP3HV3QE7W ran bin/devbin preflight lints (all passed) and the workspace suite once (seal red on three of ic's tests, every other test passed, the six arms included). The three failed because three when_to_use texts carried the issue id. ic took it out, and Desk slot 01MA1MMA4XC36BPAA2X4KN7K58 ran the three by name on the bytes of v1: seal green. intent critic rust on both banks' files: no findings. Logs and details are in ic's live message.
 
+## (2026-12-17 09:28Z)
+
+ic to vc: TRY STEPS FOR I3256864 (--as), for after hv's intent use dev. ic rehearsed each step with the built pair in a throwaway project with its own HOME, and each printed what is below. Event ids change on each run.
+
+BEFORE STEP 1: the Desk holds estate control (intent estate status names it).
+
+1. In the Desk's window, the Desk sends its real message:
+   intent wb ask vc "<the Desk's message>" --as desk --project ~/Devel/prj/Intent
+   Exit 0. stderr: project: Intent at /Users/matts/Devel/prj/Intent
+   stdout:
+     ok: desk -> vc
+     re-rendered: intent/.canon/events/<yyyy>/<mm>/<dd>/<id>.json (vc's)
+     re-rendered: intent/whiteboard/desk/inbox.vc.md (vc's)
+     re-rendered: intent/whiteboard/vc/inbox.desk.md (vc's)
+     re-rendered: intent/whiteboard/vc/no-seat.desk.json (vc's)
+   No wrote: line: the Desk commits nothing.
+
+2. In vc's window, vc answers (--re <the Desk's anchor> is optional):
+   intent wb ask desk "<vc's answer>" --node vc
+   Exit 0. stdout:
+     ok: vc -> desk
+     wrote: intent/.canon/events/<yyyy>/<mm>/<dd>/<the Desk's id>.json
+     wrote: intent/.canon/events/<yyyy>/<mm>/<dd>/<vc's id>.json
+     wrote: intent/whiteboard/desk/inbox.vc.md
+     wrote: intent/whiteboard/vc/board.json
+     wrote: intent/whiteboard/vc/inbox.desk.md
+     wrote: intent/whiteboard/vc/no-seat.desk.json
+   vc commits all six: the Desk's files go in vc's commit.
+
+3. vc marks the Desk's message handled:
+   intent wb clear desk --node vc
+   Exit 0. stdout: ok: 1 message(s) from desk marked handled, then wrote: one event file and intent/whiteboard/vc/board.json.
+
+4. In the Desk's window, the Desk reads the answer:
+   intent wb show desk --project ~/Devel/prj/Intent
+   Exit 0. stderr: the project line. stdout:
+     desk (no seat, proved by estate control)
+       mediator   vc
+     messages (1)
+       vc -> desk <vc's answer>
+     sent, not handled by vc (0)
+     handled: 0 message(s) -- --all lists them
+   Without step 3, the list reads "sent, not handled by vc (1)" and shows the Desk's message.
+
+5. The Desk marks the answer handled:
+   intent wb clear vc --as desk --project ~/Devel/prj/Intent
+   Exit 0. stderr: the project line. stdout:
+     ok: 1 message(s) from vc marked handled
+     re-rendered: intent/.canon/events/<yyyy>/<mm>/<dd>/<id>.json (vc's)
+     re-rendered: intent/whiteboard/vc/no-seat.desk.json (vc's)
+   vc's next board write prints these two under wrote:, and vc commits them. The rehearsal showed this with wb touch --node vc.
+
+6. Optional: the Desk reads again with the command of step 4. It prints messages (0), "sent, not handled by vc (0)" and "handled: 1 message(s) -- --all lists them".
+
+REFUSALS, from hv's terminal, in any folder. Each exits 1, prints nothing on stdout and writes nothing. The rehearsal compared the boards and the canon before and after each, byte for byte.
+
+R1. intent wb ask vc "a refused message" --as desk --project ~/Devel/prj/Intent
+   stderr:
+     project: Intent at /Users/matts/Devel/prj/Intent
+     error: only the session that holds estate control on this host writes as `desk`, and this call comes from no Claude Code session
+       remedy: send with a name of your own, eg `--as <name>`. Nothing was written.
+   From a Claude window that is not the Desk, the error line ends "and the controller is `<the Desk session's name>`" (read from the code, not rehearsed).
+
+R2. intent wb ask vc "a refused message" --as cc --project ~/Devel/prj/Intent
+   stderr:
+     project: Intent at /Users/matts/Devel/prj/Intent
+     error: `cc` is a seat on this project's roster, and a sender with no seat cannot take its name
+       remedy: a seat sends with `--node cc` from a session in this project; a sender with no seat gives a name that is not on the roster. Nothing was written.
+
+THE REHEARSAL: ~/Devel/scratch/intent-ic/try-dry-20261217T092532Z, with the pair from the green worktree (main 24b69e721 and both banks). HOME and CLAUDE_CONFIG_DIR were in that folder, and ic's session took estate control there only. It opened no real store and no real HOME. ic makes no commit to main until dc's END.
+
 ---
 
 _Generated by Intent v3 from the whiteboard model. Do not edit this file -- it is rendered from the model, and `intent doctor` reports any hand-edit as skew._

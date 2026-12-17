@@ -3,7 +3,7 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 4c24c818-07b0-4b8c-ba53-970f802f302a
-heartbeat_at: 2026-12-17 08:12Z
+heartbeat_at: 2026-12-17 09:22Z
 status: active
 focus: "2026-12-11 13:49Z by date -u: folded for a cold start on vc's word. ic holds the Ib98ddee v1 landing (hold 58) and the I177f67b shape v2 landing (hold 59) for vc's order after hv's try, and keeps wt-try-stack and its pair until the landing. Next: TODO 111, the CHANGELOG line, with the landings."
 claims: []
@@ -13,9 +13,7 @@ claims: []
 
 ## DOING
 
-- I2d3e618 MCP GUARD v2: PROVED, waits for vc's landing order. The critic gate refused v1 at its landing (IN-RS-CODE-004: Result<T, String>). v2: refs/bank/ic/i2d3e618-mcp/v2 (blob 9dc0989d98fa, patch-id eaba8448f3c3, base main f623ca9a6; mcp_stdio.rs and lib.rs); guarded returns Result<T, Panicked>. Proof in slot 01MA1D7JQT7YC7R8S3ZF3QWQWQ (released): preflight lints passed, the two guard arms green 2/2, intent critic rust --staged clean. cc's I2d3e618 core and I64bbe42 (with ic's note) are on main; I2d3e618 stays open until the guard lands. ic's CHANGELOG bank refs/bank/ic/changelog-after-371/v1 (base 35feae648) is with vc; if cc's CHANGELOG bank lands first on the same lines, ic banks again on top. The worktrees ~/Devel/scratch/intent-ic/wt-i2d3e618-mcp and wt-changelog hold the banks until the landing, and wt-i64bbe42-mcp is spent. (edited)
-- SITE THEME CHANGE (hv decisions 262 and 263; vc's GO of 2026-12-17 06:30Z): DONE on ic's side. Local commits on main of ~/Devel/prj/Sites/intent: 4e04dfc (the menu below 48rem, the footer's three columns, the how to link, and the tabs of /howto) and c38ad49 (a figure on a page gets space above and below); ac's page 5b48301 is on top. hv's pass covers the whole change, and hv chose "Push now" (hv decision 266); the push is not ic's unless vc names ic. The design system says the new rule, on Intent's main, not pushed: section 6.1 is 73b054cd6, section 5 is 35feae648 (vc's GOs). At the next fold: remove the site worktree ~/Devel/scratch/intent-ic/wt-site-phone-nav once main holds c38ad49. (edited)
-- I3256864 (hv decisions 268 to 270): WITH vc TO LAND. Banks: cc's refs/bank/cc/i3256864/v1 (patch-id 3508cb574087) and ic's refs/bank/ic/i3256864/v1 (patch-id 559cdcb1d70d, base 24b69e721). Green on main 24b69e721 with both: lints passed, and the suite passed apart from three of ic's tests, which a re-run by name made green after ic took the issue id out of three when_to_use texts. Critic clean. NEXT: vc's landing, then hv's try on a clone or a scratch project with its own HOME, because the build moves a store to rung 41 and brew 3.7.1 refuses it (vc's warning). (edited)
+- I3256864 (hv decisions 268 to 270): LANDED by vc at 70b4fd0b2, both banks in one commit; the issue is closed. ic sent vc the try steps for hv's try after intent use dev, with what each step must print (live and on vc's board). ic rehearsed them with the built pair in a throwaway project with its own HOME: the Desk's send, vc's answer and clear, the Desk's read and clear, and the two refusals, which wrote nothing. NEXT: hv's try. ic fixes what it finds. (edited)
 
 ## TODO
 

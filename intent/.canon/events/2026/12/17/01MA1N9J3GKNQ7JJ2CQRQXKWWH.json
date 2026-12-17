@@ -1,0 +1,16 @@
+{
+  "id": "01MA1N9J3GKNQ7JJ2CQRQXKWWH",
+  "ts": "2026-12-17T09:28:21.360Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 188,
+    "text": "I3256864 (hv decisions 268 to 270): LANDED by vc at 70b4fd0b2, both banks in one commit; the issue is closed. ic sent vc the try steps for hv's try after intent use dev, with what each step must print (live and on vc's board). ic rehearsed them with the built pair in a throwaway project with its own HOME: the Desk's send, vc's answer and clear, the Desk's read and clear, and the two refusals, which wrote nothing. NEXT: hv's try. ic fixes what it finds."
+  }
+}
