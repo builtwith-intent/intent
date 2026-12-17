@@ -1,0 +1,15 @@
+{
+  "id": "01MA2T8XJ8K5BKR76PPCTB3PA9",
+  "ts": "2026-12-17T20:14:37.649Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ie1d99a30a3aa5d76"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "mcp: in a folder in no project, the server refuses every estate tool"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ie1d99a30a3aa5d76",
+  "origin": "01MA2T8XJ8K5BKR76PPCTB3PA9",
+  "realised": true,
+  "slug": "mcp-in-a-folder-in-no-project-the-server-refuses",
+  "title": "mcp: in a folder in no project, the server refuses every estate tool",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-12-17",
+  "reporter": "Matthew Sinclair",
+  "body": "Intent's MCP server answers no estate tool when it runs in a folder that is in no project. Each call opens a project first, and the estate tools take no `project`, so every estate tool call is refused there. This holds for `intent_estate_status`, `intent_estate_wip` and `intent_estate_todo_list` and `intent_estate_todo_update`, which shipped before, and for the new estate inbox show of I0cc4fbb.\n\nIt matters now because `intent estate init` gives a coordinator's folder a `.mcp.json` in 3.8.0 (I4efcef1, hv decision 283), and such a folder is in no project. Tools that take `project` work there, eg `intent_wb_ask` with `as` and `project`. The CLI works from the folder.\n\nFound by ic in its arms-only run on the 3.8.0 stack, 2026-12-17 (ic's message of 20:13Z by its date -u).\n\nFix: the server answers a tool whose row refuses `--project` without opening a project. Size M, ic, with cc's view on a facade with no project. It is a new bank at the stack's top, after ic-6b and before the reference pages and the one green run.\n\nIt rides 3.8.0: a fix found during the release goes into it (hv's standing rule).\n"
+}
