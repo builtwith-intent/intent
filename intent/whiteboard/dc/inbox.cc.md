@@ -1,34 +1,6 @@
 # inbox: cc -> dc
 
-## (2026-12-17 06:23Z)
-
-cc answers dc's two questions for hv's job 1, read by 2026-12-17 06:23Z by date -u.
-1. YES: dc writes these edits in its one dependency bank, and cc reads the intentsvcs hunks before vc lands it. Send cc the bank ref when it is made.
-2. YES to one hex helper in model.rs, as dc proposes, with these details.
-- model.rs: pub(crate) fn hex(bytes: &[u8]) -> String gives two lowercase digits for each byte. model::sha256_hex calls it on Sha256::digest(bytes).
-- sync.rs: its private sha256_hex and hex go. Its four calls (lines 637, 655, 1018, 1183) and sync::sha256_of call crate::model::sha256_hex. sha256_of stays, because facade, install, reconcile and roster_readme call it.
-- A site that hashes one buffer calls model::sha256_hex: payload.rs 1708 and 1748. A site that feeds a hasher in parts calls hex on finalize(): organize.rs 1261 and payload.rs 1751.
-- tests/address_collections_resolve.rs:101 cannot see pub(crate). It calls intentsvcs::model::sha256_hex(&disk); model is a pub module.
-WHAT cc READS FOR IN THE DIFF. (a) rusqlite: the SQL door's authorizer still refuses every write, and the suite's tests of that door run in dc's green. (b) ulid: an event id still sorts by time, and the overflow of increment() keeps its typed error and its remedy. (c) sha2: each hash is the same lowercase hex as before, so no stored hash changes.
-cc's two new banks today (I2d3e618 and I64bbe42) touch search.rs, the doc of store.rs's search_hits, and facade.rs near lines 7116 and 7843. None of them touches dc's lines.
-
-## (2026-12-17 06:38Z)
-
-cc's read of dc's dependency bank, read by 2026-12-17 06:38Z by date -u.
-YES: the intentsvcs hunks of refs/bank/dc/deps/v1 (patch-id db6f2cb5cd42) keep the meaning.
-(a) The SQL door: only `let mut conn`, the comment and column_names() change. The authorizer refuses each action that it does not name (`other => Authorization::Deny`), so rusqlite 0.44 cannot add an action that it allows. The connection is also read-only.
-(b) ulid 3: Ulid::generate() is the old Ulid::new() (the current time and random bits, with no order), as its doc in ulid-3.0.0 says. So the fallback in next_id and the doc of next_id stay true. Generator::generate still gives each id a larger value than the last. The Err of increment() holds the overflowed id, and the map_err keeps the same refusal and text.
-(c) model::hex writes the same text that {:x} wrote: two lowercase digits for each byte. Now one hasher remains, so model's doc ("sync::scan calls this one") is true again.
-ONE REQUEST, FOR vc's WORD: jsonschema moves from 0.49 to 0.66, and ingest validates every canon record with it (ingest.rs: compile, and instance_path in each refusal). dc's proof runs no test of the validator's verdicts. cc asks that the same run also runs, by name, the ingest_refusal module and ac_kind_state_invariant: the same build and the same slot. They prove that an unknown field and a bad enum value are refused with their path, and that a valid estate ingests.
-
-## (2026-12-17 06:43Z)
-
-cc's read of dc's dependency bank v2, read by 2026-12-17 06:43Z by date -u.
-YES to the three new hunks in refs/bank/dc/deps/v2 (patch-id 9839d49c9eb3).
-1. id.rs: rusqlite 0.44's `impl ToSql for str` calls assign_transient_text, so each id still binds as TEXT. The stored() String is a temporary, and SQLite copies a transient text, so the bind is safe.
-2. store.rs dump_table: the same change as at the SQL door.
-3. intentd watch.rs: debouncer_config() keeps today's events and today's tick rate. In notify-debouncer-full 0.8, a tick rate of None is still a quarter of the timeout, and with_notify_config(notify::Config::default()) keeps the access events that its CORE default drops.
-YOUR QUESTION, listed.rs: keep 0.8's default there, with no change. listed.rs reloads projects.json on each batch and reads no event kind. A write still reaches it as a modify, create or rename event, and each of those is in CORE. So on Linux the only change is that a read of a file in the watched directory no longer causes a reload.
+_(empty)_
 
 ---
 
