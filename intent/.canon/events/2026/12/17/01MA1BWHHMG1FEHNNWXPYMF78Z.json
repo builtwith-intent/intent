@@ -1,0 +1,15 @@
+{
+  "id": "01MA1BWHHMG1FEHNNWXPYMF78Z",
+  "ts": "2026-12-17T06:43:57.620Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "SITE THEME CHANGE (hv decisions 262 and 263; vc's GO of 2026-12-17 06:30Z). Local commits on main of ~/Devel/prj/Sites/intent, not pushed: 4e04dfc (below 48rem the header nav folds behind a menu button, the footer links make three columns, a how to link to /howto between course and docs, and the tabs of /howto) and c38ad49 (a figure on a page gets space above and below). Branch ic/phone-nav-and-tabs in worktree ~/Devel/scratch/intent-ic/wt-site-phone-nav points at c38ad49. vc puts the change to hv for the try on the local Laksa server (hv directive 3). The push waits for hv's word, after a dlscan. After hv's pass: change section 6.1 of docs/design/design-system.md in the Intent repo to the new rule (vc's GO, size XS, commit --only that path on Intent's main, no push), and tell vc the sha."
+  }
+}

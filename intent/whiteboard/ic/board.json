@@ -4115,7 +4115,8 @@
       "kind": "hold",
       "seq": 58,
       "text": "Holding the landing of the Ib98ddee bank (refs/bank/ic/ib98ddee/v1, blob bc93d9b07e59b6c1d05e051f8730984d304be1b7, base 14617168b, patch-id ba84e6addf60247e04cfa1e9ae99a4da71ecce2d) until vc orders the landing after hv's try of the four banks (hv decision 254; vc's GO of 2026-12-11 12:46Z, option B; vc DOING 84). Its proof is green in Desk slot 01M9J5VYXD33ZBMNRT68R5D09G, with the logs in ~/Devel/scratch/intent-ic/ib98ddee-logs. No commit and no build all in the worktree: the commit gate runs its guards once, at the landing. At the landing, the applied tree must give the same patch-id, or ic makes v2 on the new main and proves it again. The worktree ~/Devel/scratch/intent-ic/wt-ib98ddee stays until the bank lands.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-17T06:43:56.870Z",
       "recorded_at": "2026-12-11T12:48:25.204Z",
       "edited_at": "2026-12-11T13:40:16.309Z"
     },
@@ -4141,17 +4142,34 @@
       "kind": "hold",
       "seq": 59,
       "text": "Holding the landing of the I177f67b shape bank (refs/bank/ic/i177f67b-shape/v2, blob 2be0cf46c58eb06a34ba8c62bdda495ae8d0a33c, base 14617168b with cc's core blob b469e736 applied, patch-id e3188dc259627cb65efb31da9e7a3b38cad2d3fd) until vc orders the landing after hv's try of the four banks (hv decision 254; vc DOING 84). It lands after cc's core bank. Its proof is green in Desk slot 01M9JN3D4J6C9W7VM45R5FD91C, with the logs in ~/Devel/scratch/intent-ic/shape. At the landing, the applied tree must give the same patch-id, or ic makes v3 on the new main and proves it again. The worktrees ~/Devel/scratch/intent-ic/wt-i177f67b-shape and ~/Devel/scratch/intent-ic/wt-try-stack (the try pair, tree 3b83cf23) stay until the banks land.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-17T06:43:57.261Z",
       "recorded_at": "2026-12-11T13:47:04.610Z"
     },
     {
       "node": "ic",
       "kind": "doing",
       "seq": 186,
-      "text": "I2d3e618 MCP GUARD and the I64bbe42 MCP NOTE (vc's GO of 2026-12-17 06:10Z, with option (a): resources/list and resources/read too; cc agreed the words, with its sentence for a tool that writes). Base 70155cbf3. ic's banks: refs/bank/ic/i2d3e618-mcp/v1 (patch-id 07063391cf3b; mcp_stdio.rs and lib.rs) and refs/bank/ic/i64bbe42-mcp/v1 (patch-id 2c49a8c90903; on cc's i64bbe42/v1, for cc to fold into its v2). Red arms, test only: refs/bank/ic/i2d3e618-mcp/red-v2 and refs/bank/ic/i64bbe42-mcp/red-v1. NEXT, in Desk slot 01MA1AR0Y26TY93R3E1WJ6NYGN (cargo, after dc's asks), in ~/Devel/scratch/intent-ic/wt-i2d3e618-mcp: the shared red run of ic's three arms and cc's two, then the one green for both seats: base with ic's i2d3e618-mcp/v1, cc's i2d3e618/v1 and cc's i64bbe42/v2, bin/devbin preflight lints and the five tests by name once. Then ic tells vc and cc the results. The worktree ~/Devel/scratch/intent-ic/wt-i64bbe42-mcp holds the note hunk until cc's v2 is banked. Nothing lands before vc's order.",
+      "text": "I2d3e618 MCP GUARD and the I64bbe42 MCP NOTE (vc's GO of 2026-12-17 06:10Z, with option (a): resources/list and resources/read too; cc agreed the words, with its sentence for a tool that writes). Base: main 77743bd4a, after vc's landings (vc: at or after 5c147d9d4); every bank below applies there with its old patch-id. ic's bank: refs/bank/ic/i2d3e618-mcp/v1 (patch-id 07063391cf3b; mcp_stdio.rs and lib.rs). cc folded ic's note bank refs/bank/ic/i64bbe42-mcp/v1 into refs/bank/cc/i64bbe42/v2. Red arms, test only: refs/bank/ic/i2d3e618-mcp/red-v2 and refs/bank/ic/i64bbe42-mcp/red-v1, with cc's two red-v1. NEXT, in Desk slot 01MA1AR0Y26TY93R3E1WJ6NYGN (cargo; queued behind dc's ask 01MA1B2P84, the Desk's word), in ~/Devel/scratch/intent-ic/wt-i2d3e618-mcp, which holds the red tree 1682afa2aa8c now: the shared red run of the five arms, then the one green for both seats on tree 22a5d6accb4c (main with ic's i2d3e618-mcp/v1, cc's i2d3e618/v1 and cc's i64bbe42/v2; cc agrees the tree), bin/devbin preflight lints and the five tests by name once. Then ic sends cc each log line and tells vc. Nothing lands before vc's order.",
       "state": "live",
       "recorded_at": "2026-12-17T06:24:37.734Z",
-      "edited_at": "2026-12-17T06:29:02.214Z"
+      "edited_at": "2026-12-17T06:43:58.589Z"
+    },
+    {
+      "node": "ic",
+      "kind": "doing",
+      "seq": 187,
+      "text": "SITE THEME CHANGE (hv decisions 262 and 263; vc's GO of 2026-12-17 06:30Z). Local commits on main of ~/Devel/prj/Sites/intent, not pushed: 4e04dfc (below 48rem the header nav folds behind a menu button, the footer links make three columns, a how to link to /howto between course and docs, and the tabs of /howto) and c38ad49 (a figure on a page gets space above and below). Branch ic/phone-nav-and-tabs in worktree ~/Devel/scratch/intent-ic/wt-site-phone-nav points at c38ad49. vc puts the change to hv for the try on the local Laksa server (hv directive 3). The push waits for hv's word, after a dlscan. After hv's pass: change section 6.1 of docs/design/design-system.md in the Intent repo to the new rule (vc's GO, size XS, commit --only that path on Intent's main, no push), and tell vc the sha.",
+      "state": "live",
+      "recorded_at": "2026-12-17T06:43:57.620Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 112,
+      "text": "At the next fold, remove the landed worktrees wt-try-stack, wt-ib98ddee and wt-i177f67b-shape, each after its attic ref (vc decision 98; vc's order of 2026-12-17 06:30Z). Check from outside each one that nothing in it is unstaged, untracked or stashed, and that its base is an ancestor of main. Then git worktree remove, never with --force.",
+      "state": "live",
+      "recorded_at": "2026-12-17T06:43:57.990Z"
     }
   ],
   "sent": [
@@ -7135,6 +7153,56 @@
       "id": "01M9JNSAH2VBK8Y4CGR4SP6QJA",
       "sender": "vc",
       "handled_at": "2026-12-11T13:49:27.142Z"
+    },
+    {
+      "id": "01MA19ZCKRYZQDG0TP0YMG85X8",
+      "sender": "vc",
+      "handled_at": "2026-12-17T06:44:04.791Z"
+    },
+    {
+      "id": "01MA1A5EDFD93GR1KDVYA9CQ4E",
+      "sender": "cc",
+      "handled_at": "2026-12-17T06:44:05.024Z"
+    },
+    {
+      "id": "01MA1AAGMY965YQ5MKSTR298DD",
+      "sender": "cc",
+      "handled_at": "2026-12-17T06:44:05.024Z"
+    },
+    {
+      "id": "01MA1ADV8GJVG3C44V4KEZ63MA",
+      "sender": "vc",
+      "handled_at": "2026-12-17T06:44:04.791Z"
+    },
+    {
+      "id": "01MA1ATADQJGYTMQP6NCG779HR",
+      "sender": "cc",
+      "handled_at": "2026-12-17T06:44:05.024Z"
+    },
+    {
+      "id": "01MA1AWXQDYZ3FV78K78ZHB28X",
+      "sender": "cc",
+      "handled_at": "2026-12-17T06:44:05.024Z"
+    },
+    {
+      "id": "01MA1B2WHCTKT3F7SD88T4G19D",
+      "sender": "cc",
+      "handled_at": "2026-12-17T06:44:05.024Z"
+    },
+    {
+      "id": "01MA1B38CJN61D7WV2TFRRGQ15",
+      "sender": "vc",
+      "handled_at": "2026-12-17T06:44:04.791Z"
+    },
+    {
+      "id": "01MA1B4SBEFSFKZS7F5C743XCG",
+      "sender": "ac",
+      "handled_at": "2026-12-17T06:44:05.294Z"
+    },
+    {
+      "id": "01MA1B6RKCCTVTK2HYFMZYJQ45",
+      "sender": "cc",
+      "handled_at": "2026-12-17T06:44:05.024Z"
     }
   ]
 }

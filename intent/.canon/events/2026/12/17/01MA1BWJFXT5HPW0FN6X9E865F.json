@@ -1,0 +1,16 @@
+{
+  "id": "01MA1BWJFXT5HPW0FN6X9E865F",
+  "ts": "2026-12-17T06:43:58.589Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 186,
+    "text": "I2d3e618 MCP GUARD and the I64bbe42 MCP NOTE (vc's GO of 2026-12-17 06:10Z, with option (a): resources/list and resources/read too; cc agreed the words, with its sentence for a tool that writes). Base: main 77743bd4a, after vc's landings (vc: at or after 5c147d9d4); every bank below applies there with its old patch-id. ic's bank: refs/bank/ic/i2d3e618-mcp/v1 (patch-id 07063391cf3b; mcp_stdio.rs and lib.rs). cc folded ic's note bank refs/bank/ic/i64bbe42-mcp/v1 into refs/bank/cc/i64bbe42/v2. Red arms, test only: refs/bank/ic/i2d3e618-mcp/red-v2 and refs/bank/ic/i64bbe42-mcp/red-v1, with cc's two red-v1. NEXT, in Desk slot 01MA1AR0Y26TY93R3E1WJ6NYGN (cargo; queued behind dc's ask 01MA1B2P84, the Desk's word), in ~/Devel/scratch/intent-ic/wt-i2d3e618-mcp, which holds the red tree 1682afa2aa8c now: the shared red run of the five arms, then the one green for both seats on tree 22a5d6accb4c (main with ic's i2d3e618-mcp/v1, cc's i2d3e618/v1 and cc's i64bbe42/v2; cc agrees the tree), bin/devbin preflight lints and the five tests by name once. Then ic sends cc each log line and tells vc. Nothing lands before vc's order."
+  }
+}
