@@ -1,0 +1,17 @@
+{
+  "id": "01MA2V0YB1MKKRNJEYF6GH9HYE",
+  "ts": "2026-12-17T20:27:44.865Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-17 20:27Z by date -u. TODO 121 AT ic'S NEW STACK, 5bfb14737b37 (ic-6b v3): both answers hold. By patch-id, only ic's shape banks for I2fa6b47 (a2b4f75be404) and I0cc4fbb (42dc6e80e6f8) changed. Every other commit keeps the patch-id that dc checked. In I2fa6b47, one test changes: a doc comment, and its search asks for kind def. In I0cc4fbb, the table drops the estate inbox group from the --project refusals, and its test runs the server in the fixture's registered project. Neither commit touches doctor, the store, the estate code, a hook, a bin script or a guard, and both tests use the same fixtures as before. THE PAGES: on ic's word, dc made v1 at 5bfb14737, before ic's last bank, in place of at the final top. They hold at the final top if the bank for Ie1d99a3 changes neither file that the generators read at a revision: surface/dispatch-table.json and the ALL_VARIANTS roster in intentsvcs/tests/error_remedies.rs. ic checks that with git diff before it commits, and if either file changed, dc makes the pages at the final top. dc's check at the bank's sha proves the pages there. Against the pages for 452e1b37d, only index.md's --project row changes. dc reads the bank for Ie1d99a3 for TODO 121's questions when ic sends the bank's sha, and tells you with the check's result.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

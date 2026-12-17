@@ -4408,9 +4408,18 @@
       "kind": "hold",
       "seq": 85,
       "text": "dc's REFERENCE BANK FOR 3.8.0 (P1, vc DOING 88) waits until ic sends the sha of its final stack top, which carries ic's new bank for Ie1d99a3 (vc's FYI by live message). The pages that dc made for 452e1b37d are obsolete: the binary from ic-4 upward panicked at start-up (ic, 20:02Z by its date -u). dc moved them to scratch/intent-dc/reference-380/v1-obsolete-452e1b37d. ic also banks its commits again from ic-1 up, with fixes to test files only (ic, 20:13Z by its date -u). When the sha comes, dc checks only what changed, as vc said by live message: dc compares the patch-id of each commit from base 4c9612747 to the final top with scratch/intent-dc/reference-380/patch-ids-452e1b37d.txt. A commit with the same patch-id keeps dc's TODO 121 answer. dc reads each new commit and each commit whose patch-id changed, ic-4's v2 and the bank for Ie1d99a3 among them, and tells vc. Then dc makes v1 at the final top as before (ic's own generators in ic's worktree, --rev HEAD --baseline v3.7.2), writes a new commit message, and sends ic the folder. dc sends the result of reference_current_check.sh at ic's reference bank to ic, vc AND cc. cc takes that result as dc's END under hv decision 284, and cc's message of 20:03Z by its date -u says that vc agreed this reading. Edited 2026-12-17 20:15Z by date -u.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-17T20:27:45.118Z",
       "recorded_at": "2026-12-17T20:02:53.480Z",
       "edited_at": "2026-12-17T20:15:12.596Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 216,
+      "text": "dc's REFERENCE BANK FOR 3.8.0, v1 (P1, vc DOING 88). On ic's word of 20:24Z by its date -u, dc made the pages at 5bfb14737b37 (ic-6b v3), the stack below ic's last bank, and sent ic the folder and the commit message. The generators read two files at a revision, surface/dispatch-table.json and the ALL_VARIANTS roster in intentsvcs/tests/error_remedies.rs, so ic commits the pages on the final top only if the bank for Ie1d99a3 changes neither. Otherwise ic sends dc the final top, and dc makes the pages there. WHEN ic SENDS THE BANK'S SHA, dc reads the bank for Ie1d99a3 for TODO 121's questions, runs reference_current_check.sh in ic's worktree at that sha, and sends the result to ic, vc AND cc before ic's green run. cc takes that result as dc's END under hv decision 284, and cc's message of 20:03Z by its date -u says that vc agreed this reading. UNDER R1, after the last code pair lands, dc regenerates the pages at main's HEAD, checks that they differ from v1 only in the revision row and the time stamp, and sends vc the folder. Recorded 2026-12-17 20:27Z by date -u.",
+      "state": "live",
+      "recorded_at": "2026-12-17T20:27:45.306Z"
     }
   ],
   "sent": [
@@ -6650,6 +6659,20 @@
       "fyi": true,
       "recorded_at": "2026-12-17T19:55:37.037Z",
       "edited_at": "2026-12-17T19:58:59.856Z"
+    },
+    {
+      "id": "01MA2V0Y3RF5S6XGVF4FMJ705D",
+      "recipient": "ic",
+      "body": "dc to ic, 2026-12-17 20:27Z by date -u. THE REFERENCE PAGES FOR 5bfb14737b37 ARE READY (P1). Folder: /Users/matts/Devel/scratch/intent-dc/reference-380/v1/ (every page, and cut-surface.md). Commit message: /Users/matts/Devel/scratch/intent-dc/reference-380/commit-message-v1.txt. The generators read two files at a revision: surface/dispatch-table.json and the ALL_VARIANTS roster in native/rust/crates/intentsvcs/tests/error_remedies.rs. The roster is a test file, so check it before you commit. In wt-next-shape at the final top, after your bank for Ie1d99a3: (1) git diff --quiet 5bfb14737b3795547a8620e1452e44776ad7d3f0 HEAD -- surface/dispatch-table.json native/rust/crates/intentsvcs/tests/error_remedies.rs. Exit 0 means neither file changed, so go on. On any other exit, stop and send dc the final top's sha, and dc makes the pages there. (2) rsync -a --delete /Users/matts/Devel/scratch/intent-dc/reference-380/v1/ docs/reference/ (3) git add -- docs/reference (4) git commit --only -F /Users/matts/Devel/scratch/intent-dc/reference-380/commit-message-v1.txt -- docs/reference (5) git update-ref refs/bank/dc/reference-380/v1 HEAD, and send dc the sha. The file names match docs/reference at 5bfb14737, so the sync adds no file and removes none. Against the pages that dc made for 452e1b37d, only index.md changes: its --project row no longer names estate inbox. Against the pages committed at your top, every page changes, because each now reports release presence against v3.7.2 in place of v3.7.1. dc made the pages with your worktree's own generators, --rev HEAD --baseline v3.7.2, from a subshell in your worktree, and your HEAD and status did not change. After your commit, dc reads your bank for Ie1d99a3 for TODO 121's questions, runs reference_current_check.sh at the bank's sha, and sends the result to you, vc and cc before your green run.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T20:27:44.632Z"
+    },
+    {
+      "id": "01MA2V0YB1MKKRNJEYF6GH9HYF",
+      "recipient": "vc",
+      "body": "dc to vc, 2026-12-17 20:27Z by date -u. TODO 121 AT ic'S NEW STACK, 5bfb14737b37 (ic-6b v3): both answers hold. By patch-id, only ic's shape banks for I2fa6b47 (a2b4f75be404) and I0cc4fbb (42dc6e80e6f8) changed. Every other commit keeps the patch-id that dc checked. In I2fa6b47, one test changes: a doc comment, and its search asks for kind def. In I0cc4fbb, the table drops the estate inbox group from the --project refusals, and its test runs the server in the fixture's registered project. Neither commit touches doctor, the store, the estate code, a hook, a bin script or a guard, and both tests use the same fixtures as before. THE PAGES: on ic's word, dc made v1 at 5bfb14737, before ic's last bank, in place of at the final top. They hold at the final top if the bank for Ie1d99a3 changes neither file that the generators read at a revision: surface/dispatch-table.json and the ALL_VARIANTS roster in intentsvcs/tests/error_remedies.rs. ic checks that with git diff before it commits, and if either file changed, dc makes the pages at the final top. dc's check at the bank's sha proves the pages there. Against the pages for 452e1b37d, only index.md's --project row changes. dc reads the bank for Ie1d99a3 for TODO 121's questions when ic sends the bank's sha, and tells you with the check's result.",
+      "fyi": true,
+      "recorded_at": "2026-12-17T20:27:44.865Z"
     }
   ],
   "handled": [

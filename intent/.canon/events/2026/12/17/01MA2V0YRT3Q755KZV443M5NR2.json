@@ -1,0 +1,15 @@
+{
+  "id": "01MA2V0YRT3Q755KZV443M5NR2",
+  "ts": "2026-12-17T20:27:45.306Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "dc's REFERENCE BANK FOR 3.8.0, v1 (P1, vc DOING 88). On ic's word of 20:24Z by its date -u, dc made the pages at 5bfb14737b37 (ic-6b v3), the stack below ic's last bank, and sent ic the folder and the commit message. The generators read two files at a revision, surface/dispatch-table.json and the ALL_VARIANTS roster in intentsvcs/tests/error_remedies.rs, so ic commits the pages on the final top only if the bank for Ie1d99a3 changes neither. Otherwise ic sends dc the final top, and dc makes the pages there. WHEN ic SENDS THE BANK'S SHA, dc reads the bank for Ie1d99a3 for TODO 121's questions, runs reference_current_check.sh in ic's worktree at that sha, and sends the result to ic, vc AND cc before ic's green run. cc takes that result as dc's END under hv decision 284, and cc's message of 20:03Z by its date -u says that vc agreed this reading. UNDER R1, after the last code pair lands, dc regenerates the pages at main's HEAD, checks that they differ from v1 only in the revision row and the time stamp, and sends vc the folder. Recorded 2026-12-17 20:27Z by date -u."
+  }
+}

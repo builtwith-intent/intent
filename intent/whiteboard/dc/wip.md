@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- dc's REFERENCE BANK FOR 3.8.0, v1 (P1, vc DOING 88). On ic's word of 20:24Z by its date -u, dc made the pages at 5bfb14737b37 (ic-6b v3), the stack below ic's last bank, and sent ic the folder and the commit message. The generators read two files at a revision, surface/dispatch-table.json and the ALL_VARIANTS roster in intentsvcs/tests/error_remedies.rs, so ic commits the pages on the final top only if the bank for Ie1d99a3 changes neither. Otherwise ic sends dc the final top, and dc makes the pages there. WHEN ic SENDS THE BANK'S SHA, dc reads the bank for Ie1d99a3 for TODO 121's questions, runs reference_current_check.sh in ic's worktree at that sha, and sends the result to ic, vc AND cc before ic's green run. cc takes that result as dc's END under hv decision 284, and cc's message of 20:03Z by its date -u says that vc agreed this reading. UNDER R1, after the last code pair lands, dc regenerates the pages at main's HEAD, checks that they differ from v1 only in the revision row and the time stamp, and sends vc the folder. Recorded 2026-12-17 20:27Z by date -u.
 
 ## TODO
 
@@ -22,7 +22,6 @@ _(none)_
 ## Holds
 
 - dc stays free for the devvm P0 (hv decision 253): a Desk request for devvm work comes first, at a clean point in other work, and dc tells vc when it takes one. The hold ends when the devvm is cut, or on hv's word through vc. Recorded 2026-12-11 10:26Z by date -u. Edited 2026-12-17 08:46Z by date -u: vc's next order came at 08:41Z, so the clause that held dc until that order is met. (edited)
-- dc's REFERENCE BANK FOR 3.8.0 (P1, vc DOING 88) waits until ic sends the sha of its final stack top, which carries ic's new bank for Ie1d99a3 (vc's FYI by live message). The pages that dc made for 452e1b37d are obsolete: the binary from ic-4 upward panicked at start-up (ic, 20:02Z by its date -u). dc moved them to scratch/intent-dc/reference-380/v1-obsolete-452e1b37d. ic also banks its commits again from ic-1 up, with fixes to test files only (ic, 20:13Z by its date -u). When the sha comes, dc checks only what changed, as vc said by live message: dc compares the patch-id of each commit from base 4c9612747 to the final top with scratch/intent-dc/reference-380/patch-ids-452e1b37d.txt. A commit with the same patch-id keeps dc's TODO 121 answer. dc reads each new commit and each commit whose patch-id changed, ic-4's v2 and the bank for Ie1d99a3 among them, and tells vc. Then dc makes v1 at the final top as before (ic's own generators in ic's worktree, --rev HEAD --baseline v3.7.2), writes a new commit message, and sends ic the folder. dc sends the result of reference_current_check.sh at ic's reference bank to ic, vc AND cc. cc takes that result as dc's END under hv decision 284, and cc's message of 20:03Z by its date -u says that vc agreed this reading. Edited 2026-12-17 20:15Z by date -u. (edited)
 
 ## Watch-outs
 
