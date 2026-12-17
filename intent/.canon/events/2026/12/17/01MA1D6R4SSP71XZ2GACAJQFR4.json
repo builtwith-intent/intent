@@ -1,0 +1,15 @@
+{
+  "id": "01MA1D6R4SSP71XZ2GACAJQFR4",
+  "ts": "2026-12-17T07:07:00.633Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "At cc's next fold, remove the landed worktrees under ~/Devel/scratch/intent-cc/: wt-i177f67b (4bbb19dd0), wt-if176ffb (5c147d9d4), wt-i2d3e618 (8a36c2e0c) and wt-i64bbe42 (2e9de9bd6). For each: check from outside it that it holds only its landed bank, put its state under refs/attic/cc/<worktree>/v1 (vc decision 98), then git worktree remove, never --force."
+  }
+}

@@ -13,15 +13,17 @@ claims: []
 
 ## DOING
 
-- I2d3e618 and I64bbe42, hv's job for cc and ic today (hv decision 260), last changed 2026-12-17 06:32Z by date -u. The fix banks are made on base e9c3a33f6, each with its red arm, and each applies on main 77743bd4a (after vc's landing of 5c147d9d4) with the same patch-id: refs/bank/cc/i2d3e618/v1 (blob 6786895dad42, patch-id 7c5d22f31c6409f12d6eded8a14a26aee24438c9, worktree ~/Devel/scratch/intent-cc/wt-i2d3e618) and refs/bank/cc/i64bbe42/v2 (blob d00361ee8009, patch-id 045c64f78469106ced7ba2396a54179e2c1e5961, worktree ~/Devel/scratch/intent-cc/wt-i64bbe42). v2 is cc's v1 with ic's MCP note (refs/bank/ic/i64bbe42-mcp/v1) folded in. The red arms alone are refs/bank/cc/i2d3e618/red-v1 and refs/bank/cc/i64bbe42/red-v1. ic runs the shared red run (Desk request 01MA1AR0Y26TY93R3E1WJ6NYGN, after dc's asks) and the one green right after it in the same slot, on main: on 77743bd4a the stack of ic's refs/bank/ic/i2d3e618-mcp/v1, cc's i2d3e618/v1 and cc's i64bbe42/v2 gives tree 22a5d6accb4c. Then bin/devbin preflight lints and the five tests by name once. ic's MCP guard lands with I2d3e618. The index-status listing of files with no language stays out until hv's word through vc. Nothing lands before vc's order. (edited)
+_(none)_
 
 ## TODO
 
-_(none)_
+- cc's CHANGELOG bank at the end of its lane (vc watchout 43), on main at or after d4dacdbab, where dc's bank opened the in-progress section. cc's entries: If176ffb and I64bbe42. ic writes I177f67b and I2d3e618 (with cc's sentences) and banks on top of cc's if cc's lands first. Before the bank goes to vc, run the gate's checks on its file. The I64bbe42 entry waits for hv's word on the listing (the hold above).
+- At cc's next fold, remove the landed worktrees under ~/Devel/scratch/intent-cc/: wt-i177f67b (4bbb19dd0), wt-if176ffb (5c147d9d4), wt-i2d3e618 (8a36c2e0c) and wt-i64bbe42 (2e9de9bd6). For each: check from outside it that it holds only its landed bank, put its state under refs/attic/cc/<worktree>/v1 (vc decision 98), then git worktree remove, never --force.
 
 ## Holds
 
 - Holding the landing of the I63d4837 bank (refs/bank/cc/i63d4837/v1, blob 96b27c6be6d2, base 14617168b, patch-id 9db24a0d77264c364025cf04095e78934d579d62, worktree ~/Devel/scratch/intent-cc/wt-i63d4837), and the AC-3397c337.2 edit, until hv's word through vc on the scope of hv's choice a1 for ST4ef9a52. It does not join ic's four-bank stack. At the landing, the applied tree must give the same patch-id, or cc makes v2 on the new main and proves it again. Holding Ib337bb8 and Ib40af0c until hv's word through vc, who puts them to hv as one question: if hv patches the grammar, the patch fixes Ib40af0c at its root; if hv waits for upstream, cc recommends option c of Ib40af0c. No code for either before hv's word. Nothing is posted upstream without hv's yes; the drafts are in ~/Devel/scratch/intent-cc/ib337bb8-upstream/. (edited)
+- Holding the index-status listing of the files that the index gives no language (the second half of issue I64bbe42) until hv's word through vc, who puts it to hv now (vc's note of 2026-12-17 07:06Z by date -u). cc recommends that it leaves the next release as its own issue. No code before the word. I64bbe42 stays open until the word. Its answer fix landed at 2e9de9bd6.
 
 ## Watch-outs
 

@@ -1,0 +1,15 @@
+{
+  "id": "01MA1D6QRYS3Q6HP9EFC5HWYN3",
+  "ts": "2026-12-17T07:07:00.254Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "cc's CHANGELOG bank at the end of its lane (vc watchout 43), on main at or after d4dacdbab, where dc's bank opened the in-progress section. cc's entries: If176ffb and I64bbe42. ic writes I177f67b and I2d3e618 (with cc's sentences) and banks on top of cc's if cc's lands first. Before the bank goes to vc, run the gate's checks on its file. The I64bbe42 entry waits for hv's word on the listing (the hold above)."
+  }
+}

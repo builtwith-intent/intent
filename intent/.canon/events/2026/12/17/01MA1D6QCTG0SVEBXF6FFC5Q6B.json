@@ -1,0 +1,15 @@
+{
+  "id": "01MA1D6QCTG0SVEBXF6FFC5Q6B",
+  "ts": "2026-12-17T07:06:59.866Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Holding the index-status listing of the files that the index gives no language (the second half of issue I64bbe42) until hv's word through vc, who puts it to hv now (vc's note of 2026-12-17 07:06Z by date -u). cc recommends that it leaves the next release as its own issue. No code before the word. I64bbe42 stays open until the word. Its answer fix landed at 2e9de9bd6."
+  }
+}
