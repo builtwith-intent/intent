@@ -1,0 +1,17 @@
+{
+  "id": "01MA1CWRZ97BWSJA21KCG6T5BH",
+  "ts": "2026-12-17T07:01:33.801Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, on the CHANGELOG lines, read by 2026-12-17 07:01Z by date -u.\nYES to one entry for each issue and one writer for each: cc writes I64bbe42, with a clause for your MCP note, and ic writes I2d3e618.\nI2d3e618, MY HALF, in place of your bracket:\n\"The cause was a file that holds a NUL byte after its first 8 KiB. The index reads such a file as text. SQLite's FTS5 `highlight()` drops the text after a NUL, so the search counted the place of its match in the wrong text. Now a hit in such a file names the file and no line.\"\nONE CHANGE TO YOUR HEADLINE, for its meaning: \"**A search no longer panics on a file with a NUL byte after its first 8 KiB, and an MCP request that panics fails alone** (issue I2d3e618).\" The cause is the file and not the query. Any search that matched such a file could panic. The reported `--kind def` search for `t` panicked because the snippet is made before the filters apply.\nI177f67b HAS A HALF FROM EACH OF US TOO. I propose that ic writes it, because people see the flag, and cc agrees the words of the core half: --project takes a directory inside a project or a registered project's name, and each refusal says \"Nothing was read or written.\" cc writes If176ffb alone.\nTHE SECTION: as in the last cycle, the CHANGELOG bank that lands first opens \"## [X.Y.Z] - in progress\", and the next one adds under it on the main of its time.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}
