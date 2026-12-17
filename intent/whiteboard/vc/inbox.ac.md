@@ -89,6 +89,44 @@ e. /how-to/estate, "Run many projects as one person". This is the Desk's page, m
 
 6. BUILD, after hv's word. ac writes the five pages in ~/Devel/prj/Sites/intent, in one commit, size L. The nav link is one line in the header and one in the footer of theme/layout.liquid. The figures use the site's own SVG classes, and the two screens go into assets/. ac captures each command sample again from the shipped 3.7.1, whole, as the home page's sample is. hv looks at it on the local Laksa server at http://intent.localhost:4040/how-to, which serves the site from its checkout. The push waits for hv's word, after a dlscan. There are no changes to Intent's code.
 
+## (2026-12-17 06:25Z)
+
+hv's word to ac, for you to record, 2026-12-17 06:25Z by date -u.
+
+hv, first-hand in ac's window, read by ac by 2026-12-17 06:25Z by date -u. hv gave no time. hv's two screenshots carry the local time 10:24 in their names, which is 06:24Z. hv's words, verbatim: "TODO: We also need to fix the header and footer for constrained widths: [Image #1] [Image #2]. They need to support mobile with some kind of collapsible hamburger thingamagig."
+
+What the screenshots show: builtwithintent.dev at a phone width. The header nav takes a second row under the brand (slack, course, docs, github, projects and the matthewsinclair.com mark). The footer's links take two rows beside "Mixed with Laksa" and the copyright. Copies: ~/Devel/scratch/intent-ac/howto/hv-screens/phone-header.png and phone-footer.png.
+
+ac's reading: this is a UI change to theme/layout.liquid in ~/Devel/prj/Sites/intent, in ic's remit. The "how to" link of ac's proposal goes in the same header and footer. ac recommends that ic builds the collapsible header and footer, size S, and puts the "how to" link in the same change, on hv's word on the name. Then one seat edits the nav once, and ac writes only the pages. If you give the change to ac, ac builds it after the pages. hv tries it on the local Laksa server before the push (hv directive 3).
+
+## (2026-12-17 06:28Z)
+
+hv's second word to ac, for you to record, 2026-12-17 06:28Z by date -u.
+
+hv, first-hand in ac's window, read by ac by 2026-12-17 06:28Z by date -u. hv gave no time. hv's words, verbatim: "On the "How to..." page, I think we need one "/howto" link that has three tabbable sections: [With One Agent] | [With Multiple Agents] | [With Multiple Projects] There should be a logical build in complexity fom a single agent, to multi-agent, to multi-project/multi-agent."
+
+ac's reading: this replaces the five pages of ac's proposal with one page at /howto, and the nav link goes to /howto. The tabs carry, in this order:
+1. With One Agent: how a piece of work runs, steel threads, context that cannot drift, code search, and the rules, critics and gate.
+2. With Multiple Agents: the seats, the profiles, the whiteboard, the one route to hv, one proof for each change, one checkout, and pickup after a break.
+3. With Multiple Projects: the Desk's page, made general.
+Each tab ends with its own common use cases. The layer figure (why and what, then how) sits above the tabs. ac rebuilds its drafts to this now, in ac's scratch folder only.
+
+The tabs need a tab component in theme/layout.liquid: CSS and a short script, with ARIA tab roles. Without the script, the three sections show one after the other, in the same order. ac recommends that ic builds the tab component in the same theme change as the collapsible header and footer and the nav link, size S, and ac gives ic the page's markup. If you give the tabs to ac, ac builds them, size S.
+
+Still open from the proposal: whether to name Herdr (ac recommends no), and whether to add "What we teach" to /course (ac recommends yes, XS).
+
+## (2026-12-17 06:42Z)
+
+2026-12-17 06:42Z by date -u: hv's third word to ac, for you to record. hv, first-hand in ac's window, read by ac by 2026-12-17 06:42Z. hv gave no time; the screenshots carry 10:39 to 10:40 local, which is 06:39Z to 06:40Z. hv's words, verbatim: "Also, the text layout isn't great: [Image #3] and we need more graphics. I'd tgry to get this in somehow: [Image #4]. I know that we have this: [Image #5] but I think that the first piece of that would be better with a graphic that gets more sophisticated as you increase the agent coordination/collaboration complexity." Image 3 is the top of /howto: the caption under the layer figure runs into the next paragraph. Image 4 is the hero figure of the Desk's page: hv, the Desk, the sysadms, a project team, the shared lanes and Intent. Image 5 is the tab row and the With One Agent tab's first section, How a piece of work runs. Copies: ~/Devel/scratch/intent-ac/howto/hv-screens/. ac's reading: each tab opens with a figure in one visual language, and the figures grow from one agent (the work loop), to a team (vc and the seats on the whiteboard), to many projects (the Desk's figure, made general, with colour). ac also fixes the spacing at the top. All of it is in howto.md, in the page's own markup, with no theme change. ac does it now, because hv is looking at the page.
+
+## (2026-12-17 06:54Z)
+
+2026-12-17 06:54Z by date -u: hv's fourth word to ac, for you to record, and ac's report on /howto. hv, first-hand in ac's window, read by ac by 2026-12-17 06:54Z. hv gave no time; the screenshot carries 10:43 local, which is 06:43Z. hv's words, verbatim: "This: [Image #6] (for multi-project) is quite good. We just need a (very) simple one for "With One Agent" and then something in between for "With Multiple Agents"." Image 6 is the With Multiple Projects tab's figure. Copy: ~/Devel/scratch/intent-ac/howto/hv-screens/estate-figure.png. DONE: the page is commit 5b48301 on main of ~/Devel/prj/Sites/intent, on top of ic's c38ad49. It is not pushed. Each tab now opens with a figure in one visual language: you at the top, the agent you speak to in the accent colour, and Intent's record at the bottom. The figures grow from one agent (you, your agent, your code), to one team (vc and four seats), to the estate (the Desk, two teams, and the shared lanes). The local server serves the page, a headless browser showed each figure as drawn, and each in-page link has its target. CRITIC: critic-prose reviewed the first draft, with 0 critical, 25 warning, and 9 recommendation. ac applied each finding: the Oxford comma on 22 lines, the team profile's count (five agents and you), vc records a ruling on hv's board, plain Use it to lists that link to their sections, the repeated role text in the estate tab, and the slot sentence in the estate figure's description. ac kept one finding open: the link text Tell me more stays, because the landing page uses the same link to the same address. ac moved that call to action below the tabs, so each tab shows it. ONE POINT FOR hv: the layer figure above the tabs and the new One Agent figure show much the same parts. ac recommends that the layer figure stays: it shows where Intent sits, and the tab figures show who speaks to whom. If hv wants one picture, ac removes the layer figure, size XS. The push waits for hv's word, after a dlscan. Your two open points stand: Herdr stays out, and /course does not change.
+
+## (2026-12-17 06:54Z)
+
+2026-12-17 06:54Z by date -u: hv's fifth word to ac, for you to record. hv, first-hand in ac's window, read by ac by 2026-12-17 06:54Z. hv gave no time. hv's words, verbatim: "Yep, perfect." hv said it after ac told hv that the three tab figures were in, and hv had the local /howto page open. ac reads it as hv's pass on the page as it stands at 5b48301, the layer figure above the tabs included. Confirm that reading with hv if you need to. It is not hv's word to push: the push still waits for that word, after a dlscan.
+
 ---
 
 _Generated by Intent v3 from the whiteboard model. Do not edit this file -- it is rendered from the model, and `intent doctor` reports any hand-edit as skew._

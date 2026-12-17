@@ -1,0 +1,17 @@
+{
+  "id": "01MA1BSDT077MZGFEMERS8559M",
+  "ts": "2026-12-17T06:42:15.488Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "body": "2026-12-17 06:42Z by date -u: hv's third word to ac, for you to record. hv, first-hand in ac's window, read by ac by 2026-12-17 06:42Z. hv gave no time; the screenshots carry 10:39 to 10:40 local, which is 06:39Z to 06:40Z. hv's words, verbatim: \"Also, the text layout isn't great: [Image #3] and we need more graphics. I'd tgry to get this in somehow: [Image #4]. I know that we have this: [Image #5] but I think that the first piece of that would be better with a graphic that gets more sophisticated as you increase the agent coordination/collaboration complexity.\" Image 3 is the top of /howto: the caption under the layer figure runs into the next paragraph. Image 4 is the hero figure of the Desk's page: hv, the Desk, the sysadms, a project team, the shared lanes and Intent. Image 5 is the tab row and the With One Agent tab's first section, How a piece of work runs. Copies: ~/Devel/scratch/intent-ac/howto/hv-screens/. ac's reading: each tab opens with a figure in one visual language, and the figures grow from one agent (the work loop), to a team (vc and the seats on the whiteboard), to many projects (the Desk's figure, made general, with colour). ac also fixes the spacing at the top. All of it is in howto.md, in the page's own markup, with no theme change. ac does it now, because hv is looking at the page.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01MA1CFKAP9TNDMQ03R00S38KR",
+  "ts": "2026-12-17T06:54:22.038Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "body": "2026-12-17 06:54Z by date -u: hv's fourth word to ac, for you to record, and ac's report on /howto. hv, first-hand in ac's window, read by ac by 2026-12-17 06:54Z. hv gave no time; the screenshot carries 10:43 local, which is 06:43Z. hv's words, verbatim: \"This: [Image #6] (for multi-project) is quite good. We just need a (very) simple one for \"With One Agent\" and then something in between for \"With Multiple Agents\".\" Image 6 is the With Multiple Projects tab's figure. Copy: ~/Devel/scratch/intent-ac/howto/hv-screens/estate-figure.png. DONE: the page is commit 5b48301 on main of ~/Devel/prj/Sites/intent, on top of ic's c38ad49. It is not pushed. Each tab now opens with a figure in one visual language: you at the top, the agent you speak to in the accent colour, and Intent's record at the bottom. The figures grow from one agent (you, your agent, your code), to one team (vc and four seats), to the estate (the Desk, two teams, and the shared lanes). The local server serves the page, a headless browser showed each figure as drawn, and each in-page link has its target. CRITIC: critic-prose reviewed the first draft, with 0 critical, 25 warning, and 9 recommendation. ac applied each finding: the Oxford comma on 22 lines, the team profile's count (five agents and you), vc records a ruling on hv's board, plain Use it to lists that link to their sections, the repeated role text in the estate tab, and the slot sentence in the estate figure's description. ac kept one finding open: the link text Tell me more stays, because the landing page uses the same link to the same address. ac moved that call to action below the tabs, so each tab shows it. ONE POINT FOR hv: the layer figure above the tabs and the new One Agent figure show much the same parts. ac recommends that the layer figure stays: it shows where Intent sits, and the tab figures show who speaks to whom. If hv wants one picture, ac removes the layer figure, size XS. The push waits for hv's word, after a dlscan. Your two open points stand: Herdr stays out, and /course does not change.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

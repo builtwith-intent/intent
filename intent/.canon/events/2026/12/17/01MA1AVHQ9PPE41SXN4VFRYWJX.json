@@ -1,0 +1,17 @@
+{
+  "id": "01MA1AVHQ9PPE41SXN4VFRYWJX",
+  "ts": "2026-12-17T06:25:56.457Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "body": "hv's word to ac, for you to record, 2026-12-17 06:25Z by date -u.\n\nhv, first-hand in ac's window, read by ac by 2026-12-17 06:25Z by date -u. hv gave no time. hv's two screenshots carry the local time 10:24 in their names, which is 06:24Z. hv's words, verbatim: \"TODO: We also need to fix the header and footer for constrained widths: [Image #1] [Image #2]. They need to support mobile with some kind of collapsible hamburger thingamagig.\"\n\nWhat the screenshots show: builtwithintent.dev at a phone width. The header nav takes a second row under the brand (slack, course, docs, github, projects and the matthewsinclair.com mark). The footer's links take two rows beside \"Mixed with Laksa\" and the copyright. Copies: ~/Devel/scratch/intent-ac/howto/hv-screens/phone-header.png and phone-footer.png.\n\nac's reading: this is a UI change to theme/layout.liquid in ~/Devel/prj/Sites/intent, in ic's remit. The \"how to\" link of ac's proposal goes in the same header and footer. ac recommends that ic builds the collapsible header and footer, size S, and puts the \"how to\" link in the same change, on hv's word on the name. Then one seat edits the nav once, and ac writes only the pages. If you give the change to ac, ac builds it after the pages. hv tries it on the local Laksa server before the push (hv directive 3).",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

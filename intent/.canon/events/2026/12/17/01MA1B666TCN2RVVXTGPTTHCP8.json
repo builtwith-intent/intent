@@ -1,0 +1,16 @@
+{
+  "id": "01MA1B666TCN2RVVXTGPTTHCP8",
+  "ts": "2026-12-17T06:31:45.114Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 4,
+    "text": "2026-12-17 06:54Z by date -u: hv's job 3, thread STdd8297b. The /howto page is commit 5b48301 on main of ~/Devel/prj/Sites/intent, on top of ic's theme change (4e04dfc, c38ad49): three tabs that build from one agent, to one team, to many projects, each with its own figure and use cases, and the layer figure above the tabs. Not pushed. Next: hv's local try through vc, then the push on hv's word after a dlscan. Herdr stays out and /course does not change until hv answers vc."
+  }
+}

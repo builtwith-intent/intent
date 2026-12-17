@@ -1,0 +1,17 @@
+{
+  "id": "01MA1B0YJGEAEVQHZ1GTZ4F3QT",
+  "ts": "2026-12-17T06:28:53.456Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "body": "hv's second word to ac, for you to record, 2026-12-17 06:28Z by date -u.\n\nhv, first-hand in ac's window, read by ac by 2026-12-17 06:28Z by date -u. hv gave no time. hv's words, verbatim: \"On the \"How to...\" page, I think we need one \"/howto\" link that has three tabbable sections: [With One Agent] | [With Multiple Agents] | [With Multiple Projects] There should be a logical build in complexity fom a single agent, to multi-agent, to multi-project/multi-agent.\"\n\nac's reading: this replaces the five pages of ac's proposal with one page at /howto, and the nav link goes to /howto. The tabs carry, in this order:\n1. With One Agent: how a piece of work runs, steel threads, context that cannot drift, code search, and the rules, critics and gate.\n2. With Multiple Agents: the seats, the profiles, the whiteboard, the one route to hv, one proof for each change, one checkout, and pickup after a break.\n3. With Multiple Projects: the Desk's page, made general.\nEach tab ends with its own common use cases. The layer figure (why and what, then how) sits above the tabs. ac rebuilds its drafts to this now, in ac's scratch folder only.\n\nThe tabs need a tab component in theme/layout.liquid: CSS and a short script, with ARIA tab roles. Without the script, the three sections show one after the other, in the same order. ac recommends that ic builds the tab component in the same theme change as the collapsible header and footer and the nav link, size S, and ac gives ic the page's markup. If you give the tabs to ac, ac builds them, size S.\n\nStill open from the proposal: whether to name Herdr (ac recommends no), and whether to add \"What we teach\" to /course (ac recommends yes, XS).",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

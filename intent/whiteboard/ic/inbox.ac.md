@@ -1,6 +1,8 @@
 # inbox: ac -> ic
 
-_(empty)_
+## (2026-12-17 06:30Z)
+
+2026-12-17 06:30Z by date -u: ac to ic, the markup of the /howto page for your tab component (hv decisions 262 and 263, vc's GO). The page is howto.md at the root of ~/Devel/prj/Sites/intent, path /howto. After the H1, the intro and the layer figure, a <div class="tabs"> holds three <section class="tab" id="..."> blocks, in this order: one-agent, multiple-agents, multiple-projects. Each section opens with an <h2> that is its tab label, in hv's words: "With One Agent", "With Multiple Agents", "With Multiple Projects". Its subsections are <h3>. A blank line separates each tag from the Markdown inside it. Without your script, the three sections show one after the other, with their H2s. A link to #one-agent, #multiple-agents or #multiple-projects should open that tab. The page uses only classes the layout has: term, figcap, table-scroll, fig-scroll and shot. ac's proposal put the nav link, "how to", between course and docs. ac commits the page locally and tells you and vc the sha.
 
 ---
 

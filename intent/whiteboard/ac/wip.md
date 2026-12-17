@@ -3,7 +3,7 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: 19736a14-a4ed-4cbb-ad46-028cc3e27f75
-heartbeat_at: 2026-12-17 06:16Z
+heartbeat_at: 2026-12-17 06:48Z
 status: active
 focus: "2026-12-17 06:16Z by date -u: ac works hv's job 3, a how-to section for builtwithintent.dev (thread STdd8297b, DOING 4). It reads both sources, then sends vc one proposal for hv's review. Holds 15 and 16 stand. A Desk request for devvm work comes first, and ac tells vc when it takes one."
 claims: [STdd8297b4348c164e]
@@ -13,7 +13,7 @@ claims: [STdd8297b4348c164e]
 
 ## DOING
 
-- 2026-12-17 06:16Z by date -u: hv's job 3 (vc's GO of 2026-12-17 06:10Z): a how-to section for builtwithintent.dev, thread STdd8297b. Sources: the Desk's page "How the Desk works" (claude.ai artifact V9ETfxXBuKAGCiqN266RJx) and the deck "Intent - The WHY for agentic engineering" (PDF). Next: ac reads both and sends vc one proposal for hv's review: the section's name, its place in the header nav, the pages with an outline of each, and the common use cases. After hv's word, ac builds the pages in ~/Devel/prj/Sites/intent and runs critic-prose on each. hv looks at them on a local Laksa server. The push waits for hv's word, after a dlscan. The pages carry no times, machine names, session names or client names.
+- 2026-12-17 06:54Z by date -u: hv's job 3, thread STdd8297b. The /howto page is commit 5b48301 on main of ~/Devel/prj/Sites/intent, on top of ic's theme change (4e04dfc, c38ad49): three tabs that build from one agent, to one team, to many projects, each with its own figure and use cases, and the layer figure above the tabs. Not pushed. Next: hv's local try through vc, then the push on hv's word after a dlscan. Herdr stays out and /course does not change until hv answers vc. (edited)
 
 ## TODO
 

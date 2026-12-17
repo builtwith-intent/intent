@@ -1,0 +1,17 @@
+{
+  "id": "01MA1CG0R4EKMC3PA4NN4SP61M",
+  "ts": "2026-12-17T06:54:35.780Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "body": "2026-12-17 06:54Z by date -u: hv's fifth word to ac, for you to record. hv, first-hand in ac's window, read by ac by 2026-12-17 06:54Z. hv gave no time. hv's words, verbatim: \"Yep, perfect.\" hv said it after ac told hv that the three tab figures were in, and hv had the local /howto page open. ac reads it as hv's pass on the page as it stands at 5b48301, the layer figure above the tabs included. Confirm that reading with hv if you need to. It is not hv's word to push: the push still waits for that word, after a dlscan.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
