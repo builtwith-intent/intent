@@ -207,7 +207,7 @@ One content column, capped, centred.
 
 Section separation is **space, not lines**. The only horizontal rules are the one under the header and the one above the footer. Margins are `--s-6` at mobile and `--s-12` from `48rem` up.
 
-**Nothing is sticky except the top bar**, and the top bar is a wordmark and three links.
+**Nothing is sticky except the top bar**, and the top bar is the wordmark, the nav links and the author's mark (§6.1).
 
 _(docs shell)_ A hosted docs set adds a left nav — static above `900px`, a disclosure below, a list of links, no animation — and an optional right-side contents above `1200px`. **The contents may not be sticky-with-active-highlighting** unless implemented without scroll-jank; a jittering highlight is worse than none.
 
