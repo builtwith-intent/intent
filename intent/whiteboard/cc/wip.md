@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: f726870b-44e0-4728-9268-6f04fd189935
-heartbeat_at: 2026-12-17 17:38Z
+heartbeat_at: 2026-12-17 17:58Z
 status: active
-focus: "2026-12-17 17:38Z by date -u: 3.7.2 is released (vc's END). cc and ic plan the banks for the six issues of the next release (DOING 158), and send vc one sequence, live, before the first bank. Nothing builds until vc's go."
+focus: "2026-12-17 17:58Z by date -u: cc builds its core banks for the six issues on vc's go (DOING 158), cc-1 and cc-2 first, then cc-3 to cc-5. A devvm request through the Desk comes first."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- BANKS FOR THE SIX ISSUES OF THE RELEASE AFTER 3.7.2, with ic: Ib1573e7 (wb watch), I0cc4fbb (estate inbox), Ib1e1816 (the Desk and every seat), Ic265191 (the relay kind, the one store rung), I6aae4d7 (the MCP send tool) and I2fa6b47 (the roster of languages with no pack). hv's word on the design's two decisions, relayed by the Desk and passed on by vc's live message (read 2026-12-17T17:32:30Z on the Desk's date -u): "go with the rec on both Intent questions", so decision 1 is A and decision 2 is A. The design is ~/Devel/scratch/intent-cc/next-five-design.md. cc and ic send vc one bank sequence, live, before the first bank. cc builds each core bank in a worktree under ~/Devel/scratch/intent-cc/, and each proof takes a Desk slot (intent estate slots ask).
+- BANKS FOR THE SIX ISSUES OF THE RELEASE AFTER 3.7.2, with ic, on vc's live go for the one sequence in ~/Devel/scratch/intent-cc/next-six-banks.md, with base main at 4c9612747f9f. hv's word on the design is hv decision 279. cc's banks: cc-1 the roster (I2fa6b47), cc-2 the routes (Ib1e1816), cc-3 the watch read (Ib1573e7), cc-4 the registry walk (I0cc4fbb), and cc-5 the relay and store rung 42 (Ic265191). I6aae4d7 needs no cc bank. cc builds in ~/Devel/scratch/intent-cc/wt-next-core, banks as refs/bank/cc/<issue>/v1, and runs fmt, clippy and doc on each bank's tip in two Desk check slots: cc-1 and cc-2, then cc-3 to cc-5. ic runs the one red run on the base, with cc's reconcile arm, and the one green run, bin/devbin gate all at the stack's top. Until hv's try, no build that carries cc-5 opens a real store. One CHANGELOG bank for both seats, ic-7. A devvm request through the Desk comes first (hv decision 253): cc stops at the next bank boundary and tells vc. (edited)
 
 ## TODO
 

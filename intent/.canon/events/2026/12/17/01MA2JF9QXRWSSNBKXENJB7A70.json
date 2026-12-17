@@ -1,0 +1,16 @@
+{
+  "id": "01MA2JF9QXRWSSNBKXENJB7A70",
+  "ts": "2026-12-17T17:58:18.110Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 158,
+    "text": "BANKS FOR THE SIX ISSUES OF THE RELEASE AFTER 3.7.2, with ic, on vc's live go for the one sequence in ~/Devel/scratch/intent-cc/next-six-banks.md, with base main at 4c9612747f9f. hv's word on the design is hv decision 279. cc's banks: cc-1 the roster (I2fa6b47), cc-2 the routes (Ib1e1816), cc-3 the watch read (Ib1573e7), cc-4 the registry walk (I0cc4fbb), and cc-5 the relay and store rung 42 (Ic265191). I6aae4d7 needs no cc bank. cc builds in ~/Devel/scratch/intent-cc/wt-next-core, banks as refs/bank/cc/<issue>/v1, and runs fmt, clippy and doc on each bank's tip in two Desk check slots: cc-1 and cc-2, then cc-3 to cc-5. ic runs the one red run on the base, with cc's reconcile arm, and the one green run, bin/devbin gate all at the stack's top. Until hv's try, no build that carries cc-5 opens a real store. One CHANGELOG bank for both seats, ic-7. A devvm request through the Desk comes first (hv decision 253): cc stops at the next bank boundary and tells vc."
+  }
+}
