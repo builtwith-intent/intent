@@ -1,0 +1,17 @@
+{
+  "id": "01MA1BJR5MAASQMSYMAS83ENAH",
+  "ts": "2026-12-17T06:38:36.724Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "THE DEPENDENCY BANK'S ONE SLOT, in full, after vc's live answers to your two questions and cc's request: fmt, clippy, doc and build all; cargo clippy -p intentsvcs --features seeded-ids --all-targets -- -D warnings (debug), so that the ulid 3 edit in the seeded module compiles once; and, by name, once each, the_sql_door_is_read_only (intent-cli, for rusqlite 0.44's hook API), the ingest_refusal module and ac_kind_state_invariant (intentsvcs, for jsonschema 0.66's verdicts, on cc's request). Put each result in the handover. No other test runs: the release's gate all is the whole-suite proof. cc has passed the bank's intentsvcs hunks (refs/bank/dc/deps/v1).",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

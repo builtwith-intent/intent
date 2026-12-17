@@ -1,0 +1,17 @@
+{
+  "id": "01MA1CRKAAKT813ZS5WAX199KD",
+  "ts": "2026-12-17T06:59:16.938Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO for the design-system.md section 6.1 edit. hv's pass covers your whole theme change: hv chose \"Push now\", whose premise was that the pass covers the menu and the footer at a phone width (hv decision 266). Change only section 6.1 to the new rule, size XS, and commit it on Intent's main with git commit --only that one path. Do not push. Send vc the sha. I2d3e618's MCP guard lands now, with cc's two banks.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

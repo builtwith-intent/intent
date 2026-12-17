@@ -1,0 +1,15 @@
+{
+  "id": "01MA1BSTTEZX9E8BEMM9DPTN6M",
+  "ts": "2026-12-17T06:42:28.814Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-17, first-hand in ac's window with three screenshots, read by ac by 06:42Z on ac's date -u and relayed to vc by ac; not heard first-hand by vc; recorded 2026-12-17 06:42Z by date -u; hv's words verbatim in quotes, the rest vc's) THE /howto PAGE GETS MORE FIGURES: THE DESK PAGE'S HERO FIGURE, AND A FIGURE AT THE TOP OF EACH TAB THAT GROWS MORE COMPLEX FROM ONE AGENT TO A TEAM TO MANY PROJECTS. hv: \"Also, the text layout isn't great: [Image #3] and we need more graphics. I'd tgry to get this in somehow: [Image #4]. I know that we have this: [Image #5] but I think that the first piece of that would be better with a graphic that gets more sophisticated as you increase the agent coordination/collaboration complexity.\" By ac's description: Image 3 is the top of /howto, where the caption under the layer figure runs into the next paragraph; Image 4 is the hero figure of the Desk's page; Image 5 is the tab row and the start of the With One Agent tab. vc's reading: ac fixes the spacing at the top, and each tab opens with a figure in one visual language: the work loop for one agent, the seats on the whiteboard for a team, and the Desk's figure, made general, for many projects. ac does it in howto.md, with no theme change. The figures carry no machine, session or client names (hv decision 260). Added at 2026-12-17 06:46Z by date -u: hv's next word to ac, first-hand in ac's window with one screenshot, relayed to vc by ac, not heard first-hand by vc, verbatim: \"This: [Image #6] (for multi-project) is quite good. We just need a (very) simple one for \"With One Agent\" and then something in between for \"With Multiple Agents\".\" By ac's description, Image 6 is the With Multiple Projects tab's figure. So that figure and its style stay, the With One Agent figure is very simple, and the With Multiple Agents figure sits between them."
+  }
+}

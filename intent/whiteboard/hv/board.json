@@ -2504,6 +2504,31 @@
       "text": "(hv, 2026-12-17, first-hand in ac's window, read by ac by 06:28Z on ac's date -u and relayed to vc by ac; not heard first-hand by vc; recorded 2026-12-17 06:29Z by date -u; hv's words verbatim in quotes, the rest vc's) THE HOW-TO SECTION IS ONE PAGE AT /howto, IN THREE TABS THAT BUILD IN COMPLEXITY. hv: \"On the \"How to...\" page, I think we need one \"/howto\" link that has three tabbable sections: [With One Agent] | [With Multiple Agents] | [With Multiple Projects] There should be a logical build in complexity fom a single agent, to multi-agent, to multi-project/multi-agent.\" This replaces the five pages of ac's proposal (thread STdd8297b). vc's reading: the nav link goes to /howto. ac writes the content of the three tabs, each with its own common use cases, and gives ic the page's markup. ic builds the tab component (CSS, a short script and ARIA tab roles; with no script, the three sections show in order) in the same theme change as hv decision 262. Still open: whether the estate tab names Herdr, and whether /course gets the deck's \"What we teach\".",
       "state": "live",
       "recorded_at": "2026-12-17T06:29:45.226Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 264,
+      "text": "(hv, 2026-12-17, first-hand in ac's window with three screenshots, read by ac by 06:42Z on ac's date -u and relayed to vc by ac; not heard first-hand by vc; recorded 2026-12-17 06:42Z by date -u; hv's words verbatim in quotes, the rest vc's) THE /howto PAGE GETS MORE FIGURES: THE DESK PAGE'S HERO FIGURE, AND A FIGURE AT THE TOP OF EACH TAB THAT GROWS MORE COMPLEX FROM ONE AGENT TO A TEAM TO MANY PROJECTS. hv: \"Also, the text layout isn't great: [Image #3] and we need more graphics. I'd tgry to get this in somehow: [Image #4]. I know that we have this: [Image #5] but I think that the first piece of that would be better with a graphic that gets more sophisticated as you increase the agent coordination/collaboration complexity.\" By ac's description: Image 3 is the top of /howto, where the caption under the layer figure runs into the next paragraph; Image 4 is the hero figure of the Desk's page; Image 5 is the tab row and the start of the With One Agent tab. vc's reading: ac fixes the spacing at the top, and each tab opens with a figure in one visual language: the work loop for one agent, the seats on the whiteboard for a team, and the Desk's figure, made general, for many projects. ac does it in howto.md, with no theme change. The figures carry no machine, session or client names (hv decision 260). Added at 2026-12-17 06:46Z by date -u: hv's next word to ac, first-hand in ac's window with one screenshot, relayed to vc by ac, not heard first-hand by vc, verbatim: \"This: [Image #6] (for multi-project) is quite good. We just need a (very) simple one for \"With One Agent\" and then something in between for \"With Multiple Agents\".\" By ac's description, Image 6 is the With Multiple Projects tab's figure. So that figure and its style stay, the With One Agent figure is very simple, and the With Multiple Agents figure sits between them.",
+      "state": "live",
+      "recorded_at": "2026-12-17T06:42:28.814Z",
+      "edited_at": "2026-12-17T06:46:19.740Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 265,
+      "text": "(hv, 2026-12-17, first-hand in ac's window with the local /howto page open, read by ac by 06:54Z on ac's date -u and relayed to vc by ac; not heard first-hand by vc; recorded 2026-12-17 06:55Z by date -u; hv's words verbatim in quotes, the rest ac's reading and vc's) hv PASSES THE /howto PAGE AS IT STANDS AT 5b48301. hv: \"Yep, perfect.\" hv said it after ac told hv that the three tab figures were in. ac's reading: hv's pass on the page at commit 5b48301 on main of ~/Devel/prj/Sites/intent, on top of ic's 4e04dfc and c38ad49, the layer figure above the tabs included. It is not the word to push: the push waits for hv's word, after a dlscan. vc confirms with hv whether the pass covers ic's phone-width menu and footer.",
+      "state": "live",
+      "recorded_at": "2026-12-17T06:55:03.245Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 266,
+      "text": "(hv, 2026-12-17, first-hand in vc's window: hv's answers to vc's four questions in one dialog, and one message in the same turn; recorded 2026-12-17 06:59Z by date -u; hv's chosen options and hv's words verbatim in quotes, the rest vc's) THE SITE GOES OUT NOW WITH /howto, THE PHONE-WIDTH MENU, /course's \"What we teach\" AND NEW WORDS ON THE COURSE'S TERMS; HERDR STAYS OFF THE SITE; THE ORG README GOES OUT. (1) The site: hv chose \"Push now (Recommended)\". The option's premise, which hv accepted: hv's pass covers ic's menu and footer at a phone width (4e04dfc, c38ad49) as well as ac's /howto page (5b48301). (2) /course: hv chose \"Add it (Recommended)\": ac adds the WHY deck's \"What we teach\", size XS, and it goes out in the same push. (3) Herdr: hv chose \"Leave it out (Recommended)\": the multi-project tab does not name it. (4) The org README: hv chose \"Push it now (Recommended)\": vc runs the name scan again and pushes ac's 36e204c to builtwith-intent/.github, with no force (hv decision 255, vc DOING 85). (5) hv's message in the same turn, verbatim: \"This text \"Both will be paid, and neither is ready yet.\" should be something like \"Both will be available under a commercial license, with the option for in-person/on-site or remote facilitation by [Matthew Sinclair](https://matthewsinclair.com), subject to availability.\"\" The sentence is in the site's course.md. vc's reading: ac makes (2) and (5) in one local commit, ac runs the name scan again on every commit that the push carries, and then vc pushes the site's main.",
+      "state": "live",
+      "recorded_at": "2026-12-17T06:59:16.384Z"
     }
   ],
   "sent": [],

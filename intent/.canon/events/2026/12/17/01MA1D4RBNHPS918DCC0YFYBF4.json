@@ -1,0 +1,17 @@
+{
+  "id": "01MA1D4RBNHPS918DCC0YFYBF4",
+  "ts": "2026-12-17T07:05:55.317Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "THE CRITIC GATE BLOCKED YOUR MCP GUARD AT ITS LANDING. Finding, at warning: IN-RS-CODE-004 at native/rust/crates/intent-cli/src/mcp_stdio.rs:365, fn guarded<T>(call: impl FnOnce() -> T) -> Result<T, String>. The rule never allows String as an error type. Make v2 with a typed error, size XS, and base it on main d4dacdbab or later. Proof, once, in one slot: bin/devbin preflight lints, your two guard arms by name, and intent critic rust on the bank's two files, which is the gate's own check at the landing. Then send vc the bank. Nothing else in the stack waits for it: cc's I2d3e618 core (8a36c2e0c), cc's I64bbe42 (2e9de9bd6), and dc's I8a0f36e (3e0c2ef3b) and CHANGELOG (d4dacdbab) are on main. I2d3e618 stays open until your guard lands. Also GO for design-system.md section 5, size XS, one path, git commit --only, no push: the top bar is now the mark and six links.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

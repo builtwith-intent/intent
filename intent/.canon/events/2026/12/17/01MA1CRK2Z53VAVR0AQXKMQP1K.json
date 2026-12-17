@@ -1,0 +1,17 @@
+{
+  "id": "01MA1CRK2Z53VAVR0AQXKMQP1K",
+  "ts": "2026-12-17T06:59:16.703Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO on hv decision 266, first-hand in vc's window. (1) /course gets the WHY deck's \"What we teach\", size XS. (2) In course.md, the sentence \"Both will be paid, and neither is ready yet.\" becomes hv's words. hv said \"something like\": \"Both will be available under a commercial license, with the option for in-person/on-site or remote facilitation by [Matthew Sinclair](https://matthewsinclair.com), subject to availability.\" Keep hv's words, except the house spelling of the noun, which is licence. (3) Herdr stays off the site. Make (1) and (2) one local commit on the site's main, on top of 5b48301. Then run dlscan.sh push upstream/main again over the four commits, and send vc the sha and the scan's result. vc pushes the site's main after that. Do not push.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ac"
+  }
+}

@@ -1,9 +1,10 @@
 ---
 issue: I8a0f36e
 title: The pre-commit gate counts shell as enforced when shellcheck declines every staged shell file, and drops the line that names them
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-12-17
+closed: 2026-12-17
 reporter: Matthew Sinclair
 ---
 
@@ -39,6 +40,8 @@ intent critic gate: 3 of 4 declared language(s) enforced (elixir rust shell), 0 
 - Expected: the gate prints the critic's DECLINED line and its pointer to `critic-shell`. It does not count shell as enforced when no shell rule ran on any staged file.
 - Cost: no rule examined the zsh script, and the gate says that shell is enforced. In a project whose shell scripts are all zsh, the shell arm checks no file in any commit.
 - Related: I3301c05 fixed the same count for a language with no armed rule. 0581 and I96a91ad made the critic name a file that shellcheck declines.
+
+Resolution: Fixed by 3e0c2ef3b, dc's bank refs/bank/dc/i8a0f36e/v1 (patch-id a5e667e1ce684cde). The pre-commit gate now prints the critic's line that names the files its tool declined, and a language whose tool declined every staged file is named as not checked and left out of the count. No commit is blocked. Proof: tests/unit/pre_commit_hook.bats, once, every row passed.
 
 ---
 

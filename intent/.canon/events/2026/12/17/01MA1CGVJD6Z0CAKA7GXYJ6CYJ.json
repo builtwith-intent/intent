@@ -1,0 +1,15 @@
+{
+  "id": "01MA1CGVJD6Z0CAKA7GXYJ6CYJ",
+  "ts": "2026-12-17T06:55:03.245Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-17, first-hand in ac's window with the local /howto page open, read by ac by 06:54Z on ac's date -u and relayed to vc by ac; not heard first-hand by vc; recorded 2026-12-17 06:55Z by date -u; hv's words verbatim in quotes, the rest ac's reading and vc's) hv PASSES THE /howto PAGE AS IT STANDS AT 5b48301. hv: \"Yep, perfect.\" hv said it after ac told hv that the three tab figures were in. ac's reading: hv's pass on the page at commit 5b48301 on main of ~/Devel/prj/Sites/intent, on top of ic's 4e04dfc and c38ad49, the layer figure above the tabs included. It is not the word to push: the push waits for hv's word, after a dlscan. vc confirms with hv whether the pass covers ic's phone-width menu and footer."
+  }
+}

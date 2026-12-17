@@ -1,0 +1,15 @@
+{
+  "id": "01MA1CRJS0QWFGHCQ38SES7RPK",
+  "ts": "2026-12-17T06:59:16.384Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-17, first-hand in vc's window: hv's answers to vc's four questions in one dialog, and one message in the same turn; recorded 2026-12-17 06:59Z by date -u; hv's chosen options and hv's words verbatim in quotes, the rest vc's) THE SITE GOES OUT NOW WITH /howto, THE PHONE-WIDTH MENU, /course's \"What we teach\" AND NEW WORDS ON THE COURSE'S TERMS; HERDR STAYS OFF THE SITE; THE ORG README GOES OUT. (1) The site: hv chose \"Push now (Recommended)\". The option's premise, which hv accepted: hv's pass covers ic's menu and footer at a phone width (4e04dfc, c38ad49) as well as ac's /howto page (5b48301). (2) /course: hv chose \"Add it (Recommended)\": ac adds the WHY deck's \"What we teach\", size XS, and it goes out in the same push. (3) Herdr: hv chose \"Leave it out (Recommended)\": the multi-project tab does not name it. (4) The org README: hv chose \"Push it now (Recommended)\": vc runs the name scan again and pushes ac's 36e204c to builtwith-intent/.github, with no force (hv decision 255, vc DOING 85). (5) hv's message in the same turn, verbatim: \"This text \"Both will be paid, and neither is ready yet.\" should be something like \"Both will be available under a commercial license, with the option for in-person/on-site or remote facilitation by [Matthew Sinclair](https://matthewsinclair.com), subject to availability.\"\" The sentence is in the site's course.md. vc's reading: ac makes (2) and (5) in one local commit, ac runs the name scan again on every commit that the push carries, and then vc pushes the site's main."
+  }
+}

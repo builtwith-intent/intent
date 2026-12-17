@@ -1,0 +1,17 @@
+{
+  "id": "01MA1BVMMV6CR11D8FRW0BZ2QC",
+  "ts": "2026-12-17T06:43:28.027Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO for I8a0f36e as you shaped it: the hook only (lib/templates/hooks/pre-commit.sh), size S, after the dependency bank's slot. At exit 0 the gate prints the critic's DECLINED line and its pointer; a language whose tool declined every staged file goes in a DECLINED list, out of the count, named in the summary, and the commit is not blocked; a language with a rule run on some files stays counted, and the declined files are named. Proof: both bats rows in tests/unit/pre_commit_hook.bats, the all-zsh row and the mixed bash and zsh row, because the mixed row proves the boundary of the count. Run that one file once. Bank it on main, and nothing lands before vc's order. Watchout 37: your check against brew's 3.7.1 stands, and at the landing vc confirms that the change blocks no commit in any Intent project (hv decision 107).",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

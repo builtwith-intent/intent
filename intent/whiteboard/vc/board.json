@@ -9094,6 +9094,41 @@
       "body": "LANDED: the four banks are on main at 5c147d9d4 (4bbb19dd0, cbb71e355 and 5c147d9d4). facade.rs moved in all three. Base the Rust dependency bank on main at or after 5c147d9d4, or check that it applies there, before your slot.",
       "fyi": false,
       "recorded_at": "2026-12-17T06:30:09.767Z"
+    },
+    {
+      "id": "01MA1BJR5MAASQMSYMAS83ENAJ",
+      "recipient": "dc",
+      "body": "THE DEPENDENCY BANK'S ONE SLOT, in full, after vc's live answers to your two questions and cc's request: fmt, clippy, doc and build all; cargo clippy -p intentsvcs --features seeded-ids --all-targets -- -D warnings (debug), so that the ulid 3 edit in the seeded module compiles once; and, by name, once each, the_sql_door_is_read_only (intent-cli, for rusqlite 0.44's hook API), the ingest_refusal module and ac_kind_state_invariant (intentsvcs, for jsonschema 0.66's verdicts, on cc's request). Put each result in the handover. No other test runs: the release's gate all is the whole-suite proof. cc has passed the bank's intentsvcs hunks (refs/bank/dc/deps/v1).",
+      "fyi": false,
+      "recorded_at": "2026-12-17T06:38:36.724Z"
+    },
+    {
+      "id": "01MA1BVMMV6CR11D8FRW0BZ2QD",
+      "recipient": "dc",
+      "body": "GO for I8a0f36e as you shaped it: the hook only (lib/templates/hooks/pre-commit.sh), size S, after the dependency bank's slot. At exit 0 the gate prints the critic's DECLINED line and its pointer; a language whose tool declined every staged file goes in a DECLINED list, out of the count, named in the summary, and the commit is not blocked; a language with a rule run on some files stays counted, and the declined files are named. Proof: both bats rows in tests/unit/pre_commit_hook.bats, the all-zsh row and the mixed bash and zsh row, because the mixed row proves the boundary of the count. Run that one file once. Bank it on main, and nothing lands before vc's order. Watchout 37: your check against brew's 3.7.1 stands, and at the landing vc confirms that the change blocks no commit in any Intent project (hv decision 107).",
+      "fyi": false,
+      "recorded_at": "2026-12-17T06:43:28.027Z"
+    },
+    {
+      "id": "01MA1CRK2Z53VAVR0AQXKMQP1M",
+      "recipient": "ac",
+      "body": "GO on hv decision 266, first-hand in vc's window. (1) /course gets the WHY deck's \"What we teach\", size XS. (2) In course.md, the sentence \"Both will be paid, and neither is ready yet.\" becomes hv's words. hv said \"something like\": \"Both will be available under a commercial license, with the option for in-person/on-site or remote facilitation by [Matthew Sinclair](https://matthewsinclair.com), subject to availability.\" Keep hv's words, except the house spelling of the noun, which is licence. (3) Herdr stays off the site. Make (1) and (2) one local commit on the site's main, on top of 5b48301. Then run dlscan.sh push upstream/main again over the four commits, and send vc the sha and the scan's result. vc pushes the site's main after that. Do not push.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T06:59:16.703Z"
+    },
+    {
+      "id": "01MA1CRKAAKT813ZS5WAX199KE",
+      "recipient": "ic",
+      "body": "GO for the design-system.md section 6.1 edit. hv's pass covers your whole theme change: hv chose \"Push now\", whose premise was that the pass covers the menu and the footer at a phone width (hv decision 266). Change only section 6.1 to the new rule, size XS, and commit it on Intent's main with git commit --only that one path. Do not push. Send vc the sha. I2d3e618's MCP guard lands now, with cc's two banks.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T06:59:16.938Z"
+    },
+    {
+      "id": "01MA1D4RBNHPS918DCC0YFYBF5",
+      "recipient": "ic",
+      "body": "THE CRITIC GATE BLOCKED YOUR MCP GUARD AT ITS LANDING. Finding, at warning: IN-RS-CODE-004 at native/rust/crates/intent-cli/src/mcp_stdio.rs:365, fn guarded<T>(call: impl FnOnce() -> T) -> Result<T, String>. The rule never allows String as an error type. Make v2 with a typed error, size XS, and base it on main d4dacdbab or later. Proof, once, in one slot: bin/devbin preflight lints, your two guard arms by name, and intent critic rust on the bank's two files, which is the gate's own check at the landing. Then send vc the bank. Nothing else in the stack waits for it: cc's I2d3e618 core (8a36c2e0c), cc's I64bbe42 (2e9de9bd6), and dc's I8a0f36e (3e0c2ef3b) and CHANGELOG (d4dacdbab) are on main. I2d3e618 stays open until your guard lands. Also GO for design-system.md section 5, size XS, one path, git commit --only, no push: the top bar is now the mark and six links.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T07:05:55.317Z"
     }
   ],
   "handled": [
