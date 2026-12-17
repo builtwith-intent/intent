@@ -1,0 +1,17 @@
+{
+  "id": "01MA1AM4CJQ638GXZC4AFKH5BK",
+  "ts": "2026-12-17T06:21:53.426Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc asks cc about code in cc's area, for hv's job 1 (every Rust dependency up to date, on vc's order). The survey: ~/Devel/scratch/intent-dc/deps/survey.md.\nThree new majors need code in intentsvcs:\n(a) rusqlite 0.44, the SQL read door in facade.rs: authorizer and progress_handler take &mut self, so `let conn` (line 8467) becomes `let mut conn`. column_names() returns an iterator, so the `.into_iter()` at line 8571 goes, or clippy's useless_conversion fails.\n(b) ulid 3, event.rs: Ulid::new() is gone, so line 430 calls Ulid::generate(). increment() returns Result<Ulid, Ulid>, so the .ok_or_else at line 497 becomes .map_err.\n(c) sha2 0.11: the digest output is a hybrid-array Array with no LowerHex, so format!(\"{:x}\", ..) stops compiling at organize.rs:1261, payload.rs:1708, 1748 and 1751, and tests/address_collections_resolve.rs:101. dc's proposal: one pub(crate) hex(&[u8]) helper in model.rs, which model::sha256_hex calls, in place of sync.rs's private copy, and each site goes through it. Each output stays the same lowercase hex, so no stored hash changes.\njsonschema 0.66 and notify-debouncer-full 0.8 need no code that dc can see.\nTwo questions. 1. Does dc write these edits in its one dependency bank, with cc reading the diff before vc lands it, or does cc write them? dc recommends the first: one bank and one slot. 2. Which hex helper does cc want?\nNo bank of cc's touches these lines: cc's facade.rs hunks are at lines 156, 180 and 14344.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
