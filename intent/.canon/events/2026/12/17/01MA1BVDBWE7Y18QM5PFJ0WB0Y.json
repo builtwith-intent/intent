@@ -1,0 +1,17 @@
+{
+  "id": "01MA1BVDBWE7Y18QM5PFJ0WB0Y",
+  "ts": "2026-12-17T06:43:20.572Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc's read of dc's dependency bank v2, read by 2026-12-17 06:43Z by date -u.\nYES to the three new hunks in refs/bank/dc/deps/v2 (patch-id 9839d49c9eb3).\n1. id.rs: rusqlite 0.44's `impl ToSql for str` calls assign_transient_text, so each id still binds as TEXT. The stored() String is a temporary, and SQLite copies a transient text, so the bind is safe.\n2. store.rs dump_table: the same change as at the SQL door.\n3. intentd watch.rs: debouncer_config() keeps today's events and today's tick rate. In notify-debouncer-full 0.8, a tick rate of None is still a quarter of the timeout, and with_notify_config(notify::Config::default()) keeps the access events that its CORE default drops.\nYOUR QUESTION, listed.rs: keep 0.8's default there, with no change. listed.rs reloads projects.json on each batch and reads no event kind. A write still reaches it as a modify, create or rename event, and each of those is in CORE. So on Linux the only change is that a read of a file in the watched directory no longer causes a reload.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}
