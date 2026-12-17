@@ -2684,8 +2684,8 @@ macro_rules! ordinal_faces {
     // The store holds the stored form as TEXT since schema 36, so an all-digit
     // id keeps its leading zero and a hashed one has a column to live in.
     impl rusqlite::types::ToSql for $ty {
-      fn to_sql(&self) -> rusqlite::Result<rusqlite::types::ToSqlOutput<'_>> {
-        Ok(rusqlite::types::ToSqlOutput::from(self.stored()))
+      fn to_sql(&self, a: rusqlite::types::Assign<'_>) -> rusqlite::Result<()> {
+        rusqlite::types::ToSql::to_sql(&self.stored(), a)
       }
     }
 
@@ -2778,8 +2778,8 @@ impl schemars::JsonSchema for ThreadId {
 }
 
 impl rusqlite::types::ToSql for ThreadId {
-  fn to_sql(&self) -> rusqlite::Result<rusqlite::types::ToSqlOutput<'_>> {
-    Ok(rusqlite::types::ToSqlOutput::from(self.stored.as_str()))
+  fn to_sql(&self, a: rusqlite::types::Assign<'_>) -> rusqlite::Result<()> {
+    rusqlite::types::ToSql::to_sql(self.stored.as_str(), a)
   }
 }
 

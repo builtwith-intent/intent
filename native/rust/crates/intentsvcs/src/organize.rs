@@ -1258,7 +1258,7 @@ impl Report {
       sha2::Digest::update(&mut hasher, path.as_bytes());
       sha2::Digest::update(&mut hasher, b"\n");
     }
-    format!("{:x}", sha2::Digest::finalize(hasher))[..12].to_string()
+    crate::model::hex(sha2::Digest::finalize(hasher).as_slice())[..12].to_string()
   }
 
   pub fn blocked(&self) -> usize {

@@ -49,7 +49,6 @@
 //! blind to.
 
 use intentsvcs::address::{Entity, Format, parse};
-use sha2::{Digest, Sha256};
 use testkit::repo_root;
 
 /// A thread id to substitute for `{stid}`. Any real-looking id does; the fence
@@ -98,7 +97,7 @@ fn cross_check_against_disk(canon_sha: &str, canon_bytes: u64, canon_text: &str)
     ),
   };
 
-  let disk_sha = format!("{:x}", Sha256::digest(&disk));
+  let disk_sha = intentsvcs::model::sha256_hex(&disk);
   assert_eq!(
     disk_sha,
     canon_sha,

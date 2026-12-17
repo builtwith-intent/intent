@@ -54,6 +54,19 @@ use crate::store::ProjectHandle;
 /// the threshold where a UI feels stale.
 const QUIET: Duration = Duration::from_millis(250);
 
+/// The one debouncer config that both watchers here start with: [`QUIET`],
+/// the default tick rate, and `notify`'s own default config.
+///
+/// This sets the `notify` config, because the default of
+/// `notify-debouncer-full` 0.8 drops access events (a file opened, and a file
+/// closed after a write). `notify`'s own default keeps them, as `notify` 8 did
+/// for these watchers.
+fn debouncer_config() -> notify_debouncer_full::Config {
+  notify_debouncer_full::Config::default()
+    .with_timeout(QUIET)
+    .with_notify_config(notify_debouncer_full::notify::Config::default())
+}
+
 /// How often the whole canon scope is reconciled whether or not an event came.
 ///
 /// **FSEVENTS LOSES EVENTS UNDER PRESSURE AND DOES NOT ALWAYS SAY SO HERE**
@@ -162,11 +175,9 @@ pub fn start(root: &Path, handle: Arc<ProjectHandle>) -> Result<Watch, Response>
   // vanished path and a leaf. The scope is untouched: the same two
   // registrations below.
   let mut debouncer = new_debouncer_opt::<_, notify_debouncer_full::notify::RecommendedWatcher, NoCache>(
-    QUIET,
-    None,
+    debouncer_config(),
     move |result: DebounceEventResult| on_batch(&watched_root, &handle, &pass, result),
     NoCache::new(),
-    notify_debouncer_full::notify::Config::default(),
   )
   .map_err(|e| {
     Response::error(
@@ -260,11 +271,9 @@ pub fn start(root: &Path, handle: Arc<ProjectHandle>) -> Result<Watch, Response>
   // path and a leaf.
   // Issue 0355.
   let mut index_debouncer = new_debouncer_opt::<_, notify_debouncer_full::notify::RecommendedWatcher, NoCache>(
-    QUIET,
-    None,
+    debouncer_config(),
     move |result: DebounceEventResult| on_index_batch(&index_root, &index_handle, result),
     NoCache::new(),
-    notify_debouncer_full::notify::Config::default(),
   )
   .map_err(|e| {
     Response::error(

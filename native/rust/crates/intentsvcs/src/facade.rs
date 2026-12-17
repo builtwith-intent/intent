@@ -8536,7 +8536,8 @@ impl Facade {
       });
     }
 
-    let conn = self
+    // `mut` because rusqlite 0.44 registers a hook through `&mut self`.
+    let mut conn = self
       .store
       .read_only_connection()
       .map_err(FacadeError::Store)?;
@@ -8552,10 +8553,11 @@ impl Facade {
     let denied: std::sync::Arc<std::sync::Mutex<Option<String>>> =
       std::sync::Arc::new(std::sync::Mutex::new(None));
     let recorder = std::sync::Arc::clone(&denied);
-    // **A GUARD THAT DID NOT INSTALL REFUSES THE STATEMENT.** In rusqlite 0.40
-    // registering a hook can fail (it checks that the connection is owned), and
-    // running somebody else's SQL without the authorizer or the budget is the
-    // one outcome this door exists to prevent, so both registrations below
+    // **A GUARD THAT DID NOT INSTALL REFUSES THE STATEMENT.** In rusqlite 0.44
+    // registering a hook can fail (it stores the hook through
+    // `sqlite3_set_clientdata`, which can return an error), and running
+    // somebody else's SQL without the authorizer or the budget is the one
+    // outcome this door exists to prevent, so both registrations below
     // propagate.
     conn
       .authorizer(Some(
@@ -8638,11 +8640,7 @@ impl Facade {
     };
 
     let mut stmt = conn.prepare(statement).map_err(refused)?;
-    let columns: Vec<String> = stmt
-      .column_names()
-      .into_iter()
-      .map(str::to_string)
-      .collect();
+    let columns: Vec<String> = stmt.column_names().map(str::to_string).collect();
     let width = columns.len();
     let mut kept: Vec<Vec<serde_json::Value>> = Vec::new();
     let mut matched = 0usize;

@@ -20,11 +20,11 @@ use std::path::{Path, PathBuf};
 
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
-use sha2::{Digest, Sha256};
 use time::OffsetDateTime;
 use time::format_description::well_known::Rfc3339;
 
 use crate::finding::{Finding, FindingClass};
+use crate::model::sha256_hex;
 use crate::project::{Contracts, Project, ProjectError};
 
 /// Root-level files inside the sync scope. Explicit and reviewed, never a
@@ -1191,14 +1191,6 @@ pub(crate) fn file_sha256(path: &Path) -> Option<String> {
 /// a second hasher would be a second answer to "what are this file's bytes".
 pub(crate) fn sha256_of(bytes: &[u8]) -> String {
   sha256_hex(bytes)
-}
-
-fn sha256_hex(bytes: &[u8]) -> String {
-  hex(Sha256::digest(bytes).as_slice())
-}
-
-fn hex(bytes: &[u8]) -> String {
-  bytes.iter().map(|b| format!("{b:02x}")).collect()
 }
 
 /// Why a file's bytes are not in the index (ST0057 AC-03.5).

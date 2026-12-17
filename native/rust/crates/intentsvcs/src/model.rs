@@ -138,10 +138,16 @@ pub fn to_canonical_json<T: Serialize>(value: &T) -> serde_json::Result<String> 
 /// about whether a file changed. `sync::scan` calls this one.
 pub fn sha256_hex(bytes: &[u8]) -> String {
   use sha2::{Digest, Sha256};
-  Sha256::digest(bytes)
-    .iter()
-    .map(|b| format!("{b:02x}"))
-    .collect()
+  hex(Sha256::digest(bytes).as_slice())
+}
+
+/// Two lowercase hex digits for each byte, in order: the form that
+/// [`sha256_hex`] writes.
+///
+/// A site that feeds a hasher in parts calls this on the digest, because
+/// sha2 0.11's digest output has no hex formatting of its own.
+pub(crate) fn hex(bytes: &[u8]) -> String {
+  bytes.iter().map(|b| format!("{b:02x}")).collect()
 }
 
 // ---------------------------------------------------------------------------

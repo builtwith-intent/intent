@@ -1705,7 +1705,7 @@ fn file_checksum(path: &Path) -> Result<String, PayloadError> {
     path: path.to_path_buf(),
     source,
   })?;
-  Ok(format!("{:x}", Sha256::digest(&bytes)))
+  Ok(crate::model::sha256_hex(&bytes))
 }
 
 fn tree_checksum(dir: &Path) -> Result<String, PayloadError> {
@@ -1745,10 +1745,10 @@ fn tree_checksum_of(dir: &Path, only: Option<&BTreeSet<String>>) -> Result<Strin
     })?;
     hasher.update(shown.as_bytes());
     hasher.update(b"\0");
-    hasher.update(format!("{:x}", Sha256::digest(&bytes)).as_bytes());
+    hasher.update(crate::model::sha256_hex(&bytes).as_bytes());
     hasher.update(b"\n");
   }
-  Ok(format!("{:x}", hasher.finalize()))
+  Ok(crate::model::hex(hasher.finalize().as_slice()))
 }
 
 /// Which removal outcome a step took: the ordinary one, or the forced one that

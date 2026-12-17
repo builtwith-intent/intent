@@ -9040,7 +9040,7 @@ impl Store {
     let mut stmt = self
       .conn
       .prepare(&format!("SELECT * FROM {table} ORDER BY 1, 2"))?;
-    let names: Vec<String> = stmt.column_names().iter().map(|s| s.to_string()).collect();
+    let names: Vec<String> = stmt.column_names().map(|s| s.to_string()).collect();
     let rows = stmt.query_map([], |row| {
       let mut obj = serde_json::Map::new();
       for (idx, name) in names.iter().enumerate() {

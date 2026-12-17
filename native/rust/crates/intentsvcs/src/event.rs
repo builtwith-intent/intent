@@ -379,7 +379,7 @@ impl Subject {
 
 /// The next event id, MONOTONIC within a millisecond.
 ///
-/// **`Ulid::new()` IS NOT ENOUGH, AND A CASCADE IS WHAT PROVED IT.** A ULID's
+/// **`Ulid::generate()` IS NOT ENOUGH, AND A CASCADE IS WHAT PROVED IT.** A ULID's
 /// first 48 bits are the millisecond and the remaining 80 are random, so two
 /// minted in the same millisecond sort by their RANDOM half -- in any order.
 /// The whole of a fiat cascade is minted inside one transaction, so measured on
@@ -427,7 +427,7 @@ pub(crate) fn next_id() -> Result<String, crate::id::MintError> {
   let generator = guard.get_or_insert_with(ulid::Generator::new);
   Ok(match generator.generate() {
     Ok(id) => id.to_string(),
-    Err(_) => ulid::Ulid::new().to_string(),
+    Err(_) => ulid::Ulid::generate().to_string(),
   })
 }
 
@@ -496,7 +496,7 @@ pub(crate) mod seeded {
       .map_err(|e| refused(format!("it does not hold a ULID: {e}")))?;
     let next = last
       .increment()
-      .ok_or_else(|| refused(format!("{last} has no next ULID")))?
+      .map_err(|_| refused(format!("{last} has no next ULID")))?
       .to_string();
     let mut staged = file.as_os_str().to_owned();
     staged.push(".next");
