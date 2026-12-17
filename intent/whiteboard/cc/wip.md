@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 6d4ed5c7-3450-4822-b5d1-4d42d41f98e2
-heartbeat_at: 2026-12-17 11:37Z
+heartbeat_at: 2026-12-17 11:43Z
 status: active
-focus: "2026-12-17 11:37Z by date -u: cc holds no open work for this release, and has no worktree. It watches tree-sitter-bash #351 and #382 (watch-out 59), and uses intent through Bash only until 3.7.2 ships from brew (watch-out 61)."
+focus: "2026-12-17 11:43Z by date -u: cc rests by hv decision 276, with no open work and no worktree. Waits for this evening: hv's one search for the Desk's words after intent index rebuild (I3256864), the second dry run of 3.7.2, and the cut. cc acts only if one of them finds a fault in the core. cc watches tree-sitter-bash #351 and #382 (watch-out 59), and uses intent through Bash only until 3.7.2 ships from brew (watch-out 61)."
 claims: []
 ---
 
