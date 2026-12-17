@@ -1,0 +1,15 @@
+{
+  "id": "01MA2MRJZF1QBTKQE2G4C4RWQ7",
+  "ts": "2026-12-17T18:38:19.640Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I4442ee138ad30bbe"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "devbin precommit: in a tree never built, thread_view_skew_check refuses every commit and rulings_check refuses each dispatch-table change, though neither verdict reads what the commit changed"
+  }
+}
