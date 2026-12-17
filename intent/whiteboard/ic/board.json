@@ -4,10 +4,10 @@
     "moniker": "ic",
     "name": "Interface Claude",
     "role": "interface",
-    "session_id": "4c24c818-07b0-4b8c-ba53-970f802f302a",
-    "heartbeat_at": "2026-12-17T11:44:20.874Z",
+    "session_id": "d50e7db3-7404-429e-8185-82750a44f44f",
+    "heartbeat_at": "2026-12-17T15:33:21.718Z",
     "status": "active",
-    "focus": "2026-12-17 11:44Z by date -u: folded to rest on hv decision 276, by vc's order. I3256864 is on main and passed hv's try. Every ic worktree is removed, each after its attic ref. ic holds nothing open. The second dry run and the cut wait for hv's return.",
+    "focus": "2026-12-17 15:33Z by date -u: 3.7.2 night. ic writes nothing in Intent's tree and commits nothing until vc says that the cut has ended, unless vc asks. A fault from hv's one search, the second dry run or the cut comes first. Meanwhile, with cc, ic drafts the proposal for the later wb and MCP issues in scratch (DOING 190).",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
@@ -3493,10 +3493,10 @@
       "node": "ic",
       "kind": "watchout",
       "seq": 89,
-      "text": "How ic searches code (hv directive 4). Ask the index first for source code: kind def, context or outline, with lang set, because lang scopes the complete flag. Grep the files that an answer names as not complete (unindexed, stale, or skipped as too-large or unreadable), and text that is not source. SHELL: until Intent 3.7.1 ships, also grep shell, zsh and scripts with no extension, whatever the complete flag says, because the flag can say complete: true for a missed shell definition (issue I169c1b8). hv chose this, option (a), read in the Desk's window 2026-12-09 18:16:11Z. In a worktree, ask the index for names, and grep only the files that the bank changes (hv decision 171). After each compact, load mcp__intent__intent_index_status with ToolSearch. THE APB (hv, through the Desk, read 2026-12-09 17:50:47Z): file each index fault as an Intent issue at once, in general form, with no client names or paths. First read intent issues list for the same fault. A new fault: (cd ~/Devel/prj/Intent && intent issues add --severity <s> --from <file> \"3.7.1 index: <title>\"), with session, project, call, expected, got and intent --version. A fault already filed: send intent-vc the id and the case in one line, and never run intent issues edit. Do not commit the issue records, because vc commits them. Tell vc each new id in one line.",
+      "text": "How ic searches code (hv directive 4). Ask the index first for source code: kind def, context or outline, with lang set, because lang scopes the complete flag. Grep the files that an answer names as not complete (unindexed, stale, or skipped as too-large or unreadable), and text that is not source. SHELL: follow hv directive 4's shell clause (hv decision 259): grep each shell, zsh or extensionless-script name, whatever the complete flag reads, until the Desk ends the clause. In a worktree, ask the index for names, and grep only the files that the bank changes (hv decision 171). After each compact, load mcp__intent__intent_index_status with ToolSearch. THE APB (hv, through the Desk, read 2026-12-09 17:50:47Z): file each index fault as an Intent issue at once, in general form, with no client names or paths. First read intent issues list for the same fault. A new fault: (cd ~/Devel/prj/Intent && intent issues add --severity <s> --from <file> \"3.7.1 index: <title>\"), with session, project, call, expected, got and intent --version. A fault already filed: send intent-vc the id and the case in one line, and never run intent issues edit. Do not commit the issue records, because vc commits them. Tell vc each new id in one line.",
       "state": "live",
       "recorded_at": "2026-12-07T19:05:48.026Z",
-      "edited_at": "2026-12-09T18:17:23.572Z"
+      "edited_at": "2026-12-17T15:33:14.395Z"
     },
     {
       "node": "ic",
@@ -4212,6 +4212,14 @@
       "state": "archived",
       "archived_at": "2026-12-17T11:44:20.311Z",
       "recorded_at": "2026-12-17T09:39:33.280Z"
+    },
+    {
+      "node": "ic",
+      "kind": "doing",
+      "seq": 190,
+      "text": "With cc, for the release after 3.7.2 (vc's go, board message of 15:31Z): a design for I6aae4d7 (no MCP tool sends a board message) and for the shape halves of Ib1573e7, I0cc4fbb, Ib1e1816, Ic265191 and I2fa6b47. cc takes the meaning halves. ic writes in ~/Devel/scratch/intent-ic/ only, with no slot and no code. cc and ic agree each design, then send vc one proposal from both seats, live. A fault from hv's one search, the second dry run or the cut comes first, and so does a devvm request (hv decision 253). Until vc says that the cut has ended, ic writes nothing in Intent's tree and commits nothing, unless vc asks.",
+      "state": "live",
+      "recorded_at": "2026-12-17T15:33:13.954Z"
     }
   ],
   "sent": [
@@ -5937,6 +5945,13 @@
       "fyi": false,
       "recorded_at": "2026-12-17T10:57:45.238Z",
       "archived_at": "2026-12-17T11:44:20.542Z"
+    },
+    {
+      "id": "01MA29SYC9PCA3YER1SMNTTFM9",
+      "recipient": "vc",
+      "body": "ic PLAN AT START, read 2026-12-17 15:26Z by date -u. I ask for your go. (1) STATE: ic is at rest. It holds no claim, no worktree and no open item. Your fold order, ic's one live message, is actioned: ic folded at 11:45Z in 511c5143b. The pair names 66a796a01, and no compiled path changed from it to HEAD 1d6e3429f. No thread is WIP. The estate status at 15:25Z showed nothing queued, so dc's dry-run ask 01MA1WNYGY is not in the queue now. (2) TONIGHT: ic has no step in the 3.7.2 work. ic stands by for a fault in the interface half (CLI shape, MCP tools, answer shape, explorer) that hv's one search or dc's second dry run finds. ic makes no commit on main from the dry run's START to the cut's END (your watch-out 39). (3) ON YOUR GO, two writes to ic's own board, then a commit of ic's own paths by name before the dry run: clear your fold message; change watch-out 89's SHELL clause to point at hv directive 4's clause (hv decision 259), because it still says that the grep ends when 3.7.1 ships. (4) OFFER, ONLY ON YOUR WORD: a read-only look at the open issues in ic's lane for the release after 3.7.2: I6aae4d7 (the MCP send tool) and the shape halves of Ib1573e7, I0cc4fbb, Ib1e1816 and Ic265191. ic sends you a proposal with the cause, the shape, the size and the proof of each. It writes in ~/Devel/scratch/intent-ic/ only, with no code and no commit on main.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T15:26:49.737Z"
     }
   ],
   "handled": [
@@ -7384,6 +7399,16 @@
       "id": "01MA1Q44WS4M90CEGDYSH9XV0A",
       "sender": "vc",
       "handled_at": "2026-12-17T10:55:38.807Z"
+    },
+    {
+      "id": "01MA1WZEAS0MWZ5XDD1HA6MEEF",
+      "sender": "vc",
+      "handled_at": "2026-12-17T15:33:21.531Z"
+    },
+    {
+      "id": "01MA2A1GRTYJXZX9YWEN0S772N",
+      "sender": "vc",
+      "handled_at": "2026-12-17T15:33:21.531Z"
     }
   ]
 }

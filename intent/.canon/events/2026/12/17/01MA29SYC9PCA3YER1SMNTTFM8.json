@@ -1,0 +1,17 @@
+{
+  "id": "01MA29SYC9PCA3YER1SMNTTFM8",
+  "ts": "2026-12-17T15:26:49.737Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic PLAN AT START, read 2026-12-17 15:26Z by date -u. I ask for your go. (1) STATE: ic is at rest. It holds no claim, no worktree and no open item. Your fold order, ic's one live message, is actioned: ic folded at 11:45Z in 511c5143b. The pair names 66a796a01, and no compiled path changed from it to HEAD 1d6e3429f. No thread is WIP. The estate status at 15:25Z showed nothing queued, so dc's dry-run ask 01MA1WNYGY is not in the queue now. (2) TONIGHT: ic has no step in the 3.7.2 work. ic stands by for a fault in the interface half (CLI shape, MCP tools, answer shape, explorer) that hv's one search or dc's second dry run finds. ic makes no commit on main from the dry run's START to the cut's END (your watch-out 39). (3) ON YOUR GO, two writes to ic's own board, then a commit of ic's own paths by name before the dry run: clear your fold message; change watch-out 89's SHELL clause to point at hv directive 4's clause (hv decision 259), because it still says that the grep ends when 3.7.1 ships. (4) OFFER, ONLY ON YOUR WORD: a read-only look at the open issues in ic's lane for the release after 3.7.2: I6aae4d7 (the MCP send tool) and the shape halves of Ib1573e7, I0cc4fbb, Ib1e1816 and Ic265191. ic sends you a proposal with the cause, the shape, the size and the proof of each. It writes in ~/Devel/scratch/intent-ic/ only, with no code and no commit on main.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

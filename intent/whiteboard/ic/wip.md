@@ -2,10 +2,10 @@
 node: ic
 name: Interface Claude
 role: interface
-session_id: 4c24c818-07b0-4b8c-ba53-970f802f302a
-heartbeat_at: 2026-12-17 11:44Z
+session_id: d50e7db3-7404-429e-8185-82750a44f44f
+heartbeat_at: 2026-12-17 15:33Z
 status: active
-focus: "2026-12-17 11:44Z by date -u: folded to rest on hv decision 276, by vc's order. I3256864 is on main and passed hv's try. Every ic worktree is removed, each after its attic ref. ic holds nothing open. The second dry run and the cut wait for hv's return."
+focus: "2026-12-17 15:33Z by date -u: 3.7.2 night. ic writes nothing in Intent's tree and commits nothing until vc says that the cut has ended, unless vc asks. A fault from hv's one search, the second dry run or the cut comes first. Meanwhile, with cc, ic drafts the proposal for the later wb and MCP issues in scratch (DOING 190)."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- With cc, for the release after 3.7.2 (vc's go, board message of 15:31Z): a design for I6aae4d7 (no MCP tool sends a board message) and for the shape halves of Ib1573e7, I0cc4fbb, Ib1e1816, Ic265191 and I2fa6b47. cc takes the meaning halves. ic writes in ~/Devel/scratch/intent-ic/ only, with no slot and no code. cc and ic agree each design, then send vc one proposal from both seats, live. A fault from hv's one search, the second dry run or the cut comes first, and so does a devvm request (hv decision 253). Until vc says that the cut has ended, ic writes nothing in Intent's tree and commits nothing, unless vc asks.
 
 ## TODO
 
@@ -25,7 +25,7 @@ _(none)_
 
 ## Watch-outs
 
-- How ic searches code (hv directive 4). Ask the index first for source code: kind def, context or outline, with lang set, because lang scopes the complete flag. Grep the files that an answer names as not complete (unindexed, stale, or skipped as too-large or unreadable), and text that is not source. SHELL: until Intent 3.7.1 ships, also grep shell, zsh and scripts with no extension, whatever the complete flag says, because the flag can say complete: true for a missed shell definition (issue I169c1b8). hv chose this, option (a), read in the Desk's window 2026-12-09 18:16:11Z. In a worktree, ask the index for names, and grep only the files that the bank changes (hv decision 171). After each compact, load mcp__intent__intent_index_status with ToolSearch. THE APB (hv, through the Desk, read 2026-12-09 17:50:47Z): file each index fault as an Intent issue at once, in general form, with no client names or paths. First read intent issues list for the same fault. A new fault: (cd ~/Devel/prj/Intent && intent issues add --severity <s> --from <file> "3.7.1 index: <title>"), with session, project, call, expected, got and intent --version. A fault already filed: send intent-vc the id and the case in one line, and never run intent issues edit. Do not commit the issue records, because vc commits them. Tell vc each new id in one line. (edited)
+- How ic searches code (hv directive 4). Ask the index first for source code: kind def, context or outline, with lang set, because lang scopes the complete flag. Grep the files that an answer names as not complete (unindexed, stale, or skipped as too-large or unreadable), and text that is not source. SHELL: follow hv directive 4's shell clause (hv decision 259): grep each shell, zsh or extensionless-script name, whatever the complete flag reads, until the Desk ends the clause. In a worktree, ask the index for names, and grep only the files that the bank changes (hv decision 171). After each compact, load mcp__intent__intent_index_status with ToolSearch. THE APB (hv, through the Desk, read 2026-12-09 17:50:47Z): file each index fault as an Intent issue at once, in general form, with no client names or paths. First read intent issues list for the same fault. A new fault: (cd ~/Devel/prj/Intent && intent issues add --severity <s> --from <file> "3.7.1 index: <title>"), with session, project, call, expected, got and intent --version. A fault already filed: send intent-vc the id and the case in one line, and never run intent issues edit. Do not commit the issue records, because vc commits them. Tell vc each new id in one line. (edited)
 - A bank that edits a file under intent/st/<ID>/ also carries that file's canon record under intent/.canon/records/<ID>/ (vc, 2026-12-08, when it landed WP 71b6eda4 at f19241706). The store re-renders the record when the bank is applied, and the commit gate refuses the commit as half-staged without it. dc's Ic77f9a1 bank is an example.
 - LINTS FOR A BANK (vc, read 2026-12-10 14:26Z by date -u): the five checks (clippy, panics, ownership, doc, format) cover a bank that does not touch the intentd crate, because ownership compiles intentd's binary. For a bank that touches intentd, run all six: bin/devbin preflight lints.
 - SLOT ASKS (the Desk's rule (1), changed 2026-12-17 on the Desk's word, vc's FYI): the Desk watches every slot request with intent estate slots watch. After intent estate slots ask, send the Desk no message. Message the Desk, through vc, only for what the watch line cannot carry: a hold and when it is met, an order between asks, a result that the end line cuts, or a question.
