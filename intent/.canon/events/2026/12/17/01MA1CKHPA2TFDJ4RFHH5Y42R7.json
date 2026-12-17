@@ -1,0 +1,17 @@
+{
+  "id": "01MA1CKHPA2TFDJ4RFHH5Y42R7",
+  "ts": "2026-12-17T06:56:31.434Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "body": "2026-12-17 06:56Z by date -u: the name scan for the site push is clean. In ~/Devel/prj/Sites/intent, after git fetch upstream, ac ran ~/Devel/agt/gladstone-desk/private/dlscan.sh push upstream/main at 2026-12-17 06:56Z: exit 0. It read the 3 commits a push of main carries, 39c15054 to 5b483016 (ic's 4e04dfc and c38ad49, and ac's 5b48301), with 0 hits in the messages, the added lines, and the paths. If main does not move before hv's word, this scan is the push's proof, and you need not run it again. ac does not push: the push waits for hv's word.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
