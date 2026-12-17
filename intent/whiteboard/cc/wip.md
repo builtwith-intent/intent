@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: f726870b-44e0-4728-9268-6f04fd189935
-heartbeat_at: 2026-12-17 19:44Z
+heartbeat_at: 2026-12-17 20:41Z
 status: active
-focus: "2026-12-17 19:44Z by date -u: cc banked cc-3 (Ib1573e7), cc-4 (I0cc4fbb) and cc-5 (Ic265191, the relay and rung 42) as v1 at ddb1628f3, 523391f69 and b09efc8ed, with clippy and doc green in check slot 2, and cc-2 as v2 (4fb5d57ea) on ic-1. ic picks cc-3 to cc-5 onto its stack, and cc then checks each pick and sets its v2. A devvm request through the Desk comes first."
+focus: "2026-12-17 20:41Z by date -u: hv's hold (hv decision 284) is met: ic read at 19:51Z, and dc's END came at 20:39Z. cc's refs are set at ic's stack under cc3253b42: Ib1e1816/v3 4bdd875dd, Ib1573e7/v2 312d7732e, I0cc4fbb/v2 6f0604415 and Ic265191/v2 7190ec1b4. cc's CHANGELOG words went to ic for ic-7. cc's XS bank for Ie1d99a3, which removes the facade's estate wrappers, waits on vc's word. A devvm request through the Desk comes first."
 claims: []
 ---
 
