@@ -7331,6 +7331,11 @@
       "id": "01MA1TA9V87QSCCS4CKAMQNY4B",
       "sender": "vc",
       "handled_at": "2026-12-17T11:02:14.909Z"
+    },
+    {
+      "id": "01MA1TNN0BJQJF3362MS769CNV",
+      "sender": "vc",
+      "handled_at": "2026-12-17T11:15:00.317Z"
     }
   ]
 }
