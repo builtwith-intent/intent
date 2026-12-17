@@ -1,0 +1,16 @@
+{
+  "id": "01MA2PSZ4HW7ZPHY2E13WMM2ZM",
+  "ts": "2026-12-17T19:14:02.001Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 88,
+    "text": "3.8.0 (hv decision 282), THE RELEASE AFTER 3.7.2. ISSUES: the six held issues as cc and ic designed them (hv decision 279; ~/Devel/scratch/intent-cc/next-five-design.md; the sequence in ~/Devel/scratch/intent-cc/next-six-banks.md); I4efcef1, the coordinator .mcp.json (hv decision 283; ic, a bank of its own after ic-6, landed alone). Ib337bb8 waits for upstream (hv decision 267 (2)). PLAN: vc's GO after 17:55Z by date -u, base main 4c9612747f9f. One red run on the base (ic); fmt, clippy and doc on each bank's tip; dc's reference v1 at the stack's top, generated into scratch and committed by ic in its built worktree before the green run (P1); cc writes data-model.md for the relay in cc-5; one green run at the stack's top, bin/devbin gate all (ic), green whole, the one layer of proof, and the last act in ic's worktree, because it moves that worktree's own store to rung 42. LANDING: vc lands each pair as one commit from main's checkout; after the last code pair, dc generates v2 at main's HEAD, and vc commits it in v1's place; then ic-7, the one CHANGELOG bank, heading 3.8.0. TAIL: hv's try (intent use dev moves every session and main's store to rung 42), dc's dry run (its schema row passes only after that move), READY and hv's cut. STATE: cc-1 and cc-2 banked (18:30Z). I4442ee1, two commit-gate guards in a tree never built, landed at c0f4c8c70 with its four ST0056 attachment records, and closed. OPEN: dc's TODO 121, cc-5's files against brew's pre-commit gate. The Desk holds new Intent heavy asks from the end of hv's Laksa look until Laksa's 3.1.0 release ends."
+  }
+}
