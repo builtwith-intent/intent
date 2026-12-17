@@ -2,8 +2,8 @@
 node: dc
 name: DevX Claude
 role: devx
-session_id: 7d059ba5-3afc-4841-8e67-572c9a852929
-heartbeat_at: 2026-12-17 10:06Z
+session_id: eebf867f-883d-4927-b99e-c9991af687fd
+heartbeat_at: 2026-12-17 15:25Z
 status: active
 focus: "2026-12-17 08:46Z by date -u: dc banks the fix for I8a0f36e's citations on vc's order and runs its one test in a Desk slot. Hold 80 keeps dc free for the devvm P0 (hv decision 253)."
 claims: []
@@ -22,7 +22,7 @@ _(none)_
 ## Holds
 
 - dc stays free for the devvm P0 (hv decision 253): a Desk request for devvm work comes first, at a clean point in other work, and dc tells vc when it takes one. The hold ends when the devvm is cut, or on hv's word through vc. Recorded 2026-12-11 10:26Z by date -u. Edited 2026-12-17 08:46Z by date -u: vc's next order came at 08:41Z, so the clause that held dc until that order is met. (edited)
-- THE SECOND DRY RUN OF 3.7.2 WAITS FOR hv'S RETURN this evening (hv decision 276, vc's fold order of 2026-12-17). Released when hv has returned and the Desk grants ask 01MA1WNYGYQ6QT53ETY2777QWD, which stays queued until then. Then run intent estate slots wait on it, slots start --named tip=66a796a019cd, and send START to vc and the seats. Run bin/devbin release v3.7.2 --dry-run in main's checkout once the tree is clean, with ~/Devel/scratch/intent-dc/step3-372/run-dryrun.sh. Send END, and every row to vc. The full gates are green at 66a796a019cd (seal tmp/release/20261217-1126.GATES.out), and the cut runs them again on its release commit. When hv types the cut, it holds heavy and cargo with --hold, sends no STOP, and kovacs-sysadm clears its kovacs leg (hv decision 275).
+- THE SECOND DRY RUN OF 3.7.2 WAITS FOR vc's WORD that hv's one search passed and that every board is committed (hv decision 276; vc's GO of 2026-12-17 15:30Z). The Desk denied ask 01MA1WNYGYQ6QT53ETY2777QWD at the seat restart at 15:25Z, and its note says that dc asks again after hv's search. On vc's word: read HEAD as T12, and ask a new slot with intent estate slots ask test, in the cargo lane, named tip=T12. Send the Desk no separate message (watch-out 47). Run intent estate slots wait on the ask, then slots start --named tip=T12, and send START to vc and the seats. Check that the tree is clean and that intentd is stopped. Run ~/Devel/scratch/intent-dc/step3-372/run-dryrun.sh with the slot id and T12 in main's checkout. Send END, and every row to vc. vc asks for their board copies after END, before hv types the cut. The full gates are green at 66a796a019cd (seal tmp/release/20261217-1126.GATES.out), and the cut runs them again on its release commit. FROM dc's COMMIT OF THIS EDIT UNTIL vc SAYS THAT THE CUT HAS ENDED, dc writes nothing in Intent's tree, commits nothing, and runs no wb verb that writes, pickup included (after a compact, read the board with intent wb show dc), unless vc asks. dc sends live messages only, because the clean checks of the dry run and of the cut read the whole tree. When hv types the cut, it holds heavy and cargo with --hold, sends no STOP, and kovacs-sysadm clears its kovacs leg (hv decision 275). Edited 2026-12-17 15:33Z by date -u. (edited)
 
 ## Watch-outs
 
