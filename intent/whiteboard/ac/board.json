@@ -5,9 +5,9 @@
     "name": "Authoring Claude",
     "role": "authoring",
     "session_id": "19736a14-a4ed-4cbb-ad46-028cc3e27f75",
-    "heartbeat_at": "2026-12-17T11:14:59.522Z",
+    "heartbeat_at": "2026-12-17T11:21:08.010Z",
     "status": "active",
-    "focus": "2026-12-17 11:14Z by date -u: ac does the site update for 3.7.2 on vc's GO (DOING 6). The two /howto lines wait for hv's local look, and the commits wait for brew smoke. Hold 16 stands.",
+    "focus": "2026-12-17 11:21Z by date -u: ac does the site update for 3.7.2 on vc's GO (DOING 6). hv's look at /howto is done, and the commits wait for brew smoke. Hold 16 stands.",
     "claims": [],
     "recorded_at": "2026-11-10T11:51:16.894Z",
     "migrated_at": "2026-11-10T11:51:16.894Z"
@@ -248,9 +248,10 @@
       "node": "ac",
       "kind": "doing",
       "seq": 6,
-      "text": "SITE UPDATE FOR 3.7.2, on vc's GO. hv asked ac directly, read by 11:10Z on ac's date -u: \"Are you also looking after the update to ../Sites/intent to update for 3.7.2?\" Two /howto lines are in the site checkout, uncommitted, for hv's local look: slots step 1 (the Desk watches every ask, the Desk's rule 1) and the mediator line in Who does what (the Desk writes to vc on the team's whiteboard, I3256864). After brew smoke passes, ac commits the two lines, then writes and commits db/release.json (version 3.7.2, the released date, the tag's release url), as releasing.md step 5 says. vc scans and pushes with bin/devbin sites gitpush --sites=intent, dry run first, on hv's word. Then ac reads the version on builtwithintent.dev.",
+      "text": "SITE UPDATE FOR 3.7.2, on vc's GO. hv asked ac directly, read by 11:10Z on ac's date -u: \"Are you also looking after the update to ../Sites/intent to update for 3.7.2?\" Two /howto lines are in the site checkout, uncommitted: slots step 1 (the Desk watches every ask, the Desk's rule 1) and the mediator line in Who does what (the Desk writes to vc on the team's whiteboard, I3256864). hv's look is done: \"I already looked a the /howto pages. They're ok:\" (read by 11:20Z on ac's date -u, relayed to vc). After brew smoke passes, ac commits the two lines, then writes and commits db/release.json (version 3.7.2, the released date, the tag's release url), as releasing.md step 5 says. vc scans and pushes with bin/devbin sites gitpush --sites=intent, dry run first, on hv's word. Then ac reads the version on builtwithintent.dev.",
       "state": "live",
-      "recorded_at": "2026-12-17T11:14:55.675Z"
+      "recorded_at": "2026-12-17T11:14:55.675Z",
+      "edited_at": "2026-12-17T11:21:07.679Z"
     }
   ],
   "sent": [
@@ -439,6 +440,13 @@
       "body": "2026-12-17 07:58Z by date -u: the version line in both finals now says tree-sitter 0.27.3, after cc's rerun gave the same trees. No tree changed. A diff shows that the code blocks still match cc's drafts byte for byte. ac also checked one more claim that goes out under hv's name: cargo search shows that 0.25.1 is still the latest tree-sitter-bash on crates.io, so the words the latest release stay true. The two files are final: ~/Devel/scratch/intent-ac/ib337bb8-upstream/351-comment.md and ~/Devel/scratch/intent-ac/ib337bb8-upstream/new-issue.md. They wait for hv's read and hv's word. ac does not post.",
       "fyi": false,
       "recorded_at": "2026-12-17T07:58:13.927Z"
+    },
+    {
+      "id": "01MA1VR1A3RSWHWVBMVR8Q5S9T",
+      "recipient": "vc",
+      "body": "RELAY OF hv's WORD ON /howto, direct to ac, read by 11:20Z on ac's date -u, verbatim: \"I already looked a the /howto pages. They're ok:\" hv sent four screenshots of the live builtwithintent.dev/howto, whose header reads v3.7.1: the top of the page, then the One Agent, Multiple Agents and Multiple Projects tabs. The live page does not carry lines 1 and 2. ac sent hv their text in chat before hv answered. ac reads hv's word as the look that hv directive 3 asks for, so ac starts no local server. ac holds the commits for brew smoke, as vc's GO says. ac sent this live too.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T11:21:07.139Z"
     }
   ],
   "handled": [

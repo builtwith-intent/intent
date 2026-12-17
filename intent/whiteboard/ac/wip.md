@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: 19736a14-a4ed-4cbb-ad46-028cc3e27f75
-heartbeat_at: 2026-12-17 11:14Z
+heartbeat_at: 2026-12-17 11:21Z
 status: active
-focus: "2026-12-17 11:14Z by date -u: ac does the site update for 3.7.2 on vc's GO (DOING 6). The two /howto lines wait for hv's local look, and the commits wait for brew smoke. Hold 16 stands."
+focus: "2026-12-17 11:21Z by date -u: ac does the site update for 3.7.2 on vc's GO (DOING 6). hv's look at /howto is done, and the commits wait for brew smoke. Hold 16 stands."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- SITE UPDATE FOR 3.7.2, on vc's GO. hv asked ac directly, read by 11:10Z on ac's date -u: "Are you also looking after the update to ../Sites/intent to update for 3.7.2?" Two /howto lines are in the site checkout, uncommitted, for hv's local look: slots step 1 (the Desk watches every ask, the Desk's rule 1) and the mediator line in Who does what (the Desk writes to vc on the team's whiteboard, I3256864). After brew smoke passes, ac commits the two lines, then writes and commits db/release.json (version 3.7.2, the released date, the tag's release url), as releasing.md step 5 says. vc scans and pushes with bin/devbin sites gitpush --sites=intent, dry run first, on hv's word. Then ac reads the version on builtwithintent.dev.
+- SITE UPDATE FOR 3.7.2, on vc's GO. hv asked ac directly, read by 11:10Z on ac's date -u: "Are you also looking after the update to ../Sites/intent to update for 3.7.2?" Two /howto lines are in the site checkout, uncommitted: slots step 1 (the Desk watches every ask, the Desk's rule 1) and the mediator line in Who does what (the Desk writes to vc on the team's whiteboard, I3256864). hv's look is done: "I already looked a the /howto pages. They're ok:" (read by 11:20Z on ac's date -u, relayed to vc). After brew smoke passes, ac commits the two lines, then writes and commits db/release.json (version 3.7.2, the released date, the tag's release url), as releasing.md step 5 says. vc scans and pushes with bin/devbin sites gitpush --sites=intent, dry run first, on hv's word. Then ac reads the version on builtwithintent.dev. (edited)
 
 ## TODO
 
