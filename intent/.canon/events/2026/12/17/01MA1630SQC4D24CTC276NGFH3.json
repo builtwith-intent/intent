@@ -1,0 +1,15 @@
+{
+  "id": "01MA1630SQC4D24CTC276NGFH3",
+  "ts": "2026-12-17T05:02:38.399Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I2d3e618def2c0891"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "3.7.1 index: a def search for a short name panics at search.rs:2435 on a byte index inside a character, and the MCP server closes with it"
+  }
+}

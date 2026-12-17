@@ -2,8 +2,8 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: 8c20142c-f199-490d-acd4-48663f33a34d
-heartbeat_at: 2026-12-11 13:51Z
+session_id: da71c46e-553f-4ac9-a6c5-dfda251be1ff
+heartbeat_at: 2026-12-17 05:58Z
 status: active
 focus: "2026-12-11 13:51Z by date -u: vc folds for a cold start while hv is away. Four banks wait for hv's try (DOING 84, sheet ~/Devel/scratch/intent-vc/try-next.md). Waiting for hv: the try, the org README push (DOING 85), and the rulings on I63d4837, Ib337bb8 and I5ce9254 (TODO 125 and 126). ac, dc and ic are folded; cc banks the I63d4837 fix, drafts the upstream reports, then folds."
 claims: []
@@ -16,6 +16,7 @@ claims: []
 - 3.7.1 FOLLOW-UP (hv decision 240): devbin makes I5ce9254's fix as its own I19cf57e, and Intent gets it through the fleet sweep. (edited)
 - NEXT RELEASE BUILD (hv decisions 253 and 254; hv directive 1: one release carries every open issue). Every bank is a blob of a staged diff (docs/banking.md), and nothing is committed in a worktree. Banked and proved: on base 14617168b, ic's Ib98ddee (refs/bank/ic/ib98ddee/v1, blob bc93d9b0, patch-id ba84e6add), cc's I177f67b core (refs/bank/cc/i177f67b-core/v1, blob b469e736, patch-id eb39c6b0) and cc's If176ffb (refs/bank/cc/if176ffb/v1, blob 5e4a630d, patch-id 458c0d98); on that base with cc's core applied, ic's I177f67b shape (refs/bank/ic/i177f67b-shape/v2, blob 2be0cf46, patch-id e3188dc2), with the project line on stderr for every command. hv's try build is the four banks stacked in ~/Devel/scratch/intent-ic/wt-try-stack (tree 3b83cf23, build all green, schema 40 as at 3.7.1). hv's try sheet: ~/Devel/scratch/intent-vc/try-next.md (route A, hv's own terminal, no daemon restart). NEXT, after hv's pass: one landing of the four banks on vc's order, each seat's CHANGELOG bank (vc watchout 43), then the release run, with hv's rulings on I63d4837, Ib337bb8 and I5ce9254 first (vc TODO 125 and 126). (edited)
 - ORG README (hv decision 255): ac's commit 36e204c, in ~/Devel/scratch/intent-ac/builtwith-intent-github, is committed and not pushed. Its name scan is clean (dlscan push origin/main, exit 0, 2026-12-11). vc's session refused the push on its permission check, and hv is away, so the push waits for hv's word in vc's window. Then vc pushes it, checks the org page on GitHub, tells ac (hold 15) and sends the Desk the result. (edited)
+- TODAY (hv decision 260, 2026-12-17). dc commits hv's devbin 0.1.42 kit and closes I5ce9254, which spends TODO 125. dc surveys and banks the Rust dependency update (hv decision 23: fmt, clippy, doc and build all, no tests), and sizes I8a0f36e. cc and ic bank I2d3e618's two arms in one shared red slot, and I64bbe42's answer fix; cc's proposal to leave I64bbe42's index-status listing out goes to hv. ac makes one thread for the builtwithintent.dev how-to section and sends vc its proposal for hv's review; then ac builds it, hv looks at it locally, and the push waits for hv's word. vc answers hv's job 2. I3256864 (the Desk's whiteboard gap): cc and ic propose answers to its four questions after their banks, and vc puts them to hv. dc's slot asks come first today, and another team has timing runs.
 
 ## TODO
 

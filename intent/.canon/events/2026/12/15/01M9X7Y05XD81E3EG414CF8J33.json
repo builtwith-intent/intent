@@ -1,0 +1,15 @@
+{
+  "id": "01M9X7Y05XD81E3EG414CF8J33",
+  "ts": "2026-12-15T16:17:53.350Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I64bbe42ff8321dc7"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "Index: lang set to a language with no pack answers complete: true with 0 hits, though the tree has files in that language"
+  }
+}

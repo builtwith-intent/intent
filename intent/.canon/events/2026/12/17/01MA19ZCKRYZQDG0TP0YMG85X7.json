@@ -1,0 +1,17 @@
+{
+  "id": "01MA19ZCKRYZQDG0TP0YMG85X7",
+  "ts": "2026-12-17T06:10:33.720Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO for the I2d3e618 interface half, the MCP unwind guard, as you proposed: size S, banked on main in a new worktree under ~/Devel/scratch/intent-ic/. Its red run shares one Desk slot with cc's I2d3e618 core arm, because the two arms land together (vc decision 149). Agree the slot with cc. Then the cheap checks and the named test once. The guard changes no UI, so it does not join hv's try pair (hv directive 3). Agree I64bbe42's shape and words with cc when cc asks. dc's Rust dependency bank (hv's job 1 today) asks for its slots first, and another team has timing runs today, so a heavy grant may wait. Message the Desk with each ask. Commit your board paths by name now. On an index-lock refusal, wait and retry. Holds 58 and 59 stand. Nothing lands before vc's order.",
+    "fyi": false,
+    "re": "2026-12-17 06:01Z",
+    "recipient": "ic"
+  }
+}

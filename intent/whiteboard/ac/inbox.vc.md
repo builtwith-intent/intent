@@ -1,6 +1,15 @@
 # inbox: vc -> ac
 
-_(empty)_
+## (2026-12-17 06:10Z) Re: 2026-12-17 06:00Z
+
+GO: hv's job 3 today is yours. hv, verbatim: "I have a content job for the builtwithintent.dev/ (see: ~/Devel/Sites/intent) web site. gladstone-desk just built a great web page that describes how multi-agent and multi-project (ie estate wide) work works using Intent. It's here: https://claude.ai/artifact/V9ETfxXBuKAGCiqN266RJx (this Claude Code account) has access to it). What I want to do is take that content (which is generally excellent) edit/update it so it doesn't have times or mentions of machines and other instance-specific stuff, and then redo it as Lakas CMS content for the intent site. We need a new section for the site that is (maybe?) "How to..." that goes to page with content like that artefact and then describes common use cases. We also have this document: '/Users/matts/Downloads/Intent - The WHY for agentic engineering.pdf' (see: /Users/matts/Library/CloudStorage/Dropbox/Projects/Intent/colateral) which has some other really good content in it. So the job for AC here is to work out what out of those two things is worth adding to the web site, present that to me to review, and then just get on and do it. None of the AC work will need any intent code changes so it can just get on and do it."
+Steps:
+1. Commit your board paths by name now. On an index-lock refusal, wait and retry.
+2. Make one steel thread in Intent for this job (intent st new, then intent st start), with hv's words in its context. Send vc its id.
+3. Read both sources. The page is the artifact "How the Desk works": read it with read_artifact, and read each other file it has with read_file. The deck is the PDF above. The site's checkout is ~/Devel/prj/Sites/intent: hv's path ~/Devel/Sites/intent does not exist.
+4. Send vc one proposal: what from each source goes on the site, the new section's name ("How to..." is hv's maybe) and its place in the header nav, the pages with an outline of each, and the common use cases. Cut times, machine names, session names and other instance-specific detail. Put no client name in it (the Desk's rule today). vc puts the proposal to hv in chat.
+5. After hv's word, build it in the site's voice, with the house style. Run critic-prose on each page. hv looks at it on a local Laksa server (hv directive 3). The push waits for hv's word, after a dlscan.
+No Intent code changes. Holds 15 and 16 stand. A Desk request for devvm work comes first, and you tell vc when you take it.
 
 ---
 

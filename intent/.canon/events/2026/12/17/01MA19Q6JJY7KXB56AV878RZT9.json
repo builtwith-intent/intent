@@ -1,0 +1,15 @@
+{
+  "id": "01MA19Q6JJY7KXB56AV878RZT9",
+  "ts": "2026-12-17T06:06:05.403Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I8a0f36ee06ffcf7a"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The pre-commit gate counts shell as enforced when shellcheck declines every staged shell file, and drops the line that names them"
+  }
+}

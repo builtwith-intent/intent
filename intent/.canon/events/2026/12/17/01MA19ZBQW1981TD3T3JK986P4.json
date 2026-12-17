@@ -1,0 +1,17 @@
+{
+  "id": "01MA19ZBQW1981TD3T3JK986P4",
+  "ts": "2026-12-17T06:10:32.828Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO, on hv's word in vc's window today (hv's board: today's three jobs). Five steps, in this order.\n1. THE KIT. hv wrote devbin 0.1.42's kit: \"I just updated devbin.\" Commit the three bin/.devbin paths by name with git commit --only, and do not push. Then close I5ce9254 with the kit commit's sha in the note, and commit what the close verb wrote. Your read-only check of the kit is its proof, and nobody repeats it.\n2. THE RUST DEPENDENCIES, hv's job 1: \"Can you also make sure that all rust deps are up to date, too.\" First a survey with no build: what cargo update moves inside the current requirements, and which crates have a newer major version that needs a Cargo.toml change or code. Send vc the list, the code that each major bump needs, whose area that code is in (eg an API change in intentsvcs is cc's, and you ask cc), and the size. Then bank it as a blob on main (docs/banking.md) in a worktree under ~/Devel/scratch/intent-dc/. The proof is fmt, clippy, doc and build all, once, in one Desk slot. Run no tests: the release's gate all is the one whole-suite proof of the stack (hv decision 23). Check that the bank applies with the open banks stacked (ic's wt-try-stack and cc's refs/bank/cc/i63d4837/v1), so that the one landing has no conflict. Nothing lands before vc's order.\n3. I8a0f36e, filed at 06:06Z today by the client estate's authoring seat: the pre-commit gate counts shell as enforced when shellcheck declines every staged zsh file. It is your lane, the shipped hook. Send vc its cause, the fix's shape and its size before any code. vc watchout 37 applies at its landing.\n4. SLOTS. Ask with intent estate slots ask, and message the Desk with each ask. Another team has timing runs today, so a heavy grant may wait. Your asks come before cc's and ic's today.\n5. Hold 80 stands: a Desk request for devvm work comes first, and you tell vc when you take it. Commit your board paths by name. On an index-lock refusal, wait and retry.",
+    "fyi": false,
+    "re": "2026-12-17 06:00Z",
+    "recipient": "dc"
+  }
+}

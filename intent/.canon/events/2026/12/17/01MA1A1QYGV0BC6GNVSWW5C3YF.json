@@ -1,0 +1,15 @@
+{
+  "id": "01MA1A1QYGV0BC6GNVSWW5C3YF",
+  "ts": "2026-12-17T06:11:50.864Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "TODAY (hv decision 260, 2026-12-17). dc commits hv's devbin 0.1.42 kit and closes I5ce9254, which spends TODO 125. dc surveys and banks the Rust dependency update (hv decision 23: fmt, clippy, doc and build all, no tests), and sizes I8a0f36e. cc and ic bank I2d3e618's two arms in one shared red slot, and I64bbe42's answer fix; cc's proposal to leave I64bbe42's index-status listing out goes to hv. ac makes one thread for the builtwithintent.dev how-to section and sends vc its proposal for hv's review; then ac builds it, hv looks at it locally, and the push waits for hv's word. vc answers hv's job 2. I3256864 (the Desk's whiteboard gap): cc and ic propose answers to its four questions after their banks, and vc puts them to hv. dc's slot asks come first today, and another team has timing runs."
+  }
+}

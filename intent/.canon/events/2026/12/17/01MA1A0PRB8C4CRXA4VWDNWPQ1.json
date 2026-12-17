@@ -1,0 +1,15 @@
+{
+  "id": "01MA1A0PRB8C4CRXA4VWDNWPQ1",
+  "ts": "2026-12-17T06:11:16.885Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I32568644755488c1"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "wb: a Desk session holds no seat, so it can write to no whiteboard inbox, and a seat's message to the Desk lands on no board"
+  }
+}

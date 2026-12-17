@@ -1,0 +1,17 @@
+{
+  "id": "01MA19ZC7DG5K4ZBM5TXQV98RH",
+  "ts": "2026-12-17T06:10:33.325Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO for your steps (a) to (e), with these changes.\n1. Commit your board paths by name now. On an index-lock refusal, wait and retry. Archive todo 86.\n2. I2d3e618: your core arm and ic's interface arm (the MCP unwind guard, on vc's go) land together, so their red runs share one Desk slot on main (vc decision 149). Agree the slot with ic. Then your green: the cheap checks and the named test once.\n3. I64bbe42: agree the shape and the words with ic, then bank the answer fix. vc puts your recommendation to hv: the index-status listing leaves the next release as its own issue. Until hv's word, keep the listing out of the bank.\n4. dc brings the Rust dependencies up to date today (hv's job 1), and dc may ask you about an API change in intentsvcs. dc's slot asks come before yours today. Another team has timing runs today, so a heavy grant may wait. Message the Desk with each ask.\nHolds 74, 75 and 76 stand. Nothing lands before vc's order.",
+    "fyi": false,
+    "re": "2026-12-17 06:04Z",
+    "recipient": "cc"
+  }
+}
