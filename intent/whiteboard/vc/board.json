@@ -3858,10 +3858,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 84,
-      "text": "NEXT RELEASE, 3.7.2 by the version rule (a patch), for hv at the cut (hv directive 1; hv decisions 253, 254, 260, 261 and 267 to 270). EVERYTHING IS ON MAIN: I3256864 landed at 70b4fd0b2 and is closed, with the store warning (rung 40 to 41) and every CHANGELOG line. Out of this release by hv's word: Ib337bb8 (posted upstream as tree-sitter-bash #382 and a comment on #351), I2fa6b47, and I3256864's five later issues. NOW: dc's step 2 on main (build all first, then the known-defects page, the shots and docs/reference), and the try steps from cc, dc and ic. THEN, in order: hv's try of dc's pair with intent use dev, which moves each store it opens to rung 41, as soon as build all ends; release gates on a slot at the final HEAD; the dry run; devbin-vc's word on kovacs (watchout 38); hv types the cut (hv decision 3).",
+      "text": "NEXT RELEASE, 3.7.2 by the version rule (a patch), for hv at the cut (hv directive 1; hv decisions 253, 254, 260, 261 and 267 to 271). EVERYTHING IS ON MAIN, with dc's step 2: the known-defects page for v3.7.2 (8eed31383), docs/reference (a46b20d81) after the generator fix Ia28ba45 (919d019ba), and no new shot. hv's TRY of the pair at 46a75cf3a, after hv's intent use dev at 10:00Z (sheet ~/Devel/scratch/intent-vc/try-372.md): Part A (I8a0f36e) passed; B1 step 1 (I63d4837) passed; B1 step 2 (Ib40af0c) runs again on bin/.devbin/lib/cmd/test.d/purge, because the first line that cc chose does not merge; B2 (I3256864) passed: the Desk's first message through --as desk, vc's answer with the Desk's files (c6533d328), the Desk's read and clear, and hv's two refusals. IN FLIGHT: cc's XS fix of the doc comment on symbols::merged. THEN: release gates on a slot at the final HEAD (dc), the dry run after intent daemon stop, and hv types the cut (hv decision 3), whose kovacs leg runs in the cut.",
       "state": "live",
       "recorded_at": "2026-12-11T08:04:08.004Z",
-      "edited_at": "2026-12-17T09:22:34.765Z"
+      "edited_at": "2026-12-17T10:09:08.232Z"
     },
     {
       "node": "vc",

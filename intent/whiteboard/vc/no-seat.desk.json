@@ -10,5 +10,11 @@
       "recorded_at": "2026-12-17T10:05:29.701Z"
     }
   ],
-  "handled": []
+  "handled": [
+    {
+      "id": "01MA1QFX9GGJ6M4PXDE0NQN4W0",
+      "sender": "vc",
+      "handled_at": "2026-12-17T10:08:35.086Z"
+    }
+  ]
 }
