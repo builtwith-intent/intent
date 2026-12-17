@@ -11,7 +11,6 @@
 //! completed in the project it names, and `issues edit --append` adds a case
 //! to a body in place of replacing it.
 
-use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 struct Estate {
@@ -80,27 +79,6 @@ fn estate() -> Estate {
   }
 }
 
-/// Every file under `dir`, with its bytes.
-fn tree(dir: &Path) -> BTreeMap<PathBuf, Vec<u8>> {
-  fn walk(root: &Path, dir: &Path, out: &mut BTreeMap<PathBuf, Vec<u8>>) {
-    for entry in std::fs::read_dir(dir).expect("read the dir") {
-      let path = entry.expect("an entry").path();
-      if path.is_dir() {
-        walk(root, &path, out);
-      } else {
-        let rel = path
-          .strip_prefix(root)
-          .expect("under the root")
-          .to_path_buf();
-        out.insert(rel, std::fs::read(&path).expect("read the file"));
-      }
-    }
-  }
-  let mut out = BTreeMap::new();
-  walk(dir, dir, &mut out);
-  out
-}
-
 fn project_id(root: &Path) -> String {
   let text = std::fs::read_to_string(root.join("intent/.config/config.json")).expect("config");
   let config: serde_json::Value = serde_json::from_str(&text).expect("config JSON");
@@ -132,7 +110,7 @@ fn holds_the_issue(root: &Path) -> bool {
 #[test]
 fn each_exact_form_and_the_directory_name_reach_the_named_project() {
   let e = estate();
-  let before = tree(&e.here);
+  let before = crate::common::tree(&e.here);
   let beta_id = project_id(&e.beta);
   let beta_path = e.beta.display().to_string();
   for (wanted, root) in [
@@ -152,10 +130,9 @@ fn each_exact_form_and_the_directory_name_reach_the_named_project() {
       root.file_name().expect("a name").to_string_lossy(),
       root.display()
     );
-    assert_eq!(
-      stdout.lines().next(),
-      Some(named.as_str()),
-      "`--project {wanted}` did not name where it wrote: {stdout}"
+    assert!(
+      stderr.lines().any(|line| line == named),
+      "`--project {wanted}` did not name where it wrote: {stderr}"
     );
     assert_eq!(
       issue_count(root),
@@ -169,7 +146,7 @@ fn each_exact_form_and_the_directory_name_reach_the_named_project() {
     "an issue was filed in the working directory's project"
   );
   assert_eq!(
-    tree(&e.here),
+    crate::common::tree(&e.here),
     before,
     "the working directory's project changed"
   );
@@ -179,7 +156,7 @@ fn each_exact_form_and_the_directory_name_reach_the_named_project() {
 #[test]
 fn a_name_two_projects_carry_is_refused_with_both() {
   let e = estate();
-  let before = tree(&e.here);
+  let before = crate::common::tree(&e.here);
   let (_, stderr, code) = add_through(&e, "shared");
   assert_ne!(code, 0, "an ambiguous name was accepted: {stderr}");
   assert!(stderr.contains("names more than one"), "{stderr}");
@@ -192,7 +169,7 @@ fn a_name_two_projects_carry_is_refused_with_both() {
     assert!(!holds_the_issue(root), "{} was written", root.display());
   }
   assert_eq!(
-    tree(&e.here),
+    crate::common::tree(&e.here),
     before,
     "the working directory's project changed"
   );
@@ -203,7 +180,7 @@ fn a_name_two_projects_carry_is_refused_with_both() {
 #[test]
 fn an_unknown_name_is_refused_listing_the_registry_and_the_stale_root() {
   let e = estate();
-  let before = tree(&e.here);
+  let before = crate::common::tree(&e.here);
   let (_, stderr, code) = add_through(&e, "nowhere");
   assert_ne!(code, 0, "an unknown name was accepted: {stderr}");
   assert!(stderr.contains("names no registered project"), "{stderr}");
@@ -216,7 +193,7 @@ fn an_unknown_name_is_refused_listing_the_registry_and_the_stale_root() {
   }
   assert!(!holds_the_issue(&e.here), "the issue fell back to here");
   assert_eq!(
-    tree(&e.here),
+    crate::common::tree(&e.here),
     before,
     "the working directory's project changed"
   );
@@ -286,7 +263,7 @@ fn shown_in_gamma(e: &Estate, id: &str) -> serde_json::Value {
 #[test]
 fn each_verb_takes_the_project_after_it_and_completes_a_prefix_there() {
   let e = estate();
-  let before = tree(&e.here);
+  let before = crate::common::tree(&e.here);
   let (out, err, code) = run(
     &e.home,
     &e.here,
@@ -301,10 +278,10 @@ fn each_verb_takes_the_project_after_it_and_completes_a_prefix_there() {
     ],
   );
   assert_eq!(code, 0, "stdout={out}\nstderr={err}");
-  assert_eq!(
-    out.lines().next(),
-    Some(format!("project: gamma at {}", e.gamma.display()).as_str()),
-    "the add did not name where it wrote: {out}"
+  let named = format!("project: gamma at {}", e.gamma.display());
+  assert!(
+    err.lines().any(|line| line == named),
+    "the add did not name where it wrote: {err}"
   );
   let whole = crate::common::created(&out);
   // The id as `issues list` shows it: a prefix of the whole id.
@@ -369,7 +346,7 @@ fn each_verb_takes_the_project_after_it_and_completes_a_prefix_there() {
   );
 
   assert_eq!(
-    tree(&e.here),
+    crate::common::tree(&e.here),
     before,
     "the working directory's project changed"
   );
@@ -409,8 +386,76 @@ fn an_append_with_no_prose_is_refused_and_the_body_stays() {
   assert_eq!(shown_in_gamma(&e, &whole)["body"], body);
 }
 
-/// `--daemon` with `--project` is refused: no issues verb is served by a
-/// daemon, and a daemon serves one project.
+/// Issue I177f67b: a path reaches a project that the registry does not list,
+/// by a directory inside it or relative to the working directory, and the
+/// working directory's project is left byte for byte. `here` is the fixture's
+/// one project that is not registered, so these calls run from `alpha-one`.
+#[test]
+fn a_path_reaches_a_project_the_registry_does_not_list() {
+  let e = estate();
+  let before = crate::common::tree(&e.alpha);
+  for wanted in [
+    e.here.join("intent").display().to_string(),
+    "../here".to_string(),
+  ] {
+    let filed = issue_count(&e.here);
+    let (stdout, stderr, code) = run(
+      &e.home,
+      &e.alpha,
+      &["issues", "--project", &wanted, "add", "filed by a path"],
+    );
+    assert_eq!(code, 0, "`--project {wanted}` was refused: {stderr}");
+    assert_eq!(
+      issue_count(&e.here),
+      filed + 1,
+      "`--project {wanted}` did not file the issue in here: {stdout}{stderr}"
+    );
+    assert!(
+      stderr.contains(&format!("project: here at {}", e.here.display())),
+      "the write does not name the project it wrote to: {stderr}"
+    );
+  }
+  assert_eq!(
+    crate::common::tree(&e.alpha),
+    before,
+    "the working directory's project changed"
+  );
+}
+
+/// Set this repository's own `user.name`, which outranks every other config.
+fn git_user(root: &Path, name: &str) {
+  crate::common::git_init(root);
+  let set = std::process::Command::new("git")
+    .args(["config", "user.name", name])
+    .current_dir(root)
+    .status()
+    .expect("run git config");
+  assert!(set.success(), "git config user.name in {}", root.display());
+}
+
+/// Issue I177f67b: an issue filed in another project records that project's
+/// git user as its reporter, not the git user of the working directory.
+#[test]
+fn the_reporter_is_the_git_user_of_the_named_project() {
+  let e = estate();
+  git_user(&e.here, "Here Writer");
+  git_user(&e.gamma, "Gamma Writer");
+
+  let (stdout, stderr, code) = add_through(&e, "gamma");
+  assert_eq!(code, 0, "the add was refused: {stderr}");
+  let id = stdout
+    .lines()
+    .find_map(|line| line.strip_prefix("created: "))
+    .unwrap_or_else(|| panic!("the add printed no created: line: {stdout}"))
+    .split_whitespace()
+    .next()
+    .expect("an id on the created: line")
+    .to_string();
+  assert_eq!(shown_in_gamma(&e, &id)["reporter"], "Gamma Writer");
+}
+
+/// `--daemon` with `--project` is refused, because no issues verb is served
+/// by a daemon.
 #[test]
 fn daemon_with_project_is_refused() {
   let e = estate();

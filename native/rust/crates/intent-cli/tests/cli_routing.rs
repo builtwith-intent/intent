@@ -964,3 +964,122 @@ fn the_in_process_engine_has_exactly_one_door() {
     sites[0]
   );
 }
+
+/// Issue I177f67b: every command acts on the project that one door decides,
+/// and the door honours `--project`. A read of the working directory anywhere
+/// else is a command that would ignore the flag and act on the caller's
+/// project.
+///
+/// **THE LIST NAMES WHERE A READ MAY BE, AND WHY, AND COUNTS NOTHING.** The
+/// door reads the working directory when the invocation names no project.
+/// Each other entry reads it for a reason that is not a choice of project:
+/// its command refuses `--project`, or the read says where the caller is. An
+/// entry with no read left fails as well, because a stale entry lets a new
+/// read pass.
+#[test]
+fn the_working_directory_is_read_only_where_the_list_says() {
+  const READ: &str = "env::current_dir()";
+  const ALLOWED: &[(&str, &str, &str)] = &[
+    (
+      "render.rs",
+      "fn locate(",
+      "the door: the working directory's project, when the invocation names none",
+    ),
+    (
+      "render.rs",
+      "fn init(",
+      "`init` makes a project in the working directory, so it refuses --project",
+    ),
+    (
+      "render.rs",
+      "fn discover(",
+      "`discover` walks the directory it is given, the working directory by default, and refuses --project",
+    ),
+    (
+      "render.rs",
+      "fn estate_init(",
+      "`estate init` renders the directory it is given, the working directory by default, and refuses --project",
+    ),
+    (
+      "render.rs",
+      "fn stop_whatever_is_running(",
+      "the daemon verbs stop the machine's intentd, which serves every project, so they refuse --project",
+    ),
+    (
+      "render.rs",
+      "impl tui::run::Source for Lobby",
+      "the explorer with no project open puts its cursor on the project nearest where it was run",
+    ),
+  ];
+
+  let src = testkit::workspace_root()
+    .join("crates")
+    .join("intent-cli")
+    .join("src");
+  let files = sources(&src);
+  assert!(
+    files.len() > 3,
+    "the source walk found only {} files under {} -- a broken walk passes this test vacuously",
+    files.len(),
+    src.display()
+  );
+
+  // Each enclosing top-level item that reads the working directory, keyed by
+  // its file and its first line, with the lines that read it.
+  let mut reads: std::collections::BTreeMap<(String, String), Vec<usize>> = Default::default();
+  for file in &files {
+    let code = fs::read_to_string(file).unwrap_or_else(|e| panic!("read {}: {e}", file.display()));
+    let shown = file
+      .file_name()
+      .expect("file name")
+      .to_string_lossy()
+      .into_owned();
+    let mut enclosing = "<none>".to_string();
+    for (n, line) in code.lines().enumerate() {
+      if line.starts_with("fn ")
+        || line.starts_with("pub fn ")
+        || line.starts_with("pub(crate) fn ")
+        || line.starts_with("impl")
+      {
+        enclosing = line.trim_end_matches(" {").to_string();
+      }
+      if line.trim_start().starts_with("//") {
+        continue;
+      }
+      if line.contains(READ) {
+        reads
+          .entry((shown.clone(), enclosing.clone()))
+          .or_default()
+          .push(n + 1);
+      }
+    }
+  }
+
+  let listed = |file: &str, item: &str| {
+    ALLOWED
+      .iter()
+      .any(|(at, starts, _)| *at == file && item.starts_with(starts))
+  };
+  let unlisted: Vec<String> = reads
+    .iter()
+    .filter(|((file, item), _)| !listed(file, item))
+    .map(|((file, item), lines)| format!("{file}:{lines:?} in `{item}`"))
+    .collect();
+  assert!(
+    unlisted.is_empty(),
+    "these read the working directory outside the door, so a command through them would ignore --project; take the project from the door, or list the item here with its reason: {unlisted:?}"
+  );
+  let stale: Vec<String> = ALLOWED
+    .iter()
+    .filter(|(at, starts, _)| {
+      !reads
+        .keys()
+        .any(|(file, item)| file == at && item.starts_with(starts))
+    })
+    .map(|(at, starts, why)| format!("{at}: `{starts}` ({why})"))
+    .collect();
+  assert!(
+    stale.is_empty(),
+    "these entries read the working directory no longer, so a new read there would pass unseen; remove them: {stale:?}"
+  );
+}

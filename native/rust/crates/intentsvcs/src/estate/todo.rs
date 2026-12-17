@@ -369,16 +369,17 @@ impl Remedy for DoneError {
   }
 }
 
-/// The record `spec` names in the registered project `project`, and the
-/// command that closes it there. It writes nothing: `project` is resolved by
-/// [`crate::projects::resolve`], the resolver `issues --project` uses, and its
-/// store is read through [`Facade::open_read_only`].
+/// The record `spec` names in the project `project`, and the command that
+/// closes it there. It writes nothing: `project` is resolved by
+/// [`crate::projects::resolve`], the resolver `--project` uses, by a path or
+/// by a name the registry answers, and its store is read through
+/// [`Facade::open_read_only`].
 ///
 /// # Errors
 ///
-/// [`DoneError`]: the registry names no such project or several, the
-/// project's store cannot be read as it stands, or `spec` names no thread or
-/// work package there.
+/// [`DoneError`]: `project` names no project or several, the project's store
+/// cannot be read as it stands, or `spec` names no thread or work package
+/// there.
 pub fn done(registry: &Path, project: &str, spec: &str) -> Result<DoneThere, DoneError> {
   let found = crate::projects::resolve(registry, project)?;
   let root = found.root().to_path_buf();

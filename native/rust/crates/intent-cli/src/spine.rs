@@ -13,7 +13,7 @@
 
 use clap::{Arg, ArgAction, Command};
 
-use crate::dispatch::{self, Entry, Table};
+use crate::dispatch::{self, Entry, Flag, Global, Table};
 
 /// v2's exit codes (INV-04): success, failure, and the `intent critic` 2.
 ///
@@ -342,42 +342,17 @@ pub fn build(table: &Table) -> Command {
     // of 27 commands is a DEFECT, not a contract).
     .subcommand_required(false)
     .arg_required_else_help(false)
-    .disable_help_subcommand(true)
-    // **ROUTING TO THE DAEMON IS OPT-IN, AND THIS FLAG IS THE WHOLE TRIGGER**
-    // (hv, 2026-08-30). The build shipped for half a day with routing as the
-    // DEFAULT -- a verb the daemon could serve went over the wire whenever a
-    // daemon happened to be answering -- and hv reversed it: *it should just
-    // use intentsvcs when run locally ... intentd is for cross-project work,
-    // like looking at a ST in another project on the same machine. So, whilst
-    // it is possible for the intent cli to use the daemon, that shouldn't be
-    // the default.*
-    //
-    // **THE PROPERTY THIS BUYS IS BIGGER THAN THE LATENCY, AND THE SAME DAY
-    // PAID FOR IT.** An `intentd --help` typed while diagnosing something else
-    // started a real daemon under the developer's own `$HOME`, and every
-    // session on the machine had its store verbs refused for three minutes.
-    // **Under opt-in routing an accidental daemon changes nothing**, because a
-    // daemon being up no longer changes what a local command does.
-    //
-    // **THE SPELLING IS hv's OWN** (`intent --daemon ...`, verbatim), which is
-    // why it is here rather than routed as a naming question. It is `global`
-    // so `intent --daemon st list` and `intent st list --daemon` are the same
-    // invocation -- a flag that worked in only one position would be a trap
-    // whose only symptom is being silently ignored.
-    //
-    // **NOT IN THE DISPATCH TABLE, AND THAT IS A GAP RATHER THAN A DESIGN.**
-    // The table describes families, entries and their flags; a flag row's
-    // `global` key (issue If003637) carries a family's flag to its verbs, and
-    // there is still no row shape for a ROOT-level global, so this is the
-    // second home for one piece of surface. It is recorded here rather than
-    // left to be discovered, and the fix is a table shape, not a comment.
-    .arg(
-      Arg::new("daemon")
-        .long("daemon")
-        .global(true)
-        .action(ArgAction::SetTrue)
-        .help("ask a running intentd instead of this process"),
-    );
+    .disable_help_subcommand(true);
+
+  // **EACH ROOT-LEVEL FLAG IS A ROW IN THE TABLE'S `globals` LIST** (issue
+  // I177f67b), `--daemon` and `--project`, and its basis is on its row. Each is
+  // a clap global, so a flag that worked in only one position cannot happen:
+  // `intent --daemon st list` and `intent st list --daemon` are one
+  // invocation. `--daemon` was built by hand here, because the table had no
+  // row shape for a root-level flag, and that second home is gone.
+  for global in table.globals.iter().filter(|g| g.flag.ships()) {
+    root = root.arg(arg_for(&global.flag, "the root").global(true));
+  }
 
   for family in &table.families {
     let Some(family_entry) = family.entries.iter().find(|e| e.verb().is_none()) else {
@@ -387,7 +362,7 @@ pub fn build(table: &Table) -> Command {
       continue;
     }
 
-    let mut cmd = command_for(&family.name, family_entry);
+    let mut cmd = command_for(&family.name, family_entry, &table.globals);
     let verbs: Vec<&Entry> = family
       .entries
       .iter()
@@ -395,7 +370,7 @@ pub fn build(table: &Table) -> Command {
       .collect();
 
     for entry in &verbs {
-      cmd = cmd.subcommand(leaf(entry));
+      cmd = cmd.subcommand(leaf(entry, &table.globals));
     }
     // **THE PREDICATE MOVED TO `dispatch`, AND THE CONDITION IS UNCHANGED.**
     // At this point `family_entry` is already known shipped, so
@@ -491,7 +466,10 @@ pub fn build(table: &Table) -> Command {
     if !entry.is_shipped() {
       continue;
     }
-    root = root.subcommand(with_args(command_for(&entry.path, entry), entry));
+    root = root.subcommand(with_args(
+      command_for(&entry.path, entry, &table.globals),
+      entry,
+    ));
   }
   root
 }
@@ -520,10 +498,22 @@ fn help_verb() -> Command {
 /// Callers filter on `is_shipped()` before reaching here, which is what keeps
 /// an alias on a `retire` row retired: registering it would bring a withdrawn
 /// command back through its old spelling while the canonical one stays gone.
-fn command_for(name: &str, entry: &Entry) -> Command {
+fn command_for(name: &str, entry: &Entry, globals: &[Global]) -> Command {
   let mut cmd = Command::new(name.to_string())
     .about(entry.help.clone())
     .disable_help_subcommand(true);
+  // **A COMMAND THAT REFUSES A ROOT-LEVEL FLAG DOES NOT OFFER IT IN ITS HELP**
+  // (issue I177f67b). clap carries a global to each command that does not
+  // declare its id, so a hidden copy here takes the global's place, and its
+  // own `global` carries it, hidden, to each command under this one. clap still
+  // parses the flag, so `render::run` meets it and refuses it with the reason
+  // the table declares, where clap would refuse it as an unknown argument.
+  for global in globals
+    .iter()
+    .filter(|g| g.flag.ships() && g.refusal_for(&entry.path).is_some())
+  {
+    cmd = cmd.arg(arg_for(&global.flag, &entry.path).global(true).hide(true));
+  }
   for alias in entry.alias_verbs() {
     // VISIBLE, because a declared alias is a documented spelling: a hidden one
     // would work and be undiscoverable, which is a different way of not
@@ -542,9 +532,9 @@ fn command_for(name: &str, entry: &Entry) -> Command {
 }
 
 /// One leaf verb, with its positional arguments and flags.
-fn leaf(entry: &Entry) -> Command {
+fn leaf(entry: &Entry, globals: &[Global]) -> Command {
   let verb = entry.verb().unwrap_or(&entry.path);
-  with_args(command_for(verb, entry), entry)
+  with_args(command_for(verb, entry, globals), entry)
 }
 
 fn with_args(mut cmd: Command, entry: &Entry) -> Command {
@@ -694,10 +684,6 @@ fn positionals_of(mut cmd: Command, entry: &Entry, only: Option<&[String]>) -> C
 
 /// The entry's shipped flags, as clap args on `cmd`: every one of them, or with
 /// `only`, those answering to one of its spellings -- a verb leaf's own set.
-#[allow(
-  clippy::panic,
-  reason = "INVARIANT: a flag with no usable spelling is refused as a table defect, so reaching the panic is a build defect"
-)]
 fn flags(mut cmd: Command, entry: &Entry, only: Option<&[String]>) -> Command {
   for flag in &entry.flags {
     if let Some(only) = only
@@ -724,134 +710,139 @@ fn flags(mut cmd: Command, entry: &Entry, only: Option<&[String]>) -> Command {
     if !flag.ships() {
       continue;
     }
-    let short = flag.short();
-    // **A SHORT-ONLY FLAG IS BUILT, NOT DROPPED.** This was `let Some(long) =
-    // ... else { continue }`, so a flag with no long spelling vanished with no
-    // diagnostic -- three `keep` flags declared in the table and present in no
-    // surface (`claude subagents -v`, `claude skills -v`, `fileindex -r`).
-    // IN-AG-NO-SILENT-001, three times, and invisible from either end: the
-    // table said it shipped and the binary said no such flag.
-    let long = flag.long();
-    // A flag with neither spelling cannot be built at all, and the table and
-    // the spine disagree about what exists. Refusing is the only honest move:
-    // continuing here is what hid the three above.
-    let id = match flag.arg_id() {
-      Some(id) => id,
-      None => panic!(
-        "dispatch table: a flag on `{}` declares no usable spelling ({:?}); the table claims a \
-         flag the spine cannot build",
-        entry.path, flag.spellings
-      ),
-    };
-    let mut a = Arg::new(id).help(flag.help.clone());
-    if let Some(long) = long {
-      a = a.long(long);
-    }
-    if let Some(short) = short {
-      a = a.short(short);
-    }
-    a = if flag.kind == "bool" {
-      a.action(ArgAction::SetTrue)
-    } else {
-      a.action(ArgAction::Set)
-    };
-    // **The authored placeholder, where clap otherwise prints the argument's
-    // internal id.** `--evidence <evidence>` was clap's fallback showing our
-    // own identifier back to the reader; the table says `<ref>`. 35 rows
-    // declared one and the surface showed none of them (issue 0035).
-    //
-    // The delimiters are stripped because clap adds its own: the table writes
-    // `<text>` and `[dir]` as the reader should SEE them, and passing either
-    // through unstripped renders `<<text>>`. A value with no delimiters --
-    // `open|closed|all` -- is passed whole and clap wraps it once.
-    if let Some(value) = &flag.value
-      && flag.kind != "bool"
-    {
-      // **THE `...` IS STRIPPED AND READ NO FURTHER.** It is a rendering, and
-      // the fact it used to carry -- this flag takes a list -- is `arity`,
-      // below. Passing the whole string through as a name is what produced
-      // `--files <<path> ...>`, the double-bracket rendering this strip exists
-      // to prevent.
-      //
-      // **THIS FUNCTION WROTE `num_args` TWICE, THIRTY LINES APART** (vc, under
-      // hv's standing Highlander review): once from the `...` in this string
-      // and once from `arity_bounds`. It was benign only while the two carriers
-      // had disjoint populations, and the ruling that makes `arity`
-      // authoritative ends that -- the three rows carrying `...` now declare
-      // `arity: "1..n"`, so both writers would have covered them. **The fix is
-      // the DELETION, not a test that the two agree**: a test would make the
-      // second writer permanent and merely require it to be right.
-      let name = placeholder(value);
-      a = a.value_name(name.to_string());
-    }
-    // **A DECLARED ARITY REACHES clap, AND ON A FLAG THAT MEANS `=`.** The
-    // register says `--editor` takes `0..1` values -- `intent edit st ST0001
-    // --editor` uses `$VISUAL`, `--editor=vim` names one. Read as a plain
-    // optional value it is AMBIGUOUS rather than merely loose: `edit` has three
-    // positionals, so `--editor vim` gives clap no way to know whether `vim` is
-    // the program or the next positional, and it will take it as the program
-    // and then refuse the row for a missing argument. `require_equals` is what
-    // makes the optional value decidable, so it is not a stylistic preference
-    // about `=` -- it is the half without which the arity cannot be honoured at
-    // all.
-    //
-    // Applied only where the table declares an arity, so the 100-odd flags that
-    // declare none keep `ArgAction::Set`'s exactly-one and this changes nothing
-    // for them.
-    if let Some((min, max)) = dispatch::arity_bounds(&flag.arity)
-      && flag.kind != "bool"
-    {
-      a = match max {
-        Some(max) => a.num_args(min..=max),
-        // **AN UNBOUNDED FLAG REPEATS; IT DOES NOT TAKE A GREEDY LIST**
-        // (issue 0305). `num_args(min..)` beside `ArgAction::Set` inverted both
-        // halves of what the row declares: the value list had no terminator, so
-        // the next POSITIONAL was read as another value, and `Set` refused the
-        // second occurrence outright. `intent search --kind def <name>` --
-        // the spelling `CLAUDE.md`, `AGENTS.md`, the Highlander rule and three
-        // skills all prescribe as THE prior-art check -- therefore answered
-        // `nothing to search for`, while the `...` in its own help line
-        // promised a repetition the parser rejected.
-        //
-        // **THE SWALLOW IS WORSE AWAY FROM `search`, WHICH IS WHY THIS IS
-        // READ FROM THE ARITY AND NOT PATCHED ON THREE NAMES.** `at new
-        // --covers <acid>... <STID> <ATID>` ate both required positionals and
-        // `critic --files <path>... [LANG]` ate the language. A future seventh
-        // row would inherit the defect in silence under a name-shaped fix, for
-        // the reason `flag_reachability.rs` states about hand-listed
-        // populations: the census is what misses the instance.
-        //
-        // Costs one undocumented spelling, stated rather than discovered:
-        // `--kind def ref` no longer reads as two values. It is the same greed.
-        None => a.action(ArgAction::Append).num_args(1),
-      };
-      if min == 0 {
-        a = a.require_equals(true);
-      }
-    }
-    // **Declared requiredness reaches the parser**, so the usage line stops
-    // presenting a required flag as optional. It is belt-and-braces rather than
-    // the only thing standing there: the facade guards the same values and
-    // catches the case this cannot, an EMPTY value that satisfies clap.
-    if flag.required {
-      a = a.required(true);
-    }
-    // A default makes the flag always-present downstream, so it is applied only
-    // where the table names a literal one.
-    if let Some(default) = &flag.default
-      && flag.kind != "bool"
-    {
-      a = a.default_value(default.clone());
-    }
-    // A flag the register marks `global` is taken after a verb as well as
-    // before it (issue If003637), so `intent issues add --project <p>` is not
-    // refused as an unknown flag.
-    if flag.global {
-      a = a.global(true);
-    }
-    cmd = cmd.arg(a);
+    cmd = cmd.arg(arg_for(flag, &entry.path));
   }
   cmd
+}
+
+/// One flag row as a clap arg, for the row at `at` or for the root: the one
+/// reading of a [`Flag`] that the row flags and the root-level flags share
+/// (issue I177f67b).
+#[allow(
+  clippy::panic,
+  reason = "INVARIANT: a flag with no usable spelling is refused as a table defect, so reaching the panic is a build defect"
+)]
+fn arg_for(flag: &Flag, at: &str) -> Arg {
+  let short = flag.short();
+  // **A SHORT-ONLY FLAG IS BUILT, NOT DROPPED.** This was `let Some(long) =
+  // ... else { continue }`, so a flag with no long spelling vanished with no
+  // diagnostic -- three `keep` flags declared in the table and present in no
+  // surface (`claude subagents -v`, `claude skills -v`, `fileindex -r`).
+  // IN-AG-NO-SILENT-001, three times, and invisible from either end: the
+  // table said it shipped and the binary said no such flag.
+  let long = flag.long();
+  // A flag with neither spelling cannot be built at all, and the table and
+  // the spine disagree about what exists. Refusing is the only honest move:
+  // continuing here is what hid the three above.
+  let id = match flag.arg_id() {
+    Some(id) => id,
+    None => panic!(
+      "dispatch table: a flag on `{at}` declares no usable spelling ({:?}); the table claims a \
+       flag the spine cannot build",
+      flag.spellings
+    ),
+  };
+  let mut a = Arg::new(id).help(flag.help.clone());
+  if let Some(long) = long {
+    a = a.long(long);
+  }
+  if let Some(short) = short {
+    a = a.short(short);
+  }
+  a = if flag.kind == "bool" {
+    a.action(ArgAction::SetTrue)
+  } else {
+    a.action(ArgAction::Set)
+  };
+  // **The authored placeholder, where clap otherwise prints the argument's
+  // internal id.** `--evidence <evidence>` was clap's fallback showing our
+  // own identifier back to the reader; the table says `<ref>`. 35 rows
+  // declared one and the surface showed none of them (issue 0035).
+  //
+  // The delimiters are stripped because clap adds its own: the table writes
+  // `<text>` and `[dir]` as the reader should SEE them, and passing either
+  // through unstripped renders `<<text>>`. A value with no delimiters --
+  // `open|closed|all` -- is passed whole and clap wraps it once.
+  if let Some(value) = &flag.value
+    && flag.kind != "bool"
+  {
+    // **THE `...` IS STRIPPED AND READ NO FURTHER.** It is a rendering, and
+    // the fact it used to carry -- this flag takes a list -- is `arity`,
+    // below. Passing the whole string through as a name is what produced
+    // `--files <<path> ...>`, the double-bracket rendering this strip exists
+    // to prevent.
+    //
+    // **THIS FUNCTION WROTE `num_args` TWICE, THIRTY LINES APART** (vc, under
+    // hv's standing Highlander review): once from the `...` in this string
+    // and once from `arity_bounds`. It was benign only while the two carriers
+    // had disjoint populations, and the ruling that makes `arity`
+    // authoritative ends that -- the three rows carrying `...` now declare
+    // `arity: "1..n"`, so both writers would have covered them. **The fix is
+    // the DELETION, not a test that the two agree**: a test would make the
+    // second writer permanent and merely require it to be right.
+    let name = placeholder(value);
+    a = a.value_name(name.to_string());
+  }
+  // **A DECLARED ARITY REACHES clap, AND ON A FLAG THAT MEANS `=`.** The
+  // register says `--editor` takes `0..1` values -- `intent edit st ST0001
+  // --editor` uses `$VISUAL`, `--editor=vim` names one. Read as a plain
+  // optional value it is AMBIGUOUS rather than merely loose: `edit` has three
+  // positionals, so `--editor vim` gives clap no way to know whether `vim` is
+  // the program or the next positional, and it will take it as the program
+  // and then refuse the row for a missing argument. `require_equals` is what
+  // makes the optional value decidable, so it is not a stylistic preference
+  // about `=` -- it is the half without which the arity cannot be honoured at
+  // all.
+  //
+  // Applied only where the table declares an arity, so the 100-odd flags that
+  // declare none keep `ArgAction::Set`'s exactly-one and this changes nothing
+  // for them.
+  if let Some((min, max)) = dispatch::arity_bounds(&flag.arity)
+    && flag.kind != "bool"
+  {
+    a = match max {
+      Some(max) => a.num_args(min..=max),
+      // **AN UNBOUNDED FLAG REPEATS; IT DOES NOT TAKE A GREEDY LIST**
+      // (issue 0305). `num_args(min..)` beside `ArgAction::Set` inverted both
+      // halves of what the row declares: the value list had no terminator, so
+      // the next POSITIONAL was read as another value, and `Set` refused the
+      // second occurrence outright. `intent search --kind def <name>` --
+      // the spelling `CLAUDE.md`, `AGENTS.md`, the Highlander rule and three
+      // skills all prescribe as THE prior-art check -- therefore answered
+      // `nothing to search for`, while the `...` in its own help line
+      // promised a repetition the parser rejected.
+      //
+      // **THE SWALLOW IS WORSE AWAY FROM `search`, WHICH IS WHY THIS IS
+      // READ FROM THE ARITY AND NOT PATCHED ON THREE NAMES.** `at new
+      // --covers <acid>... <STID> <ATID>` ate both required positionals and
+      // `critic --files <path>... [LANG]` ate the language. A future seventh
+      // row would inherit the defect in silence under a name-shaped fix, for
+      // the reason `flag_reachability.rs` states about hand-listed
+      // populations: the census is what misses the instance.
+      //
+      // Costs one undocumented spelling, stated rather than discovered:
+      // `--kind def ref` no longer reads as two values. It is the same greed.
+      None => a.action(ArgAction::Append).num_args(1),
+    };
+    if min == 0 {
+      a = a.require_equals(true);
+    }
+  }
+  // **Declared requiredness reaches the parser**, so the usage line stops
+  // presenting a required flag as optional. It is belt-and-braces rather than
+  // the only thing standing there: the facade guards the same values and
+  // catches the case this cannot, an EMPTY value that satisfies clap.
+  if flag.required {
+    a = a.required(true);
+  }
+  // A default makes the flag always-present downstream, so it is applied only
+  // where the table names a literal one.
+  if let Some(default) = &flag.default
+    && flag.kind != "bool"
+  {
+    a = a.default_value(default.clone());
+  }
+  a
 }
 
 /// A declared `value` split into the name clap should print and whether the row
@@ -1894,6 +1885,58 @@ mod tests {
       blank.is_empty(),
       "these subcommands render with no description in their parent's --help: {blank:?}"
     );
+  }
+
+  /// Issue I177f67b: **every command takes each root-level flag that ships,
+  /// before or after its verb, and a command that refuses one still parses
+  /// it, hidden from its help**, so that the refusal says why in place of a
+  /// parse error. Walked at every depth of the built surface, after clap has
+  /// carried each root-level flag down, so a command added later is checked
+  /// by existing.
+  #[test]
+  fn every_command_takes_each_root_level_flag_and_hides_it_where_it_refuses_it() {
+    fn walk(cmd: &Command, path: &str, global: &Global, id: &str, wrong: &mut Vec<String>) {
+      for sub in cmd.get_subcommands() {
+        let here = format!("{path} {}", sub.get_name()).trim().to_string();
+        let refused = global.refusal_for(&here).is_some();
+        match sub.get_arguments().find(|a| a.get_id() == id) {
+          None => wrong.push(format!("`{here}` does not take --{id}")),
+          Some(arg) if arg.is_hide_set() != refused => wrong.push(format!(
+            "`{here}` {} --{id} in its help, and the table says that it {} it",
+            if refused { "lists" } else { "hides" },
+            if refused { "refuses" } else { "takes" },
+          )),
+          Some(_) => {}
+        }
+        walk(sub, &here, global, id, wrong);
+      }
+    }
+    let table = dispatch::table();
+    let mut root = build(&table);
+    root.build();
+    let mut wrong = Vec::new();
+    let mut walked = false;
+    for global in table.globals.iter().filter(|g| g.flag.ships()) {
+      let id = global
+        .flag
+        .arg_id()
+        .expect("a root-level flag has a long spelling");
+      let at_root = root
+        .get_arguments()
+        .find(|a| a.get_id() == id.as_str())
+        .unwrap_or_else(|| panic!("the root does not take --{id}"));
+      assert!(
+        !at_root.is_hide_set(),
+        "--{id} is hidden from `intent --help`"
+      );
+      walk(&root, "", global, &id, &mut wrong);
+      walked = true;
+    }
+    assert!(
+      walked,
+      "the table declares no root-level flag that ships, so this test checks nothing"
+    );
+    assert!(wrong.is_empty(), "{wrong:#?}");
   }
 
   #[test]

@@ -160,13 +160,44 @@ fn surface_wide(table: &Table) -> Result<String, Failure> {
 - **{}**. Where a usage error names an argument or a command, a `remedy:` line says what the command takes and which `--help` explains it.
 - **{}**. A command that needs an Intent project says so when it runs outside one.
 - `--help` works on every command. `--daemon` sends any command to a running intentd, and exits 2 when none answers.
-
+{}
 ",
     inv("INV-04")?,
     inv("INV-01")?,
     inv("INV-02")?,
     inv("INV-03")?,
+    refusable_flags(table),
   ))
+}
+
+/// One line for each root-level flag that some commands refuse (issue
+/// I177f67b): what it does, and each command that refuses it, read from the
+/// table's `globals` list, so the guide names the same commands that refuse.
+fn refusable_flags(table: &Table) -> String {
+  table
+    .globals
+    .iter()
+    .filter(|g| g.flag.ships() && !g.refused.is_empty())
+    .filter_map(|g| {
+      let long = g.flag.long()?;
+      let value = g.flag.value.as_deref().map(|v| format!(" {v}")).unwrap_or_default();
+      let refused: Vec<String> = g
+        .refused
+        .iter()
+        .flat_map(|r| r.paths.iter())
+        .map(|p| format!("`intent {p}`"))
+        .collect();
+      let mcp = match g.flag.exposed_on_mcp {
+        true => format!(" The MCP tool of each command that takes it has a `{long}` parameter."),
+        false => String::new(),
+      };
+      Some(format!(
+        "- `--{long}{value}`: {}. Every command takes it, before or after its verb, except these, which refuse it and say why: {}.{mcp}\n",
+        g.flag.help,
+        refused.join(", ")
+      ))
+    })
+    .collect()
 }
 
 /// Every shipped command, grouped by family in table order.

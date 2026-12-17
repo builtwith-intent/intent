@@ -524,32 +524,94 @@ pub enum ResolveError {
     registered: Vec<Candidate>,
     stale: Vec<(PathBuf, String)>,
   },
+  /// A path that is not there.
+  #[error("`{wanted}` does not exist")]
+  Missing { wanted: String },
+  /// A path that is there and cannot be read: a part of it this user cannot
+  /// search, a file where a directory must be, or a loop of links.
+  #[error("`{wanted}` cannot be read: {source}")]
+  Unreadable {
+    wanted: String,
+    source: std::io::Error,
+  },
+  /// A path with no project at it or above it.
+  #[error("`{wanted}` is in no Intent project: nothing at or above {} holds intent/.config/config.json", .at.display())]
+  NoProject { wanted: String, at: PathBuf },
+  /// A path to a project that this build cannot open, as it stands, with the
+  /// directory the path names. The project's own refusal says why.
+  #[error("{source}")]
+  Unopenable { at: PathBuf, source: ProjectError },
 }
 
 impl crate::remedy::Remedy for ResolveError {
   fn remedy(&self) -> String {
     match self {
       Self::Registry(e) => e.remedy(),
-      Self::Ambiguous { .. } => "name it by its registered root or its project_id, which are unique. Nothing was read or written.".to_string(),
-      Self::NoMatch { .. } => "name a project by its root, its project_id, its directory name or its project_name. `intent discover <dir>` registers the projects under a directory. Nothing was read or written.".to_string(),
+      Self::Ambiguous { .. } => "name it by a path to a directory in it, which names one project. Nothing was read or written.".to_string(),
+      Self::NoMatch { .. } => "name a project by a path to a directory in it, or by its project_id, its directory name or its project_name. `intent discover <dir>` registers the projects under a directory. Nothing was read or written.".to_string(),
+      Self::Missing { .. } => "name an existing directory inside an Intent project. The shell expands ~ only when it is not quoted. Nothing was read or written.".to_string(),
+      Self::Unreadable { .. } => "name a directory inside an Intent project that this user can read. Nothing was read or written.".to_string(),
+      Self::NoProject { .. } => "name a directory inside an Intent project, or a registered project by name. Nothing was read or written.".to_string(),
+      Self::Unopenable { source, .. } => source.remedy(),
     }
   }
 }
 
-/// The registered project `wanted` names (issue 0590).
+/// Whether a `--project` value is spelled as a path (issue I177f67b): it holds
+/// a `/`, or it is `.` or `..`. Any other value is a name, even where a
+/// directory under the working directory has that name, so what a value means
+/// never depends on where the caller runs it.
+fn spelled_as_path(wanted: &str) -> bool {
+  wanted.contains('/') || wanted == "." || wanted == ".."
+}
+
+/// The project a path names (issue I177f67b): the one at or above it, found
+/// as [`Project::discover`] finds the working directory's, whether the
+/// registry lists it or not. A relative path is read from the process's
+/// working directory, which is the caller's.
+fn at_path(wanted: &str) -> Result<Project, ResolveError> {
+  let at = std::fs::canonicalize(wanted).map_err(|source| match source.kind() {
+    std::io::ErrorKind::NotFound => ResolveError::Missing {
+      wanted: wanted.to_string(),
+    },
+    _ => ResolveError::Unreadable {
+      wanted: wanted.to_string(),
+      source,
+    },
+  })?;
+  match Project::discover(&at) {
+    Ok(project) => Ok(project),
+    Err(ProjectError::NotFound(_)) => Err(ResolveError::NoProject {
+      wanted: wanted.to_string(),
+      at,
+    }),
+    Err(source) => Err(ResolveError::Unopenable { at, source }),
+  }
+}
+
+/// The project `wanted` names (issue 0590): by a path, else by a name that
+/// the registry answers.
 ///
-/// **TWO TIERS, AND THE FIRST CANNOT BE SHADOWED BY THE SECOND.** An exact
-/// name, a path (one spelled with a `/`) to the root or the project's `project_id`,
-/// wins outright when one project carries it. Only then is `wanted` read as a
-/// name, case-insensitive, against each project's directory name and its
-/// `project_name`, because the directory is what tells two checkouts of one
-/// project apart (hv, 2026-09-03: `Intentv2` declares itself `Intent`).
+/// **A PATH IS READ FIRST, AND THE REGISTRY IS NOT ASKED FOR IT** (issue
+/// I177f67b). A value spelled as a path names the project at or above it, as
+/// `git -C` finds a repository, so a project the registry does not list is
+/// reached as well. Naming a project is the safety rule of issue 0590, and a
+/// path names one.
+///
+/// **A NAME HAS TWO TIERS, AND THE FIRST CANNOT BE SHADOWED BY THE SECOND.** A
+/// project's `project_id` wins outright when one project carries it. Only then
+/// is `wanted` read, case-insensitive, against each project's directory name
+/// and its `project_name`, because the directory is what tells two checkouts
+/// of one project apart (hv, 2026-09-03: `Intentv2` declares itself `Intent`).
 ///
 /// **NEVER THE WORKING DIRECTORY'S PROJECT.** Two matches are refused naming
 /// both and none is refused listing the registry, so an issue can never be
 /// filed in an estate the caller did not name. A registered root that no
 /// longer opens is listed in the refusal and never matched.
 pub fn resolve(registry: &Path, wanted: &str) -> Result<Project, ResolveError> {
+  if spelled_as_path(wanted) {
+    return at_path(wanted);
+  }
   let mut open = Vec::new();
   let mut stale = Vec::new();
   for root in load(registry)?.roots() {
@@ -563,16 +625,7 @@ pub fn resolve(registry: &Path, wanted: &str) -> Result<Project, ResolveError> {
     project_name: p.config().project_name.clone(),
     root: p.root().to_path_buf(),
   };
-  // A value is read as a path only when it is spelled as one, so a bare name
-  // that happens to be a directory under the working directory stays a name.
-  let wanted_path = wanted
-    .contains('/')
-    .then(|| std::fs::canonicalize(wanted).ok())
-    .flatten();
-  let exact = |p: &Project| {
-    (wanted_path.is_some() && std::fs::canonicalize(p.root()).ok() == wanted_path)
-      || p.config().identity() == Some(wanted)
-  };
+  let exact = |p: &Project| p.config().identity() == Some(wanted);
   let folded = wanted.to_lowercase();
   let named = |p: &Project| {
     p.directory_name().map(|d| d.to_lowercase()) == Some(folded.clone())
@@ -743,5 +796,130 @@ mod tests {
       "a walk at depth 0 registered a project under its directory: {found:?}"
     );
     assert_eq!(load(&registry).expect("load").roots(), [live, elsewhere]);
+  }
+
+  /// A project whose config declares `project_name`, for the name tier.
+  fn named_project(root: &Path, name: &str) {
+    std::fs::create_dir_all(root.join("intent/.config")).expect("config dir");
+    std::fs::write(
+      Project::config_path(root),
+      format!("{{\"intent_version\": \"3.0.2\", \"project_name\": \"{name}\"}}"),
+    )
+    .expect("config");
+  }
+
+  /// Issue I177f67b: a value with a `/` in it, or `.` or `..`, is a path, and
+  /// any other value is a name, even one that is also a directory.
+  #[test]
+  fn a_value_is_a_path_by_its_spelling_alone() {
+    for path in [
+      ".", "..", "./here", "../there", "/abs", "sub/dir", "~/quoted",
+    ] {
+      assert!(spelled_as_path(path), "`{path}` was read as a name");
+    }
+    for name in ["gamma", "Intent", ".hidden", "...", "~"] {
+      assert!(!spelled_as_path(name), "`{name}` was read as a path");
+    }
+  }
+
+  /// Issue I177f67b: a path names the project at or above it, as `git -C`
+  /// finds a repository, whether the registry lists that project or not.
+  #[test]
+  fn a_path_names_the_project_at_or_above_it_listed_or_not() {
+    let dir = tempfile::tempdir().expect("tempdir");
+    let base = dir.path().canonicalize().expect("canonical");
+    let listed = base.join("listed");
+    let unlisted = base.join("unlisted");
+    project(&listed, "3.0.2");
+    project(&unlisted, "3.0.2");
+    std::fs::create_dir_all(unlisted.join("deep/er")).expect("a directory inside it");
+    let registry = base.join("config/projects.json");
+    add(&registry, std::slice::from_ref(&listed), AddedBy::Explore).expect("register one");
+
+    for (wanted, root) in [
+      (listed.join("intent"), &listed),
+      (unlisted.clone(), &unlisted),
+      (unlisted.join("deep/er"), &unlisted),
+    ] {
+      let found = resolve(&registry, &wanted.display().to_string())
+        .unwrap_or_else(|e| panic!("`{}` was refused: {e}", wanted.display()));
+      assert_eq!(
+        found.root(),
+        root.as_path(),
+        "`{}` named the wrong project",
+        wanted.display()
+      );
+    }
+  }
+
+  /// Issue I177f67b: a path that does not exist is refused as one, and the
+  /// remedy names the quoted `~` that the shell did not expand.
+  #[test]
+  fn a_path_that_does_not_exist_is_refused_as_one() {
+    use crate::remedy::Remedy;
+    let dir = tempfile::tempdir().expect("tempdir");
+    let base = dir.path().canonicalize().expect("canonical");
+    let wanted = base.join("missing").display().to_string();
+
+    let refused = resolve(&base.join("config/projects.json"), &wanted)
+      .expect_err("a path that does not exist was accepted");
+    assert_eq!(refused.to_string(), format!("`{wanted}` does not exist"));
+    assert_eq!(
+      refused.remedy(),
+      "name an existing directory inside an Intent project. The shell expands ~ only when it is not quoted. Nothing was read or written."
+    );
+  }
+
+  /// Issue I177f67b: a path in no project is refused naming where the walk
+  /// looked. The remedy does not send the caller to `intent init`, which is
+  /// the remedy for a working directory in no project.
+  #[test]
+  fn a_path_in_no_project_is_refused_naming_where_it_looked() {
+    use crate::remedy::Remedy;
+    let dir = tempfile::tempdir().expect("tempdir");
+    let base = dir.path().canonicalize().expect("canonical");
+    let plain = base.join("plain");
+    std::fs::create_dir_all(&plain).expect("a directory in no project");
+    let wanted = plain.display().to_string();
+
+    let refused = resolve(&base.join("config/projects.json"), &wanted)
+      .expect_err("a path in no project was accepted");
+    assert_eq!(
+      refused.to_string(),
+      format!(
+        "`{wanted}` is in no Intent project: nothing at or above {wanted} holds intent/.config/config.json"
+      )
+    );
+    assert_eq!(
+      refused.remedy(),
+      "name a directory inside an Intent project, or a registered project by name. Nothing was read or written."
+    );
+  }
+
+  /// Issue I177f67b: a name that the registry cannot answer is refused with a
+  /// remedy that names the path form. A path names one project, and a
+  /// `project_id` does not, because two clones of one project share it.
+  #[test]
+  fn a_refused_name_is_told_the_path_form() {
+    use crate::remedy::Remedy;
+    let dir = tempfile::tempdir().expect("tempdir");
+    let base = dir.path().canonicalize().expect("canonical");
+    let one = base.join("one");
+    let two = base.join("two");
+    named_project(&one, "Shared");
+    named_project(&two, "Shared");
+    let registry = base.join("config/projects.json");
+    add(&registry, &[one, two], AddedBy::Explore).expect("register both");
+
+    let none = resolve(&registry, "nowhere").expect_err("an unknown name was accepted");
+    assert_eq!(
+      none.remedy(),
+      "name a project by a path to a directory in it, or by its project_id, its directory name or its project_name. `intent discover <dir>` registers the projects under a directory. Nothing was read or written."
+    );
+    let both = resolve(&registry, "shared").expect_err("a shared name was accepted");
+    assert_eq!(
+      both.remedy(),
+      "name it by a path to a directory in it, which names one project. Nothing was read or written."
+    );
   }
 }

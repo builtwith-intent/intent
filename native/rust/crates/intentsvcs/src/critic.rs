@@ -1166,9 +1166,15 @@ pub enum Held {
 /// `--no-renames`, so a file renamed and edited is listed ADDED at its new path;
 /// with rename detection it was `R`, the filter dropped it, and it was committed
 /// unexamined.
-pub fn staged_subjects() -> Result<Vec<Subject>, CriticError> {
+///
+/// **THE STAGING AREA OF THE REPOSITORY AT `at`** (issue I177f67b), which is
+/// the project the invocation names and need not be the process's working
+/// directory. Both git processes run with `-C at`.
+pub fn staged_subjects(at: &Path) -> Result<Vec<Subject>, CriticError> {
   use std::os::unix::ffi::OsStrExt;
   let out = std::process::Command::new("git")
+    .arg("-C")
+    .arg(at)
     .args([
       "diff",
       "--cached",
@@ -1213,7 +1219,7 @@ pub fn staged_subjects() -> Result<Vec<Subject>, CriticError> {
       });
     }
   }
-  let blobs = read_blobs(wanted.iter().map(|(_, id)| id.as_str()))?;
+  let blobs = read_blobs(at, wanted.iter().map(|(_, id)| id.as_str()))?;
   // A short answer would leave a file judged as EMPTY, which reads as clean.
   if blobs.len() != wanted.len() {
     return Err(CriticError::Index(format!(
@@ -1230,8 +1236,12 @@ pub fn staged_subjects() -> Result<Vec<Subject>, CriticError> {
   Ok(subjects)
 }
 
-/// The blobs these ids name, in order, through one `git cat-file --batch`.
-fn read_blobs<'a>(ids: impl Iterator<Item = &'a str>) -> Result<Vec<Vec<u8>>, CriticError> {
+/// The blobs these ids name in the repository at `at`, in order, through one
+/// `git cat-file --batch`.
+fn read_blobs<'a>(
+  at: &Path,
+  ids: impl Iterator<Item = &'a str>,
+) -> Result<Vec<Vec<u8>>, CriticError> {
   use std::io::Write;
   let request: String = ids.map(|id| format!("{id}\n")).collect();
   if request.is_empty() {
@@ -1239,6 +1249,8 @@ fn read_blobs<'a>(ids: impl Iterator<Item = &'a str>) -> Result<Vec<Vec<u8>>, Cr
   }
   let cannot = |e: std::io::Error| CriticError::Index(format!("cannot read the staged blobs: {e}"));
   let mut child = std::process::Command::new("git")
+    .arg("-C")
+    .arg(at)
     .args(["cat-file", "--batch"])
     .stdin(std::process::Stdio::piped())
     .stdout(std::process::Stdio::piped())
@@ -1662,6 +1674,41 @@ pub fn run(
 #[cfg(test)]
 mod tests {
   use super::*;
+
+  /// Issue I177f67b: `--staged` reads the staging area of the project that
+  /// the invocation names, which need not be the process's working
+  /// directory. This test runs in this crate's directory, in a checkout whose
+  /// staging area holds other paths or none.
+  #[test]
+  fn the_staged_set_is_read_at_the_directory_it_is_given() {
+    let dir = tempfile::tempdir().expect("tempdir");
+    let root = dir.path();
+    let git = |args: &[&str]| {
+      let status = std::process::Command::new("git")
+        .arg("-C")
+        .arg(root)
+        .args(args)
+        .status()
+        .expect("run git");
+      assert!(status.success(), "git {args:?}");
+    };
+    git(&["init", "-q"]);
+    std::fs::write(root.join("staged.rs"), "fn staged() {}\n").expect("write the file");
+    git(&["add", "staged.rs"]);
+
+    let read: Vec<(PathBuf, Vec<u8>)> = staged_subjects(root)
+      .expect("the staged set")
+      .into_iter()
+      .map(|subject| match subject.held {
+        Held::Staged(bytes) => (subject.path, bytes),
+        other => panic!("{} was read as {other:?}", subject.path.display()),
+      })
+      .collect();
+    assert_eq!(
+      read,
+      [(PathBuf::from("staged.rs"), b"fn staged() {}\n".to_vec())]
+    );
+  }
 
   // ---- the injection boundary -------------------------------------------
   //

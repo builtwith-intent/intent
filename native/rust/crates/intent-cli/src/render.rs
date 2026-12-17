@@ -49,6 +49,14 @@ pub(crate) fn fail(e: FacadeError) -> Failure {
 
 /// Dispatch one parsed invocation.
 pub fn run(matches: &ArgMatches) -> Result<(), Failure> {
+  // **THE PROJECT THIS INVOCATION NAMES, FOR AS LONG AS IT RUNS AND NO LONGER**
+  // (issue I177f67b). Set here from the invocation's own arguments, and put
+  // back as it was when the invocation ends. See [`naming`]. The table is read
+  // only when a project is named, to say whether this command refuses it.
+  let wanted = project_flag(matches)?;
+  let table = wanted.is_some().then(crate::dispatch::table);
+  let _naming = naming(wanted, true);
+
   // **THE `--daemon` GUARD IS HERE BECAUSE HERE IS THE ONLY PLACE THAT SEES
   // EVERY INVOCATION AND KNOWS WHAT WAS ASKED.** The flag is `global`, so it
   // parses on all ~130 commands while a handful have anywhere to send it; an
@@ -80,6 +88,13 @@ pub fn run(matches: &ArgMatches) -> Result<(), Failure> {
     && let Some(("help", _)) = m.subcommand()
   {
     return family_help(family);
+  }
+
+  // A command that refuses `--project` refuses it here, before it reads or
+  // writes, and after the family help above, which answers with the flag as
+  // it does without it (issue I177f67b).
+  if let Some(table) = &table {
+    refuse_declared(table, matches)?;
   }
 
   match matches.subcommand() {
@@ -884,6 +899,190 @@ fn watching_this_project(endpoint: &daemon::Endpoint, root: &Path) -> Result<boo
   }
 }
 
+std::thread_local! {
+  /// The `--project` value of the invocation that [`run`] answers on this
+  /// thread, for the door to read (issue I177f67b).
+  static NAMED: std::cell::RefCell<Option<String>> = const { std::cell::RefCell::new(None) };
+  /// Whether the door still has to say which project a named invocation acts
+  /// on ([`say_once`]).
+  static SAY: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// What [`run`] puts back when the invocation it answers ends.
+pub(crate) struct Naming {
+  outer: Option<String>,
+  outer_say: bool,
+}
+
+impl Drop for Naming {
+  fn drop(&mut self) {
+    let outer = self.outer.take();
+    NAMED.with(|named| *named.borrow_mut() = outer);
+    SAY.with(|say| say.set(self.outer_say));
+  }
+}
+
+/// Make `value` the project this thread's invocation names, until the guard
+/// drops.
+///
+/// **EACH INVOCATION READS ITS OWN `--project`, AND NO VALUE OUTLIVES ITS
+/// INVOCATION** (issue I177f67b). Most verbs reach the door through helpers
+/// that never see the arguments, so the value is carried beside the
+/// invocation rather than through every call. The explorer runs its `/`
+/// commands through [`crate::dispatch()`] on this thread, so each of them sets
+/// its own value, which is none when it names none, and the explorer's comes
+/// back when it ends. Without that, a `/` command would act on the project the
+/// explorer was started with after the operator had moved to another. The
+/// explorer takes its own value as its first move ([`take_named`]), and the
+/// MCP server sets one for each call that names a project.
+///
+/// `say` is whether the door prints the line that names the project. The MCP
+/// server passes `false` for itself and for each call: no reader sees its
+/// stderr, and its answer names what it read.
+pub(crate) fn naming(value: Option<String>, say: bool) -> Naming {
+  Naming {
+    outer: NAMED.with(|named| named.replace(value)),
+    outer_say: SAY.with(|said| said.replace(say)),
+  }
+}
+
+/// The project this invocation names with `--project`, if it names one.
+pub(crate) fn named() -> Option<String> {
+  NAMED.with(|named| named.borrow().clone())
+}
+
+/// Say once which project this invocation acts on, as `project: <name> at
+/// <root>`: the first time the door opens a project that `--project` named,
+/// and never again in the invocation, however often the door is asked.
+///
+/// **ON STDERR, FOR EVERY COMMAND** (issue I177f67b). Issue 0590 put it on
+/// stdout ahead of an issues write, and that rule does not hold for every
+/// write: `agents generate`, `st sync` and `export` print a document on
+/// stdout, and `edit` prints the one path a script reads. On stderr, a
+/// command's stdout is the same with `--project` as without it, and a
+/// terminal still shows the line first. The `wrote:` paths under it are
+/// relative to the root it names.
+fn say_once(project: &Project) {
+  if !SAY.with(|say| say.replace(false)) {
+    return;
+  }
+  let named = Named::of(project);
+  eprintln!("project: {} at {}", named.name, named.root.display());
+}
+
+/// Refuse a root-level flag that the command it was given to refuses, before
+/// the command reads or writes (issue I177f67b), with the reason and the
+/// remedy that the table declares for it. `--project` with no command is
+/// refused too, as `--daemon` with none is.
+///
+/// **APPLIED ONCE, HERE, OVER THE PATH THE PARSER RESOLVED**, for the reason
+/// [`refuse_unservable`] gives: a new command inherits the rule by existing.
+fn refuse_declared(table: &crate::dispatch::Table, matches: &ArgMatches) -> Result<(), Failure> {
+  let path = invoked_path(matches);
+  for global in &table.globals {
+    let Some(id) = global.flag.arg_id() else {
+      continue;
+    };
+    if !given(matches, &id) {
+      continue;
+    }
+    if path.is_empty() {
+      let value = global
+        .flag
+        .value
+        .as_deref()
+        .map(|v| format!(" {v}"))
+        .unwrap_or_default();
+      return Err(Failure::Error(format!(
+        "error: `--{id}` is given with no command, so nothing takes it\n  remedy: put a command after it, as in `intent --{id}{value} st list`"
+      )));
+    }
+    if let Some(refusal) = global.refusal_for(&path) {
+      return Err(Failure::Error(format!(
+        "error: `intent {path}` does not take --{id}: {}\n  remedy: {}",
+        refusal.why, refusal.remedy
+      )));
+    }
+  }
+  Ok(())
+}
+
+/// The project this invocation names, taken: from here until the invocation
+/// ends, the door reads the working directory.
+fn take_named() -> Option<String> {
+  NAMED.with(|named| named.borrow_mut().take())
+}
+
+/// The id of the root-level flag that names a project, `--project`, which is
+/// also the MCP parameter that carries it (issue I177f67b).
+pub(crate) const PROJECT_FLAG: &str = "project";
+
+/// The `--project` value this invocation was given, read at each level of its
+/// matches that declares the flag, from the root down (issue I177f67b).
+fn project_flag(matches: &ArgMatches) -> Result<Option<String>, Failure> {
+  let mut level = Some(matches);
+  while let Some(at) = level {
+    if let Some(value) = probe_undeclared_ok(at, PROJECT_FLAG)? {
+      return Ok(Some(value));
+    }
+    level = at.subcommand().map(|(_, sub)| sub);
+  }
+  Ok(None)
+}
+
+/// Where the door looked for an invocation's project, and what it found.
+struct Located {
+  /// The directory looked from: the working directory, the path `--project`
+  /// names, or the root of the project that a name names.
+  from: std::path::PathBuf,
+  /// The project, or why discovery found none, unrendered so that each caller
+  /// answers in its own way.
+  found: Result<Project, intentsvcs::project::ProjectError>,
+}
+
+/// **THE ONE DOOR TO WHICH PROJECT AN INVOCATION ACTS ON** (issue I177f67b):
+/// the one `--project` names, else the working directory's. Every command
+/// that takes its project from the working directory reads it here, and
+/// `cli_routing::the_working_directory_is_read_only_where_the_list_says`
+/// holds it here.
+///
+/// **NEVER THE WORKING DIRECTORY'S PROJECT IN PLACE OF A NAMED ONE** (issue
+/// 0590's rule). A value that names no project, or several, is refused with
+/// the resolver's own words, and nothing falls back.
+fn locate() -> Result<Located, Failure> {
+  if let Some(wanted) = named() {
+    let located = named_project(&wanted)?;
+    if let Ok(project) = &located.found {
+      say_once(project);
+    }
+    return Ok(located);
+  }
+  let from = std::env::current_dir()
+    .map_err(|e| format!("error: cannot read the working directory: {e}"))?;
+  let found = Project::discover(&from);
+  Ok(Located { from, found })
+}
+
+/// The project `wanted` names, by [`intentsvcs::projects::resolve`]. A path
+/// to a project this build cannot open is found as the working directory's
+/// would be, with the project's own refusal for the caller to answer.
+fn named_project(wanted: &str) -> Result<Located, Failure> {
+  use intentsvcs::projects::ResolveError;
+  let registry =
+    intentsvcs::userstate::project_registry().map_err(|e| Failure::Error(e.render()))?;
+  match intentsvcs::projects::resolve(&registry, wanted) {
+    Ok(project) => Ok(Located {
+      from: project.root().to_path_buf(),
+      found: Ok(project),
+    }),
+    Err(ResolveError::Unopenable { at, source }) => Ok(Located {
+      from: at,
+      found: Err(source),
+    }),
+    Err(e) => Err(Failure::Error(e.render())),
+  }
+}
+
 /// [`context`], for `guards` and `lang declared`, the readers the commit gate
 /// runs beside `doctor`: a config this binary cannot read at all answers as
 /// could-not-judge, exit 4, and a config it read and whose declaration it
@@ -922,13 +1121,12 @@ pub(crate) fn context() -> Result<(Project, FacadeContext), Failure> {
   })
 }
 
-/// [`context`]'s discovery, with the answer to a refusal the caller's.
+/// [`context`]'s discovery, through [`locate`], with the answer to a
+/// refusal the caller's.
 fn context_refusing(
   refusal: impl FnOnce(intentsvcs::project::ProjectError) -> Failure,
 ) -> Result<(Project, FacadeContext), Failure> {
-  let cwd = std::env::current_dir()
-    .map_err(|e| format!("error: cannot read the working directory: {e}"))?;
-  let project = Project::discover(&cwd).map_err(refusal)?;
+  let project = locate()?.found.map_err(refusal)?;
   let ctx = FacadeContext::for_project(
     &project,
     env!("CARGO_PKG_VERSION"),
@@ -1074,40 +1272,6 @@ fn terminal_width() -> usize {
     return w.0 as usize;
   }
   100
-}
-
-/// Who is raising this issue: `git config user.name`, or nobody.
-///
-/// **v2 reads four sources and this reads ONE, and the three that are missing
-/// were refused by a ratified guard rather than dropped.** v2's chain
-/// (`bin/intent_issues:169`) is `INTENT_AUTHOR`, `AUTHOR`, `git config
-/// user.name`, `$USER` -- and AC-11.3 permits the shipped surface exactly one
-/// environment variable, `COLUMNS`. Adding three needs an hv ruling and a row
-/// in `ALLOWED`, which is a question in front of hv rather than something to
-/// take while they are away. **The guard caught this on the first run and its
-/// own message says why it has to: every machine here has those variables set,
-/// so a quiet addition would have failed nothing.**
-///
-/// So the divergence is stated rather than silent: a user who sets
-/// `INTENT_AUTHOR` is ignored until that ruling lands. The common case is
-/// unaffected -- any machine that has ever made a commit has `user.name` -- and
-/// `git config` is a subprocess rather than an environment read, so the leg that
-/// does the real work is the one that survives the constraint.
-///
-/// **`None` rather than a placeholder when there is no identity**, which is
-/// exactly AC-11.3's own scenario: a brew-installed binary on a machine with no
-/// clone and no git config. Inventing `unknown` would sign an issue nobody
-/// signed.
-fn reporter() -> Option<String> {
-  let out = std::process::Command::new("git")
-    .args(["config", "user.name"])
-    .output()
-    .ok()?;
-  out
-    .status
-    .success()
-    .then(|| String::from_utf8_lossy(&out.stdout).trim().to_string())
-    .filter(|v| !v.is_empty())
 }
 
 /// v2's status synonyms, normalised (`bin/intent_helpers:canonical_status`),
@@ -6672,15 +6836,21 @@ fn explore(address: Option<&str>) -> Result<(), Failure> {
         .to_string(),
     ));
   }
+  // **`--project` IS THE EXPLORER'S FIRST MOVE, AND ONLY ITS FIRST** (issue
+  // I177f67b). The explorer moves between projects by the working directory,
+  // so a project it is told to open is entered, and the value is taken: after
+  // the operator moves to another project, the door reads the working
+  // directory, as the screen does.
+  if let Some(wanted) = take_named() {
+    enter(&named_project(&wanted)?.from)?;
+  }
   let mut address = address.map(str::to_string);
   loop {
-    let cwd = std::env::current_dir()
-      .map_err(|e| Failure::Error(format!("error: cannot read the working directory: {e}")))?;
     // **OUTSIDE A PROJECT THE EXPLORER OPENS ON THE PROJECTS LIST** (ST0074
     // `AC-04.2`, issue 0418): there is no store to read, so the list is the one
     // place, and quitting it returns to the shell. An address waits for the
     // project the operator chooses.
-    let exit = if Project::discover(&cwd).is_err() {
+    let exit = if locate()?.found.is_err() {
       explore_without_a_project()?
     } else {
       explore_here(address.take().as_deref())?
@@ -6737,8 +6907,8 @@ fn editor_session() -> impl tui::edit::Session {
 
 /// Make `root` the project every command from here acts on.
 ///
-/// **THE WORKING DIRECTORY, BECAUSE THAT IS WHAT A PROJECT IS TO EVERY OTHER
-/// DOOR.** `context()` resolves the project from it, and the palette's `/{cmd}`
+/// **THE WORKING DIRECTORY, BECAUSE THAT IS WHAT A PROJECT IS TO THE DOOR.**
+/// [`locate`] reads it when no project is named, and the palette's `/{cmd}`
 /// runs the CLI's own dispatch in this process, so moving it once moves both.
 fn enter(root: &Path) -> Result<(), Failure> {
   std::env::set_current_dir(root).map_err(|e| {
@@ -13483,9 +13653,7 @@ fn print_running_build(endpoint: &daemon::Endpoint) {
 /// carries the state alone (`daemon_status_answers_a_machine.rs`), and the exit
 /// code is unchanged: the daemon answer it reports is still correct.
 fn print_store_holders() {
-  let project = std::env::current_dir()
-    .ok()
-    .and_then(|cwd| Project::discover(&cwd).ok());
+  let project = locate().ok().and_then(|here| here.found.ok());
   let Some(project) = project else {
     println!("note: not in an Intent project, so no project store was checked for holders");
     return;
@@ -13729,7 +13897,12 @@ fn info() -> Result<(), Failure> {
   // outside one -- the same "enforced on one of two writers, so enforced on
   // neither reliably" shape that D44's window hit in `views::render_all`.
   let install = intentsvcs::install::home();
-  let cwd = std::env::current_dir();
+  // The project is the door's, so `--project` reaches this block as it reaches
+  // every other (issue I177f67b). A refusal is held for the exit decision.
+  let (here, refused) = match locate() {
+    Ok(located) => (Some(located), None),
+    Err(refused) => (None, Some(refused)),
+  };
 
   // A broken install is NAMED on stderr and still prints v2's `<not set>` on
   // stdout. The token is v2's, so a consumer parsing this line sees a value it
@@ -13763,17 +13936,15 @@ fn info() -> Result<(), Failure> {
   println!("  Gate root:       {}", gate_root(&gate));
   println!();
 
-  info_project(cwd.as_deref().ok());
+  info_project(here);
 
   // **THE ONE EXIT DECISION, and it is the last thing this function does.**
   // Nothing above it returns, so every printable line is printed on every path
   // -- including the `INTENT_HOME:` line the pre-commit gate parses, which has
   // a stdout contract and no exit-code contract at all.
-  match (install, cwd) {
+  match (install, refused) {
     (Err(e), _) => Err(Failure::Error(format!("error: {e}"))),
-    (_, Err(e)) => Err(Failure::Error(format!(
-      "error: cannot read the working directory: {e}"
-    ))),
+    (_, Some(refused)) => Err(refused),
     _ => Ok(()),
   }
 }
@@ -13812,19 +13983,23 @@ fn gate_root(gate: &intentsvcs::install::GateResolution) -> String {
 /// state may reach the exit code** (issue 0042), so this half has no way to
 /// report a failure and no need of one.
 ///
-/// `None` is a working directory that could not be read -- an environment
-/// failure rather than a statement about the project, so it is not reported as
-/// "not in a project", which would be a confident answer from no evidence.
-fn info_project(cwd: Option<&std::path::Path>) {
+/// `None` is a working directory that could not be read, or a `--project` value
+/// the door refused -- a failure to look rather than a statement about the
+/// project, so it is not reported as "not in a project", which would be a
+/// confident answer from no evidence.
+fn info_project(here: Option<Located>) {
   println!("Project:");
 
-  let Some(cwd) = cwd else {
-    println!("  cannot be determined -- the working directory is unreadable");
+  let Some(here) = here else {
+    match named() {
+      None => println!("  cannot be determined -- the working directory is unreadable"),
+      Some(wanted) => println!("  cannot be determined -- `--project {wanted}` was refused"),
+    }
     println!();
     return;
   };
 
-  let project = match Project::discover(cwd) {
+  let project = match here.found {
     Ok(project) => project,
     // A project this build will not read is still a project: saying "not in
     // one" would send the operator to `intent init` over their own repository.
@@ -14035,6 +14210,45 @@ pub(crate) fn show_filter(spec: &str) -> Result<Vec<intentsvcs::id::IdKind>, Str
   Ok(kinds)
 }
 
+/// The project an invocation names with `--project`: the name and the root
+/// that the line `project: <name> at <root>` carries ([`say_once`]), and that
+/// an issues read carries in its JSON (issue 0590).
+struct Named {
+  name: String,
+  root: std::path::PathBuf,
+}
+
+impl Named {
+  /// The name an answer from `project` carries: its directory's name, else
+  /// the name its config declares.
+  fn of(project: &Project) -> Self {
+    Self {
+      name: project
+        .directory_name()
+        .unwrap_or_else(|| project.config().project_name.clone()),
+      root: project.root().to_path_buf(),
+    }
+  }
+}
+
+/// The facade an `issues` verb works through: the project [`locate`] decides,
+/// which is the working directory's, or the one `--project` names (issues
+/// 0590 and I177f67b), with the project it names, if it names one. The verb
+/// opens it before it reads an id, so [`issue_arg`] completes a prefix in this
+/// project. The door prints the line that names the project.
+///
+/// **NEVER ONE IN PLACE OF THE OTHER.** A `--project` value that names no
+/// project, or more than one, is refused by the door, so an issue is never
+/// filed in the working directory's estate when another was asked for. The
+/// write goes through the same [`engine`] door as any other, so its event,
+/// canon file and view land in the named project's own tree. `--daemon` never
+/// reaches here: no `issues` verb is served by a daemon, so `run` refuses it.
+fn issues_open() -> Result<(Facade, Option<Named>), Failure> {
+  let facade = open()?;
+  let named = named().map(|_| Named::of(facade.project()));
+  Ok((facade, named))
+}
+
 /// `intent issues` -- all six verbs, since hv ratified Machine 4.
 ///
 /// **`add`, `close` and `open` were blocked on a ratification, not on effort,
@@ -14051,59 +14265,6 @@ pub(crate) fn show_filter(spec: &str) -> Result<Vec<intentsvcs::id::IdKind>, Str
 /// `target.state: as-observed`, so `bin/intent_issues` is the specification --
 /// including its two-line `add` output and its `already CLOSED` self-loop, which
 /// is where hv's self-loop ruling took its citation from.
-/// The project `--project` named for an `issues` verb (issue 0590).
-struct Named {
-  name: String,
-  root: std::path::PathBuf,
-}
-
-/// Where the line naming a `--project` answer goes: beside a read's output on
-/// stderr, so a table or a JSON document is not polluted; ahead of a write's.
-#[derive(Clone, Copy)]
-enum Answer {
-  Read,
-  Write,
-}
-
-/// The facade an `issues` verb works through: the working directory's project,
-/// or the registered one `--project` names on the family (issue 0590), before
-/// the verb or after it (issue If003637). The verb opens it before it reads an
-/// id, so [`issue_arg`] completes a prefix in this project.
-///
-/// **NEVER ONE IN PLACE OF THE OTHER.** A `--project` value that names no
-/// registered project, or more than one, is refused by
-/// [`intentsvcs::projects::resolve`] with the candidates, so an issue is never
-/// filed in the working directory's estate when another was asked for. The
-/// write goes through the same [`engine`] door as any other, so its event,
-/// canon file and view land in the named project's own tree. `--daemon` never
-/// reaches here: no `issues` verb is served by a daemon, so `run` refuses it.
-fn issues_open(family: &ArgMatches, answer: Answer) -> Result<(Facade, Option<Named>), Failure> {
-  let Some(wanted) = opt(family, "project")? else {
-    return Ok((open()?, None));
-  };
-  let registry =
-    intentsvcs::userstate::project_registry().map_err(|e| Failure::Error(e.render()))?;
-  let project =
-    intentsvcs::projects::resolve(&registry, &wanted).map_err(|e| Failure::Error(e.render()))?;
-  let named = Named {
-    name: project
-      .directory_name()
-      .unwrap_or_else(|| project.config().project_name.clone()),
-    root: project.root().to_path_buf(),
-  };
-  let line = format!("project: {} at {}", named.name, named.root.display());
-  match answer {
-    Answer::Read => eprintln!("{line}"),
-    Answer::Write => println!("{line}"),
-  }
-  let ctx = FacadeContext::for_project(
-    &project,
-    env!("CARGO_PKG_VERSION"),
-    origin_of_this_call(Origin::Terminal),
-  );
-  Ok((engine(project, ctx, StoreNeed::Shared)?, Some(named)))
-}
-
 fn issues(m: &ArgMatches) -> Result<(), Failure> {
   match m.subcommand() {
     // The bare form runs `list`, which is the table's declared default verb
@@ -14126,7 +14287,7 @@ fn issues(m: &ArgMatches) -> Result<(), Failure> {
         }
       };
 
-      let (f, _) = issues_open(m, Answer::Read)?;
+      let (f, _) = issues_open()?;
       let rows: Vec<Vec<String>> = f
         .issue_list()
         .into_iter()
@@ -14160,7 +14321,7 @@ fn issues(m: &ArgMatches) -> Result<(), Failure> {
       Ok(())
     }
     Some(("show", a)) => {
-      let (f, named) = issues_open(m, Answer::Read)?;
+      let (f, named) = issues_open()?;
       let number = issue_arg(&f, a, "id")?;
       let issue = f.issue_show(number).map_err(fail)?;
       if output_of(a)?.format() == Format::Json {
@@ -14217,9 +14378,9 @@ fn issues(m: &ArgMatches) -> Result<(), Failure> {
           intentsvcs::model::IssueSeverity::SPELLINGS.join(", ")
         )));
       }
-      let reporter = reporter();
       let body = issue_body(a)?;
-      let (mut f, _) = issues_open(m, Answer::Write)?;
+      let (mut f, _) = issues_open()?;
+      let reporter = intentsvcs::facade::resolve_reporter(f.project());
       let number = f
         .issue_add(&title, severity.as_deref(), reporter.as_deref(), &body)
         .map_err(fail)?;
@@ -14330,7 +14491,7 @@ fn issues(m: &ArgMatches) -> Result<(), Failure> {
       }
       let written = said.join(", ");
 
-      let mut f = issues_open(m, Answer::Write)?.0;
+      let mut f = issues_open()?.0;
       let number = issue_arg(&f, a, "id")?;
       let outcome = f
         .issue_edit_with(
@@ -14351,7 +14512,7 @@ fn issues(m: &ArgMatches) -> Result<(), Failure> {
       Ok(())
     }
     Some(("close", a)) => {
-      let mut f = issues_open(m, Answer::Write)?.0;
+      let mut f = issues_open()?.0;
       let number = issue_arg(&f, a, "id")?;
       let reason = opt(a, "reason")?;
       let outcome = f
@@ -14367,7 +14528,7 @@ fn issues(m: &ArgMatches) -> Result<(), Failure> {
     }
     // ST0095 WP-10 (AC-10.5): the issue half of `st remint`.
     Some(("remint", a)) => {
-      let mut f = issues_open(m, Answer::Write)?.0;
+      let mut f = issues_open()?.0;
       let id = issue_arg(&f, a, "id")?;
       let done = f.issue_remint(id).map_err(fail)?;
       print_renumbering(
@@ -14379,7 +14540,7 @@ fn issues(m: &ArgMatches) -> Result<(), Failure> {
       Ok(())
     }
     Some(("open", a)) => {
-      let mut f = issues_open(m, Answer::Write)?.0;
+      let mut f = issues_open()?.0;
       let number = issue_arg(&f, a, "id")?;
       let outcome = f.issue_open(number).map_err(fail)?;
       reported(
@@ -17516,9 +17677,14 @@ fn critic(m: &ArgMatches) -> Result<(), Failure> {
     })
     .unwrap_or_default();
 
+  // **THE PROJECT IS THE DOOR'S** (issue I177f67b), and so is the staging area
+  // `--staged` reads: the directory the door looked from, which is the working
+  // directory unless `--project` names another. `--files` stays the caller's,
+  // read from the working directory.
+  let here = locate()?;
   if m.get_flag("staged") {
     files.extend(
-      intentsvcs::critic::staged_subjects()
+      intentsvcs::critic::staged_subjects(&here.from)
         .map_err(|e| Failure::Unavailable(format!("error: {e}")))?,
     );
   }
@@ -17533,9 +17699,7 @@ fn critic(m: &ArgMatches) -> Result<(), Failure> {
   // **A PROJECT WHOSE CONFIG WILL NOT READ IS NOT REFUSED (AC-00.6, vc).** It
   // WARNS: the gate runs this verb in every estate, and a new refusal would
   // wedge a commit on a config quirk.
-  let cwd = std::env::current_dir()
-    .map_err(|e| format!("error: cannot read the working directory: {e}"))?;
-  let project = match intentsvcs::project::Project::discover(&cwd) {
+  let project = match here.found {
     Ok(p) => Some(p),
     Err(e @ intentsvcs::project::ProjectError::NotFound(_)) => {
       use intentsvcs::remedy::Remedy;
@@ -18190,6 +18354,41 @@ fn render_critic_json(report: &intentsvcs::critic::Report) {
 #[cfg(test)]
 mod tests {
   use super::*;
+
+  /// Issue I177f67b: each invocation reads its own `--project`. A nested one,
+  /// as each of the explorer's `/` commands is, sets its own value, which is
+  /// none when it names none, and the outer value comes back when it ends. A
+  /// value taken stays taken, and no value outlives its invocation.
+  #[test]
+  fn each_invocation_reads_its_own_project() {
+    let outer = naming(Some("outer".to_string()), true);
+    assert_eq!(named().as_deref(), Some("outer"));
+    {
+      let _inner = naming(None, false);
+      assert_eq!(
+        named(),
+        None,
+        "a nested invocation read the outer one's project"
+      );
+      assert!(
+        !SAY.with(std::cell::Cell::get),
+        "a nested invocation that says nothing was set to say the project"
+      );
+    }
+    assert_eq!(
+      named().as_deref(),
+      Some("outer"),
+      "the outer invocation's project did not come back"
+    );
+    assert!(
+      SAY.with(std::cell::Cell::get),
+      "the outer invocation's project line did not come back"
+    );
+    assert_eq!(take_named().as_deref(), Some("outer"));
+    assert_eq!(named(), None, "a taken project was still named");
+    drop(outer);
+    assert_eq!(named(), None, "a value outlived its invocation");
+  }
 
   /// **`opt` REFUSES AN UNDECLARED ID, AND THE CONTROL IS A DECLARED ONE THE
   /// CALLER LEFT OFF** (vc's ruling, 2026-09-15): without the control, an `opt`

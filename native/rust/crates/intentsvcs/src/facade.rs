@@ -156,13 +156,56 @@ pub fn resolve_author(project: &Project) -> String {
 
 /// [`crate::event::author`] for a tree at `root` whose config names
 /// `configured`: the one reading both the CLI's context and `init` use.
-///
-/// **One git process, reading both keys.** Git comes first in the rule, so it
-/// is asked on every verb; a single `--get-regexp` keeps that to one spawn. A
-/// git that is absent, or a repository with no identity, is the absent
-/// identity the rule falls back through -- the fallback is the ruled answer for
-/// that case, not a swallowed failure.
 pub(crate) fn author_at(root: &std::path::Path, configured: &str) -> String {
+  let identity = git_identity(root);
+  crate::event::author(
+    identity.name.as_deref(),
+    identity.email.as_deref(),
+    configured,
+  )
+}
+
+/// Who raises an issue in `project`: git's `user.name` at its root, or nobody.
+///
+/// **THE PROJECT'S OWN GIT USER, READ AT ITS ROOT** (issue I177f67b). An issue
+/// filed with `--project` from another project's directory records the named
+/// project's user, as its events record that project's author, from the same
+/// read.
+///
+/// **v2 reads four sources and this reads ONE, and the three that are missing
+/// were refused by a ratified guard rather than dropped.** v2's chain
+/// (`bin/intent_issues:169`) is `INTENT_AUTHOR`, `AUTHOR`, `git config
+/// user.name`, `$USER`, and AC-11.3 permits the shipped surface exactly one
+/// environment variable, `COLUMNS`. So a user who sets `INTENT_AUTHOR` is
+/// ignored until an hv ruling adds it. Git is a subprocess rather than an
+/// environment read, so the leg that does the real work is the one that
+/// survives the constraint.
+///
+/// **`None` rather than a placeholder when there is no identity**, which is
+/// AC-11.3's own scenario: a brew-installed binary on a machine with no clone
+/// and no git config. Inventing `unknown` would sign an issue nobody signed.
+pub fn resolve_reporter(project: &Project) -> Option<String> {
+  git_identity(project.root())
+    .name
+    .map(|name| name.trim().to_string())
+    .filter(|name| !name.is_empty())
+}
+
+/// Git's identity in the repository at `root`, each key as git would use it.
+struct GitIdentity {
+  name: Option<String>,
+  email: Option<String>,
+}
+
+/// The one read of git's identity at a root, for an event's author and an
+/// issue's reporter alike.
+///
+/// **One git process, reading both keys.** Git comes first in the author
+/// rule, so it is asked on every verb; a single `--get-regexp` keeps that to
+/// one spawn. A git that is absent, or a repository with no identity, is the
+/// absent identity the rules fall back through -- the fallback is the ruled
+/// answer for that case, not a swallowed failure.
+fn git_identity(root: &std::path::Path) -> GitIdentity {
   let identity = std::process::Command::new("git")
     .arg("-C")
     .arg(root)
@@ -180,11 +223,10 @@ pub(crate) fn author_at(root: &std::path::Path, configured: &str) -> String {
       .map(|(_, v)| v.to_string())
       .next_back()
   };
-  crate::event::author(
-    value("user.name").as_deref(),
-    value("user.email").as_deref(),
-    configured,
-  )
+  GitIdentity {
+    name: value("user.name"),
+    email: value("user.email"),
+  }
 }
 
 /// What a completed upgrade did, for the door to report.

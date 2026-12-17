@@ -101,11 +101,24 @@ fn authored_keys(table: &serde_json::Value, kind: &str) -> BTreeSet<String> {
       .collect(),
     other => panic!("no such leaf kind: {other}"),
   };
-  objects
+  let mut keys: BTreeSet<String> = objects
     .iter()
     .filter_map(|o| o.as_object())
     .flat_map(|o| o.keys().cloned())
-    .collect()
+    .collect();
+  // **A ROOT-LEVEL FLAG IS A FLAG** (issue I177f67b): each of its keys is a
+  // flag's key, except `refused`, which `dispatch::Global` reads beside it.
+  if kind == "flag" {
+    keys.extend(
+      table["globals"]
+        .as_array()
+        .expect("globals")
+        .iter()
+        .filter_map(|g| g.as_object())
+        .flat_map(|g| g.keys().filter(|k| k.as_str() != "refused").cloned()),
+    );
+  }
+  keys
 }
 
 /// The totality check, over a table given as data so a mutated copy can drive

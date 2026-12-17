@@ -94,6 +94,11 @@ pub fn run() -> Result<(), Failure> {
   })?;
   let stdin = std::io::stdin();
   let mut stdout = std::io::stdout();
+  // **THE SERVER PRINTS NO PROJECT LINE** (issue I177f67b). Its stdout carries
+  // the protocol and no reader sees its stderr, so the door says nothing here.
+  // `intent mcp --project <p>` names the server's default project, which each
+  // request keeps unless a call names its own.
+  let _quiet = crate::render::naming(crate::render::named(), false);
   // **OPEN PER REQUEST, THROUGH THE ONE DOOR** -- tools AND resources. A fresh
   // facade per request is the contract `mcp.rs`'s header states: an MCP host
   // keeps this process alive for a whole client session, so a facade opened at
@@ -109,12 +114,22 @@ pub fn run() -> Result<(), Failure> {
         .map(|facade| (facade, ctx))
     })
   };
-  let mut call = |tool: &Tool, args: &Value| match open_facade() {
-    Err(e) => Answered::Refused(e.message().unwrap_or("refused").to_string()),
-    Ok((mut facade, ctx)) => match crate::mcp::serve(&mut facade, &ctx, &tool.path, args) {
-      Ok(value) => Answered::Value(value),
-      Err(e) => Answered::Refused(e.render()),
-    },
+  let mut call = |tool: &Tool, args: &Value| {
+    // **A CALL'S `project` DECIDES THAT CALL AND NO OTHER** (issue I177f67b):
+    // the door reads it while the call opens its facade and answers, and the
+    // server's default comes back when the call ends.
+    let wanted = match crate::mcp::call_project(tool, args) {
+      Ok(wanted) => wanted,
+      Err(e) => return Answered::Refused(e.render()),
+    };
+    let _scope = wanted.map(|p| crate::render::naming(Some(p), false));
+    match open_facade() {
+      Err(e) => Answered::Refused(e.message().unwrap_or("refused").to_string()),
+      Ok((mut facade, ctx)) => match crate::mcp::serve(&mut facade, &ctx, &tool.path, args) {
+        Ok(value) => Answered::Value(value),
+        Err(e) => Answered::Refused(e.render()),
+      },
+    }
   };
   let mut resources = |ask: ResourceAsk| match open_facade() {
     Err(e) => ResourceReply::Refused(e.message().unwrap_or("refused").to_string()),

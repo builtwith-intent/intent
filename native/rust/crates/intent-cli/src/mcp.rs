@@ -58,7 +58,7 @@
 //! recoverability sentence -- because the MCP agent is the surface with LESS
 //! context, and it needs the safety fact more, not less.
 
-use crate::dispatch::{Arg, Entry, Flag, Table};
+use crate::dispatch::{Arg, Entry, Flag, Global, Table};
 use crate::render::SearchDoor;
 use intentsvcs::contract::Verdict;
 use intentsvcs::facade::{
@@ -135,7 +135,7 @@ pub fn tools(table: &Table) -> Result<Vec<Tool>, Undeclarable> {
           facade: facade.clone(),
           read_or_mutate: entry.read_or_mutate_of(Some(verb.as_str())).to_string(),
           description: description(entry, Some(verb)),
-          input_schema: schema(entry, Some(verb))?,
+          input_schema: schema(entry, Some(verb), &table.globals)?,
           always_load: entry.mcp_always_load,
         });
       }
@@ -153,7 +153,7 @@ pub fn tools(table: &Table) -> Result<Vec<Tool>, Undeclarable> {
       facade: facade.to_string(),
       read_or_mutate: entry.read_or_mutate_of(None).to_string(),
       description: description(entry, None),
-      input_schema: schema(entry, None)?,
+      input_schema: schema(entry, None, &table.globals)?,
       always_load: entry.mcp_always_load,
     });
   }
@@ -244,24 +244,53 @@ fn published_flag(flag: &Flag) -> bool {
 /// The parameter names a tool publishes -- the SAME predicates `schema()`
 /// filters by, so [`serve`]'s unknown-parameter refusal and the published
 /// schema cannot drift.
-fn published_params(entry: &Entry, verb: Option<&str>) -> Vec<String> {
+fn published_params(entry: &Entry, verb: Option<&str>, globals: &[Global]) -> Vec<String> {
   entry
     .args
     .iter()
     .filter(|a| published_arg(a) && verb_takes_arg(entry, verb, a))
     .map(|a| a.name.clone())
-    .chain(
-      entry
-        .flags
-        .iter()
-        .filter(|f| published_flag(f) && verb_takes_flag(entry, verb, f))
-        .filter_map(flag_name),
-    )
+    .chain(published_flags(entry, verb, globals).filter_map(flag_name))
     .collect()
 }
 
-/// One JSON-Schema object from the row's declared args and flags.
-fn schema(entry: &Entry, verb: Option<&str>) -> Result<Value, Undeclarable> {
+/// The flags a tool publishes as parameters: the row's own that its verb
+/// takes, then each root-level flag that MCP publishes and that the tool's
+/// path does not refuse (issue I177f67b). One list for [`schema`] and
+/// [`published_params`], so the two cannot disagree.
+fn published_flags<'t>(
+  entry: &'t Entry,
+  verb: Option<&'t str>,
+  globals: &'t [Global],
+) -> impl Iterator<Item = &'t Flag> {
+  let path = verb.map_or_else(|| entry.path.clone(), |v| format!("{} {v}", entry.path));
+  entry
+    .flags
+    .iter()
+    .filter(move |f| published_flag(f) && verb_takes_flag(entry, verb, f))
+    .chain(
+      globals
+        .iter()
+        .filter(move |g| published_flag(&g.flag) && g.reaches(&path))
+        .map(|g| &g.flag),
+    )
+}
+
+/// The project one tool call names with its `project` parameter, where the
+/// tool publishes one (issue I177f67b). `None` where the call names none, and
+/// where the tool publishes none, because [`serve`] refuses the parameter there
+/// as one the tool does not take. A value that is not a string is refused.
+pub(crate) fn call_project(tool: &Tool, args: &Value) -> Result<Option<String>, ServeError> {
+  let project = crate::render::PROJECT_FLAG;
+  match (tool.input_schema["properties"].get(project), args) {
+    (Some(_), Value::Object(map)) => Ok(opt_s(&tool.path, map, project)?.map(str::to_string)),
+    _ => Ok(None),
+  }
+}
+
+/// One JSON-Schema object from the row's declared args and flags, and the
+/// root-level flags its path takes.
+fn schema(entry: &Entry, verb: Option<&str>, globals: &[Global]) -> Result<Value, Undeclarable> {
   let refuse = |why: String| Undeclarable {
     path: entry.path.clone(),
     why,
@@ -385,11 +414,7 @@ fn schema(entry: &Entry, verb: Option<&str>) -> Result<Value, Undeclarable> {
     }
   }
 
-  for flag in entry
-    .flags
-    .iter()
-    .filter(|f| published_flag(f) && verb_takes_flag(entry, verb, f))
-  {
+  for flag in published_flags(entry, verb, globals) {
     let name = flag_name(flag)
       .ok_or_else(|| refuse(format!("a flag on `{}` has no long spelling", entry.path)))?;
     let mut prop = Map::new();
@@ -683,7 +708,7 @@ fn tool_answer(
   // dishonest half of the hide-classify discipline. One check here closes the
   // class for every tool at once, against the same predicates `schema()`
   // publishes by.
-  let known = published_params(entry, verb);
+  let known = published_params(entry, verb, &table.globals);
   for key in map.keys() {
     if !known.iter().any(|k| k == key) {
       return Err(args_err(
@@ -3007,6 +3032,39 @@ mod tests {
     }
   }
 
+  /// Issue I177f67b: **a tool has a `project` parameter exactly where its
+  /// command takes `--project`**, so an MCP caller reaches the projects that
+  /// a shell caller reaches, and a call to a tool whose command refuses the
+  /// flag is refused by name, as any unknown parameter is.
+  #[test]
+  fn a_tool_takes_project_exactly_where_its_command_takes_the_flag() {
+    let table = dispatch::table();
+    let project = table
+      .globals
+      .iter()
+      .find(|g| g.flag.arg_id().as_deref() == Some(crate::render::PROJECT_FLAG))
+      .expect("the table declares --project");
+    let (mut taken, mut refused) = (false, false);
+    for t in all() {
+      let has = t.input_schema["properties"]
+        .as_object()
+        .expect("schema has properties")
+        .contains_key(crate::render::PROJECT_FLAG);
+      let reaches = published_flag(&project.flag) && project.reaches(&t.path);
+      assert_eq!(
+        has, reaches,
+        "`{}`: the tool's `project` parameter disagrees with whether its command takes --project",
+        t.path
+      );
+      taken |= has;
+      refused |= !reaches;
+    }
+    assert!(
+      taken && refused,
+      "no tool takes `project`, or every tool does, so this test checks one side only"
+    );
+  }
+
   /// **THE POSITIVE CONTROL ON THE DISPOSITION FILTER.** Its predecessor
   /// skipped `disposition == "drop"` against a vocabulary with no `drop` --
   /// it matched zero flags forever and published retired and intrinsic flags
@@ -3150,6 +3208,16 @@ mod tests {
             .flags
             .iter()
             .filter(|f| super::published_flag(f) && super::verb_takes_flag(row, Some(verb), f))
+            .filter_map(super::flag_name),
+        );
+        // And each root-level flag that reaches the verb's path (issue
+        // I177f67b), which its command takes as every command does.
+        declared.extend(
+          table
+            .globals
+            .iter()
+            .filter(|g| super::published_flag(&g.flag) && g.reaches(&path))
+            .map(|g| &g.flag)
             .filter_map(super::flag_name),
         );
         declared.sort_unstable();

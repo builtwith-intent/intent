@@ -114,6 +114,14 @@ pub struct Table {
   /// search` is a command or it is not.
   #[serde(default)]
   pub new_surface: Vec<Entry>,
+  /// The flags that every command takes, each declared once (issue
+  /// I177f67b): `--daemon` and `--project`. The spine builds each on the root
+  /// as a clap global, and [`table`] checks each refusal.
+  ///
+  /// **Deliberately NOT `#[serde(default)]`**, for `root_help`'s reason: a
+  /// table without this key would build a surface with no `--daemon` and no
+  /// `--project`, and nothing would say why.
+  pub globals: Vec<Global>,
   #[serde(default)]
   pub invariants: Vec<Invariant>,
   /// **The declared vocabularies, read rather than restated.**
@@ -676,17 +684,11 @@ pub struct Flag {
   /// defect gets filed, not hidden (vc's hide-classify discipline).
   #[serde(default = "flag_exposed_default")]
   pub exposed_on_mcp: bool,
-  /// Whether each verb under the row takes the flag too, after the verb as
-  /// well as before it (clap's `global`). Issue If003637: `intent issues add
-  /// --project <p>` and `intent issues --project <p> add` are one call, and the
-  /// flag has one row, on the family. Defaults false.
-  ///
-  /// **IT IS ALWAYS SERIALISED.** `canon_keys_are_read` learns the keys that a
-  /// table type reads when it serialises a sample row. With a
-  /// `skip_serializing_if`, a sample whose value is false hides the key, and the
-  /// test then reports a declared key that no field reads.
-  #[serde(default)]
-  pub global: bool,
+  // A flag that a command's verbs take after the verb as well is a root-level
+  // flag in [`Table::globals`] (issue I177f67b), so a row carries no `global`
+  // key. Issue If003637 put one on the issues family row for `--project`, and
+  // that flag moved to the root list.
+  //
   // `accepts` is deliberately NOT here, and that is a decision rather than an
   // omission. The four rows carrying it are PROSE, in four different shapes --
   // "eg `--lang elixir` or `--lang elixir,rust,shell`", "footgun (default),
@@ -777,6 +779,58 @@ impl Flag {
   pub fn answers_to(&self, spelling: &str) -> bool {
     self.spellings.iter().any(|s| s == spelling)
   }
+}
+
+/// A flag that every command takes, from the table's `globals` list (issue
+/// I177f67b): a flag row, with the paths that refuse it.
+///
+/// **ONE HOME FOR A ROOT-LEVEL FLAG.** `--daemon` was built by hand in the
+/// spine, because the table had no row shape for it, and `--project` was a
+/// `global` flag on the issues family row alone. Each is a row here now, so the
+/// spine, the MCP schema and the agent guide read one declaration.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Global {
+  #[serde(flatten)]
+  pub flag: Flag,
+  /// The commands that refuse the flag, in groups that share one reason and
+  /// one remedy. A path refuses it for itself and for each command under it.
+  #[serde(default)]
+  pub refused: Vec<Refusal>,
+}
+
+/// The commands that refuse a root-level flag, and the words of the refusal:
+/// the reason after the command's path, then the remedy.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Refusal {
+  pub paths: Vec<String>,
+  pub why: String,
+  pub remedy: String,
+}
+
+impl Global {
+  /// The refusal that the command at `path` meets: the group that declares
+  /// `path` or a command above it. `None` where the command takes the flag.
+  pub fn refusal_for(&self, path: &str) -> Option<&Refusal> {
+    self
+      .refused
+      .iter()
+      .find(|r| r.paths.iter().any(|p| covers(p, path)))
+  }
+
+  /// Whether the command at `path` takes the flag: it ships, and no refusal
+  /// covers the path.
+  pub fn reaches(&self, path: &str) -> bool {
+    self.flag.ships() && self.refusal_for(path).is_none()
+  }
+}
+
+/// Whether the declared path `declared` covers the command at `path`: the same
+/// command, or one under it. `wb` covers `wb ask`, and `wb ask` does not cover
+/// `wb asked`.
+fn covers(declared: &str, path: &str) -> bool {
+  path
+    .strip_prefix(declared)
+    .is_some_and(|rest| rest.is_empty() || rest.starts_with(' '))
 }
 
 #[derive(Debug, Clone, Default, Deserialize, Serialize)]
@@ -973,7 +1027,101 @@ pub fn table() -> Table {
       drifted.join("\n  ")
     );
   }
+  if let Err(wrong) = check_globals(&table) {
+    panic!(
+      "the dispatch table's `globals` list is not one the spine can build:\n  {}\n\
+       Each row there is a clap global on every command, and each refusal names the commands \
+       that refuse it. Correct the row that each line names.",
+      wrong.join("\n  ")
+    );
+  }
   table
+}
+
+/// Each root-level flag can be built on every command, and each refusal names
+/// commands that ship (issue I177f67b).
+///
+/// **A REFUSAL AT LOAD, AS [`check_vocabularies`]'s IS**, because each case
+/// fails in silence where it is not refused. A refusal that names no command
+/// refuses nothing. A row flag with a global's id or short spelling takes the
+/// global's place on its command, because clap does not carry a global to a
+/// command that declares the id. A required or defaulted global is given on
+/// every command. Two refusals that cover one command give it two reasons.
+fn check_globals(table: &Table) -> Result<(), Vec<String>> {
+  let dispositions: Vec<&str> = table
+    .flag_dispositions
+    .iter()
+    .map(|v| v.value.as_str())
+    .collect();
+  let mut wrong = Vec::new();
+  let mut ids: Vec<String> = Vec::new();
+  for global in &table.globals {
+    let flag = &global.flag;
+    let Some(id) = flag.long() else {
+      wrong.push(format!(
+        "the root-level flag {:?} has no long spelling",
+        flag.spellings
+      ));
+      continue;
+    };
+    if ids.contains(&id) {
+      wrong.push(format!("the root-level flag `--{id}` is declared twice"));
+    }
+    ids.push(id.clone());
+    if !dispositions.contains(&flag.disposition.as_str()) {
+      wrong.push(format!(
+        "the root-level flag `--{id}` has disposition {:?}, which is not in flag_dispositions",
+        flag.disposition
+      ));
+    }
+    if flag.required || flag.default.is_some() {
+      wrong.push(format!(
+        "the root-level flag `--{id}` is required or has a default, so every command would be given it"
+      ));
+    }
+    for row in all_entries(table) {
+      let taken = row.flags.iter().any(|f| {
+        f.arg_id().as_deref() == Some(id.as_str())
+          || (flag.short().is_some() && f.short() == flag.short())
+      });
+      if taken {
+        wrong.push(format!(
+          "`{}` declares a flag with the id or the short spelling of the root-level flag `--{id}`, so its own flag would take the global's place there",
+          row.path
+        ));
+      }
+    }
+    let declared: Vec<&str> = global
+      .refused
+      .iter()
+      .flat_map(|r| r.paths.iter().map(String::as_str))
+      .collect();
+    for refusal in &global.refused {
+      if refusal.paths.is_empty()
+        || refusal.why.trim().is_empty()
+        || refusal.remedy.trim().is_empty()
+      {
+        wrong.push(format!(
+          "a refusal of `--{id}` has no path, no reason or no remedy"
+        ));
+      }
+    }
+    for (at, path) in declared.iter().enumerate() {
+      if entry(table, path).is_none() {
+        wrong.push(format!(
+          "a refusal of `--{id}` names `{path}`, which no shipped row has"
+        ));
+      }
+      for (other_at, other) in declared.iter().enumerate() {
+        if at != other_at && covers(other, path) {
+          wrong.push(format!(
+            "the refusals of `--{id}` declare `{path}` and `{other}`, and `{other}` covers `{path}`, so the command has two reasons"
+          ));
+        }
+      }
+    }
+  }
+  if wrong.is_empty() { Ok(()) } else { Err(wrong) }
 }
 
 /// Every row that names a `flags_of` source carries each of the source's flags
@@ -2375,5 +2523,30 @@ mod tests {
       declared, covered,
       "the table declares an arity these predicates were never driven over -- add the case, do not widen a match arm"
     );
+  }
+
+  /// Issue I177f67b: a declared path refuses the command it names and each
+  /// command under it, and no command whose name only starts with the same
+  /// letters, nor the family above it.
+  #[test]
+  fn a_refused_path_covers_the_commands_under_it_and_no_other() {
+    for (declared, path) in [
+      ("estate", "estate"),
+      ("estate", "estate status"),
+      ("claude hook", "claude hook session-start"),
+    ] {
+      assert!(
+        covers(declared, path),
+        "`{declared}` does not cover `{path}`"
+      );
+    }
+    for (declared, path) in [
+      ("estate", "estates"),
+      ("wb ask", "wb"),
+      ("lang list", "lang"),
+      ("wb ask", "wb asks"),
+    ] {
+      assert!(!covers(declared, path), "`{declared}` covers `{path}`");
+    }
   }
 }

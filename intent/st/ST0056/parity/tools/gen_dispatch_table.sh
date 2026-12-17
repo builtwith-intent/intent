@@ -1307,6 +1307,25 @@ jq -r "$JQ_LIB"'
   ""
 ' "$IN" >> "$OUT_TMP"
 
+# --- Root-level flags (issue I177f67b) --------------------------------------
+# `globals` is the one home for a flag that every command takes. Each row goes
+# through the one flag renderer, so each of its keys reaches the view, and its
+# `refused` list renders below it with the words a refused path prints.
+if [ "$(jq -r '(.globals // []) | length' "$IN")" -gt 0 ]; then
+  emit "## Root-level flags"
+  emit ""
+  emit "Every command takes each flag here, before the family, between the family and the verb, and after the verb. A path that a flag's refusals name refuses it before it reads or writes, with the reason and the remedy below."
+  emit ""
+  jq -r "$JQ_LIB"'{flags: [.globals[] | del(.refused)]} | flagblock' "$IN" >> "$OUT_TMP"
+  emit ""
+  jq -r '
+    .globals[] | select((.refused // []) | length > 0) |
+    "### Refusals of `\(.spellings[0])`\n",
+    (.refused[] | "- " + (.paths | map("`" + . + "`") | join(", ")) + ": " + .why + ". Remedy: " + .remedy + "."),
+    ""
+  ' "$IN" >> "$OUT_TMP"
+fi
+
 # --- Families ---------------------------------------------------------------
 FAMILY_COUNT="$(jq -r '.families | length' "$IN")"
 [ "$FAMILY_COUNT" -gt 0 ] || die "canon has no families -- refusing to emit an empty surface"
@@ -1677,7 +1696,8 @@ done
 # it for every path. 88 of 93 flags rendered a `disposition` and the loop went
 # green, because presence-of-label and completeness-of-population are different
 # questions and only the second one matters. Counted, not sniffed.
-FLAG_COUNT="$(jq -r '[.families[].entries[], .new_surface[]] | map(.flags // []) | add | length' "$IN")"
+# The root-level flags render through the same renderer, so they count too.
+FLAG_COUNT="$(jq -r '[.families[].entries[], .new_surface[], {flags: (.globals // [])}] | map(.flags // []) | add | length' "$IN")"
 FLAG_RENDERED="$(grep -cE '^    - \*\*disposition:\*\* ' "$OUT_TMP" || true)"
 [ "$FLAG_RENDERED" = "$FLAG_COUNT" ] || die "the view renders $FLAG_RENDERED flag dispositions for $FLAG_COUNT declared flags -- every flag must reach the view through the shared renderer, and a label-presence check cannot see a whole path that renders none"
 

@@ -170,6 +170,35 @@ A write that takes `--node <human seat>` on a board that declares a team is refu
 - **Target:** `new-surface` -- ratified: vc under the pen, 2026-11-10, on ic's second row read of ST0092 WP-05, and the caller's shape on 2026-11-11 on cc's design question
 - **held by:** Facade::require_writer_as, which every node-taking board verb calls first, with intentsvcs's wb_hv.rs, intent-cli's hv_seat_door.rs and intentd's own store test
 
+## Root-level flags
+
+Every command takes each flag here, before the family, between the family and the verb, and after the verb. A path that a flag's refusals name refuses it before it reads or writes, with the reason and the remedy below.
+
+- **Flags:**
+  - `--daemon` (bool) -- ask a running intentd instead of this process
+    - **disposition:** keep
+    - **exposed on mcp:** false
+    - **disposition basis:** hv, 2026-08-30: routing to intentd is opt-in, and this flag is the whole trigger. A root-level flag is taken before the family, between the family and the verb, and after the verb, so `intent --daemon st list` and `intent st list --daemon` are one invocation. `spine.rs` built it by hand until issue I177f67b gave each root-level flag one home, this list. `render::run` refuses it on a verb that no daemon serves, so it is never accepted and ignored. The MCP tools do not take it, because an MCP call has no daemon route.
+  - `--project` `<project>` (string) -- Act on this project instead of the working directory's: a path to a directory in it (a value with a /, or . or ..), or a registered project's project_id, directory name or project_name
+    - **disposition:** keep
+    - **exposed on mcp:** true
+    - **disposition basis:** Issue I177f67b (hv decision 253, 2026-12-11): every command takes it, as git takes `-C`, except each path that `refused` declares, which refuses it before it reads or writes. It came from the issues family row, where issue 0590 (hv, 2026-09-28; vc decision 64, 2026-10-16) put it in 3.2.4 and issue If003637 (3.7.1) gave it to each issues verb. `intentsvcs::projects::resolve` reads a value with a / in it, or . or .., as a path: the project is the one at or above that directory, registered or not. It reads any other value as a name in the registry: the project_id, then the directory name or the project_name. It NEVER falls back to the working directory: a value that names no project, or more than one, is refused with the candidates. The caller's own file arguments still resolve against the working directory. With `--daemon`, a verb that a daemon serves goes to intentd with the named project's root, because intentd serves many projects. A verb that no daemon serves refuses `--daemon`, as it does without `--project`. It has no short form: git's `-C` reads a bare word as a directory, and this flag reads it as a registered name. An MCP tool takes it as its `project` parameter, except the tool of a refused path.
+
+### Refusals of `--project`
+
+- `init`: it makes a project in the working directory, so no project exists yet for --project to name. Remedy: change to the directory, then run `intent init`.
+- `discover`: it takes its directory as an argument. Remedy: run `intent discover <dir>`.
+- `bootstrap`: it writes the user's global Intent configuration. Remedy: run it without --project.
+- `daemon`: it manages the machine's intentd, which serves every project. Remedy: run it without --project.
+- `app`: it manages the machine's menubar app, which serves every project. Remedy: run it without --project.
+- `estate`: it reads and writes the host's sessions and every registered project at once. Remedy: run it without --project.
+- `use`, `install`: it switches or publishes the binaries on this machine. Remedy: run it without --project.
+- `plugin`, `ext`: it reads the plugins and extensions installed for this user. Remedy: run it without --project.
+- `claude subagents`, `claude skills`, `claude rules`: it acts on the user's Claude Code install or on this build's rule library. Remedy: run it without --project.
+- `claude hook`: it runs for the Claude Code session that called it, in that session's project. Remedy: run it without --project.
+- `wb ask`, `wb announce`, `wb add`, `wb archive`, `wb edit`, `wb pickup`, `wb touch`, `wb release`, `wb decide`, `wb claim`, `wb unclaim`, `wb clear`, `wb init`, `wb remit`, `wb register`, `wb retire`, `wb migrate`: a board is written by its own seat, from a session in that board's project. Remedy: run it from a session in that board's project. To reach a seat in another project, ask that project's mediator or the Desk.
+- `llm`, `lang list`, `lang show`, `lang of`, `surface`, `schema`, `version`: it describes this build, which is the same for every project. Remedy: run it without --project.
+
 ## Family: `st`
 
 Manage steel threads for the project
@@ -1326,7 +1355,7 @@ Track issues without the ceremony of a steel thread
 
 | command            | args        | flags                                                                                       | help                                                                                  | disposition |
 | ------------------ | ----------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ----------- |
-| `issues`           | [command]   | --project <project>, --width <n>, --format terminal/md                                      | Track issues without the ceremony of a steel thread                                   | keep        |
+| `issues`           | [command]   | --width <n>, --format terminal/md                                                           | Track issues without the ceremony of a steel thread                                   | keep        |
 | `issues list`      | --          | --kind open/closed/all, --width <n>, --format terminal/md                                   | List issues (default: open)                                                           | keep        |
 | `issues add`       | <title>     | --severity critical/high/medium/low, --body <text>, --from <file>                           | Add a new issue, print its ID:TITLE                                                   | keep        |
 | `issues edit`      | <id>        | --body <text>, --from <file>, --title <text>, --severity critical/high/medium/low, --append | Correct an issue's record: its prose, its title, its severity                         | new-surface |
@@ -1345,10 +1374,6 @@ Track issues without the ceremony of a steel thread
 - **Arguments:**
   - `command` (subcommand, arity `0..1`), default `list`
 - **Flags:**
-  - `--project` `<project>` (string) -- Act on this registered project instead of the working directory's: its root (a value with a / in it is read as a path), project_id, directory name or project_name
-    - **global:** true
-    - **disposition:** keep
-    - **disposition basis:** Issue 0590 (hv, 2026-09-28, raised from a Lamplight session; vc decision 64, 2026-10-16: on the issues family ALONE in 3.2.4). Filing an issue in another estate meant cd-ing into it first, because every issues verb takes its project from the working directory. On the FAMILY row, so every issues verb and the bare `list` take it from one declaration. It is `global` (issue If003637, 3.7.1), so it is taken before the verb (`intent issues --project <p> add ...`) and after it (`intent issues add ... --project <p>`), and each verb resolves an id prefix in the project it names. `intentsvcs::projects::resolve` answers it from the registry and NEVER falls back to the working directory: two matches and none are both refused with the candidates. With `--daemon` it is refused, because a daemon serves one project.
   - `--width` `<n>` (integer) -- Render at a fixed column width; 0 or absent means terminal width
     - **disposition:** keep
     - **disposition basis:** Unified output surface (hv, 2026-08-25), on the FAMILY row because `intent issues` bare runs `list` -- this row's own `command` arg declares `default: list`. The flags landed on `issues list` first and the bare route could not take them, so the DOCUMENTED SHORT FORM WAS THE ONE THAT REFUSED: `intent issues --width 80` answered `unexpected argument`. A default verb that cannot accept the flags of the verb it defaults to is the same inconsistency this change exists to remove, one level up -- and it is the form an operator reaches for first, so it is the one most likely to be met. `render.rs:2792` already falls back to the family matches when there is no subcommand, so this is a declaration and not a code path.

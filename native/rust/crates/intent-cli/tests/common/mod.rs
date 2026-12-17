@@ -215,6 +215,33 @@ pub fn intent() -> std::process::Command {
   testkit::fixtured_command(intent_path())
 }
 
+/// Every file under `dir`, by its path relative to `dir`, with its bytes: a
+/// snapshot that an arm takes before a command and compares after it, to show
+/// that the command left the tree byte for byte.
+pub fn tree(dir: &Path) -> std::collections::BTreeMap<std::path::PathBuf, Vec<u8>> {
+  fn walk(
+    root: &Path,
+    dir: &Path,
+    out: &mut std::collections::BTreeMap<std::path::PathBuf, Vec<u8>>,
+  ) {
+    for entry in std::fs::read_dir(dir).expect("read the dir") {
+      let path = entry.expect("an entry").path();
+      if path.is_dir() {
+        walk(root, &path, out);
+      } else {
+        let rel = path
+          .strip_prefix(root)
+          .expect("under the root")
+          .to_path_buf();
+        out.insert(rel, std::fs::read(&path).expect("read the file"));
+      }
+    }
+  }
+  let mut out = std::collections::BTreeMap::new();
+  walk(dir, dir, &mut out);
+  out
+}
+
 /// A HOME where the skill that releases the prompt gate is installed, for an
 /// arm that drives `require-in-session` and needs its block branch.
 ///
