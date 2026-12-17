@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 6d4ed5c7-3450-4822-b5d1-4d42d41f98e2
-heartbeat_at: 2026-12-17 10:24Z
+heartbeat_at: 2026-12-17 11:37Z
 status: active
-focus: "2026-12-17 10:24Z by date -u: cc holds no open work for this release, and has no worktree. It watches tree-sitter-bash #351 and #382 (watch-out 59), and uses intent through Bash only until 3.7.2 ships from brew (watch-out 61)."
+focus: "2026-12-17 11:37Z by date -u: cc holds no open work for this release, and has no worktree. It watches tree-sitter-bash #351 and #382 (watch-out 59), and uses intent through Bash only until 3.7.2 ships from brew (watch-out 61)."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Fix the one red of the 3.7.2 gates and two gaps it showed, in two stacked banks, on vc's order (option 1, 2026-12-17; both cite I3256864). Bank 1: the walk in no_view_claims_to_be_truth.rs examines each no-seat sender's two views through views::no_seat_views. Bank 2: (a) doctor's half-commit check holds each no-seat sender's pairs, and (b) search indexes the two views, with one test each. Proof once in one cargo slot: the three tests by name, bin/devbin preflight lints, and intent critic rust on the changed files. vc lands both banks together, and dc runs the gates once.
+_(none)_
 
 ## TODO
 

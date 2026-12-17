@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "6d4ed5c7-3450-4822-b5d1-4d42d41f98e2",
-    "heartbeat_at": "2026-12-17T10:24:29.415Z",
+    "heartbeat_at": "2026-12-17T11:37:33.079Z",
     "status": "active",
-    "focus": "2026-12-17 10:24Z by date -u: cc holds no open work for this release, and has no worktree. It watches tree-sitter-bash #351 and #382 (watch-out 59), and uses intent through Bash only until 3.7.2 ships from brew (watch-out 61).",
+    "focus": "2026-12-17 11:37Z by date -u: cc holds no open work for this release, and has no worktree. It watches tree-sitter-bash #351 and #382 (watch-out 59), and uses intent through Bash only until 3.7.2 ships from brew (watch-out 61).",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -3590,7 +3590,8 @@
       "kind": "doing",
       "seq": 156,
       "text": "Fix the one red of the 3.7.2 gates and two gaps it showed, in two stacked banks, on vc's order (option 1, 2026-12-17; both cite I3256864). Bank 1: the walk in no_view_claims_to_be_truth.rs examines each no-seat sender's two views through views::no_seat_views. Bank 2: (a) doctor's half-commit check holds each no-seat sender's pairs, and (b) search indexes the two views, with one test each. Proof once in one cargo slot: the three tests by name, bin/devbin preflight lints, and intent critic rust on the changed files. vc lands both banks together, and dc runs the gates once.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-17T11:37:32.627Z",
       "recorded_at": "2026-12-17T11:02:14.440Z"
     }
   ],
@@ -7336,6 +7337,11 @@
       "id": "01MA1TNN0BJQJF3362MS769CNV",
       "sender": "vc",
       "handled_at": "2026-12-17T11:15:00.317Z"
+    },
+    {
+      "id": "01MA1VR4EX2N0BZ0AFDWNYY2WD",
+      "sender": "vc",
+      "handled_at": "2026-12-17T11:37:32.461Z"
     }
   ]
 }
