@@ -2578,6 +2578,14 @@
       "text": "(hv, 2026-12-17 10:15Z by date -u, first-hand in vc's window; hv's words: \"Well, as per your assessment of the output, then I guess yes.\") hv's TRY OF 3.7.2 PASSES, on vc's reading of each output against the sheet ~/Devel/scratch/intent-vc/try-372.md. Part A (I8a0f36e) ran on the pair by its path. After hv's intent use dev at 10:00Z: B1 (I63d4837 at lines 472 and 491, and Ib40af0c's note on bin/.devbin/lib/cmd/test.d/purge) and B2 (I3256864: the Desk's first message through --as desk, vc's answer, the Desk's read and clear, and hv's two refusals). The pair is at 46a75cf3a. Next: cc's XS fix of one doc comment, the release gates, the dry run, and hv's cut.",
       "state": "live",
       "recorded_at": "2026-12-17T10:15:33.895Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 273,
+      "text": "(hv, 2026-12-17 10:25Z by date -u, first-hand in vc's window; hv's word: \"Yes\", to vc's question \"Do you want me to stop the Intent daemon with intent daemon stop before the dry run?\") vc STOPS intentd BEFORE THE DRY RUN OF 3.7.2, as the cut's step 0 does. intentd has run since hv's intent use dev at 10:00Z, and the dry run's daemon check refuses while it runs. vc stops it when dc's release gates end. After the cut, intent use brew starts none, so intent daemon restart starts it again (releasing.md, step 4).",
+      "state": "live",
+      "recorded_at": "2026-12-17T10:25:22.562Z"
     }
   ],
   "sent": [],

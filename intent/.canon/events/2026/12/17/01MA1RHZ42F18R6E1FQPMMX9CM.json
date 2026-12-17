@@ -1,0 +1,15 @@
+{
+  "id": "01MA1RHZ42F18R6E1FQPMMX9CM",
+  "ts": "2026-12-17T10:25:22.562Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-17 10:25Z by date -u, first-hand in vc's window; hv's word: \"Yes\", to vc's question \"Do you want me to stop the Intent daemon with intent daemon stop before the dry run?\") vc STOPS intentd BEFORE THE DRY RUN OF 3.7.2, as the cut's step 0 does. intentd has run since hv's intent use dev at 10:00Z, and the dry run's daemon check refuses while it runs. vc stops it when dc's release gates end. After the cut, intent use brew starts none, so intent daemon restart starts it again (releasing.md, step 4)."
+  }
+}
