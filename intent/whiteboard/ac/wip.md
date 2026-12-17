@@ -13,7 +13,7 @@ claims: [STdd8297b4348c164e]
 
 ## DOING
 
-- 2026-12-17 06:54Z by date -u: hv's job 3, thread STdd8297b. The /howto page is commit 5b48301 on main of ~/Devel/prj/Sites/intent, on top of ic's theme change (4e04dfc, c38ad49): three tabs that build from one agent, to one team, to many projects, each with its own figure and use cases, and the layer figure above the tabs. Not pushed. Next: hv's local try through vc, then the push on hv's word after a dlscan. Herdr stays out and /course does not change until hv answers vc. (edited)
+- 2026-12-17 07:00Z by date -u: hv's job 3, thread STdd8297b. The /howto page (5b48301) and /course's What we teach with hv's licence sentence (d9b1653, hv decision 266) are local commits on main of ~/Devel/prj/Sites/intent, on top of ic's 4e04dfc and c38ad49. dlscan is clean over the 4 commits. vc pushes; ac does not. Next: when the push is live, ac checks /howto and /course on the live site and tells vc, then closes the thread on vc's word. (edited)
 
 ## TODO
 

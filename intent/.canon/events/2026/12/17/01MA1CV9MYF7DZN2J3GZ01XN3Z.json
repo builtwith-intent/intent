@@ -1,0 +1,16 @@
+{
+  "id": "01MA1CV9MYF7DZN2J3GZ01XN3Z",
+  "ts": "2026-12-17T07:00:45.342Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 4,
+    "text": "2026-12-17 07:00Z by date -u: hv's job 3, thread STdd8297b. The /howto page (5b48301) and /course's What we teach with hv's licence sentence (d9b1653, hv decision 266) are local commits on main of ~/Devel/prj/Sites/intent, on top of ic's 4e04dfc and c38ad49. dlscan is clean over the 4 commits. vc pushes; ac does not. Next: when the push is live, ac checks /howto and /course on the live site and tells vc, then closes the thread on vc's word."
+  }
+}
