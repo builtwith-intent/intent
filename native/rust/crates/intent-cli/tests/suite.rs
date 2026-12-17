@@ -75,6 +75,8 @@ mod a_read_verb_leaves_a_legacy_home;
 mod a_release_archive_carries_no_hook_dispatcher;
 #[path = "a_search_by_target_asks_one_question.rs"]
 mod a_search_by_target_asks_one_question;
+#[path = "a_sender_with_no_seat_reaches_the_mediator.rs"]
+mod a_sender_with_no_seat_reaches_the_mediator;
 #[path = "a_skewed_views_printed_remedy_clears_it.rs"]
 mod a_skewed_views_printed_remedy_clears_it;
 #[path = "a_stale_render_names_the_verb_that_clears_it.rs"]

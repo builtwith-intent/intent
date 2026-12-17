@@ -445,8 +445,15 @@ fn the_schema_version_is_bumped_whenever_the_ddl_changes() {
   // 39 is where a symbol's name starts (issue I4cd6f0a): `symbols.name_line`
   // and `symbols.name_col`, added where absent by the rung's step, and NULL
   // until the next reconcile reads the file again.
-  const PINNED_SCHEMA_HASH: u64 = 0x04d0_a0f8_ed9e_e496;
-  const PINNED_FOR_VERSION: i32 = 40;
+  //
+  // 40 is where a file's parse faults are (issue Ie56432d):
+  // `index_file.error_lines`.
+  //
+  // 41 is a sender with no seat (issue I3256864): `wb_no_seat`, each such
+  // sender by name, and `wb_handover`, the files its writes landed for the
+  // mediator to commit. Two new tables; existing stores start them empty.
+  const PINNED_SCHEMA_HASH: u64 = 0xd749_0769_5e70_ad50;
+  const PINNED_FOR_VERSION: i32 = 41;
 
   assert_eq!(
     SCHEMA_VERSION, PINNED_FOR_VERSION,

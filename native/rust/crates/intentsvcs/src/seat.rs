@@ -20,6 +20,30 @@ use crate::estate::slots::{ControllerRecord, Slots};
 /// An undeclared board's mediator.
 pub const UNDECLARED_MEDIATOR: &str = "vc";
 
+/// The name that the session holding estate control on this host gives when
+/// it writes to a board where it holds no seat (issue I3256864). It is the
+/// hat that [`hats`] names, so a record names the hat and not the session,
+/// and a restart of the Desk's session changes nothing.
+pub const DESK: &str = "desk";
+
+/// The most characters in the name of a sender with no seat.
+pub const NO_SEAT_NAME_MAX: usize = 32;
+
+/// Whether `name` is a name that a sender with no seat may give (issue
+/// I3256864): lowercase ASCII letters, digits and hyphens, a letter first,
+/// and at most [`NO_SEAT_NAME_MAX`] characters.
+///
+/// **THE NAME IS PART OF A FILE NAME** in the project that it writes to, eg
+/// `inbox.<name>.md`, so it holds only characters that every file system
+/// takes, and no dot, which would make the name of the view ambiguous.
+pub fn no_seat_name_ok(name: &str) -> bool {
+  name.len() <= NO_SEAT_NAME_MAX
+    && name.starts_with(|c: char| c.is_ascii_lowercase())
+    && name
+      .chars()
+      .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+}
+
 /// The node a session sits as: the moniker of the board, in the project the
 /// session's `cwd` stands in (folded out of a worktree), whose header records
 /// `session_id`. `None` for a session in no project, or bound to no board.

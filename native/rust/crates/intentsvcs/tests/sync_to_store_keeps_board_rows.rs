@@ -72,7 +72,7 @@ fn a_restore_of_what_the_store_holds_moves_no_row() {
   let boards = boards(&fx);
   let path = fx.project().db_path();
   let mut store = Store::open(&path).expect("store");
-  store.replace_boards(&boards).expect("seed");
+  store.replace_boards(&boards, &[]).expect("seed");
   let db = Connection::open(&path).expect("open");
   let before = rows(&db);
   assert_eq!(
@@ -82,7 +82,7 @@ fn a_restore_of_what_the_store_holds_moves_no_row() {
   );
 
   later();
-  store.replace_boards(&boards).expect("the same boards");
+  store.replace_boards(&boards, &[]).expect("the same boards");
   assert_eq!(
     rows(&db),
     before,
@@ -96,7 +96,7 @@ fn a_restore_updates_the_row_that_differs_and_leaves_the_rest() {
   let mut boards = boards(&fx);
   let path = fx.project().db_path();
   let mut store = Store::open(&path).expect("store");
-  store.replace_boards(&boards).expect("seed");
+  store.replace_boards(&boards, &[]).expect("seed");
   let db = Connection::open(&path).expect("open");
   let (items, messages) = rows(&db);
 
@@ -104,7 +104,7 @@ fn a_restore_updates_the_row_that_differs_and_leaves_the_rest() {
   boards[0].items[0].text = "write the one door".to_string();
   boards[1].sent.remove(1);
   store
-    .replace_boards(&boards)
+    .replace_boards(&boards, &[])
     .expect("one change, one removal");
 
   let (items_after, messages_after) = rows(&db);
@@ -136,14 +136,14 @@ fn an_edited_body_is_updated_in_place_and_keeps_its_place() {
   let mut boards = boards(&fx);
   let path = fx.project().db_path();
   let mut store = Store::open(&path).expect("store");
-  store.replace_boards(&boards).expect("seed");
+  store.replace_boards(&boards, &[]).expect("seed");
   let db = Connection::open(&path).expect("open");
   let (_, messages) = rows(&db);
 
   later();
   boards[1].sent[2].body = "and again, edited".to_string();
   boards[1].sent[2].edited_at = Some("2026-09-23T10:30:00.000Z".to_string());
-  store.replace_boards(&boards).expect("one edited body");
+  store.replace_boards(&boards, &[]).expect("one edited body");
 
   let (_, messages_after) = rows(&db);
   assert_eq!(

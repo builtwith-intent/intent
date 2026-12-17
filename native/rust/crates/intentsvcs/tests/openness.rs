@@ -644,7 +644,7 @@ fn populated() -> (Fixture, Vec<String>) {
   {
     let mut store = intentsvcs::store::Store::open(&fx.project().db_path()).expect("store");
     store
-      .replace_boards(&boards)
+      .replace_boards(&boards, &[])
       .expect("write the board rows the round trip is about");
   }
 
@@ -885,6 +885,82 @@ fn a_declared_team_round_trips_through_its_file() {
     held(&elsewhere).as_ref(),
     Some(&declared),
     "the clone read back another declaration"
+  );
+  second_pass
+    .sync_to_disk(&intentsvcs::sync::Scope::All)
+    .expect("second emit");
+  assert_eq!(
+    elsewhere.read_at(&file(&elsewhere)),
+    first,
+    "{} changed when nothing did",
+    fx.rel(&file(&fx))
+  );
+}
+
+/// `wb_no_seat`'s `when declared` line names (see [`WHEN_DECLARED`]), with the
+/// rows of `wb_message` and `wb_mark` that a sender with no seat holds (issue
+/// I3256864).
+///
+/// The fixture declares a team, a sender with no seat writes to the mediator,
+/// the mediator answers, and the sender marks the answer handled. A clone of
+/// the extract reads the same record back, and re-emitting from the clone
+/// writes the same bytes.
+#[test]
+fn a_sender_with_no_seat_round_trips_through_its_record() {
+  let fx = Fixture::new();
+  let mut facade = fx.facade_on_disk();
+  facade
+    .wb_init(&["team".to_string()], true, false)
+    .expect("the fixture declares a team");
+  let mediator = Store::open(&fx.project().db_path())
+    .expect("the store")
+    .wb_declaration()
+    .expect("the declaration")
+    .expect("the apply recorded a declaration")
+    .mediator;
+  let name = "sleeve-agent";
+  facade
+    .wb_ask_as(
+      name,
+      &mediator,
+      "the kestrel returns its first argument",
+      None,
+      false,
+    )
+    .expect("a sender with no seat writes to the mediator");
+  facade
+    .wb_ask(&mediator, name, "the starling", None, false)
+    .expect("the mediator answers it");
+  facade
+    .wb_clear_as(name, &mediator)
+    .expect("the sender marks the answer handled");
+  let held = |fx: &Fixture| {
+    Store::open(&fx.project().db_path())
+      .expect("the store")
+      .hydrate_no_seat()
+      .expect("the records")
+  };
+  let record = held(&fx);
+  assert!(
+    record
+      .iter()
+      .any(|n| n.name == name && !n.sent.is_empty() && !n.handled.is_empty()),
+    "precondition: the store holds a message and a mark of the sender to round-trip: {record:?}"
+  );
+  let file = |fx: &Fixture| fx.project().no_seat_json(&mediator, name);
+  let first = fx.read_at(&file(&fx));
+  let parsed: Value = serde_json::from_str(&first).expect("plain JSON");
+  assert_eq!(parsed["name"], Value::from(name));
+
+  let elsewhere = fx.clone_extract();
+  let mut second_pass = elsewhere.facade_on_disk();
+  second_pass
+    .sync_from_disk(&intentsvcs::sync::Scope::All)
+    .expect("read it all back");
+  assert_eq!(
+    held(&elsewhere),
+    record,
+    "the clone read back another record"
   );
   second_pass
     .sync_to_disk(&intentsvcs::sync::Scope::All)

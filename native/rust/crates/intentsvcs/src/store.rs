@@ -18,9 +18,9 @@ use serde_json::json;
 
 use crate::event::Envelope;
 use crate::model::{
-  AcceptanceTest, BOARD_SCHEMA, Board, BoardRows, Criterion, ISSUE_SCHEMA, Issue, Legacy, Related,
-  RowChange, THREAD_SCHEMA, Thread, WbHandled, WbItem, WbMessage, WbMessageState, WbNode, WbSent,
-  WorkPackage, enum_str,
+  AcceptanceTest, BOARD_SCHEMA, Board, BoardRows, Criterion, ISSUE_SCHEMA, Issue, Legacy,
+  NO_SEAT_SCHEMA, NoSeat, Related, RowChange, THREAD_SCHEMA, Thread, WbHandled, WbItem, WbMessage,
+  WbMessageState, WbNode, WbSent, WorkPackage, enum_str,
 };
 use crate::prose::{DocSection, ProseChange};
 use crate::sync::FileEntry;
@@ -846,7 +846,9 @@ CREATE TABLE IF NOT EXISTS wb_item (
 -- A message is the SENDER's: this table is the store's image of every board's
 -- `sent`, and holds nothing the recipient writes. `archived_at` is the sender's
 -- archive of a message its recipient has handled, which leaves the inbox view.
--- openness: carried by intent/whiteboard/<node>/board.json
+-- A sender with no seat has no board: its messages are rows here too, carried
+-- by its record, `intent/whiteboard/<mediator>/no-seat.<name>.json`.
+-- openness: carried by intent/whiteboard/<node>/board.json -- and a sender with no seat's by its intent/whiteboard/<mediator>/no-seat.<name>.json
 CREATE TABLE IF NOT EXISTS wb_message (
   id INTEGER PRIMARY KEY,
   mid TEXT NOT NULL,
@@ -864,8 +866,9 @@ CREATE TABLE IF NOT EXISTS wb_message (
 -- **EVERY MARK HAS ONE HOME, AND IT IS HERE**: the store's image of every
 -- board's `handled`. A message is handled when a mark names its `mid`; a mark
 -- whose message no board carries yet is the same row with an empty join, kept
--- and counted by nothing.
--- openness: carried by intent/whiteboard/<node>/board.json
+-- and counted by nothing. A sender with no seat's marks are rows here too,
+-- carried by its own record.
+-- openness: carried by intent/whiteboard/<node>/board.json -- and a sender with no seat's by its intent/whiteboard/<mediator>/no-seat.<name>.json
 CREATE TABLE IF NOT EXISTS wb_mark (
   mid TEXT PRIMARY KEY,
   sender TEXT NOT NULL,
@@ -878,6 +881,31 @@ CREATE UNIQUE INDEX IF NOT EXISTS wb_message_by_mid ON wb_message (mid);
 CREATE INDEX IF NOT EXISTS wb_message_by_sender ON wb_message (sender, mid);
 CREATE INDEX IF NOT EXISTS wb_message_by_recipient ON wb_message (recipient, mid);
 CREATE INDEX IF NOT EXISTS wb_mark_by_recipient ON wb_mark (recipient, mid);
+-- **A SENDER WITH NO SEAT, BY THE NAME IT GAVE**: a Claude outside the team
+-- that writes to the board's mediator, eg the session that holds estate
+-- control on the host, as `desk`. It has no place on the roster. Its messages
+-- and marks are rows of `wb_message` and `wb_mark`, and a restore keeps them
+-- while this row stands.
+-- openness: carried by intent/whiteboard/<mediator>/no-seat.<name>.json -- when declared, by
+-- a_sender_with_no_seat_round_trips_through_its_record
+CREATE TABLE IF NOT EXISTS wb_no_seat (
+  name TEXT PRIMARY KEY,
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+-- **THE FILES A SENDER WITH NO SEAT LANDED, FOR THE MEDIATOR TO COMMIT**.
+-- Such a sender commits nothing in the project: each path that its write
+-- landed is held here under the mediator, and the mediator's next board write
+-- names it on a `wrote:` line and takes the row away.
+-- openness: DERIVED -- a list of files on THIS machine's disk that wait for a
+-- commit. Once the mediator commits them, git holds the files, and a clone
+-- needs none of it.
+CREATE TABLE IF NOT EXISTS wb_handover (
+  holder TEXT NOT NULL,
+  path TEXT NOT NULL,
+  handed_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+  PRIMARY KEY (holder, path)
+);
 ";
 
 /// **The shape of [`DDL`], stamped into every store this binary creates**
@@ -902,7 +930,7 @@ CREATE INDEX IF NOT EXISTS wb_mark_by_recipient ON wb_mark (recipient, mid);
 /// carry `user_version = 0` and no record of which of the day's several shapes
 /// they hold, so there is no state to migrate FROM. They are refused, by name,
 /// rather than migrated on a guess -- see [`StoreError::SchemaUnstamped`].
-pub const SCHEMA_VERSION: i32 = 40;
+pub const SCHEMA_VERSION: i32 = 41;
 
 /// What opening a store does to it, decided once (issue 0717).
 ///
@@ -2380,11 +2408,37 @@ const MIGRATIONS: &[(i32, &str)] = &[(
     // rung, makes the next reconcile read each source file again.
     "",
   ),
+  (
+    41,
+    // 40 -> 41: issue I3256864. `wb_no_seat`, each sender with no seat, and
+    // `wb_handover`, the files that such a sender landed for the mediator to
+    // commit. NEW TABLES, the easy rung: empty tables are right for a store
+    // where no such sender has written.
+    "CREATE TABLE IF NOT EXISTS wb_no_seat (
+       name TEXT PRIMARY KEY,
+       updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+     );
+     CREATE TABLE IF NOT EXISTS wb_handover (
+       holder TEXT NOT NULL,
+       path TEXT NOT NULL,
+       handed_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+       updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+       PRIMARY KEY (holder, path)
+     );",
+  ),
 ];
 
 /// The Rust step of a migration rung, run in the rung's own transaction ahead
 /// of its SQL: see [`Store::rung_step`].
 type RungStep = fn(&rusqlite::Transaction<'_>) -> Result<(), StoreError>;
+
+/// What [`Store::refresh_board_sections`] reads in its one transaction: the
+/// boards, the senders with no seat, and the team declaration.
+pub type BoardsHeld = (
+  Vec<Board>,
+  Vec<NoSeat>,
+  Option<crate::model::TeamDeclaration>,
+);
 
 /// The `symbols` columns a [`crate::index::symbols::Symbol`] is read from, in
 /// the order `Store::symbol_rows` reads them.
@@ -3213,12 +3267,12 @@ impl Held<'_> {
   /// Replace the whiteboard tables with `boards` under the held lock -- the
   /// write [`Store::replace_boards`] makes in a transaction of its own (issue
   /// 0554 (a)). The restore is a diff, so a row it leaves alone keeps its id.
-  pub fn restore_boards(self, boards: &[Board]) -> Result<Self, StoreError> {
+  pub fn restore_boards(self, boards: &[Board], no_seat: &[NoSeat]) -> Result<Self, StoreError> {
     let mut w = WbWrite {
       tx: self.tx,
       moved: 0,
     };
-    w.restore(boards)?;
+    w.restore(boards, no_seat)?;
     Ok(Self { tx: w.tx })
   }
 
@@ -4076,6 +4130,17 @@ impl WbWrite<'_> {
     Ok(mid)
   }
 
+  /// Record `name` as a sender with no seat (issue I3256864), in the write
+  /// that first sends it a message or takes one from it. A name already
+  /// recorded stays one row.
+  pub fn insert_no_seat(&mut self, name: &str) -> Result<(), StoreError> {
+    self.moved += self.tx.execute(
+      "INSERT OR IGNORE INTO wb_no_seat (name) VALUES (?1)",
+      params![name],
+    )?;
+    Ok(())
+  }
+
   /// Mark every live message from `sender` to `recipient` handled, and say how
   /// many moved.
   ///
@@ -4160,7 +4225,7 @@ impl WbWrite<'_> {
   /// is not the moment they happened. An inserted row takes the next id in the
   /// order the boards hold it; an inbox reads its messages in `mid` order, so
   /// that id orders nothing a reader sees (issue 0612).
-  fn restore(&mut self, offered: &[Board]) -> Result<(), StoreError> {
+  fn restore(&mut self, offered: &[Board], offered_no_seat: &[NoSeat]) -> Result<(), StoreError> {
     // **A ROW NO BOARD HYDRATES IS A ROW NO BOARD OFFERS, AND IT GOES FIRST.**
     // A row whose node is not on the roster never reaches `held`, so the diff
     // cannot name it, and the tables must still end holding exactly the
@@ -4170,6 +4235,22 @@ impl WbWrite<'_> {
     // HYDRATES ON ITS SENDER'S BOARD AND A MARK ON ITS RECIPIENT'S** (0612), so
     // a node off the roster takes its items, the messages it sent and its marks
     // with it, and this stays the only delete of a message.
+    //
+    // **A SENDER WITH NO SEAT IS OFF THE ROSTER BY DESIGN, AND ITS ROW STANDS
+    // WHILE ITS RECORD IS OFFERED** (issue I3256864). So `wb_no_seat` is made
+    // the offered names first: a sender whose record is gone takes its rows
+    // with it as an orphan does, and the diff below compares the rest.
+    let names: Vec<&str> = offered_no_seat.iter().map(|n| n.name.as_str()).collect();
+    self.moved += self.tx.execute(
+      "DELETE FROM wb_no_seat WHERE name NOT IN (SELECT value FROM json_each(?1))",
+      params![serde_json::to_string(&names)?],
+    )?;
+    for name in &names {
+      self.moved += self.tx.execute(
+        "INSERT OR IGNORE INTO wb_no_seat (name) VALUES (?1)",
+        params![name],
+      )?;
+    }
     for orphan in Store::wb_orphans_on(&self.tx)? {
       self.moved += self
         .tx
@@ -4184,9 +4265,14 @@ impl WbWrite<'_> {
       )?;
     }
     let held = Store::hydrate_boards_on(&self.tx)?;
+    let held_no_seat = Store::hydrate_no_seat_on(&self.tx)?;
     let item_ids = Store::wb_item_ids(&self.tx)?;
-    let changes = crate::model::board_changes(&held, offered);
-    let (was, now) = (BoardRows::of(&held), BoardRows::of(offered));
+    let changes =
+      crate::model::board_changes_with((&held, &held_no_seat), (offered, offered_no_seat));
+    let (was, now) = (
+      BoardRows::of_with(&held, &held_no_seat),
+      BoardRows::of_with(offered, offered_no_seat),
+    );
     // **A MESSAGE AND A MARK ARE THEIR `mid`, AND EACH TABLE IS DIFFED AGAINST
     // ITS OWN LIST** (0612): `wb_message` against every board's `sent`,
     // `wb_mark` against every board's `handled`. A mark whose message no board
@@ -5562,6 +5648,7 @@ impl Store {
     threads: &[Thread],
     issues: &[Issue],
     boards: &[Board],
+    no_seat: &[NoSeat],
     declaration: Option<&crate::model::TeamDeclaration>,
     emit: ProseEmitter<'_>,
   ) -> Result<Option<Vec<DocSection>>, StoreError> {
@@ -5578,7 +5665,7 @@ impl Store {
       return Ok(None);
     }
     Self::replace_estate(&w.tx, threads, issues)?;
-    w.restore(boards)?;
+    w.restore(boards, no_seat)?;
     w.restore_declaration(declaration)?;
     let sections = Self::rederive_on(&w.tx, emit)?;
     w.tx.commit()?;
@@ -6959,6 +7046,35 @@ impl Store {
     Ok(boards)
   }
 
+  /// Every sender with no seat (issue I3256864), by name, with the messages it
+  /// sent and its marks, in the order [`Store::hydrate_boards`] reads a
+  /// board's.
+  pub fn hydrate_no_seat(&self) -> Result<Vec<NoSeat>, StoreError> {
+    Self::hydrate_no_seat_on(&self.conn)
+  }
+
+  /// [`Store::hydrate_no_seat`] on any connection, for a restore's own
+  /// transaction.
+  fn hydrate_no_seat_on(conn: &rusqlite::Connection) -> Result<Vec<NoSeat>, StoreError> {
+    let names = {
+      let mut stmt = conn.prepare("SELECT name FROM wb_no_seat ORDER BY name")?;
+      stmt
+        .query_map([], |r| r.get::<_, String>(0))?
+        .collect::<Result<Vec<_>, _>>()?
+    };
+    names
+      .into_iter()
+      .map(|name| {
+        Ok(NoSeat {
+          schema: NO_SEAT_SCHEMA.to_string(),
+          sent: Self::hydrate_sent(conn, &name)?,
+          handled: Self::hydrate_handled(conn, &name)?,
+          name,
+        })
+      })
+      .collect()
+  }
+
   /// Every moniker that holds items or messages and is not on the roster.
   pub fn wb_orphans(&self) -> Result<Vec<WbOrphans>, StoreError> {
     Self::wb_orphans_on(&self.conn)
@@ -6973,7 +7089,8 @@ impl Store {
          SELECT node, 1 AS items, 0 AS messages, 0 AS marks FROM wb_item \
          UNION ALL SELECT sender, 0, 1, 0 FROM wb_message \
          UNION ALL SELECT recipient, 0, 0, 1 FROM wb_mark \
-       ) WHERE node NOT IN (SELECT moniker FROM wb_node) GROUP BY node ORDER BY node",
+       ) WHERE node NOT IN (SELECT moniker FROM wb_node) \
+       AND node NOT IN (SELECT name FROM wb_no_seat) GROUP BY node ORDER BY node",
     )?;
     let rows = stmt.query_map([], |r| {
       Ok(WbOrphans {
@@ -7486,14 +7603,47 @@ impl Store {
   /// restore is not a board verb: its act is the sync that called it, which
   /// the sync records, and a board event here would claim a node did what the
   /// disk did.
-  pub fn replace_boards(&mut self, boards: &[Board]) -> Result<(), StoreError> {
+  pub fn replace_boards(&mut self, boards: &[Board], no_seat: &[NoSeat]) -> Result<(), StoreError> {
     let mut w = WbWrite {
       tx: Self::write_tx(&mut self.conn)?,
       moved: 0,
     };
-    w.restore(boards)?;
+    w.restore(boards, no_seat)?;
     w.tx.commit()?;
     Ok(())
+  }
+
+  /// Hold `paths` for `holder` to commit (issue I3256864, hv decisions 269 and
+  /// 270): the files that a write by a sender with no seat landed. A path
+  /// already held stays one row.
+  pub fn wb_hand_over(&mut self, holder: &str, paths: &[String]) -> Result<(), StoreError> {
+    let tx = Self::write_tx(&mut self.conn)?;
+    for path in paths {
+      tx.execute(
+        "INSERT INTO wb_handover (holder, path) VALUES (?1, ?2) \
+         ON CONFLICT (holder, path) DO UPDATE SET \
+         updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')",
+        params![holder, path],
+      )?;
+    }
+    tx.commit()?;
+    Ok(())
+  }
+
+  /// Take the files held for `holder` to commit, sorted, and hold them no
+  /// more: the read and the delete are one transaction, so each path is named
+  /// once.
+  pub fn wb_take_handed(&mut self, holder: &str) -> Result<Vec<String>, StoreError> {
+    let tx = Self::write_tx(&mut self.conn)?;
+    let paths = {
+      let mut stmt = tx.prepare("SELECT path FROM wb_handover WHERE holder = ?1 ORDER BY path")?;
+      stmt
+        .query_map(params![holder], |r| r.get::<_, String>(0))?
+        .collect::<Result<Vec<_>, _>>()?
+    };
+    tx.execute("DELETE FROM wb_handover WHERE holder = ?1", params![holder])?;
+    tx.commit()?;
+    Ok(paths)
   }
 
   /// Make the store hold the declaration the canon file carries, or none, for
@@ -7914,7 +8064,8 @@ impl Store {
   }
 
   /// Bring the boards' sections up to the boards this store holds, and return
-  /// the boards and the declaration they were derived from.
+  /// the boards, the records of the senders with no seat (issue I3256864) and
+  /// the declaration they were derived from.
   ///
   /// `before` is the sections of the boards the caller held, so the write names
   /// the owners its board write moved and no others (issue Ic29ed93). The
@@ -7924,14 +8075,15 @@ impl Store {
     &mut self,
     before: &[DocSection],
     emit: impl FnOnce(&[Board], Option<&crate::model::TeamDeclaration>) -> Vec<DocSection>,
-  ) -> Result<(Vec<Board>, Option<crate::model::TeamDeclaration>), StoreError> {
+  ) -> Result<BoardsHeld, StoreError> {
     let tx = Self::write_tx(&mut self.conn)?;
     let boards = Self::hydrate_boards_on(&tx)?;
+    let no_seat = Self::hydrate_no_seat_on(&tx)?;
     let declaration = Self::wb_declaration_on(&tx)?;
     let after = emit(&boards, declaration.as_ref());
     Self::write_prose_change(&tx, &ProseChange::between(before, after))?;
     tx.commit()?;
-    Ok((boards, declaration))
+    Ok((boards, no_seat, declaration))
   }
 
   /// Write what one act did to the prose index: the sections of the owners it

@@ -1549,6 +1549,21 @@ pub const CANON_ST_DIR: &str = concat!(canon_dir_name!(), "/st");
 /// `.canon/issues`, issue canon, relative to the intent directory.
 pub const CANON_ISSUES_DIR: &str = concat!(canon_dir_name!(), "/issues");
 
+/// The start of the file name of the record of a sender with no seat,
+/// `no-seat.<name>.json` (issue I3256864).
+pub const NO_SEAT_PREFIX: &str = "no-seat.";
+
+/// The name in the file name of the record of a sender with no seat,
+/// `no-seat.<name>.json`, or `None` for any other file: the one reading of
+/// that file name, for [`Project::no_seat_records`] and the writer rule.
+pub fn no_seat_name_of(path: &Path) -> Option<&str> {
+  path
+    .file_name()?
+    .to_str()?
+    .strip_prefix(NO_SEAT_PREFIX)?
+    .strip_suffix(".json")
+}
+
 /// One thread's canon path, relative to the intent directory (D57-1).
 ///
 /// **ONE SPELLING, TWO CONSUMERS, AND THE SECOND ONE IS WHY THIS IS A
@@ -2458,6 +2473,18 @@ impl Project {
     self.whiteboard_dir().join(node).join("board.json")
   }
 
+  /// The record of a sender with no seat,
+  /// `whiteboard/<mediator>/no-seat.<name>.json` (issue I3256864): in the
+  /// directory of the mediator, which the sender writes to and which commits
+  /// the file (hv decisions 269 and 270), beside the view of the sender's
+  /// messages, `inbox.<name>.md`.
+  pub fn no_seat_json(&self, mediator: &str, name: &str) -> PathBuf {
+    self
+      .whiteboard_dir()
+      .join(mediator)
+      .join(format!("{NO_SEAT_PREFIX}{name}.json"))
+  }
+
   /// A node's board as the markdown view, `whiteboard/<node>/wip.md`.
   pub fn wb_board_view(&self, node: &str) -> PathBuf {
     self.whiteboard_dir().join(node).join("wip.md")
@@ -2508,6 +2535,26 @@ impl Project {
       .collect();
     nodes.sort();
     Ok(nodes)
+  }
+
+  /// Every record of a sender with no seat on disk, `no-seat.<name>.json` in a
+  /// node's directory (issue I3256864), sorted. A directory that does not read
+  /// is the error, as for [`Self::board_nodes`].
+  pub fn no_seat_records(&self) -> Result<Vec<PathBuf>, ProjectError> {
+    let mut records = Vec::new();
+    for dir in self.entries_in(&self.whiteboard_dir())? {
+      if !dir.is_dir() {
+        continue;
+      }
+      records.extend(
+        self
+          .entries_in(&dir)?
+          .into_iter()
+          .filter(|p| no_seat_name_of(p).is_some()),
+      );
+    }
+    records.sort();
+    Ok(records)
   }
 
   /// The committed structured canon for one thread, `.canon/st/<ID>.json`.

@@ -456,6 +456,16 @@ fn invoked_path(matches: &ArgMatches) -> String {
   parts.join(" ")
 }
 
+/// The matches of the command that the parser resolved: the deepest level,
+/// where that command's own flags are.
+fn invoked_leaf(matches: &ArgMatches) -> &ArgMatches {
+  let mut level = matches;
+  while let Some((_, sub)) = level.subcommand() {
+    level = sub;
+  }
+  level
+}
+
 /// Did this invocation ask to go through a daemon?
 ///
 /// **THE FLAG IS `global`, SO THIS READS THE SAME ANSWER FROM ANY LEVEL'S
@@ -998,8 +1008,21 @@ fn refuse_declared(table: &crate::dispatch::Table, matches: &ArgMatches) -> Resu
       )));
     }
     if let Some(refusal) = global.refusal_for(&path) {
+      // Issue I3256864: a flag that the table names lifts the refusal, eg
+      // `--as` on `wb ask`, and the words say which flag it is.
+      if refusal
+        .unless_id()
+        .is_some_and(|lift| given(invoked_leaf(matches), lift))
+      {
+        continue;
+      }
+      let without = refusal
+        .unless
+        .as_deref()
+        .map(|lift| format!(" without {lift}"))
+        .unwrap_or_default();
       return Err(Failure::Error(format!(
-        "error: `intent {path}` does not take --{id}: {}\n  remedy: {}",
+        "error: `intent {path}` does not take --{id}{without}: {}\n  remedy: {}",
         refusal.why, refusal.remedy
       )));
     }
@@ -4806,25 +4829,32 @@ fn wb(m: &ArgMatches) -> Result<(), Failure> {
       let f = open()?;
       let node = arg(m, "node")?;
       let all = m.get_flag("all");
-      let board = f.board_read(&node, all).map_err(fail)?;
-      report_wb_board(&board, m.get_flag("json"), all)
+      let json = m.get_flag("json");
+      match f.board_or_inbox(&node, all).map_err(fail)? {
+        intentsvcs::facade::Shown::Board(board) => report_wb_board(&f, &board, json, all),
+        intentsvcs::facade::Shown::NoSeat(inbox) => report_no_seat(&f, &inbox, json, all),
+      }
     }
     Some(("ask", m)) => {
-      let me = acting_node(m)?;
+      let writer = writer_of(m)?;
       let to = arg(m, "recipient")?;
       let body = arg(m, "body")?;
+      let re = m.get_one::<String>("re").map(String::as_str);
+      let fyi = m.get_flag("fyi");
       let mut f = open()?;
-      f.wb_ask(
-        &me,
-        &to,
-        &body,
-        m.get_one::<String>("re").map(String::as_str),
-        m.get_flag("fyi"),
-      )
-      .map_err(fail)?;
-      print_notes(&f.take_notes(), &me);
+      let me = match &writer {
+        Writer::Seat(node) => {
+          f.wb_ask(node, &to, &body, re, fyi).map_err(fail)?;
+          node
+        }
+        Writer::NoSeat(name) => {
+          f.wb_ask_as(name, &to, &body, re, fyi).map_err(fail)?;
+          name
+        }
+      };
+      print_notes(&f.take_notes(), me);
       println!("ok: {me} -> {to}");
-      print_written(&f.take_written(&me));
+      print_written(&f.take_written(me));
       Ok(())
     }
     Some(("announce", m)) => {
@@ -4893,7 +4923,7 @@ fn wb(m: &ArgMatches) -> Result<(), Failure> {
           "note: no pickup of {me} is recorded on this machine, so there is no age to show"
         ),
       }
-      report_wb_board(&up.board, false, all)?;
+      report_wb_board(&f, &up.board, false, all)?;
       render_desk(&me, up.desk.as_ref());
       for s in &up.stranded {
         let stamp = intentsvcs::views::board_stamp(&s.recorded_at);
@@ -5222,13 +5252,16 @@ fn wb(m: &ArgMatches) -> Result<(), Failure> {
       Ok(())
     }
     Some(("clear", m)) => {
-      let me = acting_node(m)?;
+      let writer = writer_of(m)?;
       let from = arg(m, "sender")?;
       let mut f = open()?;
-      let moved = f.wb_clear(&me, &from).map_err(fail)?;
-      print_notes(&f.take_notes(), &me);
+      let (me, moved) = match &writer {
+        Writer::Seat(node) => (node, f.wb_clear(node, &from).map_err(fail)?),
+        Writer::NoSeat(name) => (name, f.wb_clear_as(name, &from).map_err(fail)?),
+      };
+      print_notes(&f.take_notes(), me);
       println!("ok: {moved} message(s) from {from} marked handled");
-      print_written(&f.take_written(&me));
+      print_written(&f.take_written(me));
       Ok(())
     }
     _ => Err(Failure::Error(
@@ -5261,6 +5294,27 @@ fn acting_node(m: &ArgMatches) -> Result<String, Failure> {
   match m.get_one::<String>("node") {
     Some(n) => Ok(n.clone()),
     None => Err(fail(FacadeError::WbNoActingNode)),
+  }
+}
+
+/// Who writes a board message (issue I3256864): the seat that `--node`
+/// names, or the sender with no seat that `--as` names.
+enum Writer {
+  Seat(String),
+  NoSeat(String),
+}
+
+/// The writer of `wb ask` or `wb clear`: one of `--node` and `--as`. The two
+/// together are refused. With neither, the refusal is the one that a missing
+/// `--node` always gave.
+fn writer_of(m: &ArgMatches) -> Result<Writer, Failure> {
+  match (m.get_one::<String>("node"), m.get_one::<String>("as")) {
+    (Some(_), Some(_)) => Err(Failure::Error(
+      "error: `--node` names a seat and `--as` names a sender with no seat, and a write comes from one of the two\n  remedy: a seat gives `--node <moniker>`, from a session in its board's project. A sender with no seat gives `--as <name>`".to_string(),
+    )),
+    (Some(node), None) => Ok(Writer::Seat(node.clone())),
+    (None, Some(name)) => Ok(Writer::NoSeat(name.clone())),
+    (None, None) => Err(fail(FacadeError::WbNoActingNode)),
   }
 }
 
@@ -5402,6 +5456,7 @@ fn status_word(s: &intentsvcs::model::WbNodeStatus) -> &'static str {
 /// **THE HANDLED MESSAGES ARE ONE LINE UNLESS `all`**, and the line names the
 /// flag that lists them, so the archive is one step away rather than gone.
 fn report_wb_board(
+  f: &Facade,
   read: &intentsvcs::facade::BoardRead,
   json: bool,
   all: bool,
@@ -5459,17 +5514,7 @@ fn report_wb_board(
   println!("archived ({})", archived.len());
   println!("messages ({})", read.messages.len());
   for msg in &read.messages {
-    println!(
-      "  {} -> {}{}{}{}{} {}",
-      msg.sender,
-      msg.recipient,
-      if msg.fyi { " (fyi)" } else { "" },
-      intentsvcs::views::handled_mark(&msg.state),
-      // Issue 0627: its sender archived it, so its inbox view no longer shows it.
-      intentsvcs::views::archived_mark(msg.archived_at.as_ref()),
-      intentsvcs::views::edited_mark(msg.edited_at.as_ref()),
-      msg.body
-    );
+    println!("{}", message_line(f, msg));
   }
   // **A MARK WHOSE MESSAGE HAS NOT ARRIVED IS LISTED, NOT HIDDEN** (issue
   // 0612): this clone holds the recipient's commit and not yet the sender's.
@@ -5483,6 +5528,65 @@ fn report_wb_board(
     println!(
       "handled: {} message(s) -- --all lists them",
       read.handled_count
+    );
+  }
+  Ok(())
+}
+
+/// One message's line in a board read: who to whom, its marks, then its body.
+/// A message from a sender with no seat says so (issue I3256864), and only
+/// the facade can tell, because a seat is a name on the roster.
+fn message_line(f: &Facade, msg: &intentsvcs::model::WbMessage) -> String {
+  format!(
+    "  {} -> {}{}{}{}{}{} {}",
+    msg.sender,
+    msg.recipient,
+    f.no_seat_mark(&msg.sender),
+    if msg.fyi { " (fyi)" } else { "" },
+    intentsvcs::views::handled_mark(&msg.state),
+    // Issue 0627: its sender archived it, so its inbox view no longer shows it.
+    intentsvcs::views::archived_mark(msg.archived_at.as_ref()),
+    intentsvcs::views::edited_mark(msg.edited_at.as_ref()),
+    msg.body
+  )
+}
+
+/// `wb show` for a sender with no seat (issue I3256864): who it is, its
+/// mediator, the mediator's messages to it, and each message that it sent
+/// and the mediator has not handled yet, which is its receipt.
+fn report_no_seat(
+  f: &Facade,
+  inbox: &intentsvcs::facade::NoSeatInbox,
+  json: bool,
+  all: bool,
+) -> Result<(), Failure> {
+  if json {
+    println!(
+      "{}",
+      serde_json::to_string_pretty(inbox).map_err(|e| Failure::Error(e.to_string()))?
+    );
+    return Ok(());
+  }
+  // The first line says who the sender is, in the words of the mark that
+  // each of its messages carries on a board, from the mark's one home.
+  println!("{}{}", inbox.name, f.no_seat_mark(&inbox.name));
+  println!("  mediator   {}", inbox.mediator);
+  println!("messages ({})", inbox.messages.len());
+  for msg in &inbox.messages {
+    println!("{}", message_line(f, msg));
+  }
+  println!(
+    "sent, not handled by {} ({})",
+    inbox.mediator,
+    inbox.waiting.len()
+  );
+  for msg in &inbox.waiting {
+    println!("{}", message_line(f, msg));
+  }
+  if !all {
+    println!(
+      "handled: {} message(s) -- --all lists them",
+      inbox.handled_count
     );
   }
   Ok(())

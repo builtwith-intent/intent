@@ -358,7 +358,9 @@ fn a_face_whose_contract_moves_must_bump_that_faces_version() {
     // rung 39), the DDL face alone, for the same reason.
     // 34: `index_file.error_lines` (issue Ie56432d, schema rung 40), the DDL
     // face alone, for the same reason.
-    ("SCHEMA_DDL_VER", 34, 0x9139_fcd6_f4cf_39c8),
+    // 35: `wb_no_seat` and `wb_handover` (issue I3256864, schema rung 41), a
+    // sender with no seat and the files it hands to the mediator.
+    ("SCHEMA_DDL_VER", 35, 0x8baa_5f6f_e495_7f8a),
     // SDL and JSON move together, as they did for the AC kind: `AtStatus`
     // gained a `Fiat` variant and `AcceptanceTest` gained the optional record
     // beside it, so the wire contract now says an acceptance test can be closed
@@ -408,7 +410,9 @@ fn a_face_whose_contract_moves_must_bump_that_faces_version() {
     // 27: `retired` on a board's node (ST0092 WP-04), carried in board 4.1.
     // 28: git-style ids (ST0095 WP-06): thread and issue canon at @4.0, an id as
     // a stored string under `id`, and `origin` on a hashed record.
-    ("SCHEMA_JSON_VER", 28, 0x1a5c_bfb2_4ca2_8257),
+    // 29: `no-seat.schema.json` joins the contract (issue I3256864), the
+    // record of a sender with no seat. The SDL does not move.
+    ("SCHEMA_JSON_VER", 29, 0x02a7_d12f_c467_f785),
   ];
 
   let mut moved = Vec::new();

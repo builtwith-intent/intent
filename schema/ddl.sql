@@ -1,5 +1,5 @@
 -- INTENT_VER: 3.7.1
--- SCHEMA_DDL_VER: 34
+-- SCHEMA_DDL_VER: 35
 -- Intent v3 runtime store (GENERATED FACE -- the master is
 -- native/rust/crates/intentsvcs/src/store.rs; regenerate via INTENT_BLESS, never edit).
 -- The durable source of truth for a project, not an index of its files.
@@ -762,7 +762,9 @@ CREATE TABLE IF NOT EXISTS wb_item (
 -- A message is the SENDER's: this table is the store's image of every board's
 -- `sent`, and holds nothing the recipient writes. `archived_at` is the sender's
 -- archive of a message its recipient has handled, which leaves the inbox view.
--- openness: carried by intent/whiteboard/<node>/board.json
+-- A sender with no seat has no board: its messages are rows here too, carried
+-- by its record, `intent/whiteboard/<mediator>/no-seat.<name>.json`.
+-- openness: carried by intent/whiteboard/<node>/board.json -- and a sender with no seat's by its intent/whiteboard/<mediator>/no-seat.<name>.json
 CREATE TABLE IF NOT EXISTS wb_message (
   id INTEGER PRIMARY KEY,
   mid TEXT NOT NULL,
@@ -780,8 +782,9 @@ CREATE TABLE IF NOT EXISTS wb_message (
 -- **EVERY MARK HAS ONE HOME, AND IT IS HERE**: the store's image of every
 -- board's `handled`. A message is handled when a mark names its `mid`; a mark
 -- whose message no board carries yet is the same row with an empty join, kept
--- and counted by nothing.
--- openness: carried by intent/whiteboard/<node>/board.json
+-- and counted by nothing. A sender with no seat's marks are rows here too,
+-- carried by its own record.
+-- openness: carried by intent/whiteboard/<node>/board.json -- and a sender with no seat's by its intent/whiteboard/<mediator>/no-seat.<name>.json
 CREATE TABLE IF NOT EXISTS wb_mark (
   mid TEXT PRIMARY KEY,
   sender TEXT NOT NULL,
@@ -794,3 +797,28 @@ CREATE UNIQUE INDEX IF NOT EXISTS wb_message_by_mid ON wb_message (mid);
 CREATE INDEX IF NOT EXISTS wb_message_by_sender ON wb_message (sender, mid);
 CREATE INDEX IF NOT EXISTS wb_message_by_recipient ON wb_message (recipient, mid);
 CREATE INDEX IF NOT EXISTS wb_mark_by_recipient ON wb_mark (recipient, mid);
+-- **A SENDER WITH NO SEAT, BY THE NAME IT GAVE**: a Claude outside the team
+-- that writes to the board's mediator, eg the session that holds estate
+-- control on the host, as `desk`. It has no place on the roster. Its messages
+-- and marks are rows of `wb_message` and `wb_mark`, and a restore keeps them
+-- while this row stands.
+-- openness: carried by intent/whiteboard/<mediator>/no-seat.<name>.json -- when declared, by
+-- a_sender_with_no_seat_round_trips_through_its_record
+CREATE TABLE IF NOT EXISTS wb_no_seat (
+  name TEXT PRIMARY KEY,
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+-- **THE FILES A SENDER WITH NO SEAT LANDED, FOR THE MEDIATOR TO COMMIT**.
+-- Such a sender commits nothing in the project: each path that its write
+-- landed is held here under the mediator, and the mediator's next board write
+-- names it on a `wrote:` line and takes the row away.
+-- openness: DERIVED -- a list of files on THIS machine's disk that wait for a
+-- commit. Once the mediator commits them, git holds the files, and a clone
+-- needs none of it.
+CREATE TABLE IF NOT EXISTS wb_handover (
+  holder TEXT NOT NULL,
+  path TEXT NOT NULL,
+  handed_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+  PRIMARY KEY (holder, path)
+);

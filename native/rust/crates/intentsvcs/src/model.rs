@@ -2178,6 +2178,10 @@ pub const BOARD_SCHEMA_V3: &str = "intent/board@3.0";
 /// (ST0092 WP-03).
 pub const DECLARATION_SCHEMA: &str = "intent/team-declaration@1.0";
 
+/// The `schema` value of the record of a sender with no seat,
+/// `whiteboard/<mediator>/no-seat.<name>.json` (issue I3256864).
+pub const NO_SEAT_SCHEMA: &str = "intent/no-seat@1.0";
+
 /// The team a board declares: its base, its layers, its mediator and its human
 /// seat, from the profiles `wb init` applied. One per board, in the store and
 /// as one canon file beside the node directories, so a clone ingests the same
@@ -2477,6 +2481,32 @@ pub struct WbHandled {
   pub handled_at: String,
 }
 
+/// The record of a sender with no seat on the board:
+/// `whiteboard/<mediator>/no-seat.<name>.json`, in the directory of the mediator, which commits it.
+///
+/// A sender with no seat is a Claude outside the team, eg the session that
+/// holds estate control on the host, which gives the name `desk`. It writes
+/// to the board's mediator alone, and only the mediator writes to it. The
+/// record holds the messages that the sender sent and its marks on the
+/// mediator's messages, in the shapes a board gives them, and nothing else:
+/// no items, no claims and no place on the roster. The mediator commits the
+/// file.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[serde(deny_unknown_fields)]
+pub struct NoSeat {
+  /// Always [`NO_SEAT_SCHEMA`].
+  pub schema: String,
+  /// The name that the sender gave: `desk` for the session that holds estate
+  /// control on the host, and any other name as the sender declared it.
+  pub name: String,
+  /// The messages this sender SENT, in id order, which is send order.
+  #[serde(default)]
+  pub sent: Vec<WbSent>,
+  /// This sender's marks on the messages it has handled, in id order.
+  #[serde(default)]
+  pub handled: Vec<WbHandled>,
+}
+
 /// A `board.json` in the shape [`BOARD_SCHEMA_V3`] describes, where a message
 /// sat with its recipient. Read by [`boards_from_files`] and nowhere else.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
@@ -2715,16 +2745,33 @@ pub struct BoardRows<'a> {
 
 impl<'a> BoardRows<'a> {
   pub fn of(boards: &'a [Board]) -> Self {
+    Self::of_with(boards, &[])
+  }
+
+  /// The rows of `boards`, then the messages and marks of each sender with no
+  /// seat (issue I3256864), each beside the name that the sender gave. A
+  /// sender with no seat has no node and no items.
+  pub fn of_with(boards: &'a [Board], no_seat: &'a [NoSeat]) -> Self {
     Self {
       nodes: boards.iter().map(|b| &b.node).collect(),
       items: boards.iter().flat_map(|b| &b.items).collect(),
       sent: boards
         .iter()
         .flat_map(|b| b.sent.iter().map(move |s| (b.node.moniker.as_str(), s)))
+        .chain(
+          no_seat
+            .iter()
+            .flat_map(|n| n.sent.iter().map(move |s| (n.name.as_str(), s))),
+        )
         .collect(),
       handled: boards
         .iter()
         .flat_map(|b| b.handled.iter().map(move |h| (b.node.moniker.as_str(), h)))
+        .chain(
+          no_seat
+            .iter()
+            .flat_map(|n| n.handled.iter().map(move |h| (n.name.as_str(), h))),
+        )
         .collect(),
     }
   }
@@ -2801,6 +2848,28 @@ pub fn boards_ahead_of_the_store(
     .map(|b| b.node.moniker.as_str())
     .collect();
   ahead.into_iter().map(str::to_string).collect()
+}
+
+/// Whether a record of a sender with no seat on disk holds a message or a mark
+/// that the store does not hold (issue I3256864): a pull brought it, and a
+/// render from the store would drop it. Such a sender cannot edit or archive
+/// what it sent, so its rows only grow, and an id the store lacks is the
+/// whole question. **PURE**, as [`boards_ahead_of_the_store`] is.
+pub fn no_seat_ahead_of_the_store(held: &[NoSeat], on_disk: &[NoSeat]) -> bool {
+  let ids = |records: &[NoSeat]| -> std::collections::BTreeSet<(String, String)> {
+    records
+      .iter()
+      .flat_map(|n| {
+        let sent = n.sent.iter().map(|s| ("sent".to_string(), s.id.clone()));
+        let handled = n
+          .handled
+          .iter()
+          .map(|h| ("handled".to_string(), h.id.clone()));
+        sent.chain(handled)
+      })
+      .collect()
+  };
+  !ids(on_disk).is_subset(&ids(held))
 }
 
 /// Whether a write must leave `node`'s board as it is on disk (issues 0614 and
@@ -2896,7 +2965,21 @@ pub fn board_reshaped_alone(committed: &[u8], on_disk: &[u8]) -> bool {
 /// write and the warning cannot disagree about what a restore changes.
 /// `Added` comes back in offered order, which is the order a restore inserts.
 pub fn board_changes(held: &[Board], offered: &[Board]) -> BoardChanges {
-  let (held, offered) = (BoardRows::of(held), BoardRows::of(offered));
+  board_changes_with((held, &[]), (offered, &[]))
+}
+
+/// [`board_changes`] over the boards and the records of the senders with no
+/// seat (issue I3256864): what a restore of the whole whiteboard changes. A
+/// sender's messages and marks are rows of `wb_message` and `wb_mark` like a
+/// seat's, so they are compared by the same keys.
+pub fn board_changes_with(
+  (held, held_no_seat): (&[Board], &[NoSeat]),
+  (offered, offered_no_seat): (&[Board], &[NoSeat]),
+) -> BoardChanges {
+  let (held, offered) = (
+    BoardRows::of_with(held, held_no_seat),
+    BoardRows::of_with(offered, offered_no_seat),
+  );
   BoardChanges {
     nodes: row_changes(&held.nodes, &offered.nodes, |n| n.moniker.clone()),
     items: row_changes(&held.items, &offered.items, |i| {

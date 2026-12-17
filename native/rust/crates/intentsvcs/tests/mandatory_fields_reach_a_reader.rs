@@ -402,6 +402,17 @@ fn demanded_field(err: &FacadeError) -> Option<&'static str> {
     // it to reach and claiming one here would send this test looking for a
     // field that does not exist.
     | FacadeError::WbNoActingNode
+    // A sender with no seat refused on who it is or where it writes (issue
+    // I3256864): the remedy is another name or another recipient, never a
+    // field left out.
+    | FacadeError::WbDeskNotController { .. }
+    | FacadeError::WbDeskUnproved { .. }
+    | FacadeError::WbNoSeatOnRoster { .. }
+    | FacadeError::WbNoSeatName { .. }
+    | FacadeError::WbNoSeatNoTeam { .. }
+    | FacadeError::WbNoSeatToSeat { .. }
+    | FacadeError::WbNoSeatFromSeat { .. }
+    | FacadeError::WbNameReserved { .. }
     | FacadeError::NoResolver { .. }
     // A search by target refused on the store's state or on the target's
     // spelling: the caller supplied every field, and the remedy is a run or

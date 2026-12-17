@@ -47,6 +47,10 @@ pub struct Canon {
   /// The team the board declares, from `whiteboard/declaration.json` (ST0092
   /// WP-03); `None` for a board that declares no profile.
   pub declaration: Option<crate::model::TeamDeclaration>,
+  /// One per sender with no seat, from `whiteboard/<mediator>/no-seat.<name>.json`
+  /// (issue I3256864), each carrying the messages that the sender sent to the
+  /// mediator and its marks on the mediator's messages.
+  pub no_seat: Vec<crate::model::NoSeat>,
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -516,6 +520,7 @@ pub fn read(project: &Project) -> Result<Canon, IngestError> {
 
   let on_disk = boards_on_disk(project)?;
   canon.boards = on_disk.boards;
+  canon.no_seat = on_disk.no_seat;
   findings.extend(on_disk.not_boards);
   match declaration_on_disk(project)? {
     Ok(declaration) => canon.declaration = declaration,
@@ -575,13 +580,56 @@ pub(crate) fn boards_on_disk(project: &Project) -> Result<BoardsOnDisk, IngestEr
     }
   }
   let (boards, uncarried) = crate::model::boards_from_files(files);
+  let mut no_seat = Vec::new();
+  for path in project.no_seat_records()? {
+    match read_no_seat(project, &path, &read_to_string(&path)?) {
+      Ok(record) => no_seat.push(record),
+      Err(finding) => not_boards.push(finding),
+    }
+  }
   Ok(BoardsOnDisk {
     boards,
+    no_seat,
     not_boards,
     old_shape,
     behind,
     uncarried,
   })
+}
+
+/// One `no-seat.<name>.json`'s bytes as the record of a sender with no seat
+/// (issue I3256864), parsed strictly, or the finding that says why they are
+/// not one. The record names the sender its file name names, in the shape
+/// [`crate::model::NO_SEAT_SCHEMA`] describes.
+fn read_no_seat(
+  project: &Project,
+  path: &std::path::Path,
+  text: &str,
+) -> Result<crate::model::NoSeat, Finding> {
+  let not_one = |why: String| {
+    Finding::new(
+      project.relative(path),
+      FindingClass::SchemaInvalid,
+      format!("not the record of a sender with no seat: {why}"),
+    )
+  };
+  let record: crate::model::NoSeat =
+    serde_json::from_str(text).map_err(|e| not_one(e.to_string()))?;
+  if record.schema != crate::model::NO_SEAT_SCHEMA {
+    return Err(not_one(format!(
+      "schema `{}`, where this build reads `{}`",
+      record.schema,
+      crate::model::NO_SEAT_SCHEMA
+    )));
+  }
+  match crate::project::no_seat_name_of(path) {
+    Some(name) if name == record.name => Ok(record),
+    named => Err(not_one(format!(
+      "it names `{}`, and its file name names `{}`",
+      record.name,
+      named.unwrap_or_default()
+    ))),
+  }
 }
 
 /// The board's team declaration on disk (ST0092 WP-03): `None` where the file
@@ -620,6 +668,8 @@ pub(crate) fn declaration_on_disk(
 pub(crate) struct BoardsOnDisk {
   /// The boards, in this shape whatever shape their files are in.
   pub boards: Vec<crate::model::Board>,
+  /// The record of each sender with no seat (issue I3256864).
+  pub no_seat: Vec<crate::model::NoSeat>,
   /// A finding for each file that is not a board.
   pub not_boards: Vec<Finding>,
   /// The nodes whose `board.json` is in the old shape (issue 0612).
@@ -1288,6 +1338,7 @@ pub(crate) fn load_warm(project: &Project, store: &Store) -> Result<Option<Canon
     issues,
     sections: read_sections(project, store)?,
     boards,
+    no_seat: store.hydrate_no_seat()?,
     declaration: store.wb_declaration()?,
   }))
 }
@@ -1459,6 +1510,7 @@ fn compose_scoped(store: &Store, disk: Canon, named: &[String]) -> Result<Canon,
     issues: stored_issues,
     sections: Vec::new(),
     boards: store.hydrate_boards()?,
+    no_seat: store.hydrate_no_seat()?,
     declaration: store.wb_declaration()?,
   })
 }
@@ -1769,6 +1821,7 @@ fn resync_inner(
         &canon.threads,
         &canon.issues,
         &canon.boards,
+        &canon.no_seat,
         canon.declaration.as_ref(),
         &|threads, issues, boards, declaration| {
           sections_of(project, threads, issues, boards, declaration)
@@ -1781,6 +1834,7 @@ fn resync_inner(
           issues,
           sections: read_sections(project, store)?,
           boards: store.hydrate_boards()?,
+          no_seat: store.hydrate_no_seat()?,
           declaration: store.wb_declaration()?,
         });
       };
@@ -1816,10 +1870,11 @@ fn resync_inner(
   // read above, which does not carry a board write whose extract has not been
   // projected yet. A cold warm has written its index in its own transaction.
   if scope.named().is_none() && load == Load::Restore {
-    store.replace_boards(&canon.boards)?;
+    store.replace_boards(&canon.boards, &canon.no_seat)?;
     store.replace_declaration(canon.declaration.as_ref())?;
   }
   canon.boards = store.hydrate_boards()?;
+  canon.no_seat = store.hydrate_no_seat()?;
   canon.declaration = store.wb_declaration()?;
   if load != Load::WarmIfCold {
     canon.sections = rederive_sections(project, store)?;

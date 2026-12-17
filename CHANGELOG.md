@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [X.Y.Z] - in progress
 
+**Warning: after you upgrade, Intent 3.7.1 cannot open the store.** The first verb of this release that opens a project's store moves the store to schema rung 41. The move goes one way. Intent 3.7.1 refuses a store at rung 41, and its error says to upgrade Intent. So after the upgrade, open the project only with this release or a later one.
+
+### Added
+
+- **A Claude with no seat, eg the Desk, can write to a team's mediator, and the mediator can answer it** (issue I3256864). `intent wb ask <mediator> <body> --as <name> --project <p>` sends from any folder, and only to the project's mediator. The mediator answers with `--node`, and `--re` threads the answer. `intent wb show <name> --project <p>` lists the mediator's answers, and each sent message that the mediator has not handled yet. `intent wb clear <mediator> --as <name> --project <p>` marks the answers handled. Intent gives the name `desk` only to the session that holds estate control on the host. Any other name is the sender's own, and it cannot be a seat's. A name is lowercase letters, digits and hyphens, with a letter first, and at most 32 characters. `intent wb register` refuses `desk` as a seat's moniker. A sender with no seat commits nothing in the project: its send names each file for the mediator, and the mediator's next board write prints those files under `wrote:`. The sender's messages and marks are kept in its own record, `intent/whiteboard/<mediator>/no-seat.<name>.json`, which the mediator commits. Without `--as`, `wb ask` and `wb clear` refuse `--project`, as before. The store moves to schema rung 41. It adds two tables: `wb_no_seat`, each sender with no seat, and `wb_handover`, each file that waits for the mediator's commit. The published DDL face moves from 34 to 35, and the JSON faces from 28 to 29, with the new `schema/no-seat.schema.json`. See the warning at the top of this section.
+
 ### Changed
 
 - **The bundled SQLite is 3.55.0, and each Rust dependency is at its newest release.** `rusqlite` moves from 0.40 to 0.44, `jsonschema` from 0.49 to 0.66, `ulid` from 1 to 3, `notify-debouncer-full` from 0.7 to 0.8 with `notify` 9, and `sha2` from 0.10 to 0.11. Each other crate takes its newest release in its current range. Each stored hash and each id keeps its form. On Linux, `intentd` no longer reloads its list of projects when a file in that folder is only opened, eg to read it.

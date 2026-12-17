@@ -181,11 +181,17 @@ fn refusable_flags(table: &Table) -> String {
     .filter_map(|g| {
       let long = g.flag.long()?;
       let value = g.flag.value.as_deref().map(|v| format!(" {v}")).unwrap_or_default();
+      // Issue I3256864: a refusal that a flag lifts names that flag, so the
+      // guide does not say that `wb ask` refuses `--project` outright.
       let refused: Vec<String> = g
         .refused
         .iter()
-        .flat_map(|r| r.paths.iter())
-        .map(|p| format!("`intent {p}`"))
+        .flat_map(|r| {
+          r.paths.iter().map(move |p| match r.unless.as_deref() {
+            Some(lift) => format!("`intent {p}` without `{lift}`"),
+            None => format!("`intent {p}`"),
+          })
+        })
         .collect();
       let mcp = match g.flag.exposed_on_mcp {
         true => format!(" The MCP tool of each command that takes it has a `{long}` parameter."),

@@ -386,6 +386,16 @@ fn schema(entry: &Entry, verb: Option<&str>, globals: &[Global]) -> Result<Value
           json!("a whiteboard node's two-letter moniker, eg cc -- `wb status` lists the roster"),
         );
       }
+      // **ITS OWN TYPE RATHER THAN `node`, FOR THE REASON `claim-address` IS
+      // ITS OWN** (hv decision 29): three arguments also take the name of a
+      // sender with no seat (issue I3256864), and every `--node` does not.
+      "node-or-sender" => {
+        prop.insert("type".into(), json!("string"));
+        prop.insert(
+          "description".into(),
+          json!("a whiteboard node's two-letter moniker, eg cc, or the name of a sender with no seat, eg desk, which writes to the mediator alone -- `wb status` lists the roster"),
+        );
+      }
       "string" | "positional" => {
         prop.insert("type".into(), json!("string"));
       }
@@ -1559,7 +1569,7 @@ fn tool_answer(
     "wb show" => {
       let node = str_arg(args, "node", path)?;
       let all = opt_b(path, map, "all")?;
-      Ok(json!(f.board_read(node, all)?))
+      Ok(json!(f.board_or_inbox(node, all)?))
     }
     // The brief `wb pickup` carries, from the one facade function (ST0092
     // WP-06); a read, so it moves no heartbeat and records no session.

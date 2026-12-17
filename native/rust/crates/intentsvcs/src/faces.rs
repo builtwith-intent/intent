@@ -41,9 +41,9 @@ pub const INTENT_VER: &str = env!("CARGO_PKG_VERSION");
 /// content changes and its version does not, which is the same forcing
 /// function `SCHEMA_VERSION` has for the store -- the one that earned its
 /// existence within hours of being written.
-pub const SCHEMA_JSON_VER: u32 = 28;
+pub const SCHEMA_JSON_VER: u32 = 29;
 /// See [`SCHEMA_JSON_VER`].
-pub const SCHEMA_DDL_VER: u32 = 34;
+pub const SCHEMA_DDL_VER: u32 = 35;
 /// See [`SCHEMA_JSON_VER`].
 pub const SCHEMA_SDL_VER: u32 = 25;
 
@@ -66,6 +66,7 @@ pub fn faces() -> Vec<(&'static str, String)> {
       "team-declaration.schema.json",
       schema_json::<crate::model::TeamDeclaration>(),
     ),
+    ("no-seat.schema.json", schema_json::<crate::model::NoSeat>()),
     ("ddl.sql", versioned_sql(crate::store::DDL)),
     ("schema.graphql", versioned_sdl(&crate::graphql::sdl())),
   ]
@@ -90,6 +91,7 @@ pub const SCHEMA_VER_KEYS: &[(&str, &str)] = &[
   ("team-seats.schema.json", "SCHEMA_JSON_VER"),
   ("team-profile.schema.json", "SCHEMA_JSON_VER"),
   ("team-declaration.schema.json", "SCHEMA_JSON_VER"),
+  ("no-seat.schema.json", "SCHEMA_JSON_VER"),
 ];
 
 /// **Each face carries its version in ITS OWN idiom, never in a companion

@@ -335,6 +335,7 @@ fn assemble(
     issues,
     sections: Vec::new(),
     boards: Vec::new(),
+    no_seat: Vec::new(),
     declaration: None,
   };
   // **TWO POPULATIONS, AND CONFLATING THEM IS HOW THE FIRST CUT OF THE UNION
@@ -515,6 +516,7 @@ fn assemble(
     issues,
     sections: _,
     boards: _,
+    no_seat: _,
     declaration: _,
   } = canon;
 

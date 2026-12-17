@@ -803,8 +803,21 @@ pub struct Global {
 #[derive(Debug, Clone, Deserialize)]
 pub struct Refusal {
   pub paths: Vec<String>,
+  /// The flag that lifts the refusal: with it given, the command takes the
+  /// root-level flag. `wb ask` and `wb clear` take `--project` with `--as`,
+  /// because a sender with no seat names the project that it writes to (issue
+  /// I3256864). `None` where nothing lifts it.
+  #[serde(default)]
+  pub unless: Option<String>,
   pub why: String,
   pub remedy: String,
+}
+
+impl Refusal {
+  /// The clap id of the flag that lifts this refusal, if one does.
+  pub fn unless_id(&self) -> Option<&str> {
+    self.unless.as_deref().map(|f| f.trim_start_matches('-'))
+  }
 }
 
 impl Global {
@@ -815,6 +828,13 @@ impl Global {
       .refused
       .iter()
       .find(|r| r.paths.iter().any(|p| covers(p, path)))
+  }
+
+  /// Whether the command at `path` keeps the flag out of its help: a refusal
+  /// covers it, and no flag lifts that refusal. A command whose refusal a
+  /// flag lifts takes the flag with that flag, so its help lists both.
+  pub fn hides(&self, path: &str) -> bool {
+    self.refusal_for(path).is_some_and(|r| r.unless.is_none())
   }
 
   /// Whether the command at `path` takes the flag: it ships, and no refusal
@@ -1104,6 +1124,21 @@ fn check_globals(table: &Table) -> Result<(), Vec<String>> {
         wrong.push(format!(
           "a refusal of `--{id}` has no path, no reason or no remedy"
         ));
+      }
+      // **A FLAG THAT LIFTS A REFUSAL IS ONE THAT EACH OF ITS COMMANDS TAKES**
+      // (issue I3256864): a lift that names a flag a command lacks could
+      // never be given there, and the refusal would stand with words that say
+      // it lifts.
+      if let Some(lift) = &refusal.unless {
+        for path in &refusal.paths {
+          let takes = entry(table, path)
+            .is_some_and(|row| row.flags.iter().any(|f| f.ships() && f.answers_to(lift)));
+          if !takes {
+            wrong.push(format!(
+              "a refusal of `--{id}` is lifted by `{lift}`, which `{path}` does not take"
+            ));
+          }
+        }
       }
     }
     for (at, path) in declared.iter().enumerate() {

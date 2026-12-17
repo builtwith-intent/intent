@@ -2307,6 +2307,11 @@ pub fn undeclared_owner(
   // an estate whose `intent/whiteboard/` is hand-authored and unregistered
   // sees no view, no skew and no manifest line.
   if let Some(node) = whiteboard_owner(project, path) {
+    // **A SENDER WITH NO SEAT HAS NO BOARD, AND ITS INBOX VIEW IS REALISED
+    // WHILE THE STORE HOLDS ITS RECORD** (issue I3256864).
+    if canon.no_seat.iter().any(|n| n.name == node) {
+      return None;
+    }
     // **REGISTERED IS NOT ENOUGH; MIGRATED IS** (0317). A node read off its
     // header holds a row and none of its markdown, so a render of that row is an
     // empty board, and projecting it would write over the board the migration
@@ -2338,7 +2343,17 @@ fn whiteboard_owner(project: &Project, path: &std::path::Path) -> Option<String>
 /// `board.json` and `wip.md` are its own, and an inbox view
 /// `<recipient>/inbox.<sender>.md` is its SENDER's, because the view renders
 /// from the sender's board alone. `None` for anything else.
-pub(crate) fn whiteboard_writer(project: &Project, path: &std::path::Path) -> Option<String> {
+///
+/// **A SENDER WITH NO SEAT COMMITS NOTHING IN THE PROJECT, SO ITS FILES ARE
+/// ITS MEDIATOR'S** (issue I3256864, hv decisions 269 and 270): its record,
+/// `<mediator>/no-seat.<name>.json`, and the view of its messages beside it,
+/// `<mediator>/inbox.<name>.md`. `no_seat` is every such sender the caller
+/// knows; `desk` is always one.
+pub(crate) fn whiteboard_writer(
+  project: &Project,
+  path: &std::path::Path,
+  no_seat: &[crate::model::NoSeat],
+) -> Option<String> {
   let rest = path.strip_prefix(project.whiteboard_dir()).ok()?;
   let mut parts = rest.components();
   let node = parts.next()?.as_os_str().to_str()?;
@@ -2346,12 +2361,38 @@ pub(crate) fn whiteboard_writer(project: &Project, path: &std::path::Path) -> Op
   if parts.next().is_some() {
     return None;
   }
-  match file {
-    "board.json" | "wip.md" => Some(node.to_string()),
-    _ => file
-      .strip_prefix("inbox.")
-      .and_then(|f| f.strip_suffix(".md"))
-      .map(str::to_string),
+  if file == "board.json" || file == "wip.md" || crate::project::no_seat_name_of(path).is_some() {
+    return Some(node.to_string());
+  }
+  let sender = file.strip_prefix("inbox.")?.strip_suffix(".md")?;
+  let no_seat = sender == crate::seat::DESK || no_seat.iter().any(|n| n.name == sender);
+  Some(match no_seat {
+    true => node.to_string(),
+    false => sender.to_string(),
+  })
+}
+
+/// The first line of the view of the messages from a sender with no seat
+/// (issue I3256864): who the sender is, and whether Intent proved it.
+pub fn no_seat_line(name: &str) -> String {
+  match name == crate::seat::DESK {
+    true => format!(
+      "`{name}` holds no seat on this board. Each message below is from the session that held estate control on this host when it was written."
+    ),
+    false => format!(
+      "`{name}` holds no seat on this board. The sender gave this name, and Intent did not prove it."
+    ),
+  }
+}
+
+/// The mark beside a message from `sender` (issue I3256864): nothing for a
+/// seat, and for a sender with no seat whether Intent proved its name. Only
+/// `desk` is proved, by estate control at each write.
+pub fn no_seat_mark(is_seat: bool, sender: &str) -> &'static str {
+  match (is_seat, sender == crate::seat::DESK) {
+    (true, _) => "",
+    (false, true) => " (no seat, proved by estate control)",
+    (false, false) => " (no seat, name not proved)",
   }
 }
 
@@ -2812,7 +2853,43 @@ pub fn render_all(project: &Project, canon: &Canon, ctx: &RenderContext<'_>) -> 
       });
     }
   }
+  views.extend(no_seat_views(project, canon, ctx));
   views.extend(index_views(project, &canon.threads, ctx));
+  views
+}
+
+/// The two views of each sender with no seat (issue I3256864), on a board that
+/// declares a team: its messages to the mediator, `<mediator>/inbox.<name>.md`,
+/// which opens with who the sender is, and the mediator's messages to it,
+/// `<name>/inbox.<mediator>.md`. Each renders from the store's rows as an inbox
+/// does, so a fresh checkout reads them clean.
+fn no_seat_views(project: &Project, canon: &Canon, ctx: &RenderContext<'_>) -> Vec<View> {
+  let Some(declaration) = canon.declaration.as_ref() else {
+    return Vec::new();
+  };
+  let mediator = &declaration.mediator;
+  let mediator_sent = canon
+    .boards
+    .iter()
+    .find(|b| &b.node.moniker == mediator)
+    .map_or(&[][..], |b| b.sent.as_slice());
+  let mut views = Vec::new();
+  for sender in &canon.no_seat {
+    let name = &sender.name;
+    let body = wb_inbox_body(name, mediator, &sender.sent);
+    let body = match body.split_once("\n\n") {
+      Some((title, rest)) => format!("{title}\n\n{}\n\n{rest}", no_seat_line(name)),
+      None => body,
+    };
+    views.push(View {
+      path: project.wb_inbox_view(mediator, name),
+      content: finish(body, ctx, "the whiteboard model"),
+    });
+    views.push(View {
+      path: project.wb_inbox_view(name, mediator),
+      content: wb_inbox(mediator, name, mediator_sent, ctx),
+    });
+  }
   views
 }
 

@@ -22,6 +22,13 @@ The human is a node, conventionally `hv`, never named in protocol language. It a
 - **On a board that declares a team, hv is reached through the mediator** (TERMS.md, "The mediator"; `intent wb profile terms` prints it). The tool refuses every other route, and its remedy names the mediator. An escalation is done when the mediator has it, not when the write returns.
 - **On a board that declares no team, hv's inbox is the durable escalation surface**, required whenever a node cannot reach the human live (reachability belongs to a run, not a project). **A write surface with no named reader is a queue, not a channel**: there the README MUST name who reads `hv/inbox.*` and surfaces it to the human; if nobody is named, fix that first.
 
+### A sender with no seat
+
+A Claude with no seat, eg the Desk, writes to the mediator with `--as <name>` and `--project <p>`, and to no other seat (TERMS.md, "Other kinds of Claude"). `wb show <name>` is its inbox, and the mediator answers it with `--node`, as it answers a seat.
+
+- **`desk` is proved, and any other name is not.** Intent gives `desk` only to the session that holds estate control on the host, so hv's words that `desk` relays are hv's word. A message from any other name is that sender's claim: check it before you act on it.
+- **The mediator commits the sender's files.** A sender with no seat commits nothing in a project. The mediator's next board write prints the sender's files under `wrote:`, and the mediator commits them with its own, as `/in-essentials` says.
+
 ## The verbs
 
 The help for `intent wb` lists every verb, and each verb's own help lists its flags.

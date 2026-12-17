@@ -121,3 +121,5 @@ Two other kinds of Claude hold no seat on any whiteboard, have no profile, and t
 
 - A **sleeve agent** works on one machine, eg as its system administrator. Molt owns it.
 - An **estate agent** works in one Gtools estate. Gtools owns it.
+
+A Claude with no seat talks to a team through the team's mediator, and through no other seat. It sends with `intent wb ask <mediator> <body> --as <name> --project <p>`, reads the mediator's answers with `intent wb show <name> --project <p>`, and marks them handled with `intent wb clear <mediator> --as <name> --project <p>`. The mediator answers it with `intent wb ask <name> <body> --node <mediator>`. The Desk sends as `desk`, and Intent gives that name only to the session that holds estate control on the host. Any other Claude with no seat gives a name of its own. The name cannot be a seat's, and Intent does not prove it. A Claude with no seat commits nothing in a project: its send names each file for the mediator, and the mediator's next board write prints those files under `wrote:`, to commit with its own.

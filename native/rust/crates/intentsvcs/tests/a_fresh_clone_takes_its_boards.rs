@@ -141,11 +141,11 @@ fn a_cold_warm_under_the_lock_leaves_a_board_a_peer_registered_first() {
   let mut warmer = Store::open(&clone.project().db_path()).expect("the warmer's handle");
   let peers = boards_of(&fx);
   peer
-    .replace_boards(&peers[..1])
+    .replace_boards(&peers[..1], &[])
     .expect("the peer lands its board first");
 
   let warmed = warmer
-    .warm_if_cold(&[], &[], &peers, None, &|_, _, _, _| Vec::new())
+    .warm_if_cold(&[], &[], &peers, &[], None, &|_, _, _, _| Vec::new())
     .expect("the warm runs against a disk the peer's store has moved past");
   assert_eq!(
     warmed, None,

@@ -113,7 +113,9 @@ fn a_board_both_sides_moved_is_left_and_the_store_s_write_stands() {
   item.seq += 1;
   item.text = "a write not yet rendered".to_string();
   boards[0].items.push(item);
-  store.replace_boards(&boards).expect("the unrendered write");
+  store
+    .replace_boards(&boards, &[])
+    .expect("the unrendered write");
   drop(store);
 
   pull(&fx, &path, pulled(&path, "a teammate's item"));

@@ -320,6 +320,38 @@ fn provoked_errors() -> Vec<(&'static str, FacadeError)> {
       .wb_correct("zz", "Zed", "worker")
       .expect_err("a correction never creates a node"),
   ));
+  // A sender with no seat (issue I3256864): each refusal below is asked before
+  // the team, so a roster that declares none provokes it.
+  out.push((
+    "a seat registered under the name the Desk gives",
+    facade
+      .wb_register("desk", "The Desk", "desk")
+      .expect_err("no seat takes the name desk"),
+  ));
+  out.push((
+    "a sender with no seat whose name a file name cannot carry",
+    facade
+      .wb_ask_as("Not A Name", "cc", "a body", None, false)
+      .expect_err("a sender's name keeps the rule"),
+  ));
+  out.push((
+    "a sender with no seat that gives a seat's name",
+    facade
+      .wb_ask_as("cc", "hv", "a body", None, false)
+      .expect_err("cc is a seat on the roster"),
+  ));
+  out.push((
+    "the Desk's name from a call no session makes",
+    facade
+      .wb_ask_as("desk", "cc", "a body", None, false)
+      .expect_err("only the session that holds estate control sends as desk"),
+  ));
+  out.push((
+    "a sender with no seat on a board that declares no team",
+    facade
+      .wb_ask_as("sleeve-agent", "cc", "a body", None, false)
+      .expect_err("a board with no team has no mediator"),
+  ));
   out.push((
     "an edit of an item the board does not carry",
     facade
@@ -1426,6 +1458,14 @@ fn variant(err: &FacadeError) -> &'static str {
     FacadeError::WbUncarried { .. } => "WbUncarried",
     FacadeError::WbSnapshotInTheWay { .. } => "WbSnapshotInTheWay",
     FacadeError::WbNoActingNode => "WbNoActingNode",
+    FacadeError::WbDeskNotController { .. } => "WbDeskNotController",
+    FacadeError::WbDeskUnproved { .. } => "WbDeskUnproved",
+    FacadeError::WbNoSeatOnRoster { .. } => "WbNoSeatOnRoster",
+    FacadeError::WbNoSeatName { .. } => "WbNoSeatName",
+    FacadeError::WbNoSeatNoTeam { .. } => "WbNoSeatNoTeam",
+    FacadeError::WbNoSeatToSeat { .. } => "WbNoSeatToSeat",
+    FacadeError::WbNoSeatFromSeat { .. } => "WbNoSeatFromSeat",
+    FacadeError::WbNameReserved { .. } => "WbNameReserved",
     FacadeError::NoResolver { .. } => "NoResolver",
     FacadeError::NothingResolved { .. } => "NothingResolved",
     FacadeError::NoSuchTarget { .. } => "NoSuchTarget",
@@ -1589,6 +1629,14 @@ const ALL_VARIANTS: &[&str] = &[
   "WbUncarried",
   "WbSnapshotInTheWay",
   "WbNoActingNode",
+  "WbDeskNotController",
+  "WbDeskUnproved",
+  "WbNoSeatOnRoster",
+  "WbNoSeatName",
+  "WbNoSeatNoTeam",
+  "WbNoSeatToSeat",
+  "WbNoSeatFromSeat",
+  "WbNameReserved",
   "NoResolver",
   "NothingResolved",
   "NoSuchTarget",
@@ -1645,6 +1693,18 @@ const NOT_PROVOKED_HERE: &[&str] = &[
   // next to; provoking it here would mean constructing the value rather than
   // reaching it, which asserts nothing about a path the estate takes.
   "WbNoActingNode",
+  // **PROVOKED WHERE A TEAM IS DECLARED** (issue I3256864). A sender with no
+  // seat writes to the mediator alone, and only the mediator writes to it, so
+  // both refusals need a team that names a mediator, which this fixture does
+  // not declare. intent-cli's `a_sender_with_no_seat_reaches_the_mediator.rs`
+  // declares one and drives them.
+  "WbNoSeatToSeat",
+  "WbNoSeatFromSeat",
+  // **RAISED WHEN THE HOST'S ESTATE CANNOT BE READ** (issue I3256864): a
+  // session with no session file, or a slot directory that does not read. It
+  // carries the estate reader's own refusal, whose cases the slot verbs' arms
+  // drive.
+  "WbDeskUnproved",
   // **PROVOKED WHERE A HAND-AUTHORED BOARD IS.** `wb migrate` reads a board off
   // disk, and this refusal needs one carrying `## Standing directives` on a node
   // that is not `hv`: `wb_migrate_carries_a_board.rs` has that fixture and

@@ -44,5 +44,5 @@
   "title": "TeamDeclaration",
   "type": "object",
   "x-intent-ver": "3.7.1",
-  "x-schema-json-ver": 28
+  "x-schema-json-ver": 29
 }

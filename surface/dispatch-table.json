@@ -402,6 +402,14 @@
         {
           "paths": [
             "wb ask",
+            "wb clear"
+          ],
+          "unless": "--as",
+          "why": "a seat writes its board from a session in that board's project",
+          "remedy": "a seat runs it from a session in its board's project. A sender with no seat gives `--as <name>` and writes only to the project's mediator"
+        },
+        {
+          "paths": [
             "wb announce",
             "wb add",
             "wb archive",
@@ -412,7 +420,6 @@
             "wb decide",
             "wb claim",
             "wb unclaim",
-            "wb clear",
             "wb init",
             "wb remit",
             "wb register",
@@ -420,7 +427,7 @@
             "wb migrate"
           ],
           "why": "a board is written by its own seat, from a session in that board's project",
-          "remedy": "run it from a session in that board's project. To reach a seat in another project, ask that project's mediator or the Desk"
+          "remedy": "run it from a session in that board's project. To reach another project's team, send to its mediator with `intent wb ask <mediator> <body> --as <name> --project <p>`"
         },
         {
           "paths": [
@@ -5404,9 +5411,9 @@
         },
         {
           "path": "wb show",
-          "help": "Read one node's board: its header, its items, the messages still live, and a count of the handled ones",
-          "when_to_use": "USE IT to read any node's board, including one that is not yours: every board is readable from every workstream. BY DEFAULT IT ANSWERS WITH THE LIVE SET: the messages still waiting to be handled are listed, and the handled ones are one line, `handled: N message(s) -- --all lists them`. REACH FOR `--all` only when the archive itself is the question, eg rereading a ruling whose message was already cleared; a status read never needs it. DO NOT USE IT to write: every field it prints is changed by another verb in this family. An unregistered moniker is REFUSED by name with the roster listed, never answered with an empty board. A retired node's board still reads, with a `retired` line giving when and why.",
-          "args": [{ "name": "node", "type": "node", "arity": "1" }],
+          "help": "Read one node's board: its header, its items, the messages still live, and a count of the handled ones; or the inbox of a sender with no seat",
+          "when_to_use": "USE IT to read any node's board, including one that is not yours: every board is readable from every workstream. BY DEFAULT IT ANSWERS WITH THE LIVE SET: the messages still waiting to be handled are listed, and the handled ones are one line, `handled: N message(s) -- --all lists them`. REACH FOR `--all` only when the archive itself is the question, eg rereading a ruling whose message was already cleared; a status read never needs it. DO NOT USE IT to write: every field it prints is changed by another verb in this family. An unregistered moniker is REFUSED by name with the roster listed, never answered with an empty board. A retired node's board still reads, with a `retired` line giving when and why. For a sender with no seat, eg `desk`, it lists the mediator's live messages to the sender, and each message that the sender sent and the mediator has not handled yet.",
+          "args": [{ "name": "node", "type": "node-or-sender", "arity": "1" }],
           "basis": "ST0056/WP/14 info.md -- the inherited design ST0069 WP-14 builds. ST0069's own design.md says of itself that it is the SEARCH leg and that the coordination model keeps its inherited design in ST0056's cancelled work package, so that is the document cited here. Any workstream reads any node's board. `show` is the house spelling for reading one of a kind, as `st show` and `ac show` are.",
           "owner_wp": "WP-14",
           "acceptance": "AC-14.7",
@@ -5476,10 +5483,10 @@
         },
         {
           "path": "wb ask",
-          "help": "Send one message from the acting node into another node's board",
-          "when_to_use": "USE IT to say something to one node and have it survive the session: the message lands on the recipient's board. DO NOT USE IT for something every node needs: `wb announce` reaches them all. The sender is the node named by `--node`, so who a message is from is a convention this layer trusts, not a guarantee it makes.",
+          "help": "Send one message from the acting node into another node's board, or from a sender with no seat into the mediator's",
+          "when_to_use": "USE IT to say something to one node and have it survive the session: the message lands on the recipient's board. DO NOT USE IT for something every node needs: `wb announce` reaches them all. The sender is the node named by `--node`, so who a message is from is a convention this layer trusts, not a guarantee it makes. A SENDER WITH NO SEAT, eg the Desk, gives `--as <name>` and `--project <p>`, and writes only to the project's mediator. The mediator answers it with `--node`, as it answers a seat.",
           "args": [
-            { "name": "recipient", "type": "node", "arity": "1" },
+            { "name": "recipient", "type": "node-or-sender", "arity": "1" },
             { "name": "body", "type": "string", "arity": "1" }
           ],
           "basis": "ST0056/WP/14 info.md -- the inherited design ST0069 WP-14 builds. ST0069's own design.md says of itself that it is the SEARCH leg and that the coordination model keeps its inherited design in ST0056's cancelled work package, so that is the document cited here. The `intent wb` family covers the `/in-whiteboard` verbs, `ask` among them. There is no v2 antecedent.",
@@ -5498,6 +5505,14 @@
               "disposition": "keep",
               "exposed_on_mcp": false,
               "note": "**THE ACTING NODE, AND ITS ABSENCE REFUSES RATHER THAN DEFAULTING.** Picking a node would write one node's words under another's name -- the single-writer invariant broken by the mechanism built to serve it, and invisible afterwards. **AN `INTENT_NODE` FALLBACK WAS BUILT AND TAKEN BACK OUT**: the shipped surface reads exactly one environment variable, and a second needs an hv ruling and a row in that guard's allow-list rather than a quiet addition. Every machine in this estate would have had it set, so nothing here would have failed and the binary meeting a machine with no developer environment is the one that would have discovered it."
+            },
+            {
+              "spellings": ["--as"],
+              "type": "string",
+              "help": "Send as a sender with no seat on this board, to the mediator alone: `desk` is the session that holds estate control on this host, and any other name is the sender's own",
+              "disposition": "keep",
+              "exposed_on_mcp": false,
+              "note": "Issue I3256864 (hv decisions 267 to 270). A Claude with no seat, eg the Desk, writes to a team's mediator and to no other seat. `--node` names a seat and `--as` names a sender with no seat, and a send gives one of the two. With `--as` the command takes `--project`, so a sender in a folder in no project names the project. `desk` is proved by the check that a slot grant makes. A sender with no seat commits nothing (hv decisions 269 and 270): its send prints each file that it landed as `re-rendered:` with the mediator's name, and the mediator's next board write prints those files under `wrote:`."
             },
             {
               "spellings": ["--re"],
@@ -5861,8 +5876,8 @@
         {
           "path": "wb clear",
           "help": "Mark every live message one sender sent the acting node handled",
-          "when_to_use": "USE IT when you have acted on what a node sent you, to take those messages out of the live count -- that count is what the per-inbox bound measures, so clearing is how an inbox that refuses a write starts accepting again. The recipient is the node named by `--node`, so ownership here stands exactly as far as authorship does on `wb ask` and no further. It reports what MOVED, so clearing an already-clear inbox reports nothing rather than its size.",
-          "args": [{ "name": "sender", "type": "node", "arity": "1" }],
+          "when_to_use": "USE IT when you have acted on what a node sent you, to take those messages out of the live count -- that count is what the per-inbox bound measures, so clearing is how an inbox that refuses a write starts accepting again. The recipient is the node named by `--node`, so ownership here stands exactly as far as authorship does on `wb ask` and no further. It reports what MOVED, so clearing an already-clear inbox reports nothing rather than its size. A sender with no seat clears the mediator's answers with `--as <name>` and `--project <p>`.",
+          "args": [{ "name": "sender", "type": "node-or-sender", "arity": "1" }],
           "basis": "ST0056/WP/14 info.md -- the inherited design ST0069 WP-14 builds. ST0069's own design.md says of itself that it is the SEARCH leg and that the coordination model keeps its inherited design in ST0056's cancelled work package, so that is the document cited here. The `intent wb` family covers the `/in-whiteboard` verbs, `clear` among them. There is no v2 antecedent.",
           "owner_wp": "WP-14",
           "acceptance": "AC-14.5",
@@ -5878,6 +5893,14 @@
               "help": "The moniker of the node writing",
               "disposition": "keep",
               "exposed_on_mcp": true
+            },
+            {
+              "spellings": ["--as"],
+              "type": "string",
+              "help": "Clear as a sender with no seat on this board: the messages that the mediator sent it. `desk` is the session that holds estate control on this host",
+              "disposition": "keep",
+              "exposed_on_mcp": false,
+              "note": "Issue I3256864: a sender with no seat marks the mediator's answers handled, so that the mediator's `wb archive message --handled` can archive them. With `--as` the command takes `--project`, as `wb ask --as` does."
             }
           ],
           "facade": "wb_clear",

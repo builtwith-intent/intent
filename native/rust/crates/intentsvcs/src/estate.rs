@@ -1100,6 +1100,15 @@ pub fn host_todo_update(session_id: &str) -> Result<todo::Updated, EstateError> 
   )?)
 }
 
+/// Refuse unless the session `session_id` holds estate control on this host,
+/// read as the slot verbs read their caller: the proof behind the name `desk`
+/// on a board (issue I3256864). `verb` names the act in the refusal.
+pub fn host_require_controller(session_id: &str, verb: &str) -> Result<(), EstateError> {
+  let (dirs, claude) = host_slot_dirs()?;
+  let caller = slots::caller(&claude, session_id, None)?;
+  Ok(slots::require_controller(&dirs, &caller, verb)?)
+}
+
 /// `estate todo done <project>:<spec>` on this host ([`todo::done`]): the
 /// command that closes the record in its own project. It writes nothing.
 pub fn host_todo_done(project: &str, spec: &str) -> Result<todo::DoneThere, EstateError> {

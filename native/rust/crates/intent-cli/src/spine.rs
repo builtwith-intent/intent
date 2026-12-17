@@ -510,7 +510,7 @@ fn command_for(name: &str, entry: &Entry, globals: &[Global]) -> Command {
   // the table declares, where clap would refuse it as an unknown argument.
   for global in globals
     .iter()
-    .filter(|g| g.flag.ships() && g.refusal_for(&entry.path).is_some())
+    .filter(|g| g.flag.ships() && g.hides(&entry.path))
   {
     cmd = cmd.arg(arg_for(&global.flag, &entry.path).global(true).hide(true));
   }
@@ -1898,7 +1898,7 @@ mod tests {
     fn walk(cmd: &Command, path: &str, global: &Global, id: &str, wrong: &mut Vec<String>) {
       for sub in cmd.get_subcommands() {
         let here = format!("{path} {}", sub.get_name()).trim().to_string();
-        let refused = global.refusal_for(&here).is_some();
+        let refused = global.hides(&here);
         match sub.get_arguments().find(|a| a.get_id() == id) {
           None => wrong.push(format!("`{here}` does not take --{id}")),
           Some(arg) if arg.is_hide_set() != refused => wrong.push(format!(
