@@ -3,6 +3,10 @@
 # of an id pattern (ST0095 AC-12.1, hv decision 79): rulings_check.sh,
 # declared_kind_check.sh and view_skew_check.sh, through lib_read_only.sh.
 #
+# The arms marked todo 88 or I4442ee1 run a script where no pair can answer, and
+# thread_view_skew_check.sh is among them: a commit that changes nothing the
+# script reads passes as NOT CHECKED, and any other refuses.
+#
 # ST0095 AT-12.1 cites this file for AC-12.1.
 #
 # Each case runs in a throwaway project made by the binary under test, under a
@@ -196,8 +200,15 @@ committed_fixture() {
   git -C "$PROJ" -c user.name=t -c user.email=t@t.invalid -c commit.gpgsign=false commit -q -m fixture
 }
 
-# board_only_change -- stage a change to a path no gated script reads, as a
-# seat's board commit is.
+# never_built -- take away the fixture's pair and its release directory, so the
+# tree reads as one that no build has run in, as a new worktree does (I4442ee1).
+never_built() {
+  rm -rf "$PROJ/native/rust/target"
+}
+
+# board_only_change -- stage a change to a seat's board, as a seat's board
+# commit does. rulings_check.sh and declared_kind_check.sh do not read it.
+# thread_view_skew_check.sh does, because a board's wip.md is a generated view.
 board_only_change() {
   mkdir -p "$PROJ/intent/whiteboard/xx"
   printf 'a board\n' >"$PROJ/intent/whiteboard/xx/wip.md"
@@ -223,12 +234,54 @@ rulings_in_tree() {
   refute_output_contains "conform"
 }
 
-@test "rulings: a pair without id --read-only still refuses a commit that changes the table it reads (todo 88)" {
+@test "rulings: a pair without id --read-only still refuses a commit that changes a ruling the table holds (todo 88)" {
   rulings_in_tree "issue $ISSUE"
   committed_fixture
-  printf '\n' >>"$PROJ/surface/dispatch-table.json"
+  jq '.invariants[0].target.rulings[0].date = "2026-09-15"' "$PROJ/surface/dispatch-table.json" >"$TEST_TEMP_DIR/changed.json"
+  cp "$TEST_TEMP_DIR/changed.json" "$PROJ/surface/dispatch-table.json"
   git -C "$PROJ" add surface/dispatch-table.json
   old_pair
+  run env REPO_ROOT="$PROJ" ST_DIR="$TEST_TEMP_DIR/st" "$(sh_for_gate)" "$TOOLS/rulings_check.sh"
+  [ "$status" -eq 2 ] || fail "expected exit 2, got $status: $output"
+  assert_output_contains "bin/devbin build all"
+  refute_output_contains "NOT CHECKED"
+}
+
+@test "rulings: a tree never built passes a commit that changes the table but no ruling it holds, saying what it did not check (I4442ee1)" {
+  rulings_in_tree "issue $ISSUE"
+  never_built
+  committed_fixture
+  # A unit's help changes, as a help-text bank changes it, and no ruling does.
+  jq '.new_surface = [{"path":"intent example","summary":"a line of help"}]' "$PROJ/surface/dispatch-table.json" >"$TEST_TEMP_DIR/changed.json"
+  cp "$TEST_TEMP_DIR/changed.json" "$PROJ/surface/dispatch-table.json"
+  git -C "$PROJ" add surface/dispatch-table.json
+  run env REPO_ROOT="$PROJ" ST_DIR="$TEST_TEMP_DIR/st" "$(sh_for_gate)" "$TOOLS/rulings_check.sh"
+  assert_success
+  assert_output_contains "NOT CHECKED"
+  assert_output_contains "never been built"
+}
+
+@test "rulings: a tree never built passes a commit that changes another tool beside it (I4442ee1)" {
+  rulings_in_tree "issue $ISSUE"
+  mkdir -p "$PROJ/intent/st/ST0056/parity/tools"
+  printf '#!/bin/bash\n' >"$PROJ/intent/st/ST0056/parity/tools/another_check.sh"
+  never_built
+  committed_fixture
+  printf '# a change\n' >>"$PROJ/intent/st/ST0056/parity/tools/another_check.sh"
+  git -C "$PROJ" add intent/st/ST0056/parity/tools/another_check.sh
+  run env REPO_ROOT="$PROJ" ST_DIR="$TEST_TEMP_DIR/st" "$(sh_for_gate)" "$TOOLS/rulings_check.sh"
+  assert_success
+  assert_output_contains "NOT CHECKED"
+}
+
+@test "rulings: a tree never built still refuses a commit that changes a library it sources (I4442ee1)" {
+  rulings_in_tree "issue $ISSUE"
+  mkdir -p "$PROJ/intent/st/ST0056/parity/tools"
+  cp "$TOOLS/lib_staged.sh" "$PROJ/intent/st/ST0056/parity/tools/"
+  never_built
+  committed_fixture
+  printf '# a change\n' >>"$PROJ/intent/st/ST0056/parity/tools/lib_staged.sh"
+  git -C "$PROJ" add intent/st/ST0056/parity/tools/lib_staged.sh
   run env REPO_ROOT="$PROJ" ST_DIR="$TEST_TEMP_DIR/st" "$(sh_for_gate)" "$TOOLS/rulings_check.sh"
   [ "$status" -eq 2 ] || fail "expected exit 2, got $status: $output"
   assert_output_contains "bin/devbin build all"
@@ -337,6 +390,90 @@ rulings_in_tree() {
   view_skew "intent/st/$THREAD/info.md"
   [ "$status" -eq 2 ] || fail "expected exit 2, got $status: $output"
   assert_output_contains "bin/devbin build all"
+}
+
+# --- thread_view_skew_check.sh, in a tree never built (todo 88, I4442ee1) ---
+
+# thread_view_skew_in_tree -- copy thread_view_skew_check.sh and the library it
+# sources into the fixture project: the script finds its checkout from where it
+# sits, five directories up.
+thread_view_skew_in_tree() {
+  mkdir -p "$PROJ/intent/st/ST0056/parity/tools"
+  cp "$TOOLS/thread_view_skew_check.sh" "$TOOLS/lib_read_only.sh" "$PROJ/intent/st/ST0056/parity/tools/"
+}
+
+# thread_view_skew <path>... -- the fixture's copy of thread_view_skew_check.sh
+# on a change carrying <path>s, as the commit gate runs it.
+thread_view_skew() {
+  run "$(sh_for_gate)" "$PROJ/intent/st/ST0056/parity/tools/thread_view_skew_check.sh" --changed "$@"
+}
+
+# docs_only_change -- stage a change to a page that no gated script reads, as a
+# bank of reference pages does. PAGE holds its path.
+docs_only_change() {
+  PAGE=docs/reference/page.md
+  mkdir -p "$PROJ/$(dirname "$PAGE")"
+  printf 'a page\n' >"$PROJ/$PAGE"
+  git -C "$PROJ" add "$PAGE"
+}
+
+@test "thread-view-skew: a tree never built passes a commit that changes no generated view, saying what it did not check (I4442ee1)" {
+  thread_view_skew_in_tree
+  never_built
+  committed_fixture
+  docs_only_change
+  thread_view_skew "$PAGE"
+  assert_success
+  assert_output_contains "NOT CHECKED"
+  assert_output_contains "never been built"
+}
+
+@test "thread-view-skew: a tree never built refuses even a commit that changes no generated view, where HEAD holds no list of views (I4442ee1)" {
+  thread_view_skew_in_tree
+  never_built
+  rm -f "$PROJ/.prettierignore"
+  committed_fixture
+  docs_only_change
+  thread_view_skew "$PAGE"
+  [ "$status" -eq 2 ] || fail "expected exit 2, got $status: $output"
+  assert_output_contains "bin/devbin build all"
+  refute_output_contains "NOT CHECKED"
+}
+
+@test "thread-view-skew: a tree never built still refuses a commit that changes any generated view the build names (I4442ee1)" {
+  local patterns=() pattern view
+  thread_view_skew_in_tree
+  never_built
+  committed_fixture
+  # The build's own list: `intent init` wrote Project::generated_view_patterns
+  # into the fixture's .prettierignore, and the tool reads that file at HEAD. A
+  # view that the tool does not govern passes here as NOT CHECKED.
+  while IFS= read -r pattern; do
+    patterns+=("$pattern")
+  done < <(grep -vE '^[[:space:]]*(#|$)' "$PROJ/.prettierignore")
+  [ "${#patterns[@]}" -gt 0 ] || fail "intent init wrote no generated view into $PROJ/.prettierignore"
+  for pattern in "${patterns[@]}"; do
+    view="${pattern//\*/x}"
+    mkdir -p "$PROJ/$(dirname "$view")"
+    printf 'a hand edit\n' >>"$PROJ/$view"
+    git -C "$PROJ" add -f -- "$view"
+    thread_view_skew "$view"
+    [ "$status" -eq 2 ] || fail "a change to $view, from $pattern, exited $status, not 2: $output"
+    refute_output_contains "NOT CHECKED"
+    git -C "$PROJ" reset -q -- "$view"
+  done
+}
+
+@test "thread-view-skew: a tree never built still refuses a commit that changes the tool itself (I4442ee1)" {
+  thread_view_skew_in_tree
+  never_built
+  committed_fixture
+  printf '# a change\n' >>"$PROJ/intent/st/ST0056/parity/tools/thread_view_skew_check.sh"
+  git -C "$PROJ" add intent/st/ST0056/parity/tools/thread_view_skew_check.sh
+  thread_view_skew intent/st/ST0056/parity/tools/thread_view_skew_check.sh
+  [ "$status" -eq 2 ] || fail "expected exit 2, got $status: $output"
+  assert_output_contains "bin/devbin build all"
+  refute_output_contains "NOT CHECKED"
 }
 
 # --- lib_read_only.sh's copy -----------------------------------------------

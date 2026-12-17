@@ -145,12 +145,16 @@ AUTHORITIES="ic cc vc dc hv"
 #
 # A null record is emitted as an EMPTY FIELD.  No sentinel string, because a
 # sentinel is a value a table could legitimately contain.
-ROWS="$(jq -r '
+#
+# The filter is spelled once: the table in the index and the table at HEAD are
+# read through it, and the two reads are compared below (I4442ee1).
+RULINGS_OF='
   [ (.invariants[]                             | select(.target.rulings != null) | {id: (.id // .rule // "INV"), r: .target.rulings}),
     ([.families[].entries[], .new_surface[]][] | select(.target.rulings != null) | {id: (.path // "?"), r: .target.rulings}) ]
   | .[] as $u | $u.r[] as $g
   | [$u.id, ($g.state // "<none>"), ($g.authority // "<none>"), ($g.date // "<none>"), ($g.record // "")] | @tsv
-' "$TABLE")" || die "the table did not parse"
+'
+ROWS="$(jq -r "$RULINGS_OF" "$TABLE")" || die "the table did not parse"
 
 [ -n "$ROWS" ] || die "no unit in the table declares \`target.rulings\` -- this check would report a vacuous green over an empty set, so it refuses instead"
 
@@ -190,17 +194,31 @@ DOOR_TOKENS="$(set -o pipefail; printf '%s\n' "$ROWS" | cut -f5 | while IFS= rea
     (*) ro_st_tokens "${rec%%:*}" | cut -f1 ;;
   esac
 done | awk 'NF && !seen[$0]++')" || die "could not read the records the rulings cite into the door's tokens"
-# What this verdict reads, for a pair that cannot answer (todo 88): the table,
-# the records its rulings cite, and these tools. A commit that changes none of
-# them passes unchecked, said as such; any other refuses. A table given from
-# outside the checkout is not a path of this commit, so git refuses the
-# pathspec and the run refuses with it.
-if [ -n "$TABLE_GIVEN" ]; then governed_table="$TABLE_ORIGINAL"; else governed_table="surface/dispatch-table.json"; fi
+# What this verdict reads, for a pair that cannot answer (todo 88): the rulings
+# the table holds, the records they cite, and this tool and the libraries it
+# sources. A commit that changes none of them passes unchecked, said as such;
+# any other refuses. A table given from outside the checkout is not a path of
+# this commit, so git refuses the pathspec and the run refuses with it.
+#
+# THE TABLE IS GOVERNED BY ITS RULINGS, NOT BY ITS BYTES (I4442ee1). This
+# verdict reads the table only as ROWS, so a commit that changes a unit's help
+# and no ruling moves nothing that it judges. Where the rulings at HEAD, read
+# through the same filter, differ from ROWS, or HEAD has no table that parses,
+# the table is governed, so a doubt refuses rather than passes.
+governed_table=""
+if [ -n "$TABLE_GIVEN" ]; then
+  governed_table="$TABLE_ORIGINAL"
+elif ! head_rows="$(set -o pipefail; git -C "$REPO_ROOT" show HEAD:surface/dispatch-table.json 2>/dev/null | jq -r "$RULINGS_OF" 2>/dev/null)" ||
+  [ "$head_rows" != "$ROWS" ]; then
+  governed_table="surface/dispatch-table.json"
+fi
 RO_GOVERNS="$governed_table
 intent/.canon/st
 intent/.canon/records
 intent/.canon/issues
-intent/st/ST0056/parity/tools"
+intent/st/ST0056/parity/tools/rulings_check.sh
+intent/st/ST0056/parity/tools/lib_staged.sh
+intent/st/ST0056/parity/tools/lib_read_only.sh"
 if [ -n "$DOOR_TOKENS" ]; then
   ro_require_bin
   tokens=()

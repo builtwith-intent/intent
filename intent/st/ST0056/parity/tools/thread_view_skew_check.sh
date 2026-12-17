@@ -47,9 +47,18 @@
 # must be bypassed to work is a guard nobody keeps, and a repository that
 # arrived already skewed would otherwise be unable to commit the fix.
 #
-# Exit codes: 0 clean, not applicable, or inherited-only; 1 this commit touches
-# a skewed view; 2 the instrument cannot answer (no verdict, a report it cannot
-# read, a control that failed, or the class acknowledged).
+# WITH NO PAIR, `--changed` PASSES A COMMIT THAT CHANGES NOTHING THIS VERDICT
+# READS, AND SAYS SO (todo 88, I4442ee1). A finding blocks only where its view
+# is in the change, so a commit that changes no generated view, not the config
+# the control reads and not this tool cannot be blocked. Without a pair, eg in a
+# worktree that no build has run in, lib_read_only.sh passes such a commit as
+# NOT CHECKED and refuses any other. A full sweep blocks on every view, so with
+# no pair it refuses.
+#
+# Exit codes: 0 clean, not applicable, inherited-only, or not checked as above;
+# 1 this commit touches a skewed view; 2 the instrument cannot answer (no
+# verdict, a report it cannot read, a control that failed, or the class
+# acknowledged).
 
 # -e stays off: every status below is read by hand, and the reads say why.
 set -uo pipefail
@@ -75,6 +84,25 @@ if [ "${1:-}" = "--changed" ]; then
   shift
   CHANGED=" $* "
   TRIGGERED=1
+  # What this verdict reads, one pathspec a line, for lib_read_only.sh to ask
+  # of the commit when no pair can answer: every generated view, the config the
+  # control reads, and this tool. THE VIEWS ARE READ, NEVER SPELT HERE. They are
+  # the patterns of .prettierignore at HEAD, which
+  # generated_views_are_not_formatted.rs holds to cover every view that
+  # `views::render_all` makes, so they name each view and may name more. So the
+  # list has one home, and this file spells no id's shape (id_pattern_check.sh,
+  # ST0095 AC-12.1). Git matches each `*` across directories, so a line covers
+  # at least what its pattern names, and a commit that changes .prettierignore
+  # is itself governed. Where HEAD has no .prettierignore, or it names no
+  # pattern, nothing is governed, so the run refuses as a full sweep does.
+  VIEW_PATTERNS="$(git -C "$ROOT" show HEAD:.prettierignore 2>/dev/null | grep -vE '^[[:space:]]*(#|$)' | sed 's|^/||')"
+  if [ -n "$VIEW_PATTERNS" ]; then
+    RO_GOVERNS="$VIEW_PATTERNS
+.prettierignore
+intent/.config/config.json
+intent/st/ST0056/parity/tools/thread_view_skew_check.sh
+intent/st/ST0056/parity/tools/lib_read_only.sh"
+  fi
 fi
 
 # THE BINARY IS RESOLVED BY ABSOLUTE PATH because this arm judges the views the

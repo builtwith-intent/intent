@@ -67,8 +67,8 @@ ro_die() {
 # verdict reads (one pathspec a line) and this commit changes none of them
 # (todo 88, vc's ruling under hv's pen, 2026-11-23). Then nothing the check
 # judges has moved since HEAD, which passed it, so it says what it did not
-# check and passes, and a board-only commit is not held behind a rebuild. A
-# caller that names nothing refuses, as before.
+# check and passes, and a commit that the check does not judge is not held
+# behind a rebuild. A caller that names nothing refuses, as before.
 #
 # `git diff --cached` reads the index the commit proposes, the temporary one
 # git hands a hook under `commit --only` included.

@@ -406,10 +406,13 @@ if [ "$HAVE_TOOLS" -eq 1 ]; then
   #
   #     WITH NO v3 BINARY at native/rust/target/release/intent THE TOOL REFUSES
   #     (exit 2), IT DOES NOT SKIP (hv ruling 4 as scoped by vc 2026-08-27), so
-  #     this commit blocks. Its message separates the TRANSIENT case -- a release
-  #     directory exists, so a rebuild is removing and rewriting the artefact:
-  #     wait and retry -- from a tree that was never built, where the remedy is
-  #     `bin/devbin build all`.
+  #     this commit blocks, unless it changes nothing that the verdict reads: no
+  #     generated view, not the config the control reads, and not the tool. Such
+  #     a commit passes as NOT CHECKED (todo 88, I4442ee1), so a docs-only or
+  #     code-only commit in a new worktree needs no build first. Its message
+  #     separates the TRANSIENT case -- a release directory exists, so a rebuild
+  #     is removing and rewriting the artefact: wait and retry -- from a tree
+  #     that was never built, where the remedy is `bin/devbin build all`.
   step "$G_SKEWTHREAD"
   run_guard "$TOOLS/thread_view_skew_check.sh" gating "this commit touches a generated thread view that no longer matches the model; the finding above names it" -- "${changed_args[@]}"
 
