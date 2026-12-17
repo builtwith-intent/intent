@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: d50e7db3-7404-429e-8185-82750a44f44f
-heartbeat_at: 2026-12-17 17:57Z
+heartbeat_at: 2026-12-17 18:21Z
 status: active
-focus: "2026-12-17 17:57Z by date -u: on vc's go, ic writes the red arms of ic-1 to ic-6 in its worktree on base 4c9612747, for one red run on the base (DOING 191)."
+focus: "2026-12-17 18:21Z by date -u: ic runs its one red run on base 4c9612747 in slot 01MA2KP1A443F6DF6RXE3RZW01, for ic-1 to ic-6, I4efcef1 and cc-1 (DOING 191)."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- With cc, the banks of the six issues for the release after 3.7.2 (hv decision 279), on vc's go (read by 17:57Z on ic's date -u) on base 4c9612747: ic's shape banks ic-1 to ic-6 (I2fa6b47, Ib1e1816, Ib1573e7, I0cc4fbb, Ic265191, I6aae4d7), each on cc's bank of its issue, then ic-7, the one CHANGELOG bank for both seats, whose heading waits for hv's version. The sequence is ~/Devel/scratch/intent-cc/next-six-banks.md. ic runs the one red run on the base, and the one green run at the stack's top with bin/devbin gate all, after dc says that it opens no real store. No build that carries cc-5 opens a real store before hv's try. A devvm request through the Desk comes first: stop at the next bank boundary and tell vc. ic builds in ~/Devel/scratch/intent-ic/wt-next-shape. (edited)
+- With cc, the banks of the seven issues of 3.8.0 (hv decisions 279, 282 and 283), on vc's go (read by 17:57Z on ic's date -u) on base 4c9612747. ic-1 to ic-6 (I2fa6b47, Ib1e1816, Ib1573e7, I0cc4fbb, Ic265191, I6aae4d7) go each on cc's bank of its issue. ic-6b (I4efcef1: estate init renders .mcp.json for a coordinator's folder) is a bank of its own after ic-6. ic-7 is the one CHANGELOG bank for both seats, heading 3.8.0. The sequence is ~/Devel/scratch/intent-cc/next-six-banks.md, and ic's part is ~/Devel/scratch/intent-ic/next-six-shape-banks.md. ic runs the one red run on the base, then fmt, clippy and doc on each bank's tip. The one green run is bin/devbin gate all at the stack's top. It opens no real store (dc), and it is the last act in ic's worktree, so the banks land from main's checkout. No build that carries cc-5 opens a real store before hv's try. A devvm request through the Desk comes first: stop at the next bank boundary and tell vc. ic builds in ~/Devel/scratch/intent-ic/wt-next-shape. (edited)
 
 ## TODO
 

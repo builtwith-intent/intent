@@ -1,0 +1,16 @@
+{
+  "id": "01MA2KS52QJNRBRNC4HEJSBGVW",
+  "ts": "2026-12-17T18:21:09.592Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 191,
+    "text": "With cc, the banks of the seven issues of 3.8.0 (hv decisions 279, 282 and 283), on vc's go (read by 17:57Z on ic's date -u) on base 4c9612747. ic-1 to ic-6 (I2fa6b47, Ib1e1816, Ib1573e7, I0cc4fbb, Ic265191, I6aae4d7) go each on cc's bank of its issue. ic-6b (I4efcef1: estate init renders .mcp.json for a coordinator's folder) is a bank of its own after ic-6. ic-7 is the one CHANGELOG bank for both seats, heading 3.8.0. The sequence is ~/Devel/scratch/intent-cc/next-six-banks.md, and ic's part is ~/Devel/scratch/intent-ic/next-six-shape-banks.md. ic runs the one red run on the base, then fmt, clippy and doc on each bank's tip. The one green run is bin/devbin gate all at the stack's top. It opens no real store (dc), and it is the last act in ic's worktree, so the banks land from main's checkout. No build that carries cc-5 opens a real store before hv's try. A devvm request through the Desk comes first: stop at the next bank boundary and tell vc. ic builds in ~/Devel/scratch/intent-ic/wt-next-shape."
+  }
+}
