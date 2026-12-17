@@ -740,6 +740,52 @@ require_no_rule_armed() {  # require_no_rule_armed <language>
   assert_output_contains "no rule armed, so not checked: lua"
 }
 
+# A staged file that a rule's tool declines is examined by nothing. The gate
+# counted its language as enforced and dropped the critic's line that names the
+# file (issue I8a0f36e). These rows drive the real critic and shellcheck,
+# because the hook reads the critic's own lines. They fail, and pose nothing,
+# once shellcheck reads a zsh script.
+write_zsh_script() {  # write_zsh_script <path>
+  printf '#!/usr/bin/env zsh\nprint -r -- "$ZSH_VERSION"\n' > "$1"
+}
+
+require_tool_declines() {  # require_tool_declines <language> <file>
+  run intent critic "$1" --files "$2"
+  assert_success
+  assert_output_contains "which the tool DECLINED to read:"
+}
+
+@test "a language whose tool declined every staged file is not counted as enforced: zsh alone (I8a0f36e)" {
+  local langs=(shell)
+  declare_languages "${langs[@]}"
+  write_zsh_script s.zsh
+  require_tool_declines shell s.zsh
+  git add s.zsh
+  run git commit -m "zsh-alone"
+
+  assert_success
+  assert_output_contains "ARMED but NOT RUN on the file(s) named, which the tool DECLINED to read:"
+  assert_output_contains "examined by nothing here; apply the rule with the \`critic-shell\` subagent"
+  assert_output_contains "of ${#langs[@]} declared language(s) enforced (none)"
+  assert_output_contains "the tool declined every staged file, so not checked: shell"
+}
+
+@test "a language stays counted when a rule ran on one staged file and the tool declined another: bash and zsh (I8a0f36e)" {
+  local langs=(shell)
+  declare_languages "${langs[@]}"
+  write_zsh_script s.zsh
+  require_tool_declines shell s.zsh
+  printf '#!/usr/bin/env bash\necho "hi"\n' > b.sh
+  git add s.zsh b.sh
+  run git commit -m "bash-and-zsh"
+
+  assert_success
+  assert_output_contains "which the tool DECLINED to read:"
+  assert_output_contains "(shellcheck: s.zsh)"
+  assert_output_contains "of ${#langs[@]} declared language(s) enforced (shell),"
+  refute_output_contains "so not checked: shell"
+}
+
 # Put an `intent` on PATH whose `doctor` we control, deferring everything else to
 # the real CLI. The fixture project has no store, so the real `doctor` could not
 # produce either verdict here -- and a gate arm that has only ever seen one

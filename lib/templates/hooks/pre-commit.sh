@@ -636,6 +636,11 @@ CHECKED=()
 # project disabled the last armed rule. Nothing of them was checked, so the gate
 # does not count them as enforced.
 UNARMED=()
+# Declared languages whose critic exited 0 with a rule armed, where the rule's
+# tool declined every staged file of the language, so no rule ran on any of
+# them (issue I8a0f36e): eg shellcheck on a zsh script. Nothing of them was
+# checked, so the gate does not count them as enforced.
+DECLINED=()
 # The languages this build can serve, from `intent lang list`, so the gate
 # keeps no language list of its own. When the binary does not answer, the
 # set stays empty and every declared language goes to the critic, as before.
@@ -694,9 +699,24 @@ if [ "${#LANGS[@]}" -gt 0 ]; then
     # the gate keeps no rule knowledge of its own. Where the line is absent, the
     # exit alone counts the language.
     armed="$(printf '%s\n' "$out" | sed -n 's/^critic: .*; \([0-9][0-9]*\) armed in total\..*/\1/p' | head -1)"
+    # **AN EXIT 0 WHERE THE TOOL DECLINED EVERY STAGED FILE CHECKED NOTHING
+    # EITHER** (issue I8a0f36e). The critic names the declined files on its
+    # DECLINED line, and its own line says that it asked no rule of any file.
+    # Both lines are read, for the reason above. Where a rule ran on some files
+    # and the tool declined others, the language stays counted, and the arm
+    # below prints the DECLINED line that names the files nothing examined.
+    declined="$(printf '%s\n' "$out" | grep -E '^critic: [a-z]+ -- ARMED but NOT RUN on the file\(s\) named, which the tool DECLINED to read: ')"
+    nothing_asked="$(printf '%s\n' "$out" | grep -E '^no [a-z]+ rule was asked of any ')"
     case "$rc:$armed" in
       0:0) UNARMED+=("$lang") ;;
-      0:*|1:*|3:*) CHECKED+=("$lang") ;;
+      0:*)
+        if [ -n "$declined" ] && [ -n "$nothing_asked" ]; then
+          DECLINED+=("$lang")
+        else
+          CHECKED+=("$lang")
+        fi
+        ;;
+      1:*|3:*) CHECKED+=("$lang") ;;
     esac
     # EACH OUTCOME ITS OWN ARM, NOT A BUCKET. `*)` used to swallow every rc that
     # was not 0 or 1 and fail open on all of them, which was fine only while
@@ -720,7 +740,11 @@ if [ "${#LANGS[@]}" -gt 0 ]; then
         # IN ITS OWN LINE**, which this arm prints: a file no rule reaches must
         # not block a commit, and the pass must not read as a judged clean one.
         # The exit carries no coverage; the line does.
-        printf '%s\n' "$out" | grep -E '^no [a-z]+ rule was asked of any ' >&2
+        #
+        # **AND SO DOES THE CRITIC'S DECLINED LINE, WITH ITS POINTER** (issue
+        # I8a0f36e): a staged file that a rule's tool declined was examined by
+        # nothing, and the pointer names the subagent that can apply the rule.
+        printf '%s\n' "$out" | grep -E '^critic: [a-z]+ -- ARMED but NOT RUN |^  those files were examined by nothing here; |^no [a-z]+ rule was asked of any ' >&2
         #
         # **THE CRITIC'S DISABLED CENSUS WAS ALREADY IN `$out` HERE AND THIS ARM
         # THREW IT AWAY** (hv 2026-09-22). `critic::Report::exit_code`
@@ -824,16 +848,19 @@ if [ "${#NOPACK[@]}" -gt 0 ]; then
 fi
 # A language that this gate did not check is named on its own, on the line that
 # counts the declared languages, and the count leaves it out: an on-demand
-# discipline, and a language with no rule armed.
+# discipline, a language with no rule armed, and a language whose every staged
+# file the tool declined.
 ondemand_note=""
 [ "${#ONDEMAND[@]}" -gt 0 ] && ondemand_note="; on demand, not checked by this gate: ${ONDEMAND[*]}"
 unarmed_note=""
 [ "${#UNARMED[@]}" -gt 0 ] && unarmed_note="; no rule armed, so not checked: ${UNARMED[*]}"
+declined_note=""
+[ "${#DECLINED[@]}" -gt 0 ] && declined_note="; the tool declined every staged file, so not checked: ${DECLINED[*]}"
 if [ "${#LANGS[@]}" -eq 0 ]; then
   :
 elif [ "${#UNENFORCED[@]}" -gt 0 ]; then
   echo "" >&2
-  echo "intent critic gate: ${#UNENFORCED[@]} of ${#LANGS[@]} declared language(s) went UNENFORCED (${UNENFORCED[*]})${ondemand_note}${unarmed_note}." >&2
+  echo "intent critic gate: ${#UNENFORCED[@]} of ${#LANGS[@]} declared language(s) went UNENFORCED (${UNENFORCED[*]})${ondemand_note}${unarmed_note}${declined_note}." >&2
   echo "  the commit is NOT blocked by this -- the gate fails open on its own breakage by design." >&2
   echo "  nothing else reports this, so if it persists the gate is not protecting what you think it is." >&2
 else
@@ -843,7 +870,7 @@ else
   # one that makes that claim, so it is the one that owes its denominator.
   checked_names="none"
   [ "${#CHECKED[@]}" -gt 0 ] && checked_names="${CHECKED[*]}"
-  echo "intent critic gate: ${#CHECKED[@]} of ${#LANGS[@]} declared language(s) enforced (${checked_names}), ${DISABLED_RULES} rule(s) disabled by this project${ondemand_note}${unarmed_note}." >&2
+  echo "intent critic gate: ${#CHECKED[@]} of ${#LANGS[@]} declared language(s) enforced (${checked_names}), ${DISABLED_RULES} rule(s) disabled by this project${ondemand_note}${unarmed_note}${declined_note}." >&2
 fi
 
 # ---- Estate health: `intent doctor` ----
