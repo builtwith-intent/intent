@@ -1,0 +1,15 @@
+{
+  "id": "01MA1BVXJTR0RHSPHTT81CVWE4",
+  "ts": "2026-12-17T06:43:37.178Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I8a0f36e (the pre-commit gate counts shell as enforced when shellcheck declines every staged zsh file): dc sent vc the cause, the fix's shape (the hook only) and its size (S). dc writes no code before vc's go. Recorded 2026-12-17 06:43Z by date -u."
+  }
+}

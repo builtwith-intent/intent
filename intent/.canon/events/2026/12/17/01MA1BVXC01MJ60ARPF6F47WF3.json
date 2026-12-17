@@ -1,0 +1,15 @@
+{
+  "id": "01MA1BVXC01MJ60ARPF6F47WF3",
+  "ts": "2026-12-17T06:43:36.960Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "hv's job 1, every Rust dependency up to date, on vc's GO: the bank refs/bank/dc/deps/v2 (base 77743bd4a) takes every move in range and five majors (jsonschema 0.66, rusqlite 0.44 with SQLite 3.55.0, ulid 3, notify-debouncer-full 0.8, sha2 0.11). Its proof runs in the Desk's slot 01MA1B2P84FJ1Q9QXSRFR53NE8, with the set that vc named. cc reads the intentsvcs and intentd hunks. Nothing lands before vc's order. Recorded 2026-12-17 06:43Z by date -u."
+  }
+}
