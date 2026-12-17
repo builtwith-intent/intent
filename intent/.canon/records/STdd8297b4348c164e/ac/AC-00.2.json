@@ -1,0 +1,9 @@
+{
+  "id": "AC-00.2",
+  "text": "The how-to content is Laksa CMS content in the site's checkout, in the site's voice and the house style, and critic-prose reviewed it.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "site commits 5b48301 (/howto) and d9b1653 (/course); critic-prose: 0 critical, each finding applied but the link text Tell me more, which matches the landing page"
+  }
+}

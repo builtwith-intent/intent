@@ -1,0 +1,14 @@
+{
+  "id": "01MA1D7PFR60P0A0EEFB8XQEA2",
+  "ts": "2026-12-17T07:07:31.708Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "STdd8297b4348c164e/AC-00.3"
+  },
+  "payload": {
+    "evidence": "dlscan.sh push upstream/main: exit 0, 0 hits over the 4 pushed commits 39c15054 to d9b1653b; the two screens come from a demo estate"
+  }
+}

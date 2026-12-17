@@ -1,9 +1,9 @@
 ---
 st_id: STdd8297b
 title: builtwithintent.dev: a how-to section for work with one Claude, a team and an estate
-status: WIP
+status: Completed
 created: 2026-12-17
-completed:
+completed: 2026-12-17
 ---
 
 # STdd8297b: builtwithintent.dev: a how-to section for work with one Claude, a team and an estate

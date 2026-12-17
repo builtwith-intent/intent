@@ -1,0 +1,14 @@
+{
+  "id": "01MA1D7P0AT207KCBH10NTTZHB",
+  "ts": "2026-12-17T07:07:31.212Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "STdd8297b4348c164e/AC-00.2"
+  },
+  "payload": {
+    "evidence": "site commits 5b48301 (/howto) and d9b1653 (/course); critic-prose: 0 critical, each finding applied but the link text Tell me more, which matches the landing page"
+  }
+}

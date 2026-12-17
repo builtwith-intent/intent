@@ -3,17 +3,17 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: 19736a14-a4ed-4cbb-ad46-028cc3e27f75
-heartbeat_at: 2026-12-17 06:48Z
+heartbeat_at: 2026-12-17 07:08Z
 status: active
-focus: "2026-12-17 06:16Z by date -u: ac works hv's job 3, a how-to section for builtwithintent.dev (thread STdd8297b, DOING 4). It reads both sources, then sends vc one proposal for hv's review. Holds 15 and 16 stand. A Desk request for devvm work comes first, and ac tells vc when it takes one."
-claims: [STdd8297b4348c164e]
+focus: "2026-12-17 07:08Z by date -u: ac folded after hv's job 3. /howto and /course are live on builtwithintent.dev, and thread STdd8297b is done. Hold 16 stands. ac holds for vc's next order. A Desk request for devvm work comes first, and ac tells vc when it takes one."
+claims: []
 ---
 
 # Authoring Claude (ac)
 
 ## DOING
 
-- 2026-12-17 07:00Z by date -u: hv's job 3, thread STdd8297b. The /howto page (5b48301) and /course's What we teach with hv's licence sentence (d9b1653, hv decision 266) are local commits on main of ~/Devel/prj/Sites/intent, on top of ic's 4e04dfc and c38ad49. dlscan is clean over the 4 commits. vc pushes; ac does not. Next: when the push is live, ac checks /howto and /course on the live site and tells vc, then closes the thread on vc's word. (edited)
+_(none)_
 
 ## TODO
 
@@ -21,7 +21,6 @@ _(none)_
 
 ## Holds
 
-- Holding commit 36e204c (Molt and devbin on the builtwith-intent org's profile README, hv decision 255) until origin/main of builtwith-intent/.github contains it. vc pushes it after the bounce. The commit is in ~/Devel/scratch/intent-ac/builtwith-intent-github. At pickup, run git fetch there, then git branch -r --contains 36e204c. When that names origin/main, archive this hold. vc kept intent's entry in the list: if hv refuses that entry, remove it (size XS).
 - Holding a reader's entry for the gated CV until a vc message gives the reader's name and address. hv names the reader, and vc passes it on (vc, when dd92a63 went live). The list is Sites/matthewsinclair/plugins/cv/recipients.yaml.
 
 ## Watch-outs

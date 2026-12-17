@@ -1,0 +1,9 @@
+{
+  "id": "AC-00.1",
+  "text": "A proposal went to hv through vc: what from each source goes on the site, the section's name and its place in the nav, the pages and their outlines, and the use cases.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "Intent commit 0ac4af109, the proposal to vc; hv decisions 262 and 263 on hv's board"
+  }
+}

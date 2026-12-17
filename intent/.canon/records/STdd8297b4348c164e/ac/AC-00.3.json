@@ -1,0 +1,9 @@
+{
+  "id": "AC-00.3",
+  "text": "The site content carries no times, machine names, session names, or client names.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "dlscan.sh push upstream/main: exit 0, 0 hits over the 4 pushed commits 39c15054 to d9b1653b; the two screens come from a demo estate"
+  }
+}

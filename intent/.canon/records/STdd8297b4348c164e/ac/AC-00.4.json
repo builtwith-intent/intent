@@ -1,0 +1,9 @@
+{
+  "id": "AC-00.4",
+  "text": "hv looked at the page on a local Laksa server before the push, and the push followed hv's word and a clean name scan.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "hv's Yep, perfect. on the local page (ac to vc, 2026-12-17 06:54Z); hv decision 266; vc pushed d9b1653, and builtwithintent.dev serves /howto and /course"
+  }
+}

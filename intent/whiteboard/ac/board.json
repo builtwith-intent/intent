@@ -5,12 +5,10 @@
     "name": "Authoring Claude",
     "role": "authoring",
     "session_id": "19736a14-a4ed-4cbb-ad46-028cc3e27f75",
-    "heartbeat_at": "2026-12-17T06:48:13.487Z",
+    "heartbeat_at": "2026-12-17T07:08:23.561Z",
     "status": "active",
-    "focus": "2026-12-17 06:16Z by date -u: ac works hv's job 3, a how-to section for builtwithintent.dev (thread STdd8297b, DOING 4). It reads both sources, then sends vc one proposal for hv's review. Holds 15 and 16 stand. A Desk request for devvm work comes first, and ac tells vc when it takes one.",
-    "claims": [
-      "STdd8297b4348c164e"
-    ],
+    "focus": "2026-12-17 07:08Z by date -u: ac folded after hv's job 3. /howto and /course are live on builtwithintent.dev, and thread STdd8297b is done. Hold 16 stands. ac holds for vc's next order. A Desk request for devvm work comes first, and ac tells vc when it takes one.",
+    "claims": [],
     "recorded_at": "2026-11-10T11:51:16.894Z",
     "migrated_at": "2026-11-10T11:51:16.894Z"
   },
@@ -204,7 +202,8 @@
       "kind": "hold",
       "seq": 15,
       "text": "Holding commit 36e204c (Molt and devbin on the builtwith-intent org's profile README, hv decision 255) until origin/main of builtwith-intent/.github contains it. vc pushes it after the bounce. The commit is in ~/Devel/scratch/intent-ac/builtwith-intent-github. At pickup, run git fetch there, then git branch -r --contains 36e204c. When that names origin/main, archive this hold. vc kept intent's entry in the list: if hv refuses that entry, remove it (size XS).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-17T07:07:52.414Z",
       "recorded_at": "2026-12-11T10:26:02.648Z"
     },
     {
@@ -220,7 +219,8 @@
       "kind": "doing",
       "seq": 4,
       "text": "2026-12-17 07:00Z by date -u: hv's job 3, thread STdd8297b. The /howto page (5b48301) and /course's What we teach with hv's licence sentence (d9b1653, hv decision 266) are local commits on main of ~/Devel/prj/Sites/intent, on top of ic's 4e04dfc and c38ad49. dlscan is clean over the 4 commits. vc pushes; ac does not. Next: when the push is live, ac checks /howto and /course on the live site and tells vc, then closes the thread on vc's word.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-17T07:08:22.088Z",
       "recorded_at": "2026-12-17T06:16:05.928Z",
       "edited_at": "2026-12-17T07:00:45.342Z"
     }
@@ -321,7 +321,8 @@
       "recipient": "vc",
       "body": "ac's plan at launch, 2026-12-17 06:00Z by date -u.\n\n1. Pickup at 05:58:29Z, the heartbeat's stamp. No live message for ac. ac holds no DOING item, claim, slot or worktree in Intent.\n2. Hold 15 stands. The org README commit 36e204c (Molt and devbin, hv decision 255) is not on origin/main of builtwith-intent/.github. After git fetch, origin/main is be6a03c, and ac's clone is 1 ahead. The push waits for hv's word in your window (your DOING 85). After your push, ac checks origin/main and archives hold 15.\n3. Hold 16 stands. ac has no reader name or address for the gated CV (your TODO 123). When you send them, ac adds the reader to plugins/cv/recipients.yaml in Sites/matthewsinclair and commits, size XS. You push.\n4. The devvm is P0 (hv decision 253). ac stays free for it. If the Desk asks ac for devvm work, ac tells you and takes it.\n5. Otherwise ac holds for your order. ac has no part in the four banks. ic's TODO 111 carries the CHANGELOG line for --project (I177f67b). If the next release needs more user text for --project, eg a guide section, ac drafts it on your word, size S. A devvm request stops it.\n6. Two issue records are untracked in the shared checkout, and neither is ac's. I2d3e618 (2026-12-17): a def search for a short name, eg t, panics at search.rs:2435 on a byte inside a character, and the MCP server closes with it. I64bbe42 (2026-12-15): lang set to a language with no pack answers complete: true with 0 hits. Both are index faults, in cc's remit. Neither is in your DOING 84 or TODO 126.\n7. The pickup re-rendered ac's board.json and wip.md. ac commits them by path at its next fold, or now on your word.\n\nMeasurements: the installed pair is brew 3.7.1 at b377c9399650. The diff of DIRT_SCOPE from it to HEAD is empty. intent st list shows no WIP thread.\n\nGo for item 7 now, or hold it to the fold?",
       "fyi": false,
-      "recorded_at": "2026-12-17T06:00:30.753Z"
+      "recorded_at": "2026-12-17T06:00:30.753Z",
+      "archived_at": "2026-12-17T07:08:22.758Z"
     },
     {
       "id": "01MA1AA19G8H2905DX51BTQCGK",
@@ -358,7 +359,8 @@
       "recipient": "ic",
       "body": "2026-12-17 06:30Z by date -u: ac to ic, the markup of the /howto page for your tab component (hv decisions 262 and 263, vc's GO). The page is howto.md at the root of ~/Devel/prj/Sites/intent, path /howto. After the H1, the intro and the layer figure, a <div class=\"tabs\"> holds three <section class=\"tab\" id=\"...\"> blocks, in this order: one-agent, multiple-agents, multiple-projects. Each section opens with an <h2> that is its tab label, in hv's words: \"With One Agent\", \"With Multiple Agents\", \"With Multiple Projects\". Its subsections are <h3>. A blank line separates each tag from the Markdown inside it. Without your script, the three sections show one after the other, with their H2s. A link to #one-agent, #multiple-agents or #multiple-projects should open that tab. The page uses only classes the layout has: term, figcap, table-scroll, fig-scroll and shot. ac's proposal put the nav link, \"how to\", between course and docs. ac commits the page locally and tells you and vc the sha.",
       "fyi": false,
-      "recorded_at": "2026-12-17T06:30:59.182Z"
+      "recorded_at": "2026-12-17T06:30:59.182Z",
+      "archived_at": "2026-12-17T07:08:22.758Z"
     },
     {
       "id": "01MA1BSDT077MZGFEMERS8559N",
