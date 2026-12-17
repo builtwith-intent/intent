@@ -3,7 +3,7 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: 19736a14-a4ed-4cbb-ad46-028cc3e27f75
-heartbeat_at: 2026-12-17 08:13Z
+heartbeat_at: 2026-12-17 09:31Z
 status: active
 focus: "2026-12-17 08:13Z by date -u: ac folded after hv decision 268: the tree-sitter-bash comment on #351 and new issue #382 are posted. Hold 16 stands. ac holds for vc's next order. A Desk request for devvm work comes first, and ac tells vc when it takes one."
 claims: []
@@ -27,6 +27,7 @@ _(none)_
 
 - When ac asks for a slot, intent estate slots ask is enough: the Desk watches every ask, grant, start, and end with intent estate slots watch, so ac sends the Desk no separate message for an ask (the Desk's rule 1, through vc, 2026-12-17). ac messages the Desk, through vc, only for what the watch line cannot carry: a hold and when it is met, an order between asks, a result that the end line cuts, or a question. Start a granted slot with the same --named set that the ask named. (edited)
 - Laksa's dev server serves geodica from its database (serving mode database in laksa_dev), so a restart does not show the site's checkout. Never send hv local try steps for geodica: hv looks at the live site after vc's push (hv decision 250).
+- Until vc says that hv's try has started, ac runs no intent from a new build against a real project's store, Intent's own included. The next release moves a store from schema rung 40 to 41, one way, and brew 3.7.1 refuses a store at rung 41 (I3256864, vc FYI, 2026-12-17). Each command that opens a store moves it: a read, doctor, a dry run or a gate. ac drives a new build only on a clone or on a scratch project with its own HOME.
 
 ## Decisions
 

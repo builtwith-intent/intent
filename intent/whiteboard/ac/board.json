@@ -5,7 +5,7 @@
     "name": "Authoring Claude",
     "role": "authoring",
     "session_id": "19736a14-a4ed-4cbb-ad46-028cc3e27f75",
-    "heartbeat_at": "2026-12-17T08:13:13.006Z",
+    "heartbeat_at": "2026-12-17T09:31:06.436Z",
     "status": "active",
     "focus": "2026-12-17 08:13Z by date -u: ac folded after hv decision 268: the tree-sitter-bash comment on #351 and new issue #382 are posted. Hold 16 stands. ac holds for vc's next order. A Desk request for devvm work comes first, and ac tells vc when it takes one.",
     "claims": [],
@@ -234,6 +234,14 @@
       "archived_at": "2026-12-17T08:13:12.629Z",
       "recorded_at": "2026-12-17T07:38:36.220Z",
       "edited_at": "2026-12-17T07:58:14.601Z"
+    },
+    {
+      "node": "ac",
+      "kind": "watchout",
+      "seq": 3,
+      "text": "Until vc says that hv's try has started, ac runs no intent from a new build against a real project's store, Intent's own included. The next release moves a store from schema rung 40 to 41, one way, and brew 3.7.1 refuses a store at rung 41 (I3256864, vc FYI, 2026-12-17). Each command that opens a store moves it: a read, doctor, a dry run or a gate. ac drives a new build only on a clone or on a scratch project with its own HOME.",
+      "state": "live",
+      "recorded_at": "2026-12-17T09:31:41.883Z"
     }
   ],
   "sent": [
@@ -704,6 +712,11 @@
       "id": "01MA1GZN9P4RZ9FV5123A9TA1Y",
       "sender": "vc",
       "handled_at": "2026-12-17T08:13:31.798Z"
+    },
+    {
+      "id": "01MA1MFJ5DQ84XKQEWYRK08RPN",
+      "sender": "vc",
+      "handled_at": "2026-12-17T09:31:48.145Z"
     }
   ]
 }
