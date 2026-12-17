@@ -54,12 +54,19 @@ pub fn end_quietly_when_stdout_closes() {
 /// reader: `failed printing to stdout: ` and the I/O error, the only form the
 /// payload carries.
 fn stdout_closed(payload: &(dyn std::any::Any + Send)) -> bool {
-  let message = payload
+  let message = panic_message(payload);
+  message.starts_with("failed printing to stdout") && message.contains("Broken pipe")
+}
+
+/// The message that a panic's payload carries: a `String` from `panic!` with
+/// arguments, or a `&str` from `panic!` with a literal alone. Any other payload
+/// carries no message, and reads as empty.
+pub(crate) fn panic_message(payload: &(dyn std::any::Any + Send)) -> &str {
+  payload
     .downcast_ref::<String>()
     .map(String::as_str)
     .or_else(|| payload.downcast_ref::<&str>().copied())
-    .unwrap_or_default();
-  message.starts_with("failed printing to stdout") && message.contains("Broken pipe")
+    .unwrap_or_default()
 }
 
 /// What one `intent` invocation came to: the exit code, and the message that

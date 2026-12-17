@@ -60,6 +60,9 @@
 //!   owns.
 //! - **Every response line is flushed immediately**: an MCP host reads the
 //!   stream incrementally and a buffered reply is an apparent hang.
+//! - **A panic fails its own request, never the server** (issue I2d3e618). A
+//!   tool call answers it as `isError` content, and a resource request as a
+//!   JSON-RPC internal error, each with the panic's message and a remedy.
 
 use std::io::{BufRead, Write};
 
@@ -303,7 +306,7 @@ fn tool_frame(tool: &Tool) -> Value {
 /// an unknown NAME is the protocol layer's refusal (`-32602`), while a found
 /// tool's refusal -- bad arguments, a facade refusal, an unopenable project --
 /// is `isError` CONTENT, because the agent reading it is the one who can act
-/// on the remedy.
+/// on the remedy. A panic in the call is `isError` content too ([`guarded`]).
 fn tool_call(
   params: &Value,
   tools: &[Tool],
@@ -333,7 +336,10 @@ fn tool_call(
     ));
   };
   let arguments = params.get("arguments").cloned().unwrap_or(Value::Null);
-  Ok(match call(tool, &arguments) {
+  let writes = tool.read_or_mutate == "mutate";
+  let answered = guarded(|| call(tool, &arguments))
+    .unwrap_or_else(|panic| Answered::Refused(panic.words(&format!("`{}`", tool.name), writes)));
+  Ok(match answered {
     Answered::Value(value) => json!({
       "content": [ { "type": "text", "text": compact(&value) } ],
       "isError": false,
@@ -343,6 +349,52 @@ fn tool_call(
       "isError": true,
     }),
   })
+}
+
+/// Runs one request's call into the host, and gives back [`Panicked`] when the
+/// call panics (issue I2d3e618).
+///
+/// **A PANIC FAILS ITS OWN REQUEST, NEVER THE SERVER.** The loop answers every
+/// request on one thread, so a panic that left the call ended the process, and
+/// the client dropped this server for the rest of its session. A panic is a
+/// defect in Intent, and nothing here hides it: the hook chain has already
+/// printed it on stderr, and the answer carries its message and a remedy
+/// ([`Panicked::words`]). Each request opens its own facade ([`run`]), so
+/// nothing that the failed request held reaches the next one.
+fn guarded<T>(call: impl FnOnce() -> T) -> Result<T, Panicked> {
+  std::panic::catch_unwind(std::panic::AssertUnwindSafe(call)).map_err(|panic| Panicked {
+    message: crate::panic_message(panic.as_ref()).to_string(),
+  })
+}
+
+/// A request's call into the host that panicked (issue I2d3e618). It holds
+/// the panic's own message, which is empty when the panic carried none.
+struct Panicked {
+  message: String,
+}
+
+impl Panicked {
+  /// What an agent reads for a request that stopped on a panic: what stopped,
+  /// the panic's own message, and the remedy. A tool call carries these words
+  /// as `isError` content, and a resource request as a JSON-RPC internal
+  /// error. A tool that writes may have written part of its change before the
+  /// panic, so its words also say to read what the request changed before it
+  /// is sent again: sent blind, the same write can land twice.
+  fn words(&self, what: &str, writes: bool) -> String {
+    let message = if self.message.is_empty() {
+      "its panic carried no message"
+    } else {
+      &self.message
+    };
+    let writes = if writes {
+      " This tool writes: read what the request changed before you send it again."
+    } else {
+      ""
+    };
+    format!(
+      "error: {what} stopped on a defect in Intent and answered nothing: {message}\n  remedy: the defect is in Intent, not in this request: report it with this text and the request.{writes} Ask the question another way meanwhile, eg grep in place of a search. This server still answers the next request."
+    )
+  }
 }
 
 /// Compact JSON for the agent-facing text block (Ie844c4a). An agent pays for
@@ -361,7 +413,13 @@ fn compact(value: &Value) -> String {
 fn resources_list(
   resources: &mut dyn FnMut(ResourceAsk) -> ResourceReply,
 ) -> Result<Value, (i64, String)> {
-  match resources(ResourceAsk::List) {
+  let reply = guarded(|| resources(ResourceAsk::List)).map_err(|panic| {
+    (
+      JSONRPC_INTERNAL_ERROR,
+      panic.words("`resources/list`", false),
+    )
+  })?;
+  match reply {
     ResourceReply::Listing(list) => Ok(json!({
       "resources": list.iter().map(resource_frame).collect::<Vec<_>>(),
     })),
@@ -392,7 +450,13 @@ fn resources_read(
       "resources/read needs a `uri`".to_string(),
     ));
   }
-  match resources(ResourceAsk::Read(uri)) {
+  let reply = guarded(|| resources(ResourceAsk::Read(uri))).map_err(|panic| {
+    (
+      JSONRPC_INTERNAL_ERROR,
+      panic.words("`resources/read`", false),
+    )
+  })?;
+  match reply {
     ResourceReply::Contents { uri, text } => Ok(json!({
       "contents": [ { "uri": uri, "mimeType": "text/plain", "text": text } ],
     })),
@@ -438,21 +502,29 @@ mod tests {
   /// Drive real frames through the real loop with a stub caller; one output
   /// Value per response line.
   fn drive(frames: &[&str], call: &mut dyn FnMut(&Tool, &Value) -> Answered) -> Vec<Value> {
+    // These unit tests drive the tool surface; the resource surface is driven
+    // end to end in `mcp_resources.rs` against a real project.
+    drive_with(frames, call, &mut |_ask: ResourceAsk| {
+      ResourceReply::Refused("this unit harness serves no resources".to_string())
+    })
+  }
+
+  /// [`drive`] with a stub resource host as well as a stub caller.
+  fn drive_with(
+    frames: &[&str],
+    call: &mut dyn FnMut(&Tool, &Value) -> Answered,
+    resources: &mut dyn FnMut(ResourceAsk) -> ResourceReply,
+  ) -> Vec<Value> {
     let input = frames.join("\n");
     let mut out: Vec<u8> = Vec::new();
     let all = tools();
-    // These unit tests drive the tool surface; the resource surface is driven
-    // end to end in `mcp_resources.rs` against a real project.
-    let mut resources = |_ask: ResourceAsk| {
-      ResourceReply::Refused("this unit harness serves no resources".to_string())
-    };
     serve_frames(
       &mut Cursor::new(input),
       &mut out,
       &crate::dispatch::table().mcp_instructions,
       &all,
       call,
-      &mut resources,
+      resources,
     )
     .expect("the loop completes");
     String::from_utf8(out)
@@ -607,6 +679,84 @@ mod tests {
         .as_str()
         .expect("text")
         .contains("`title` is required")
+    );
+  }
+
+  /// Issue I2d3e618: a tool that panics fails its own call, never the server.
+  /// The panic comes back as `isError` content that names the tool and carries
+  /// the panic's message, and the next request is answered. A tool that writes
+  /// may have written part of its change, so its words also say to read what
+  /// the request changed before it is sent again. Before this, the panic ended
+  /// the process, and the client dropped the server for the rest of its
+  /// session.
+  #[test]
+  fn a_tool_that_panics_is_iserror_content_and_the_next_request_is_answered() {
+    let out = drive(
+      &[
+        r#"{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"intent_search","arguments":{"query":"t"}}}"#,
+        r#"{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"intent_st_new","arguments":{"title":"t"}}}"#,
+        r#"{"jsonrpc":"2.0","id":3,"method":"ping"}"#,
+      ],
+      &mut |_, _| panic!("end byte index 3 is not a char boundary"),
+    );
+    let ids: Vec<i64> = out.iter().map(|v| v["id"].as_i64().expect("id")).collect();
+    assert_eq!(ids, vec![1, 2, 3], "one answer for each request: {out:?}");
+    let writes = "This tool writes: read what the request changed before you send it again.";
+    for (frame, tool, says_it_writes) in [
+      (&out[0], "intent_search", false),
+      (&out[1], "intent_st_new", true),
+    ] {
+      assert_eq!(frame["result"]["isError"], true, "{frame}");
+      let text = frame["result"]["content"][0]["text"]
+        .as_str()
+        .expect("text");
+      assert!(
+        text.contains(&format!("`{tool}`"))
+          && text.contains("end byte index 3 is not a char boundary"),
+        "the answer names the tool and the panic: {text}"
+      );
+      assert_eq!(
+        text.contains(writes),
+        says_it_writes,
+        "only a tool that writes says so: {text}"
+      );
+    }
+    assert_eq!(
+      out[2]["result"],
+      serde_json::json!({}),
+      "the ping is answered"
+    );
+  }
+
+  /// Issue I2d3e618: a resource request that panics fails itself, never the
+  /// server. The panic is a JSON-RPC internal error that carries the panic's
+  /// message, and the next request is answered.
+  #[test]
+  fn a_resource_request_that_panics_is_an_internal_error_and_the_next_request_is_answered() {
+    let out = drive_with(
+      &[
+        r#"{"jsonrpc":"2.0","id":1,"method":"resources/list"}"#,
+        r#"{"jsonrpc":"2.0","id":2,"method":"resources/read","params":{"uri":"intent:///issues/I0000000"}}"#,
+        r#"{"jsonrpc":"2.0","id":3,"method":"ping"}"#,
+      ],
+      &mut never,
+      &mut |_| panic!("end byte index 3 is not a char boundary"),
+    );
+    let ids: Vec<i64> = out.iter().map(|v| v["id"].as_i64().expect("id")).collect();
+    assert_eq!(ids, vec![1, 2, 3], "one answer for each request: {out:?}");
+    for (frame, method) in out.iter().zip(["resources/list", "resources/read"]) {
+      assert_eq!(frame["error"]["code"], JSONRPC_INTERNAL_ERROR, "{frame}");
+      let message = frame["error"]["message"].as_str().expect("a message");
+      assert!(
+        message.contains(&format!("`{method}`"))
+          && message.contains("end byte index 3 is not a char boundary"),
+        "the error names the request and the panic: {message}"
+      );
+    }
+    assert_eq!(
+      out[2]["result"],
+      serde_json::json!({}),
+      "the ping is answered"
     );
   }
 
