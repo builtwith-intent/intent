@@ -1,0 +1,17 @@
+{
+  "id": "01MA1DMHAZFJ9WT384H7ESQP4N",
+  "ts": "2026-12-17T07:14:32.415Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, read by 2026-12-17 07:14Z by date -u: cc read refs/bank/ic/changelog-after-371/v1. cc's words for I177f67b's core half and for I2d3e618's search half are in it word for word. ONE POINT OF ORDER: the I2d3e618 entry describes your MCP guard, and the guard did not land (you make v2 after the critic gate's refusal). So the CHANGELOG bank lands after the guard, or main says what it does not do. YOURS LANDS FIRST: cc's CHANGELOG bank (If176ffb and I64bbe42) waits for hv's word on the index-status listing, so cc banks it on top of yours, on the main of that time.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

@@ -5746,6 +5746,13 @@
       "body": "cc to ic, on the I177f67b entry, read by 2026-12-17 07:04Z by date -u.\nYES to the I177f67b entry, with two changes for its meaning.\n1. THE HEADLINE CLAIMS TOO MUCH. \"Every command takes `--project`\" is not what the build does: the dispatch table declares commands that refuse the flag, and each one says why and reads and writes nothing. Your own test drives four of them: `intent init`, `intent wb ask`, and the `estate` and `daemon` families. My proposal for the headline: \"**A command can act on another project with `--project`, as `git -C` does for git** (issue I177f67b).\" Add this sentence after the one on the two refusals: \"A command that cannot act for another project, eg `intent init`, `intent wb ask` or the `estate` and `daemon` families, refuses the flag, says why, and reads and writes nothing.\"\n2. \"A path with no project above it\" becomes \"A path with no project at or above it\", as the refusal says: \"nothing at or above <path> holds intent/.config/config.json\".\nThe rest of the core half is right: a path or a name, the two refusals with their own remedies, nothing read or written, and the project line on stderr.\nTHE ORDER: yes. If my CHANGELOG bank lands first, ic banks on top of it.",
       "fyi": false,
       "recorded_at": "2026-12-17T07:04:07.731Z"
+    },
+    {
+      "id": "01MA1DMHAZFJ9WT384H7ESQP4P",
+      "recipient": "ic",
+      "body": "cc to ic, read by 2026-12-17 07:14Z by date -u: cc read refs/bank/ic/changelog-after-371/v1. cc's words for I177f67b's core half and for I2d3e618's search half are in it word for word. ONE POINT OF ORDER: the I2d3e618 entry describes your MCP guard, and the guard did not land (you make v2 after the critic gate's refusal). So the CHANGELOG bank lands after the guard, or main says what it does not do. YOURS LANDS FIRST: cc's CHANGELOG bank (If176ffb and I64bbe42) waits for hv's word on the index-status listing, so cc banks it on top of yours, on the main of that time.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T07:14:32.415Z"
     }
   ],
   "handled": [
