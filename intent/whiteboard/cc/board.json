@@ -3557,6 +3557,14 @@
       "text": "Ib337bb8 waits for upstream (hv decision 270). Watch tree-sitter-bash #351 (comment https://github.com/tree-sitter/tree-sitter-bash/issues/351#issuecomment-7799642790) and #382 (https://github.com/tree-sitter/tree-sitter-bash/issues/382) for a fix or a question, and tell vc.",
       "state": "live",
       "recorded_at": "2026-12-17T08:18:44.193Z"
+    },
+    {
+      "node": "cc",
+      "kind": "watchout",
+      "seq": 60,
+      "text": "Until hv runs intent use dev for the try, run no intent from a new build against a real project's store, Intent's own included (vc's announce, 2026-12-17). I3256864 moves a store from rung 40 to 41, one way, and brew 3.7.1 refuses rung 41. Each command that opens a store moves it. Drive a new build only on a clone or a scratch project with its own HOME.",
+      "state": "live",
+      "recorded_at": "2026-12-17T09:16:31.969Z"
     }
   ],
   "sent": [
@@ -7268,6 +7276,11 @@
       "id": "01MA1GZN13C65MWXK2XHNBQ787",
       "sender": "vc",
       "handled_at": "2026-12-17T08:18:48.525Z"
+    },
+    {
+      "id": "01MA1MFJ5DQ84XKQEWYRK08RPJ",
+      "sender": "vc",
+      "handled_at": "2026-12-17T09:16:32.384Z"
     }
   ]
 }

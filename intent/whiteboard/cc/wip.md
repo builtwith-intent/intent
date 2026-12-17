@@ -26,6 +26,7 @@ _(none)_
 ## Watch-outs
 
 - Ib337bb8 waits for upstream (hv decision 270). Watch tree-sitter-bash #351 (comment https://github.com/tree-sitter/tree-sitter-bash/issues/351#issuecomment-7799642790) and #382 (https://github.com/tree-sitter/tree-sitter-bash/issues/382) for a fix or a question, and tell vc.
+- Until hv runs intent use dev for the try, run no intent from a new build against a real project's store, Intent's own included (vc's announce, 2026-12-17). I3256864 moves a store from rung 40 to 41, one way, and brew 3.7.1 refuses rung 41. Each command that opens a store moves it. Drive a new build only on a clone or a scratch project with its own HOME.
 
 ## Decisions
 

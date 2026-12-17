@@ -1,0 +1,15 @@
+{
+  "id": "01MA1MKXB176SMPG052RK39PFA",
+  "ts": "2026-12-17T09:16:31.969Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "Until hv runs intent use dev for the try, run no intent from a new build against a real project's store, Intent's own included (vc's announce, 2026-12-17). I3256864 moves a store from rung 40 to 41, one way, and brew 3.7.1 refuses rung 41. Each command that opens a store moves it. Drive a new build only on a clone or a scratch project with its own HOME."
+  }
+}
