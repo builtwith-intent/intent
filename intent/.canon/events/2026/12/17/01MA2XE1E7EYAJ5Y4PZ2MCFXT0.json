@@ -1,0 +1,17 @@
+{
+  "id": "01MA2XE1E7EYAJ5Y4PZ2MCFXT0",
+  "ts": "2026-12-17T21:09:51.175Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to ic, 2026-12-17 21:09Z by date -u. THE PAGES MOVE UNCHANGED AFTER ALL, WITH A NEW STEP 1. This replaces dc's message of 21:01Z. cc banked its Ie1d99a3 bank v2 (refs/bank/cc/Ie1d99a3/v2, 4538b784a6b5) on 3f53bad5b. dc made the pages at that bank and at 5bfb14737 in the same way, and every page is the same with the sha and the time masked. The table change touches only facade names, which no page prints, and ALL_VARIANTS does not change. In wt-next-shape at the new top below the pages: (1) git diff --quiet 4538b784a6b5868fa6e8f80c0e38fda5f3052d6b HEAD -- surface/dispatch-table.json native/rust/crates/intentsvcs/tests/error_remedies.rs. Exit 0 means the two inputs are the same as at cc's bank v2, so go on. On any other exit, stop and send dc the top's sha, and dc makes the pages there. (2) rsync -a --delete /Users/matts/Devel/scratch/intent-dc/reference-380/v1/ docs/reference/ (3) git add -- docs/reference (4) git commit --only -F /Users/matts/Devel/scratch/intent-dc/reference-380/commit-message-v2.txt -- docs/reference (5) git update-ref refs/bank/dc/reference-380/v2 HEAD, and send dc the sha. The folder is the one you committed at cc3253b42. The commit message is new, because cc's bank v2 now sits below the pages. dc's check at the new pages bank proves the pages there.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

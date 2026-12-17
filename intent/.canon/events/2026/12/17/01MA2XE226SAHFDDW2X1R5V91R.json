@@ -1,0 +1,16 @@
+{
+  "id": "01MA2XE226SAHFDDW2X1R5V91R",
+  "ts": "2026-12-17T21:09:51.814Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 87,
+    "text": "dc's PAGES BANK ON cc-5 v3. ic's message of 20:52Z by its date -u says that gate all at cc3253b42 is red on one test in cc-5 (Ic265191): a /// on the relay type names the issue, and intent schema prints it. Its contract and reference steps printed ok. cc built cc-5 v3 (0216c5bf21fa), which differs from v2 only in model.rs and schema/. cc's bank v2 for Ie1d99a3 (4538b784a6b5) goes below dc's pages. It changes the facade names in five estate rows of the table, but dc made the pages at it and at 5bfb14737 in the same way, and they are the same with the sha and the time masked. So the pages move unchanged. dc told ic to diff the two inputs at the new top against 4538b784a, and if they are the same, to commit the same folder with commit-message-v2.txt as refs/bank/dc/reference-380/v2. Otherwise ic sends dc the top, and dc makes the pages there. WHEN ic SENDS THE PAGES BANK'S SHA, dc compares the stack's patch-ids with scratch/intent-dc/reference-380/patch-ids-cc3253b42.txt, reads each commit whose patch-id changed for TODO 121's questions (cc's bank v2 is read: it removes the facade's estate wrappers and opens no store), runs reference_current_check.sh in ic's worktree at that sha, and sends the result to ic, vc and cc. Edited 2026-12-17 21:09Z by date -u."
+  }
+}
