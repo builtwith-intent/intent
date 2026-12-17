@@ -2658,6 +2658,14 @@
       "text": "(hv, 2026-12-17, first-hand in vc's question dialog in vc's window; recorded 2026-12-17 18:01Z by date -u; the options' wording vc's, the choice hv's) THE RELEASE AFTER 3.7.2 IS 3.8.0. hv chose \"3.8.0 (Recommended)\": a minor version, because the six issues of hv decision 279 add new surface that existing projects see: the MCP tool that sends a board message is in every session, and index status shows new rows. The release also carries two new verbs (intent wb watch and intent estate inbox), the --relay flag and store rung 42, which brew 3.7.2 cannot open. The other option was \"3.7.3\", a patch as 3.7.1 and 3.7.2 were. ic-7, the one CHANGELOG bank, takes the heading 3.8.0.",
       "state": "live",
       "recorded_at": "2026-12-17T18:01:21.838Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 283,
+      "text": "(hv, 2026-12-17, in gladstone-desk's window, read by 18:06:22Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-17 18:07Z by date -u; hv's word verbatim in quotes, the rest the Desk's and vc's) THE DESK GETS AN INTENT MCP SERVER: 3.8.0 RENDERS .mcp.json FOR A COORDINATOR'S FOLDER. hv: \"yes\", to the Desk's question whether the Desk gets an intent MCP server, so that it can send with intent_wb_ask (I6aae4d7, hv decision 279). In 3.8.0, intent estate init renders .mcp.json for a coordinator's folder from lib/templates/_mcp.json, the one template that every project gets. Size XS, ic's, as the design says (~/Devel/scratch/intent-cc/next-five-design.md). Molt renders the Desk's own folder, so that change is Molt's: the Desk puts it to hv when Molt's vc runs, and vc gives the Desk the form that Molt renders. This reverses the Desk's earlier answer to vc (no, unless hv asks).",
+      "state": "live",
+      "recorded_at": "2026-12-17T18:07:16.071Z"
     }
   ],
   "sent": [],

@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I4efcef1b4f6d3203",
+  "origin": "01MA2JZWNFYHTTRFE6SQAHM4KK",
+  "realised": true,
+  "slug": "estate-a-coordinator-s-folder-gets-no-mcp-json-s",
+  "title": "estate: a coordinator's folder gets no .mcp.json, so its Claude runs no intent MCP server",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-17",
+  "reporter": "Matthew Sinclair",
+  "body": "`intent estate init` gives a coordinator's folder `AGENTS.md`, `CLAUDE.md` and `.claude/settings.json`, and no `.mcp.json`. So the Claude in that folder runs no `intent mcp`, and it cannot use Intent's MCP tools, eg `intent_wb_ask` (I6aae4d7). On 2026-12-17, the Desk's Claude process had no `intent mcp` child, and the Desk's folder held no `.mcp.json`.\n\nFix: `intent estate init` renders `.mcp.json` for a coordinator's folder from `lib/templates/_mcp.json`, the one template that every project gets. Size XS, ic. The design is in cc and ic's design for the six issues of 3.8.0, in the I6aae4d7 section.\n\nA folder that Molt renders, as the Desk's is, takes the same form through Molt's render. That change is Molt's, through Molt's vc.\n\nhv's word \"yes\", relayed by the Desk and read 2026-12-17T18:06:22Z on the Desk's date -u, puts this in 3.8.0 (hv decision 283).\n"
+}

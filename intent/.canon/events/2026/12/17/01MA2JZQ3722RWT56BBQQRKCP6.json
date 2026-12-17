@@ -1,0 +1,15 @@
+{
+  "id": "01MA2JZQ3722RWT56BBQQRKCP6",
+  "ts": "2026-12-17T18:07:16.071Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-17, in gladstone-desk's window, read by 18:06:22Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-17 18:07Z by date -u; hv's word verbatim in quotes, the rest the Desk's and vc's) THE DESK GETS AN INTENT MCP SERVER: 3.8.0 RENDERS .mcp.json FOR A COORDINATOR'S FOLDER. hv: \"yes\", to the Desk's question whether the Desk gets an intent MCP server, so that it can send with intent_wb_ask (I6aae4d7, hv decision 279). In 3.8.0, intent estate init renders .mcp.json for a coordinator's folder from lib/templates/_mcp.json, the one template that every project gets. Size XS, ic's, as the design says (~/Devel/scratch/intent-cc/next-five-design.md). Molt renders the Desk's own folder, so that change is Molt's: the Desk puts it to hv when Molt's vc runs, and vc gives the Desk the form that Molt renders. This reverses the Desk's earlier answer to vc (no, unless hv asks)."
+  }
+}

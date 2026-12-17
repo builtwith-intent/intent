@@ -1,0 +1,15 @@
+{
+  "id": "01MA2JZWNFYHTTRFE6SQAHM4KK",
+  "ts": "2026-12-17T18:07:21.784Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I4efcef1b4f6d3203"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "estate: a coordinator's folder gets no .mcp.json, so its Claude runs no intent MCP server"
+  }
+}
