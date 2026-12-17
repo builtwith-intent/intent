@@ -1,0 +1,16 @@
+{
+  "id": "01MA1M2EHCGT9F334ZQ9R7CYT6",
+  "ts": "2026-12-17T09:06:59.756Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 90,
+    "text": "cc's CHANGELOG bank for If176ffb, I64bbe42, I63d4837 and Ib40af0c is refs/bank/cc/changelog-after-371/v1 (patch-id 3406b59514ef, base ecbd3ac7a), banked 2026-12-17 09:06Z by date -u, and it waits for vc's landing. I3256864's line and the rung-41 store warning, in cc's words, ride ic's I3256864 bank (vc, option A). After the landing, remove the worktree wt-changelog-cc at cc's next fold."
+  }
+}

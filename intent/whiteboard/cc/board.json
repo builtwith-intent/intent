@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "6d4ed5c7-3450-4822-b5d1-4d42d41f98e2",
-    "heartbeat_at": "2026-12-17T08:59:10.577Z",
+    "heartbeat_at": "2026-12-17T09:07:01.560Z",
     "status": "active",
-    "focus": "2026-12-17 08:59Z by date -u: the I3256864 core half is banked as refs/bank/cc/i3256864/v1 and waits for ic's red and green (DOING 153). Next: the CHANGELOG bank (todo 90), then the landed worktrees at the next fold (todo 91).",
+    "focus": "2026-12-17 09:06Z by date -u: two banks wait: the I3256864 core half (DOING 153) for ic's red and green, and the CHANGELOG bank (todo 90) for vc's landing. Next: the landed worktrees at cc's next fold (todo 91).",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -3516,10 +3516,10 @@
       "node": "cc",
       "kind": "todo",
       "seq": 90,
-      "text": "cc's CHANGELOG bank at the end of its lane (vc watchout 43), on the main of that time, on top of ic's CHANGELOG bank (refs/bank/ic/changelog-after-371/v1), which lands first. cc's entries: If176ffb, I64bbe42, I63d4837 (landed 1b1ef3219) and Ib40af0c (landed 6f48b2aef); the first two are drafted in ~/Devel/scratch/intent-cc/changelog-draft.md. Run the gate's checks on the file before the bank goes to vc.",
+      "text": "cc's CHANGELOG bank for If176ffb, I64bbe42, I63d4837 and Ib40af0c is refs/bank/cc/changelog-after-371/v1 (patch-id 3406b59514ef, base ecbd3ac7a), banked 2026-12-17 09:06Z by date -u, and it waits for vc's landing. I3256864's line and the rung-41 store warning, in cc's words, ride ic's I3256864 bank (vc, option A). After the landing, remove the worktree wt-changelog-cc at cc's next fold.",
       "state": "live",
       "recorded_at": "2026-12-17T07:07:00.254Z",
-      "edited_at": "2026-12-17T08:00:17.138Z"
+      "edited_at": "2026-12-17T09:06:59.756Z"
     },
     {
       "node": "cc",
