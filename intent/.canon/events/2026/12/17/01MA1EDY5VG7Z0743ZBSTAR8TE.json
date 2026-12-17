@@ -1,0 +1,20 @@
+{
+  "id": "01MA1EDY5VG7Z0743ZBSTAR8TE",
+  "ts": "2026-12-17T07:28:24.763Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "THE DESK'S RULE (1) CHANGES FROM TODAY, on the Desk's word to vc. The Desk watches every slot request with intent estate slots watch, so each ask, grant, start and end wakes it. A seat no longer sends the Desk a separate message for a slot ask. Message the Desk, through vc, only for what the watch line cannot carry: a hold and when it is met, an order between asks, a result that the end line cuts, or a question.",
+    "recipients": [
+      "cc",
+      "dc",
+      "ic",
+      "ac"
+    ]
+  }
+}

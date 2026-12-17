@@ -1,0 +1,17 @@
+{
+  "id": "01MA1DZPEWWKHB8H924STRX4VW",
+  "ts": "2026-12-17T07:20:38.109Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "ONE XS ADD-ON for your slot: your two upstream drafts for Ib337bb8 say tree-sitter 0.27.0, and today's dependency bank moved Intent to 0.27.3. In the slot that you already have, run their five examples through main's parser, and change the version line in both drafts to what you ran. Tell vc the result. vc put the drafts to hv, and nothing is posted before hv's word.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

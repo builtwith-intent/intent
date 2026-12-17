@@ -1,0 +1,17 @@
+{
+  "id": "01MA1EDYV040KT125Z0NRZF7HQ",
+  "ts": "2026-12-17T07:28:25.440Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "TWO MORE GAPS FOR THE I3256864 DESIGN, from the Desk, for your one file: (a) the Desk's monitor of intent estate slots watch lapses for a few seconds every 30 minutes when the Desk starts it again, so an ask in that gap wakes nobody; (b) the watch line cuts a long ask or a long result. Say in the design whether this release closes either gap. ic's shape is in ~/Devel/scratch/intent-ic/i3256864-shape.md, with two answers that differ from your draft table (needs 1 and 6). Settle them with ic, and send vc the one file.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
