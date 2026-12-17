@@ -1,0 +1,14 @@
+{
+  "id": "01MA1G67B7VXRZY51FTDFXX08M",
+  "ts": "2026-12-17T07:59:09.161Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST4ef9a52eb2147594/AC-3397c337.2"
+  },
+  "payload": {
+    "text": "A def question finds each function that a bash, sh or bats fixture defines. It also finds each variable that the fixture binds at any depth, with an assignment, a declaration, for, read, mapfile, printf -v or getopts. An assignment that sets the environment of one command names no variable."
+  }
+}

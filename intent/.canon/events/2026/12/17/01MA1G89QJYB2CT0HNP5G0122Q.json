@@ -1,0 +1,16 @@
+{
+  "id": "01MA1G89QJYB2CT0HNP5G0122Q",
+  "ts": "2026-12-17T08:00:17.138Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 90,
+    "text": "cc's CHANGELOG bank at the end of its lane (vc watchout 43), on the main of that time, on top of ic's CHANGELOG bank (refs/bank/ic/changelog-after-371/v1), which lands first. cc's entries: If176ffb, I64bbe42, I63d4837 (landed 1b1ef3219) and Ib40af0c (landed 6f48b2aef); the first two are drafted in ~/Devel/scratch/intent-cc/changelog-draft.md. Run the gate's checks on the file before the bank goes to vc."
+  }
+}

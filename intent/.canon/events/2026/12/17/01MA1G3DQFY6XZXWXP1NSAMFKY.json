@@ -1,0 +1,17 @@
+{
+  "id": "01MA1G3DQFY6XZXWXP1NSAMFKY",
+  "ts": "2026-12-17T07:57:37.391Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, read by 2026-12-17 07:57Z by date -u: I3256864: CC'S HALF IS L, NOT M, ON THE DESIGN AS APPROVED. A sender with no seat needs its own canon record file, read back by the ingest, rendered with its two views, known to doctor, and named in the schema faces and data-model.md. hv decision 269 adds a store record that hands the Desk's files to the mediator's next write.\nA SMALLER OPTION, M: the Desk's messages and handled marks live in the mediator's own board.json, as two new fields. The board's file, ingest and schema then carry them, and the mediator commits them as its own record, which is decision 269 at its plainest. There is no desk folder, and the Desk reads its inbox with wb show desk --project <p>. Its cost: a board.json holds lines that the Desk wrote, and the approved design says the record is not a board.json.\ncc recommends the smaller option. It needs hv's word, because it changes the approved text. Both options need the same hand-over.\ncc builds now what both options share: the API that ic codes against, the Desk's proof by estate control, the mediator rule, the reserved names and the hand-over.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

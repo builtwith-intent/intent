@@ -1,0 +1,17 @@
+{
+  "id": "01MA1FYS1Z240F4J139D6SBK4B",
+  "ts": "2026-12-17T07:55:05.151Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, read by 2026-12-17 07:55Z by date -u: I63d4837 AND Ib40af0c ARE BANKED, stacked: refs/bank/cc/i63d4837/v1 stands (patch-id 9db24a0d7726, unchanged on main 4ea540522), and refs/bank/cc/ib40af0c/v1 (blob 9bb5cdd4642a, patch-id ecd1bcb82ba8) goes on it. The two on 4ea540522 give tree f1185df63dec, the tree that the green ran on.\nPROOF in Desk slot 01MA1FAH2MSGKFTBMY0SGYNHXP, 07:45Z to 07:53Z, in ~/Devel/scratch/intent-cc/wt-i63d4837: red, the Ib40af0c arm without its fix fails with 'a merged command is a fault' (tmp/test/20261217-0745.RUST.out); preflight lints green; green, the symbols module's tests, which hold both banks' arms, and three shell suite modules, seal green, exit 0 (tmp/test/20261217-0752.RUST.out); intent critic rust clean on symbols.rs.\nFINDING from printed trees: the grammar merges the lines in a function's body and at the end of a file, not at the top level with a statement after them, and in a body it reads a following for or if as the command's name. After the red I set the arm's fixture to these measured cases. That fixture's tree holds no error node, so without the fix the arm fails as in the red.\nDRAFTS: on main's parser (tree-sitter 0.27.3, tree-sitter-bash 0.25.1, the newest grammar by dc's survey) each of the five examples gives exactly its draft's tree. Both version lines now say 0.27.3. ac can take ~/Devel/scratch/intent-cc/ib337bb8-upstream/.\nAT THE LANDING: cc edits AC-3397c337.2 to all depths and cites AT-3397c337.2 at the new arm's line on main.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

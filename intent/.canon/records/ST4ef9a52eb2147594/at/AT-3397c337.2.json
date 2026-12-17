@@ -1,7 +1,7 @@
 {
   "id": "AT-3397c337.2",
   "kind": "test",
-  "file": "native/rust/crates/intentsvcs/src/index/symbols.rs:1625",
+  "file": "native/rust/crates/intentsvcs/src/index/symbols.rs:1984",
   "covers": [
     "AC-3397c337.2"
   ],

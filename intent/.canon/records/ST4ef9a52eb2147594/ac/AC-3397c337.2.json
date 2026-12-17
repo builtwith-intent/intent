@@ -1,6 +1,6 @@
 {
   "id": "AC-3397c337.2",
-  "text": "A def question finds each function that a bash, sh or bats fixture defines, and each variable that the fixture declares or assigns at its top level.",
+  "text": "A def question finds each function that a bash, sh or bats fixture defines. It also finds each variable that the fixture binds at any depth, with an assignment, a declaration, for, read, mapfile, printf -v or getopts. An assignment that sets the environment of one command names no variable.",
   "kind": "test",
   "state": {
     "is": "computed"

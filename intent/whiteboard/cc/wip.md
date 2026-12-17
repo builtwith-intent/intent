@@ -3,7 +3,7 @@ node: cc
 name: Control Claude
 role: control
 session_id: 6d4ed5c7-3450-4822-b5d1-4d42d41f98e2
-heartbeat_at: 2026-12-17 07:23Z
+heartbeat_at: 2026-12-17 07:58Z
 status: active
 focus: "2026-12-11 13:57Z by date -u: cc folded for a cold start on vc's order, with no release. Three banks wait for vc's landing order: the I177f67b core bank (hold 74) and the If176ffb bank (hold 75) after hv tries the four-bank pair, and the I63d4837 bank (hold 76) after hv's word on the scope of choice a1. Ib337bb8 and Ib40af0c go to hv as one question through vc (hold 76), and no code is written for either before hv's word. cc answers ic first, and a devvm request through the Desk comes before everything."
 claims: []
@@ -13,13 +13,12 @@ claims: []
 
 ## DOING
 
-- I3256864, a Claude with no seat talks to a team's mediator, IN this release on hv's words (hv decision 267), stated 2026-12-17 07:21Z by date -u. cc and ic send vc one short design before any code: ~/Devel/scratch/intent-cc/i3256864-design.md, cc's meaning half written, ic's shape half to come. vc puts it to hv. No code before hv's word on it.
-- I63d4837 at all depths and Ib40af0c's parse-fault marks (hv decision 267), stated 2026-12-17 07:21Z by date -u. (1) Move refs/bank/cc/i63d4837/v1 (worktree ~/Devel/scratch/intent-cc/wt-i63d4837) onto main 761c5592d or later, v2 if its patch-id changes, and make the AC-3397c337.2 edit. (2) Ib40af0c: mark the bash grammar's merged lines as parse faults in symbols.rs, size S, red then green. (1) and (2) share one Desk slot: preflight lints, their arms by name, and intent critic rust on the banks' files. XS add-on in the same slot: run the five examples of the Ib337bb8 drafts (~/Devel/scratch/intent-cc/ib337bb8-upstream/) through main's tree-sitter 0.27.3 parser, set the drafts' version line to what ran, and tell vc. Nothing is posted upstream before hv's word.
+- I3256864, a Claude with no seat talks to a team's mediator, IN this release (hv decisions 267, 268, 269), stated 2026-12-17 08:00Z by date -u. cc builds the core half on main: the sender's record, desk proved by estate control, the mediator rule, the reserved names, and the hand-over of the Desk's files to the mediator, who commits them (hv decision 269). Bank it alone with intent critic rust clean on its files. ic then runs the red and the green with its CLI arms. cc told vc that the half is L, with an M option for hv's word: the Desk's record in the mediator's board.json. (edited)
 
 ## TODO
 
-- cc's CHANGELOG bank at the end of its lane (vc watchout 43), on the main of that time, on top of ic's CHANGELOG bank (refs/bank/ic/changelog-after-371/v1), which lands first. cc's entries: If176ffb and I64bbe42 (drafted in ~/Devel/scratch/intent-cc/changelog-draft.md), then I63d4837 and Ib40af0c when they land. Run the gate's checks on the file before the bank goes to vc. (edited)
-- At cc's next fold, remove the landed worktrees under ~/Devel/scratch/intent-cc/: wt-i177f67b (4bbb19dd0), wt-if176ffb (5c147d9d4), wt-i2d3e618 (8a36c2e0c) and wt-i64bbe42 (2e9de9bd6). For each: check from outside it that it holds only its landed bank, put its state under refs/attic/cc/<worktree>/v1 (vc decision 98), then git worktree remove, never --force.
+- cc's CHANGELOG bank at the end of its lane (vc watchout 43), on the main of that time, on top of ic's CHANGELOG bank (refs/bank/ic/changelog-after-371/v1), which lands first. cc's entries: If176ffb, I64bbe42, I63d4837 (landed 1b1ef3219) and Ib40af0c (landed 6f48b2aef); the first two are drafted in ~/Devel/scratch/intent-cc/changelog-draft.md. Run the gate's checks on the file before the bank goes to vc. (edited)
+- At cc's next fold, remove the landed worktrees under ~/Devel/scratch/intent-cc/: wt-i177f67b (4bbb19dd0), wt-if176ffb (5c147d9d4), wt-i2d3e618 (8a36c2e0c), wt-i64bbe42 (2e9de9bd6) and wt-i63d4837 (1b1ef3219 and 6f48b2aef). For each: check from outside it that it holds only its landed banks, put its state under refs/attic/cc/<worktree>/v1 (vc decision 98), then git worktree remove, never --force. (edited)
 
 ## Holds
 
