@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: d50e7db3-7404-429e-8185-82750a44f44f
-heartbeat_at: 2026-12-17 17:42Z
+heartbeat_at: 2026-12-17 17:57Z
 status: active
-focus: "2026-12-17 17:42Z by date -u: 3.7.2 is released (vc's END). With cc, ic plans the banks of the six issues of the next release (DOING 191): cc writes the one sequence for both seats, and vc gets it live before the first bank."
+focus: "2026-12-17 17:57Z by date -u: on vc's go, ic writes the red arms of ic-1 to ic-6 in its worktree on base 4c9612747, for one red run on the base (DOING 191)."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- With cc, the banks of the six issues for the release after 3.7.2, on hv's word that takes both of the design's recommendations (hv decision 279): ic's shape halves of I2fa6b47, Ib1e1816, Ib1573e7, I0cc4fbb, Ic265191 and I6aae4d7, then ic's CHANGELOG bank. cc writes the one bank sequence for both seats, and vc gets it live before the first bank. ic's banks build in a worktree under ~/Devel/scratch/intent-ic/, and each proof takes a slot from the Desk with intent estate slots ask.
+- With cc, the banks of the six issues for the release after 3.7.2 (hv decision 279), on vc's go (read by 17:57Z on ic's date -u) on base 4c9612747: ic's shape banks ic-1 to ic-6 (I2fa6b47, Ib1e1816, Ib1573e7, I0cc4fbb, Ic265191, I6aae4d7), each on cc's bank of its issue, then ic-7, the one CHANGELOG bank for both seats, whose heading waits for hv's version. The sequence is ~/Devel/scratch/intent-cc/next-six-banks.md. ic runs the one red run on the base, and the one green run at the stack's top with bin/devbin gate all, after dc says that it opens no real store. No build that carries cc-5 opens a real store before hv's try. A devvm request through the Desk comes first: stop at the next bank boundary and tell vc. ic builds in ~/Devel/scratch/intent-ic/wt-next-shape. (edited)
 
 ## TODO
 
