@@ -14416,8 +14416,9 @@ impl Facade {
     shadow
       .rebuild(&threads, &issues)
       .map_err(FacadeError::Store)?;
+    // The shadow is new and holds no row, so recording the index copies it whole.
     shadow
-      .replace_file_index(&index)
+      .record_file_entries(&index)
       .map_err(FacadeError::Store)?;
     shadow
       .set_project_state(&crate::model::ProjectState::new(

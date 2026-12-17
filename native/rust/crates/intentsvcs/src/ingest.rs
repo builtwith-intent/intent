@@ -1854,13 +1854,10 @@ fn resync_inner(
         .and_then(|node| node.as_os_str().to_str())
         .is_some_and(|node| ahead.iter().any(|a| a == node))
     };
-    store.replace_file_index(&index_rows(
-      project,
-      entries,
+    store.replace_file_index(
+      &index_rows(project, entries, &previous, in_ahead, load == Load::Ingest),
       &previous,
-      in_ahead,
-      load == Load::Ingest,
-    ))?;
+    )?;
   }
 
   // **The restore SUCCEEDING is not the same as the history being there**, and
@@ -2044,7 +2041,10 @@ pub fn refresh_index(project: &Project, store: &mut Store) -> Result<(), IngestE
     .filter(|e| e.state == FileState::Unparsed)
     .flat_map(|e| e.findings.iter().cloned())
     .collect();
-  store.replace_file_index(&index_rows(project, entries, &previous, |_| false, false))?;
+  store.replace_file_index(
+    &index_rows(project, entries, &previous, |_| false, false),
+    &previous,
+  )?;
 
   if findings.is_empty() {
     Ok(())

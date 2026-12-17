@@ -3252,9 +3252,9 @@ fn insert_absent_events(
   Ok(taken)
 }
 
-fn upsert_file_entries(
+fn upsert_file_entries<'a>(
   tx: &rusqlite::Transaction<'_>,
-  entries: &[FileEntry],
+  entries: impl IntoIterator<Item = &'a FileEntry>,
 ) -> Result<(), StoreError> {
   for e in entries {
     tx.execute(
@@ -3277,6 +3277,21 @@ fn upsert_file_entries(
     )?;
   }
   Ok(())
+}
+
+/// The paths whose file-index row in `now` is not the row in `before`: a row
+/// added, a row removed, or a row with a field changed (issue If176ffb).
+fn rows_moved(before: &[FileEntry], now: &[FileEntry]) -> std::collections::BTreeSet<String> {
+  let before: std::collections::HashMap<&str, &FileEntry> =
+    before.iter().map(|e| (e.path.as_str(), e)).collect();
+  let now: std::collections::HashMap<&str, &FileEntry> =
+    now.iter().map(|e| (e.path.as_str(), e)).collect();
+  before
+    .keys()
+    .chain(now.keys())
+    .filter(|path| before.get(**path) != now.get(**path))
+    .map(|path| (*path).to_string())
+    .collect()
 }
 
 pub struct Store {
@@ -7523,14 +7538,34 @@ impl Store {
   /// mean `updated_at`. The observable content is identical either way -- what
   /// changes is whether "when did this store first index this path" survives
   /// the next scan.
-  pub fn replace_file_index(&mut self, entries: &[FileEntry]) -> Result<(), StoreError> {
+  ///
+  /// **A ROW THAT ANOTHER CONNECTION MOVED AFTER `previous` IS LEFT AS IT IS**
+  /// (issue If176ffb). `previous` is the index the caller read before its
+  /// scan, so a row written after that read is newer than the scan. intentd's
+  /// pass wrote its scan's older sha back over the row a board write had just
+  /// recorded, and the board then read as moved on disk while the file and the
+  /// store agreed. So the index is read again under the write lock, and a path
+  /// whose row is not the row in `previous` is neither deleted nor upserted.
+  /// The next scan reads it.
+  pub fn replace_file_index(
+    &mut self,
+    entries: &[FileEntry],
+    previous: &[FileEntry],
+  ) -> Result<(), StoreError> {
     let tx = Self::write_tx(&mut self.conn)?;
-    let keep = serde_json::to_string(&entries.iter().map(|e| &e.path).collect::<Vec<_>>())?;
+    let moved = rows_moved(previous, &Self::read_file_index(&tx)?);
+    let keep = serde_json::to_string(
+      &entries
+        .iter()
+        .map(|e| e.path.as_str())
+        .chain(moved.iter().map(String::as_str))
+        .collect::<Vec<_>>(),
+    )?;
     tx.execute(
       "DELETE FROM file_index WHERE path NOT IN (SELECT value FROM json_each(?1))",
       params![keep],
     )?;
-    upsert_file_entries(&tx, entries)?;
+    upsert_file_entries(&tx, entries.iter().filter(|e| !moved.contains(&e.path)))?;
     tx.commit()?;
     Ok(())
   }
