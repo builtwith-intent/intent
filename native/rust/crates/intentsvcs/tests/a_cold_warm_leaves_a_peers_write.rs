@@ -26,7 +26,7 @@ fn a_cold_warm_from_a_stale_disk_leaves_a_record_a_peer_wrote_first() {
     .expect("the peer lands its first record");
 
   let warmed = warmer
-    .warm_if_cold(&[], &[], &[], &[], None, &|_, _, _, _| Vec::new())
+    .warm_if_cold(&[], &[], &[], &[], None, &|_, _, _, _, _| Vec::new())
     .expect("the warm runs against the stale disk canon, which holds nothing");
 
   let (_, issues) = warmer.load_canon().expect("read the store");
@@ -60,8 +60,8 @@ fn a_cold_warm_indexes_the_records_it_puts_in_the_store() {
       &[],
       &[],
       None,
-      &|threads, issues, boards, declaration| {
-        ingest::sections_of(&project, threads, issues, boards, declaration)
+      &|threads, issues, boards, no_seat, declaration| {
+        ingest::sections_of(&project, threads, issues, boards, no_seat, declaration)
       },
     )
     .expect("the warm runs")

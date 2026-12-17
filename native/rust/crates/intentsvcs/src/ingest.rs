@@ -1823,8 +1823,8 @@ fn resync_inner(
         &canon.boards,
         &canon.no_seat,
         canon.declaration.as_ref(),
-        &|threads, issues, boards, declaration| {
-          sections_of(project, threads, issues, boards, declaration)
+        &|threads, issues, boards, no_seat, declaration| {
+          sections_of(project, threads, issues, boards, no_seat, declaration)
         },
       )?;
       let Some(sections) = warmed else {
@@ -2389,10 +2389,11 @@ pub fn sections_of(
   threads: &[Thread],
   issues: &[Issue],
   boards: &[crate::model::Board],
+  no_seat: &[crate::model::NoSeat],
   declaration: Option<&crate::model::TeamDeclaration>,
 ) -> Vec<DocSection> {
   let mut out = record_sections(project, threads, issues);
-  out.append(&mut board_sections(project, boards, declaration));
+  out.append(&mut board_sections(project, boards, no_seat, declaration));
   out
 }
 
@@ -2402,8 +2403,8 @@ pub fn rederive_sections(
   project: &Project,
   store: &mut Store,
 ) -> Result<Vec<DocSection>, StoreError> {
-  store.rederive_doc_sections(&|threads, issues, boards, declaration| {
-    sections_of(project, threads, issues, boards, declaration)
+  store.rederive_doc_sections(&|threads, issues, boards, no_seat, declaration| {
+    sections_of(project, threads, issues, boards, no_seat, declaration)
   })
 }
 
@@ -2441,7 +2442,8 @@ pub fn record_sections<'a>(
   out
 }
 
-/// The prose sections of the boards and the inboxes addressed to them.
+/// The prose sections of the boards, the inboxes addressed to them, and the
+/// two views of each sender with no seat.
 ///
 /// **A BOARD IS INDEXED FROM ITS ROWS, UNDER THE PATH ITS VIEW HAS.** Once the
 /// markdown is a generated view, the disk corpus leaves it out as the store's
@@ -2453,6 +2455,7 @@ pub fn record_sections<'a>(
 pub fn board_sections(
   project: &Project,
   boards: &[crate::model::Board],
+  no_seat: &[crate::model::NoSeat],
   declaration: Option<&crate::model::TeamDeclaration>,
 ) -> Vec<DocSection> {
   let mut out = Vec::new();
@@ -2480,6 +2483,19 @@ pub fn board_sections(
         &crate::views::wb_inbox_body(from, node, &sender.sent),
       ));
     }
+  }
+  // **AND EACH SENDER WITH NO SEAT** (issue I3256864), each view under its
+  // recipient as every inbox is. Such a sender has no board, so the walk above
+  // never meets its two views, and the disk corpus leaves them out as
+  // generated.
+  for (recipient, path, body) in crate::views::no_seat_bodies(project, boards, no_seat, declaration)
+  {
+    out.append(&mut prose::split(
+      prose::BOARD_OWNER,
+      &recipient,
+      &project.relative(&path),
+      &body,
+    ));
   }
   out
 }

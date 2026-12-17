@@ -1518,6 +1518,26 @@ pub fn git_commit_all(dir: &Path) {
   assert!(commit.success(), "git commit");
 }
 
+/// Doctor's half-staged findings in what `intent doctor --format json` printed
+/// (issue I841398a): the file each one names, and what it says of it.
+pub fn half_staged_findings(out: &std::process::Output) -> Vec<(String, String)> {
+  let json: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap_or_else(|e| {
+    panic!(
+      "doctor printed no JSON ({e}):\n{}{}",
+      String::from_utf8_lossy(&out.stdout),
+      String::from_utf8_lossy(&out.stderr)
+    )
+  });
+  let said = |value: &serde_json::Value| value.as_str().unwrap_or_default().to_string();
+  json["findings"]
+    .as_array()
+    .expect("doctor lists its findings")
+    .iter()
+    .filter(|f| f["class"] == "half-staged")
+    .map(|f| (said(&f["file"]), said(&f["detail"])))
+    .collect()
+}
+
 /// Every path `git status` shows changed in `dir`, untracked files included.
 pub fn git_changed(dir: &Path) -> std::collections::BTreeSet<String> {
   let out = std::process::Command::new("git")

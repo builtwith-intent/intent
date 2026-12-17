@@ -167,6 +167,23 @@ impl Estate {
     )
     .unwrap_or_else(|e| panic!("{recipient}'s inbox from {sender}: {e}"))
   }
+
+  /// Doctor's half-staged findings in the project, run as git runs it while it
+  /// makes a commit: with the commit's index named (issue I841398a).
+  fn half_staged_in_a_commit(&self) -> Vec<(String, String)> {
+    let args = ["doctor", "--format", "json"];
+    let out = crate::common::intent()
+      .args(args)
+      .current_dir(&self.project)
+      .env("HOME", &self.home)
+      .env("CLAUDE_CONFIG_DIR", &self.claude)
+      .env_remove(SESSION)
+      .env("GIT_INDEX_FILE", self.project.join(".git").join("index"))
+      .stdin(testkit::lifeline_for(&args))
+      .output()
+      .expect("run doctor");
+    crate::common::half_staged_findings(&out)
+  }
 }
 
 fn text(out: &Output) -> String {
@@ -365,4 +382,76 @@ fn the_senders_inbox_lists_what_the_mediator_has_not_handled() {
     shown.contains(&format!("{waiting} (0)")) && !shown.contains("is the cut today?"),
     "{shown}"
   );
+}
+
+/// A send as a sender with no seat writes its record with the mediator's inbox
+/// from it, so doctor's commit gate holds the two as a pair: a commit that
+/// stages the record, while the view is edited and not staged, is refused, and
+/// the finding names the view.
+#[test]
+fn a_commit_of_a_senders_record_without_its_inbox_view_is_refused() {
+  let e = Estate::new("halfpair");
+  crate::common::git_init(&e.project);
+  let first = e.send_as(OTHER, "sleeve-agent", &e.mediator, "a question");
+  assert_eq!(first.status.code(), Some(0), "{}", text(&first));
+  crate::common::git_commit_all(&e.project);
+  let again = e.send_as(OTHER, "sleeve-agent", &e.mediator, "a second question");
+  assert_eq!(again.status.code(), Some(0), "{}", text(&again));
+  let project = intentsvcs::project::Project::open(&e.project).expect("the project opens");
+  let record = project.relative(&project.no_seat_json(&e.mediator, "sleeve-agent"));
+  let view = project.relative(&project.wb_inbox_view(&e.mediator, "sleeve-agent"));
+  let args = ["add", "--", record.as_str()];
+  let added = std::process::Command::new("git")
+    .args(args)
+    .current_dir(&e.project)
+    .stdin(testkit::lifeline_for(&args))
+    .status()
+    .expect("run git add");
+  assert!(added.success(), "git add {record}");
+
+  let found = e.half_staged_in_a_commit();
+  let [(file, detail)] = found.as_slice() else {
+    panic!("the record is staged and its view is edited, and doctor found: {found:?}");
+  };
+  assert_eq!(file, &view);
+  assert!(
+    detail.contains(&record),
+    "the finding does not name the staged half: {detail}"
+  );
+}
+
+/// The words of a sender with no seat, and of the mediator's answer to it,
+/// reach `intent search`. Each is in a generated view, which the file corpus
+/// leaves out, so the index holds them only from the board's rows.
+#[test]
+fn a_senders_words_and_the_mediators_answer_reach_the_search() {
+  let e = Estate::new("searched");
+  let sent = e.send_as(OTHER, "sleeve-agent", &e.mediator, "quartzite lanterns");
+  assert_eq!(sent.status.code(), Some(0), "{}", text(&sent));
+  let answer = e.run(
+    &e.project,
+    None,
+    &[
+      "wb",
+      "ask",
+      "sleeve-agent",
+      "obsidian ferries",
+      "--node",
+      &e.mediator,
+    ],
+  );
+  assert_eq!(answer.status.code(), Some(0), "{}", text(&answer));
+  let project = intentsvcs::project::Project::open(&e.project).expect("the project opens");
+  for (words, recipient, sender) in [
+    ("quartzite lanterns", e.mediator.as_str(), "sleeve-agent"),
+    ("obsidian ferries", "sleeve-agent", e.mediator.as_str()),
+  ] {
+    let found = e.run(&e.project, None, &["search", words]);
+    let view = project.relative(&project.wb_inbox_view(recipient, sender));
+    assert!(
+      String::from_utf8_lossy(&found.stdout).contains(&view),
+      "a search for {words:?} does not name {view}: {}",
+      text(&found)
+    );
+  }
 }

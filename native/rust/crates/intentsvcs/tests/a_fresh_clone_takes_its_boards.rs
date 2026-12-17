@@ -145,7 +145,7 @@ fn a_cold_warm_under_the_lock_leaves_a_board_a_peer_registered_first() {
     .expect("the peer lands its board first");
 
   let warmed = warmer
-    .warm_if_cold(&[], &[], &peers, &[], None, &|_, _, _, _| Vec::new())
+    .warm_if_cold(&[], &[], &peers, &[], None, &|_, _, _, _, _| Vec::new())
     .expect("the warm runs against a disk the peer's store has moved past");
   assert_eq!(
     warmed, None,

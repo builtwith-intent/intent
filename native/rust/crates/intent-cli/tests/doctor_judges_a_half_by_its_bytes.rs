@@ -121,21 +121,7 @@ impl Posed {
       .stdin(testkit::lifeline_for(&args))
       .output()
       .expect("run doctor");
-    let json: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap_or_else(|e| {
-      panic!(
-        "doctor printed no JSON ({e}):\n{}{}",
-        String::from_utf8_lossy(&out.stdout),
-        String::from_utf8_lossy(&out.stderr)
-      )
-    });
-    let said = |value: &serde_json::Value| value.as_str().unwrap_or_default().to_string();
-    json["findings"]
-      .as_array()
-      .expect("doctor lists its findings")
-      .iter()
-      .filter(|f| f["class"] == "half-staged")
-      .map(|f| (said(&f["file"]), said(&f["detail"])))
-      .collect()
+    crate::common::half_staged_findings(&out)
   }
 
   /// Fail unless doctor names the board, and only the board, as the edited half.

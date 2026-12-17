@@ -2424,7 +2424,8 @@ fn staged_paths(project: &Project, report: &mut Report) -> std::collections::BTr
 
 /// Each pair of files one verb writes together, project-relative (issue
 /// I841398a): a board's `board.json` with its `wip.md` and with each inbox
-/// view rendered from it, a thread's record with its cover, a work package's
+/// view rendered from it, the record of each sender with no seat with its
+/// inbox view, a thread's record with its cover, a work package's
 /// record with its cover, an issue's record with its view, and an
 /// attachment's file with its record.
 ///
@@ -2451,6 +2452,24 @@ fn written_pairs(project: &Project, canon: &Canon, report: &mut Report) -> Vec<(
         "the whiteboard was not read ({e}), so a commit that holds half of a board's files is not refused here"
       ),
     )),
+  }
+  // **AND EACH SENDER WITH NO SEAT** (issue I3256864). A send as the sender
+  // writes its record with the mediator's inbox from it, and the mediator's
+  // write to it writes the mediator's board with the sender's inbox. Such a
+  // sender has no board, so the walk above never meets it.
+  if let Some(declaration) = canon.declaration.as_ref() {
+    let mediator = &declaration.mediator;
+    for sender in &canon.no_seat {
+      let name = &sender.name;
+      pairs.push((
+        rel(project.no_seat_json(mediator, name)),
+        rel(project.wb_inbox_view(mediator, name)),
+      ));
+      pairs.push((
+        rel(project.board_json(mediator)),
+        rel(project.wb_inbox_view(name, mediator)),
+      ));
+    }
   }
   for thread in &canon.threads {
     let files = ThreadFiles::of(project, thread);

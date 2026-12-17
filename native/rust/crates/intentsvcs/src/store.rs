@@ -2926,6 +2926,7 @@ pub type ProseEmitter<'a> = &'a dyn Fn(
   &[Thread],
   &[Issue],
   &[Board],
+  &[NoSeat],
   Option<&crate::model::TeamDeclaration>,
 ) -> Vec<DocSection>;
 
@@ -8057,15 +8058,16 @@ impl Store {
       &Self::hydrate_threads(conn, None)?,
       &Self::hydrate_issues(conn, None)?,
       &Self::hydrate_boards_on(conn)?,
+      &Self::hydrate_no_seat_on(conn)?,
       Self::wb_declaration_on(conn)?.as_ref(),
     );
     Self::write_doc_sections(conn, &sections, ProseHalf::Canon)?;
     Ok(sections)
   }
 
-  /// Bring the boards' sections up to the boards this store holds, and return
-  /// the boards, the records of the senders with no seat (issue I3256864) and
-  /// the declaration they were derived from.
+  /// Bring the boards' sections up to the boards and the records of the senders
+  /// with no seat (issue I3256864) that this store holds, and return the
+  /// boards, those records and the declaration they were derived from.
   ///
   /// `before` is the sections of the boards the caller held, so the write names
   /// the owners its board write moved and no others (issue Ic29ed93). The
@@ -8074,13 +8076,13 @@ impl Store {
   pub fn refresh_board_sections(
     &mut self,
     before: &[DocSection],
-    emit: impl FnOnce(&[Board], Option<&crate::model::TeamDeclaration>) -> Vec<DocSection>,
+    emit: impl FnOnce(&[Board], &[NoSeat], Option<&crate::model::TeamDeclaration>) -> Vec<DocSection>,
   ) -> Result<BoardsHeld, StoreError> {
     let tx = Self::write_tx(&mut self.conn)?;
     let boards = Self::hydrate_boards_on(&tx)?;
     let no_seat = Self::hydrate_no_seat_on(&tx)?;
     let declaration = Self::wb_declaration_on(&tx)?;
-    let after = emit(&boards, declaration.as_ref());
+    let after = emit(&boards, &no_seat, declaration.as_ref());
     Self::write_prose_change(&tx, &ProseChange::between(before, after))?;
     tx.commit()?;
     Ok((boards, no_seat, declaration))

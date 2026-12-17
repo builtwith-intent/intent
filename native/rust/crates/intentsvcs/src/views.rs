@@ -2865,33 +2865,57 @@ pub fn render_all(project: &Project, canon: &Canon, ctx: &RenderContext<'_>) -> 
 /// does, so a fresh checkout reads them clean. Read by `render_all` and by
 /// whatever must account for every view it renders.
 pub fn no_seat_views(project: &Project, canon: &Canon, ctx: &RenderContext<'_>) -> Vec<View> {
-  let Some(declaration) = canon.declaration.as_ref() else {
+  no_seat_bodies(
+    project,
+    &canon.boards,
+    &canon.no_seat,
+    canon.declaration.as_ref(),
+  )
+  .into_iter()
+  .map(|(_, path, body)| View {
+    path,
+    content: finish(body, ctx, "the whiteboard model"),
+  })
+  .collect()
+}
+
+/// [`no_seat_views`] without the generated footer, for the prose index: the
+/// recipient of each view, its path and its body. The one rule for which views
+/// a sender with no seat has and what each says.
+pub fn no_seat_bodies(
+  project: &Project,
+  boards: &[crate::model::Board],
+  no_seat: &[crate::model::NoSeat],
+  declaration: Option<&crate::model::TeamDeclaration>,
+) -> Vec<(String, PathBuf, String)> {
+  let Some(declaration) = declaration else {
     return Vec::new();
   };
   let mediator = &declaration.mediator;
-  let mediator_sent = canon
-    .boards
+  let mediator_sent = boards
     .iter()
     .find(|b| &b.node.moniker == mediator)
     .map_or(&[][..], |b| b.sent.as_slice());
-  let mut views = Vec::new();
-  for sender in &canon.no_seat {
+  let mut out = Vec::new();
+  for sender in no_seat {
     let name = &sender.name;
     let body = wb_inbox_body(name, mediator, &sender.sent);
     let body = match body.split_once("\n\n") {
       Some((title, rest)) => format!("{title}\n\n{}\n\n{rest}", no_seat_line(name)),
       None => body,
     };
-    views.push(View {
-      path: project.wb_inbox_view(mediator, name),
-      content: finish(body, ctx, "the whiteboard model"),
-    });
-    views.push(View {
-      path: project.wb_inbox_view(name, mediator),
-      content: wb_inbox(mediator, name, mediator_sent, ctx),
-    });
+    out.push((
+      mediator.clone(),
+      project.wb_inbox_view(mediator, name),
+      body,
+    ));
+    out.push((
+      name.clone(),
+      project.wb_inbox_view(name, mediator),
+      wb_inbox_body(mediator, name, mediator_sent),
+    ));
   }
-  views
+  out
 }
 
 /// Whether the generator renders `recipient`'s inbox from `sender`: the one

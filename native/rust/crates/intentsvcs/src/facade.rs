@@ -11532,6 +11532,7 @@ impl Facade {
     let before = ingest::board_sections(
       &self.project,
       &self.canon.boards,
+      &self.canon.no_seat,
       self.canon.declaration.as_ref(),
     );
     let project = &self.project;
@@ -11541,8 +11542,8 @@ impl Facade {
       self.canon.declaration,
     ) = self
       .store
-      .refresh_board_sections(&before, |boards, declaration| {
-        ingest::board_sections(project, boards, declaration)
+      .refresh_board_sections(&before, |boards, no_seat, declaration| {
+        ingest::board_sections(project, boards, no_seat, declaration)
       })
       .map_err(FacadeError::Store)?;
     Ok(())

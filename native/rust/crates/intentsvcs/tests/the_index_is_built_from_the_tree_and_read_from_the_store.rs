@@ -438,7 +438,7 @@ fn the_two_prose_writers_leave_each_other_alone() {
   };
 
   store
-    .rederive_doc_sections(&|_, _, _, _| {
+    .rederive_doc_sections(&|_, _, _, _, _| {
       vec![section("thread", "ST0001", "intent/st/ST0001/info.md")]
     })
     .expect("canon");
@@ -450,7 +450,7 @@ fn the_two_prose_writers_leave_each_other_alone() {
   assert_eq!(both.len(), 2, "both halves are in the table: {both:?}");
 
   store
-    .rederive_doc_sections(&|_, _, _, _| {
+    .rederive_doc_sections(&|_, _, _, _, _| {
       vec![section("thread", "ST0002", "intent/st/ST0002/info.md")]
     })
     .expect("canon again");
@@ -591,7 +591,7 @@ fn the_section_files_door_answers_one_owner_type_and_nothing_else() {
   };
   let mut store = Store::open_in_memory().expect("store");
   store
-    .rederive_doc_sections(&|_, _, _, _| {
+    .rederive_doc_sections(&|_, _, _, _, _| {
       vec![section("thread", "ST0001", "intent/st/ST0001/design.md", 0)]
     })
     .expect("canon sections");
