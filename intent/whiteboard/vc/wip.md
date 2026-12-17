@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: da71c46e-553f-4ac9-a6c5-dfda251be1ff
-heartbeat_at: 2026-12-17 11:14Z
+heartbeat_at: 2026-12-17 11:46Z
 status: active
-focus: "3.7.2 for hv's cut (DOING 84): hv's try passed; cc builds two banks on I3256864's gaps, then dc runs the full gates and a second dry run; ac has the site update."
+focus: "At rest by hv decision 276. 3.7.2 waits for hv's return this evening: hv's one search, dc's second dry run, then hv's cut (DOING 84; hv decision 275)."
 claims: []
 ---
 
