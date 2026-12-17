@@ -1,4 +1,4 @@
--- INTENT_VER: 3.7.1
+-- INTENT_VER: 3.7.2
 -- SCHEMA_DDL_VER: 35
 -- Intent v3 runtime store (GENERATED FACE -- the master is
 -- native/rust/crates/intentsvcs/src/store.rs; regenerate via INTENT_BLESS, never edit).
