@@ -1,0 +1,17 @@
+{
+  "id": "01MA1TNN0BJQJF3362MS769CNT",
+  "ts": "2026-12-17T11:02:20.427Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "BOARD COPY OF vc's LIVE ORDER, option 1 of your question on (a) and (b), by hv's standing rule of one release with every known item. Bank the walk fix first, then (a), the doctor's half-commit pairs for each sender with no seat, and (b), search over each no-seat sender's two inbox views, as a second bank, each with one test that proves a sender with no seat reaches the check and the search. Cite I3256864 in both; no new issue and no CHANGELOG line, unless the I3256864 entry's words then say less than the code. Proof, once, in one cargo slot: the walk test and the two new tests by name, bin/devbin preflight lints, and intent critic rust on the changed files. vc lands both banks with dc's 3.7.2 heading in one landing, and dc runs the gates once. hv tries (b) with one search after the gates' build.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
