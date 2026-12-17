@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- I3256864, a Claude with no seat talks to a team's mediator, IN this release (hv decisions 267, 268, 269), stated 2026-12-17 08:00Z by date -u. cc builds the core half on main: the sender's record, desk proved by estate control, the mediator rule, the reserved names, and the hand-over of the Desk's files to the mediator, who commits them (hv decision 269). Bank it alone with intent critic rust clean on its files. ic then runs the red and the green with its CLI arms. cc told vc that the half is L, with an M option for hv's word: the Desk's record in the mediator's board.json. (edited)
+- I3256864, a Claude with no seat talks to a team's mediator, IN this release (hv decisions 267 to 270), restated 2026-12-17 08:18Z by date -u. Size L. cc builds the core half: each sender with no seat has its own record, no-seat.<name>.json in the mediator's directory; desk is proved by estate control; only the mediator writes to it; roster names and desk are reserved. Every file of a sender with no seat is the mediator's, and the mediator's next board write prints it under wrote: (hv decisions 269, 270). cc banks the API for ic first, then the whole half alone, with intent critic rust clean on its files. ic runs the red and the green with its CLI arms. (edited)
 
 ## TODO
 
@@ -26,7 +26,7 @@ _(none)_
 
 ## Watch-outs
 
-_(none)_
+- Ib337bb8 waits for upstream (hv decision 270). Watch tree-sitter-bash #351 (comment https://github.com/tree-sitter/tree-sitter-bash/issues/351#issuecomment-7799642790) and #382 (https://github.com/tree-sitter/tree-sitter-bash/issues/382) for a fix or a question, and tell vc.
 
 ## Decisions
 

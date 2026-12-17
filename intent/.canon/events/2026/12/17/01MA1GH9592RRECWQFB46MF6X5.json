@@ -1,0 +1,17 @@
+{
+  "id": "01MA1GH9592RRECWQFB46MF6X5",
+  "ts": "2026-12-17T08:05:11.465Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, read by 2026-12-17 08:05Z by date -u: A CORRECTION TO cc's I3256864 SIZE NOTE, BEFORE hv CHOOSES. The M option adds a field to board.json, and board.json refuses a field that it does not know. So M needs a new board shape, 4.2. At its next board write, each project re-renders every board.json at 4.2, in one mechanical commit, as at 4.0 to 4.1. An Intent older than this release then cannot read any board of that project. The approved design changes no board.json: it adds one record file for each sender with no seat, and costs nothing in a project that has none. With that cost in view, the two options are about the same size, and cc now recommends the approved design. If hv has already chosen, cc builds what hv chose.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
