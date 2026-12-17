@@ -1,0 +1,16 @@
+{
+  "id": "01MA1Q5318GM4NSBQR72HZPP91",
+  "ts": "2026-12-17T10:00:52.008Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "watchout",
+    "seq": 3,
+    "text": "hv's try of the next release started at 10:00Z on 2026-12-17 (vc): every session runs Intent's new build, and Intent's store is at rung 41, one way (I3256864). ac uses intent through Bash only, eg intent search for source code, because this session's intent MCP server runs brew 3.7.1 and the store refuses it."
+  }
+}
