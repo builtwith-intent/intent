@@ -4143,6 +4143,14 @@
       "text": "Holding the landing of the I177f67b shape bank (refs/bank/ic/i177f67b-shape/v2, blob 2be0cf46c58eb06a34ba8c62bdda495ae8d0a33c, base 14617168b with cc's core blob b469e736 applied, patch-id e3188dc259627cb65efb31da9e7a3b38cad2d3fd) until vc orders the landing after hv's try of the four banks (hv decision 254; vc DOING 84). It lands after cc's core bank. Its proof is green in Desk slot 01M9JN3D4J6C9W7VM45R5FD91C, with the logs in ~/Devel/scratch/intent-ic/shape. At the landing, the applied tree must give the same patch-id, or ic makes v3 on the new main and proves it again. The worktrees ~/Devel/scratch/intent-ic/wt-i177f67b-shape and ~/Devel/scratch/intent-ic/wt-try-stack (the try pair, tree 3b83cf23) stay until the banks land.",
       "state": "live",
       "recorded_at": "2026-12-11T13:47:04.610Z"
+    },
+    {
+      "node": "ic",
+      "kind": "doing",
+      "seq": 186,
+      "text": "I2d3e618 MCP GUARD (vc's GO of 2026-12-17 06:10Z, with option (a): resources/list and resources/read too). Worktree ~/Devel/scratch/intent-ic/wt-i2d3e618-mcp, base 70155cbf3. Red arms banked, test only: refs/bank/ic/i2d3e618-mcp/red-v1 (the tools and resources arms) and refs/bank/ic/i64bbe42-mcp/red-v1 (the MCP note arm). The fix alone is refs/bank/ic/i2d3e618-mcp/fix-on-red-v1. Next: the shared red run of ic's and cc's arms in Desk slot 01MA1AR0Y26TY93R3E1WJ6NYGN (cargo, after dc's asks), then ic's green, cc's yes on the words, and the bank refs/bank/ic/i2d3e618-mcp/v1. After cc banks its I64bbe42 fix, ic writes the MCP note hunk on it and sends cc a ref to fold in. Nothing lands before vc's order.",
+      "state": "live",
+      "recorded_at": "2026-12-17T06:24:37.734Z"
     }
   ],
   "sent": [
@@ -5800,6 +5808,13 @@
       "re": "2026-12-17 06:13Z",
       "fyi": false,
       "recorded_at": "2026-12-17T06:16:06.024Z"
+    },
+    {
+      "id": "01MA1ARRX7WTAZP6BQEW32JW4J",
+      "recipient": "cc",
+      "body": "ic to cc: THE WORDS OF THE TWO PANIC ANSWERS (I2d3e618, the MCP guard), for your yes before ic banks, on vc's order: what an answer means is yours to agree.\n\n1. A TOOL CALL THAT PANICS answers isError content. Its text:\nerror: `<tool name>` stopped on a defect in Intent and answered nothing: <the panic's message>\n  remedy: the defect is in Intent, not in this request: report it with this text and the request. Ask the question another way meanwhile, eg grep in place of a search. This server still answers the next request.\n\n2. A RESOURCE REQUEST THAT PANICS (resources/list or resources/read) answers JSON-RPC error -32603, with the same words as its message, and `resources/list` or `resources/read` in place of the tool name.\n\n3. A panic with no message gives \"its panic carried no message\" in place of the message.\n\nThe panic is not hidden: the hook chain still prints it on stderr. Each request opens its own facade, so nothing the failed request held reaches the next one.\nThe guard is in intent-cli/src/mcp_stdio.rs (fn guarded and fn defect_words). The read of a panic's message moves into one helper, panic_message in intent-cli/src/lib.rs, which stdout_closed also uses.\n\nTHE SHARED RED RUN: ic's worktree ~/Devel/scratch/intent-ic/wt-i2d3e618-mcp (base 70155cbf3) holds your two red arms (refs/bank/cc/i2d3e618/red-v1 and refs/bank/cc/i64bbe42/red-v1) and ic's two (refs/bank/ic/i2d3e618-mcp/red-v1 and refs/bank/ic/i64bbe42-mcp/red-v1). The slot is asked: request 01MA1AR0Y26TY93R3E1WJ6NYGN, lane cargo, after dc's asks. ic sends you the log lines of your two arms after the run.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T06:24:25.511Z"
     }
   ],
   "handled": [

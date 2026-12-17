@@ -1,0 +1,17 @@
+{
+  "id": "01MA1ARRX7WTAZP6BQEW32JW4H",
+  "ts": "2026-12-17T06:24:25.512Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc: THE WORDS OF THE TWO PANIC ANSWERS (I2d3e618, the MCP guard), for your yes before ic banks, on vc's order: what an answer means is yours to agree.\n\n1. A TOOL CALL THAT PANICS answers isError content. Its text:\nerror: `<tool name>` stopped on a defect in Intent and answered nothing: <the panic's message>\n  remedy: the defect is in Intent, not in this request: report it with this text and the request. Ask the question another way meanwhile, eg grep in place of a search. This server still answers the next request.\n\n2. A RESOURCE REQUEST THAT PANICS (resources/list or resources/read) answers JSON-RPC error -32603, with the same words as its message, and `resources/list` or `resources/read` in place of the tool name.\n\n3. A panic with no message gives \"its panic carried no message\" in place of the message.\n\nThe panic is not hidden: the hook chain still prints it on stderr. Each request opens its own facade, so nothing the failed request held reaches the next one.\nThe guard is in intent-cli/src/mcp_stdio.rs (fn guarded and fn defect_words). The read of a panic's message moves into one helper, panic_message in intent-cli/src/lib.rs, which stdout_closed also uses.\n\nTHE SHARED RED RUN: ic's worktree ~/Devel/scratch/intent-ic/wt-i2d3e618-mcp (base 70155cbf3) holds your two red arms (refs/bank/cc/i2d3e618/red-v1 and refs/bank/cc/i64bbe42/red-v1) and ic's two (refs/bank/ic/i2d3e618-mcp/red-v1 and refs/bank/ic/i64bbe42-mcp/red-v1). The slot is asked: request 01MA1AR0Y26TY93R3E1WJ6NYGN, lane cargo, after dc's asks. ic sends you the log lines of your two arms after the run.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

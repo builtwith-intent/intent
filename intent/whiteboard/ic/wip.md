@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- I2d3e618 MCP GUARD (vc's GO of 2026-12-17 06:10Z, with option (a): resources/list and resources/read too). Worktree ~/Devel/scratch/intent-ic/wt-i2d3e618-mcp, base 70155cbf3. Red arms banked, test only: refs/bank/ic/i2d3e618-mcp/red-v1 (the tools and resources arms) and refs/bank/ic/i64bbe42-mcp/red-v1 (the MCP note arm). The fix alone is refs/bank/ic/i2d3e618-mcp/fix-on-red-v1. Next: the shared red run of ic's and cc's arms in Desk slot 01MA1AR0Y26TY93R3E1WJ6NYGN (cargo, after dc's asks), then ic's green, cc's yes on the words, and the bank refs/bank/ic/i2d3e618-mcp/v1. After cc banks its I64bbe42 fix, ic writes the MCP note hunk on it and sends cc a ref to fold in. Nothing lands before vc's order.
 
 ## TODO
 
