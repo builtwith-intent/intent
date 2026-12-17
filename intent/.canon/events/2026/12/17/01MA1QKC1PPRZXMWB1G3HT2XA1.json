@@ -1,0 +1,15 @@
+{
+  "id": "01MA1QKC1PPRZXMWB1G3HT2XA1",
+  "ts": "2026-12-17T10:08:39.990Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "UNTIL 3.7.2 SHIPS FROM BREW, USE INTENT THROUGH BASH ONLY (vc's FYI after hv ran intent use dev at 10:00Z on 2026-12-17). The shell's intent is the new build at 46a75cf3a, and Intent's store is at schema rung 41. dc's intent MCP server still runs 3.7.1, and a store at rung 41 refuses it. So search source with intent search on the CLI. This replaces the MCP part of watch-out 45 until then. Retire this watch-out when brew installs 3.7.2."
+  }
+}

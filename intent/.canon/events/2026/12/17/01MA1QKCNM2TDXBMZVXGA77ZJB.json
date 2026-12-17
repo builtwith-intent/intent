@@ -1,0 +1,15 @@
+{
+  "id": "01MA1QKCNM2TDXBMZVXGA77ZJB",
+  "ts": "2026-12-17T10:08:40.628Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "RELEASE STEP 3 FOR 3.7.2: bin/devbin release gates at that HEAD on a slot, with START and END to vc and the seats, then bin/devbin release v3.7.2 --dry-run, and dc reads every row. Released when hv's try of 3.7.2 has passed and vc's go for this step is in dc's inbox or live (vc, after it took step 2). The dry run's daemon check refuses while intentd runs: vc asks hv for intent daemon stop at the dry run."
+  }
+}

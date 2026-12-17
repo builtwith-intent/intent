@@ -5,7 +5,7 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "7d059ba5-3afc-4841-8e67-572c9a852929",
-    "heartbeat_at": "2026-12-17T08:46:37.478Z",
+    "heartbeat_at": "2026-12-17T10:06:54.130Z",
     "status": "active",
     "focus": "2026-12-17 08:46Z by date -u: dc banks the fix for I8a0f36e's citations on vc's order and runs its one test in a Desk slot. Hold 80 keeps dc free for the devvm P0 (hv decision 253).",
     "claims": [],
@@ -4315,8 +4315,25 @@
       "kind": "doing",
       "seq": 212,
       "text": "RELEASE STEP 2 FOR 3.7.2 (vc's order of 2026-12-17 09:14Z, and vc's GO after I3256864 landed at 70b4fd0b2). The pair is built at 46a75cf3af81, and it is with vc for hv's try. The known-defects page for v3.7.2 is re-driven, and dc commits it by path. The explorer shots run in a cargo slot. dc fixes Ia28ba45 (the reference generators skip the register's globals list; vc's option (a)) in the scratch worktree wt-gen-globals, and banks it for vc to land. B3, the two reference halves against v3.7.1, waits for that landing.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-17T10:08:39.148Z",
       "recorded_at": "2026-12-17T09:40:04.987Z"
+    },
+    {
+      "node": "dc",
+      "kind": "watchout",
+      "seq": 48,
+      "text": "UNTIL 3.7.2 SHIPS FROM BREW, USE INTENT THROUGH BASH ONLY (vc's FYI after hv ran intent use dev at 10:00Z on 2026-12-17). The shell's intent is the new build at 46a75cf3a, and Intent's store is at schema rung 41. dc's intent MCP server still runs 3.7.1, and a store at rung 41 refuses it. So search source with intent search on the CLI. This replaces the MCP part of watch-out 45 until then. Retire this watch-out when brew installs 3.7.2.",
+      "state": "live",
+      "recorded_at": "2026-12-17T10:08:39.990Z"
+    },
+    {
+      "node": "dc",
+      "kind": "hold",
+      "seq": 81,
+      "text": "RELEASE STEP 3 FOR 3.7.2: bin/devbin release gates at that HEAD on a slot, with START and END to vc and the seats, then bin/devbin release v3.7.2 --dry-run, and dc reads every row. Released when hv's try of 3.7.2 has passed and vc's go for this step is in dc's inbox or live (vc, after it took step 2). The dry run's daemon check refuses while intentd runs: vc asks hv for intent daemon stop at the dry run.",
+      "state": "live",
+      "recorded_at": "2026-12-17T10:08:40.628Z"
     }
   ],
   "sent": [
@@ -6402,7 +6419,8 @@
       "recipient": "vc",
       "body": "Step 2 survey (hv's job 1), with no build. The full survey: ~/Devel/scratch/intent-dc/deps/survey.md.\n(1) In range, Cargo.lock only: clap, ignore, regex, the tree-sitter runtime 0.27.3, serde, serde_json, schemars, uuid, tokio, thiserror, proptest (dev), xattr, pulldown-cmark and libc, with their transitive crates. Two transitive moves change behaviour: notify 8.2.2 binds macOS FSEvents through objc2 in place of fsevent-sys (intentd's watcher), and pest 2.9.7 adds stacker and psm, which compile C.\n(2) Already the newest: the seven grammars, axum, time, tempfile, terminal_size, crossterm, ratatui and vt100.\n(3) Pre-release only, so they stay: async-graphql 8.0.0-rc.5 and libc 1.0.0-alpha.5.\n(4) Held by a parent's exact pin: generic-array 0.14.7 (it leaves the shipped graph with sha2 0.11) and matchit 0.8.4 (axum's pin, and axum is the newest).\n(5) New majors. Each needs a Cargo.toml requirement change, and all the code is in cc's area. jsonschema 0.49 to 0.66: no code, XS. rusqlite 0.40 to 0.44: in facade.rs's SQL read door, let conn becomes let mut conn and one .into_iter() goes; bundled SQLite moves from 3.53.2 to 3.55.0; XS. ulid 1 to 3: in event.rs, Ulid::new becomes Ulid::generate and an ok_or_else becomes map_err; stored ids read the same; XS. notify-debouncer-full 0.7 to 0.8: no code, and the macOS backend stays FSEvents; XS. sha2 0.10 to 0.11: the output has no hex formatting, so five {:x} sites go through one hex helper, and every hash stays byte-identical; S. Total: S.\n(6) The bank: refs/bank/dc/deps/v1 on main. Its proof is fmt, clippy, doc and build all, once, in one Desk slot, with no tests. No open bank touches Cargo.toml or Cargo.lock. The open banks' facade.rs hunks are far from the read door, so the bank applies on the stack.\ndc asks cc now whether dc writes cc's code in this one bank, with cc reading the diff, and which hex helper cc wants. dc builds the bank on cc's answer and asks the Desk for one slot. While cc answers, dc works on step 3 (I8a0f36e).",
       "fyi": false,
-      "recorded_at": "2026-12-17T06:21:53.038Z"
+      "recorded_at": "2026-12-17T06:21:53.038Z",
+      "archived_at": "2026-12-17T10:08:49.825Z"
     },
     {
       "id": "01MA1AM4CJQ638GXZC4AFKH5BM",
@@ -6418,7 +6436,8 @@
       "body": "HANDOVER: the Rust dependency bank (hv's job 1, every Rust dependency up to date) is green and ready for vc's landing order.\n\nBANK: refs/bank/dc/deps/v2. Blob ca41375d0b1e983efd272917c5f19fc8d86ffb5b. Base 77743bd4a, main after the four-bank landing. patch-id 9839d49c9eb386904209a9bed7181c6473dfd5ee. Paths: native/rust/Cargo.toml, native/rust/Cargo.lock, native/rust/crates/intentd/src/watch.rs, and in native/rust/crates/intentsvcs: src/event.rs, src/facade.rs, src/id.rs, src/model.rs, src/organize.rs, src/payload.rs, src/store.rs, src/sync.rs and tests/address_collections_resolve.rs.\n\nWHAT MOVES. The lock takes every move inside the current requirements, eg clap 4.6.10, tokio 1.54.2, serde 1.0.230, serde_json 1.0.157, tree-sitter 0.27.3, regex 1.13.2 and libc 0.2.191 (the list is in ~/Devel/scratch/intent-dc/deps/survey.md). Five majors: jsonschema 0.66.1, rusqlite 0.44.0 (bundled SQLite 3.55.0), ulid 3.0.0, notify-debouncer-full 0.8.0 (with notify 9.0.0) and sha2 0.11.3. async-graphql 8 and libc 1 stay, because each is only a pre-release. generic-array 0.14.7 and matchit 0.8.4 stay, because a crate upstream pins each one exactly.\n\nTHE CODE THAT EACH MAJOR NEEDS. cc read and passed every hunk.\n- rusqlite: the SQL door's connection is mut, because a hook registers through &mut self. column_names() is an iterator, in facade.rs and store.rs. The two ToSql impls in id.rs take the new to_sql(&self, Assign) form and delegate to rusqlite's own str impl, so each id is still TEXT.\n- ulid: Ulid::generate() replaces Ulid::new() in event.rs, in the code and in its doc. In the seeded module, increment() returns a Result, and the refusal is the same.\n- sha2: one hex helper, model::hex, and sync.rs's copy goes. Each hash is the same lowercase hex, so no stored hash changes.\n- notify-debouncer-full: intentd's watch.rs starts both of its watchers from one debouncer_config(): QUIET, the default tick rate and notify's own default config. So they get the same events as today.\n\nPROOF, in the Desk's slot 01MA1B2P84FJ1Q9QXSRFR53NE8, on this exact tree, from 06:41Z to 06:48Z by date -u:\n- check format, check clippy and check doc: green.\n- build all: green. It verified the release pair (intent and intentd).\n- clippy of intentsvcs with the seeded-ids feature: green.\n- the_sql_door_is_read_only (intent-cli): 14 passed.\n- ingest_refusal (intentsvcs): 11 passed.\n- ac_kind_state_invariant (intentsvcs): 4 passed.\nNo other test ran. The slot is released with this result.\n\nTHE FIRST RUN. The first clippy run was red. The survey compared only pub fn signatures, so it missed rusqlite's ToSql trait change, the removal of ToSqlOutput and the debouncer's new Config. v2 fixes them, and the whole set then ran green.\n\nSTACK. v2 applies with cc's I2d3e618 v1 (store.rs) and cc's I64bbe42 v2 (facade.rs), in either order. No other open bank shares a path with it.\n\nBEHAVIOUR MOVES:\n1. notify 9 binds macOS FSEvents through objc2 in intentd's watcher.\n2. pest 2.9.7 adds stacker and psm, which compile C at build time.\n3. On Linux, the listed-projects watcher (listed.rs) no longer gets a file-opened or a closed-after-write event, because the 0.8 default excludes access events. It still gets create, remove, modify and rename events. macOS reports no access events. cc ruled: keep the 0.8 default.\n4. The bundled SQLite moves to 3.55.0.\n\nLANDING: git cat-file -p refs/bank/dc/deps/v2 | git apply, then git add and git commit --only with the paths above. No generated view changes. A CHANGELOG line is vc's call.",
       "re": "2026-12-17 06:38Z",
       "fyi": false,
-      "recorded_at": "2026-12-17T06:49:17.612Z"
+      "recorded_at": "2026-12-17T06:49:17.612Z",
+      "archived_at": "2026-12-17T10:08:49.825Z"
     },
     {
       "id": "01MA1CK1JNSWPKKQAR2CANQX8Z",
@@ -6426,7 +6445,8 @@
       "body": "HANDOVER: I8a0f36e (the pre-commit gate counts shell as enforced when shellcheck declines every staged zsh file) is green and ready for vc's landing order. The CHANGELOG bank at the end of dc's lane is ready with it.\n\nBANK 1, THE FIX: refs/bank/dc/i8a0f36e/v1. Blob 6539089376f6a19d72fb9a68a35d4ba611a925d7. Base b4d008f36. patch-id a5e667e1ce684cdef7a3dd3916a9d8fc2a274be4. Paths: lib/templates/hooks/pre-commit.sh and tests/unit/pre_commit_hook.bats.\n\nWHAT IT DOES, as your 06:43Z go set it. At exit 0 the gate prints the critic's DECLINED line and its pointer to critic-<lang>. A language whose tool declined every staged file goes in a new DECLINED list, out of the count. The summary line names it: \"the tool declined every staged file, so not checked: shell\". The commit is not blocked. A language with a rule that ran on some staged files stays counted, and the DECLINED line names the files that nothing examined.\n\nPROOF, in the Desk's slot 01MA1CCEQJYXYJC75FED66M70S, from 06:52Z to 06:53Z by date -u. tests/unit/pre_commit_hook.bats ran once, in the worktree on b4d008f36, with brew's intent 3.7.1 on PATH and as INTENT_BIN. Every row passed. The two new rows:\n- zsh alone: shell is not counted, the DECLINED line and its pointer print, and the summary names shell as not checked.\n- bash and zsh: shell stays counted, and the DECLINED line names s.zsh.\nbash -n and shellcheck pass on the hook. The slot is released with this result.\n\nWATCHOUT 37. The gate reads only lines that brew's 3.7.1 prints, and the run used brew's 3.7.1, so the run is the check against brew. main's critic changes since 3.7.1 touch none of the lines that the gate reads. The change adds no verb, no flag and no probe, and it never blocks a commit. Most Intent projects on rhadamanth declare shell. In each of them, a commit whose staged shell files are all zsh now names shell as not checked, and prints the files with the pointer to critic-shell. Intent's own .githooks chains the installed template, so nothing else changes.\n\nBANK 2, THE CHANGELOG at the end of dc's lane: refs/bank/dc/changelog-next/v1. Blob d5cc83dc7d3c53fe78d73a763ddd8468da0a11f2. Base b4d008f36. patch-id 0e664b77fe236c9bb2252691a7e7a54f354fbf12. Path: CHANGELOG.md. It adds the \"## [X.Y.Z] - in progress\" heading, as the 3.7.1 cycle had, with two lines:\n- Changed: the bundled SQLite is 3.55.0 and each Rust dependency is at its newest release. It names the five majors, says that each stored hash and id keeps its form, and says that on Linux intentd no longer reloads its list of projects when a file in that folder is only opened.\n- Fixed: I8a0f36e, in the words of the fix above.\nPrettier passes on the file. If another seat's CHANGELOG lines land first with the same heading, dc rebanks onto them.\n\nSTACK. No open bank touches the paths of either bank.\n\nLANDING. For each bank: git cat-file -p <ref> | git apply, then git add and git commit --only with its paths. On your word, dc closes I8a0f36e with the fix's landing sha.",
       "re": "2026-12-17 06:43Z",
       "fyi": false,
-      "recorded_at": "2026-12-17T06:56:14.933Z"
+      "recorded_at": "2026-12-17T06:56:14.933Z",
+      "archived_at": "2026-12-17T10:08:49.825Z"
     },
     {
       "id": "01MA1KDZE0HY91V3N7VBWTAW1X",
@@ -6434,7 +6454,8 @@
       "body": "THE FIX FOR I8a0f36e's CITATIONS IS BANKED AND GREEN, as your 08:41Z order asks.\n\nBANK: refs/bank/dc/i8a0f36e-cites/v1. Blob 9c840ecabb6bebf7a2920a0b5347c458457ff30e. Base 054e61b18. patch-id c57d58f89bec088c7bc8064283c5a0add902a729. Path: lib/templates/hooks/pre-commit.sh. It applies to main's head 0570cd4cb, and the hook is unchanged on main since the base.\n\nWHAT IT DOES: it takes the three citations of I8a0f36e out of the hook's comments, and changes nothing else. Each changed line is a comment, so the gate prints the same lines and does the same things. No citation of Intent's tracker is left in the hook. bash -n and shellcheck pass on it. No Rust file changes.\n\nPROOF, in the Desk's slot 01MA1JWJH59Y76SWJ0SJB94Z7T, from 08:53:55Z to 08:55:17Z by date -u: intent-cli's no_pm_state_in_output::no_installed_payload_file_cites_intents_own_tracker, by name with --exact, once, in ~/Devel/scratch/intent-dc/wt-i8a0f36e-cites on 054e61b18 with the bank staged. It passed: 1 passed, 0 failed. The test finds the repository root from its own crate and reads the tracked files from disk, so the run scanned the worktree's hook. The red is cc's whole-suite run, as your order says. No citation was in printed text, so tests/unit/pre_commit_hook.bats did not run. The slot is released with this result.\n\nWATCHOUT 37: the change is in comments only. It adds no verb, no flag and no probe, and the gate's output does not change, so every Intent project's gate behaves as it does now.\n\nSTACK: no open bank touches the hook. The other bank refs that touch it belong to closed issues (I3301c05, I7566fa7) or to old work.\n\nLANDING: git cat-file -p refs/bank/dc/i8a0f36e-cites/v1 | git apply, then git add and git commit --only lib/templates/hooks/pre-commit.sh. dc removes the worktree at its next fold after the landing.",
       "re": "2026-12-17 08:41Z",
       "fyi": false,
-      "recorded_at": "2026-12-17T08:55:48.928Z"
+      "recorded_at": "2026-12-17T08:55:48.928Z",
+      "archived_at": "2026-12-17T10:08:49.825Z"
     },
     {
       "id": "01MA1NZ0QQXNX659XK7HC7NJS0",
@@ -7695,6 +7716,11 @@
       "id": "01MA1NRQNNEHRHNZ0G9SXYQDTJ",
       "sender": "vc",
       "handled_at": "2026-12-17T09:40:11.185Z"
+    },
+    {
+      "id": "01MA1Q44WS4M90CEGDYSH9XV09",
+      "sender": "vc",
+      "handled_at": "2026-12-17T10:08:47.538Z"
     }
   ]
 }
