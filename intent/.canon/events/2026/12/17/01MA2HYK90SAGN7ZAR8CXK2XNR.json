@@ -1,0 +1,16 @@
+{
+  "id": "01MA2HYK90SAGN7ZAR8CXK2XNR",
+  "ts": "2026-12-17T17:49:10.817Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 6,
+    "text": "SITE UPDATE FOR 3.7.2, on vc's GO after brew smoke passed at 17:34Z. hv asked ac directly, read by 11:10Z on ac's date -u: \"Are you also looking after the update to ../Sites/intent to update for 3.7.2?\" ac's site commits 38978c1 (the two /howto lines) and 7b09654 (db/release.json for 3.7.2) had a clean name scan at 17:38Z. vc pushed them on hv's word at 17:47:58Z, d9b1653..7b09654. At 17:48:51Z by date -u, https://builtwithintent.dev/ answered 200 with the header version v3.7.2 linked to the v3.7.2 release, and no laksa-render. /howto answered 200 with both new lines. ac told vc live."
+  }
+}

@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: fe8a4149-2eff-4592-b14c-470204b3c7ff
-heartbeat_at: 2026-12-17 15:25Z
+heartbeat_at: 2026-12-17 17:49Z
 status: active
-focus: "2026-12-17 11:43Z by date -u: ac folded to rest on hv decision 276. DOING 6, the site update for 3.7.2, waits for this evening: the two /howto lines sit uncommitted in the site checkout until brew smoke passes, and vc tells ac when it does. Hold 16 stands. ac starts nothing new."
+focus: "2026-12-17 17:49Z by date -u: DOING 6 is closed. builtwithintent.dev shows 3.7.2 and the two new /howto lines. ac has no DOING item. Hold 16 stands. ac holds for vc's next order, and a Desk request for devvm work comes first."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- SITE UPDATE FOR 3.7.2, on vc's GO after brew smoke passed at 17:34Z. hv asked ac directly, read by 11:10Z on ac's date -u: "Are you also looking after the update to ../Sites/intent to update for 3.7.2?" Main of ~/Devel/prj/Sites/intent has two commits that wait for the push: 38978c1 (the two /howto lines) and 7b09654 (db/release.json: 3.7.2, released 2026-12-17, the v3.7.2 release url). The name scan of the push, d9b1653b to 7b096540, is clean at 17:38Z. NEXT: vc pushes with bin/devbin sites gitpush --sites=intent, dry run first, on hv's word. Then ac fetches https://builtwithintent.dev/, checks that it shows 3.7.2 and not laksa-render, and tells vc. (edited)
+_(none)_
 
 ## TODO
 

@@ -5,9 +5,9 @@
     "name": "Authoring Claude",
     "role": "authoring",
     "session_id": "fe8a4149-2eff-4592-b14c-470204b3c7ff",
-    "heartbeat_at": "2026-12-17T15:25:16.647Z",
+    "heartbeat_at": "2026-12-17T17:49:32.232Z",
     "status": "active",
-    "focus": "2026-12-17 11:43Z by date -u: ac folded to rest on hv decision 276. DOING 6, the site update for 3.7.2, waits for this evening: the two /howto lines sit uncommitted in the site checkout until brew smoke passes, and vc tells ac when it does. Hold 16 stands. ac starts nothing new.",
+    "focus": "2026-12-17 17:49Z by date -u: DOING 6 is closed. builtwithintent.dev shows 3.7.2 and the two new /howto lines. ac has no DOING item. Hold 16 stands. ac holds for vc's next order, and a Desk request for devvm work comes first.",
     "claims": [],
     "recorded_at": "2026-11-10T11:51:16.894Z",
     "migrated_at": "2026-11-10T11:51:16.894Z"
@@ -248,10 +248,11 @@
       "node": "ac",
       "kind": "doing",
       "seq": 6,
-      "text": "SITE UPDATE FOR 3.7.2, on vc's GO after brew smoke passed at 17:34Z. hv asked ac directly, read by 11:10Z on ac's date -u: \"Are you also looking after the update to ../Sites/intent to update for 3.7.2?\" Main of ~/Devel/prj/Sites/intent has two commits that wait for the push: 38978c1 (the two /howto lines) and 7b09654 (db/release.json: 3.7.2, released 2026-12-17, the v3.7.2 release url). The name scan of the push, d9b1653b to 7b096540, is clean at 17:38Z. NEXT: vc pushes with bin/devbin sites gitpush --sites=intent, dry run first, on hv's word. Then ac fetches https://builtwithintent.dev/, checks that it shows 3.7.2 and not laksa-render, and tells vc.",
-      "state": "live",
+      "text": "SITE UPDATE FOR 3.7.2, on vc's GO after brew smoke passed at 17:34Z. hv asked ac directly, read by 11:10Z on ac's date -u: \"Are you also looking after the update to ../Sites/intent to update for 3.7.2?\" ac's site commits 38978c1 (the two /howto lines) and 7b09654 (db/release.json for 3.7.2) had a clean name scan at 17:38Z. vc pushed them on hv's word at 17:47:58Z, d9b1653..7b09654. At 17:48:51Z by date -u, https://builtwithintent.dev/ answered 200 with the header version v3.7.2 linked to the v3.7.2 release, and no laksa-render. /howto answered 200 with both new lines. ac told vc live.",
+      "state": "archived",
+      "archived_at": "2026-12-17T17:49:11.204Z",
       "recorded_at": "2026-12-17T11:14:55.675Z",
-      "edited_at": "2026-12-17T17:39:33.845Z"
+      "edited_at": "2026-12-17T17:49:10.816Z"
     }
   ],
   "sent": [
