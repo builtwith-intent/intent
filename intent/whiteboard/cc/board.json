@@ -3575,6 +3575,14 @@
       "text": "Until 3.7.2 ships from brew, use intent through Bash only (vc's announce, 2026-12-17 10:00Z by date -u). hv ran intent use dev, so the shell runs the new build and Intent's store is at rung 41. This session's intent MCP server still runs 3.7.1, and the store refuses it. For a code lookup, run intent search in Bash, as AGENTS.md says for a project with no server.",
       "state": "live",
       "recorded_at": "2026-12-17T10:00:50.000Z"
+    },
+    {
+      "node": "cc",
+      "kind": "doing",
+      "seq": 155,
+      "text": "Correct the doc comment of symbols::merged in this release, on vc's order (2026-12-17; the landing cites Ib40af0c). Comment only, size XS. It says where the grammar merged lines when measured, and which shape it does not merge. Proof once: bin/devbin preflight lints on a slot, and intent critic rust on the file. Bank on main for vc's landing before the release gates.",
+      "state": "live",
+      "recorded_at": "2026-12-17T10:09:30.430Z"
     }
   ],
   "sent": [

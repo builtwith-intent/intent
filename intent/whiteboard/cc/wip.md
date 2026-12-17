@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- Correct the doc comment of symbols::merged in this release, on vc's order (2026-12-17; the landing cites Ib40af0c). Comment only, size XS. It says where the grammar merged lines when measured, and which shape it does not merge. Proof once: bin/devbin preflight lints on a slot, and intent critic rust on the file. Bank on main for vc's landing before the release gates.
 
 ## TODO
 

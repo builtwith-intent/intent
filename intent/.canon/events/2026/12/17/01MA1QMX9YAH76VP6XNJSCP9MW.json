@@ -1,0 +1,15 @@
+{
+  "id": "01MA1QMX9YAH76VP6XNJSCP9MW",
+  "ts": "2026-12-17T10:09:30.430Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Correct the doc comment of symbols::merged in this release, on vc's order (2026-12-17; the landing cites Ib40af0c). Comment only, size XS. It says where the grammar merged lines when measured, and which shape it does not merge. Proof once: bin/devbin preflight lints on a slot, and intent critic rust on the file. Bank on main for vc's landing before the release gates."
+  }
+}
