@@ -1,0 +1,16 @@
+{
+  "id": "01MA2WHTG98D827XMT3BRXQ9Y4",
+  "ts": "2026-12-17T20:54:26.570Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 86,
+    "text": "dc's REFERENCE PAGES FOR 3.8.0, THE LANDING SET (R1; vc calls it dc's v2). The pages bank in ic's stack proves the pages before ic's green run, as dc's other hold says. WHEN vc SAYS THAT THE LAST CODE PAIR HAS LANDED IN MAIN, dc regenerates the pages at main's HEAD with main's own generators, --rev HEAD --baseline v3.7.2. dc checks that each change from the bank's pages beyond the revision row and the time stamp comes from a change to the two generator inputs, surface/dispatch-table.json and the ALL_VARIANTS roster in intentsvcs/tests/error_remedies.rs. Then dc sends vc the folder and a commit message, and vc commits it as the landing in the bank's place. Edited 2026-12-17 20:54Z by date -u."
+  }
+}
