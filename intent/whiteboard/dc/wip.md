@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- WHEN cc SENDS cc-5's FILES (vc asked cc on 2026-12-17), dc answers vc two questions. (1) Does gate all at the stack's top in ic's worktree still open no real store? dc's answer of 18:02Z holds for main at 4c9612747. (2) Does brew 3.7.2's pre-commit gate in main's checkout refuse a landing that carries cc-5's schema files at rung 42? On main at 4c9612747 it does not. The carrier runs the tree's own lib/templates/hooks/pre-commit.sh, because the pointer ~/.local/share/intent/home names this checkout, with brew's intent on PATH. Brew's doctor opens main's store at its own rung 41. The binary builds its schema faces itself and reads no file under schema/. CHECK IN cc-5: changes to lib/templates/hooks and to the ST0056 guards (no verb or flag newer than brew 3.7.2, vc watch-out 37), canon files in the landing, and anything that writes under ~/.local/state/intent. Recorded 2026-12-17 18:05Z by date -u.
 
 ## Holds
 
