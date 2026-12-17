@@ -1,0 +1,15 @@
+{
+  "id": "01MA1E1BHW05BKSBYHGZVR2W5W",
+  "ts": "2026-12-17T07:21:32.476Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I3256864, a Claude with no seat talks to a team's mediator, IN this release on hv's words (hv decision 267), stated 2026-12-17 07:21Z by date -u. cc and ic send vc one short design before any code: ~/Devel/scratch/intent-cc/i3256864-design.md, cc's meaning half written, ic's shape half to come. vc puts it to hv. No code before hv's word on it."
+  }
+}

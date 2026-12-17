@@ -1,0 +1,15 @@
+{
+  "id": "01MA1E1BS45C9HVZK41QTCXHV7",
+  "ts": "2026-12-17T07:21:32.709Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I63d4837 at all depths and Ib40af0c's parse-fault marks (hv decision 267), stated 2026-12-17 07:21Z by date -u. (1) Move refs/bank/cc/i63d4837/v1 (worktree ~/Devel/scratch/intent-cc/wt-i63d4837) onto main 761c5592d or later, v2 if its patch-id changes, and make the AC-3397c337.2 edit. (2) Ib40af0c: mark the bash grammar's merged lines as parse faults in symbols.rs, size S, red then green. (1) and (2) share one Desk slot: preflight lints, their arms by name, and intent critic rust on the banks' files. XS add-on in the same slot: run the five examples of the Ib337bb8 drafts (~/Devel/scratch/intent-cc/ib337bb8-upstream/) through main's tree-sitter 0.27.3 parser, set the drafts' version line to what ran, and tell vc. Nothing is posted upstream before hv's word."
+  }
+}
