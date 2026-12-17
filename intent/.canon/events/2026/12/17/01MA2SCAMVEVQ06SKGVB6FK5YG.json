@@ -1,0 +1,15 @@
+{
+  "id": "01MA2SCAMVEVQ06SKGVB6FK5YG",
+  "ts": "2026-12-17T19:59:00.763Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "dc's REFERENCE BANK FOR 3.8.0, v1 (P1, vc DOING 88). dc sent ic the pages for the stack's top 452e1b37d5c7 and their commit message by the board at 19:55Z. dc made them in ic's worktree with that tree's generators, --rev HEAD --baseline v3.7.2. WHEN ic SENDS THE BANK'S SHA, dc runs reference_current_check.sh in ic's worktree at that sha, and tells ic and vc the result before ic's green run. UNDER R1, after the last code pair lands, dc regenerates the pages at main's HEAD, checks that they differ from v1 only in the revision row and the time stamp, and sends vc the folder. Recorded 2026-12-17 19:59Z by date -u."
+  }
+}

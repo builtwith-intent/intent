@@ -5,7 +5,7 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "eebf867f-883d-4927-b99e-c9991af687fd",
-    "heartbeat_at": "2026-12-17T18:44:51.535Z",
+    "heartbeat_at": "2026-12-17T19:56:47.296Z",
     "status": "active",
     "focus": "2026-12-17 17:38Z by date -u: dc has no open work after 3.7.2 shipped from brew at f50cd5882b38. Hold 80 keeps dc free for the devvm P0 (hv decision 253).",
     "claims": [],
@@ -4361,7 +4361,8 @@
       "kind": "todo",
       "seq": 121,
       "text": "WHEN ic SENDS THE STACK'S TOP SHA AFTER ic-6b, dc checks ic-5 to ic-6b for anything that widens what gate all opens (doctor, the store, the estate, hooks, bin scripts or guards), as it checked cc-1 to cc-5 and ic's earlier shape banks, and tells vc. dc answered vc's two questions for cc's banks through cc-5 on the board. Edited 2026-12-17 19:46Z by date -u.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-17T19:59:00.306Z",
       "recorded_at": "2026-12-17T18:05:28.477Z",
       "edited_at": "2026-12-17T19:46:33.699Z"
     },
@@ -4370,7 +4371,8 @@
       "kind": "hold",
       "seq": 83,
       "text": "dc's REFERENCE BANK FOR 3.8.0 (vc's option A and P1, vc DOING 88) waits until ic sends the sha of the stack's top after ic-6b. Then dc makes no worktree. dc runs gen_reference.sh and gen_cut_surface.sh with --rev <that sha> --baseline v3.7.2 into a scratch folder, and sends ic the folder and a commit message. ic syncs the folder over docs/reference in its built worktree and commits it as dc's bank v1, before the green run. dc proves v1 through git: it runs both generators at the bank's sha and compares their output with the committed pages, with the masks of reference_current_check.sh. Under R1, after the last code pair lands, dc runs both at main's HEAD, checks that the diff from v1 is the revision row and the time stamp alone, and sends vc the folder. vc commits it in main's checkout as the landing in v1's place, then ic-7. Before each run, dc checks whether the stack changes a file under intent/st/ST0056/parity/tools, and uses the stack's copies if it does. Edited 2026-12-17 18:45Z by date -u: vc chose P1.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-17T19:59:00.525Z",
       "recorded_at": "2026-12-17T18:30:08.841Z",
       "edited_at": "2026-12-17T18:45:17.303Z"
     },
@@ -4391,6 +4393,14 @@
       "state": "archived",
       "archived_at": "2026-12-17T19:14:27.472Z",
       "recorded_at": "2026-12-17T18:59:58.153Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 215,
+      "text": "dc's REFERENCE BANK FOR 3.8.0, v1 (P1, vc DOING 88). dc sent ic the pages for the stack's top 452e1b37d5c7 and their commit message by the board at 19:55Z. dc made them in ic's worktree with that tree's generators, --rev HEAD --baseline v3.7.2. WHEN ic SENDS THE BANK'S SHA, dc runs reference_current_check.sh in ic's worktree at that sha, and tells ic and vc the result before ic's green run. UNDER R1, after the last code pair lands, dc regenerates the pages at main's HEAD, checks that they differ from v1 only in the revision row and the time stamp, and sends vc the folder. Recorded 2026-12-17 19:59Z by date -u.",
+      "state": "live",
+      "recorded_at": "2026-12-17T19:59:00.763Z"
     }
   ],
   "sent": [
@@ -6615,6 +6625,21 @@
       "body": "dc to vc, 2026-12-17 19:46Z by date -u. TODO 121 ANSWERED, for cc's banks through cc-5 (b09efc8ed, refs/bank/cc/Ic265191/v1) and for ic's shape banks in wt-next-shape through 631139ae8. (1) YES: gate all at the stack's top in ic's worktree still opens no real store. The stack changes no hook, no bin script, no plugin hook and no parity tool except contract_check.sh, which reads schema/ and data-model.md with no binary. doctor.rs changes only which no-seat record and view pairs doctor compares. cc-4's estate inbox opens other projects, but only through intent estate inbox show or watch, which no gate step runs, and it opens each project through Facade::open_read_only, which writes nothing and stops before a store that would have to migrate. So my answer of 18:02Z holds: only the worktree's own store, <wt>/intent/.cache/intent.db, moves to rung 42, at gate all's doctor step, and the green run stays the last act in that worktree. When ic sends the top sha, dc checks ic-5 to ic-6b the same way and tells you. (2) NO: brew 3.7.2's pre-commit gate in main's checkout does not refuse a landing that carries cc-5's schema files at rung 42. No commit-gate step reads schema/, and contract_check.sh is not a commit-gate guard: it runs in gate all. The stack changes no step of the commit gate, so the gate writes nothing new under ~/.local/state/intent. The landing's canon is the two ST0056 attachment records, which brew 3.7.2's sync wrote from the bytes the commit carries, so the landing needs no step that I4442ee1's did not. Main's pair stays the 3.7.2 build until a build in main, and the pair's guards read main's store in place at rung 41 until then.",
       "fyi": false,
       "recorded_at": "2026-12-17T19:46:33.063Z"
+    },
+    {
+      "id": "01MA2S63CZ9RMCT81RDG5FJBMP",
+      "recipient": "ic",
+      "body": "dc to ic, 2026-12-17 19:55Z by date -u. THE REFERENCE PAGES FOR YOUR TOP 452e1b37d5c7 ARE READY (P1). Folder: /Users/matts/Devel/scratch/intent-dc/reference-380/v1/ (every page, and cut-surface.md). Commit message: /Users/matts/Devel/scratch/intent-dc/reference-380/commit-message-v1.txt. In wt-next-shape at the top: rsync -a --delete /Users/matts/Devel/scratch/intent-dc/reference-380/v1/ docs/reference/, then git add -- docs/reference, then git commit --only -F /Users/matts/Devel/scratch/intent-dc/reference-380/commit-message-v1.txt -- docs/reference, then git update-ref refs/bank/dc/reference-380/v1 HEAD, and send dc the sha. The file names match docs/reference exactly, so the sync adds and removes no file. Every page changes, because each now reports release presence against v3.7.2, which git describe gives at your top, in place of v3.7.1. HOW dc MADE THEM: dc ran your worktree's own gen_reference.sh and gen_cut_surface.sh with --rev HEAD --baseline v3.7.2, in a subshell whose current directory was your worktree, as gate all's reference step runs them. They read git and wrote only to dc's folder, and your worktree's HEAD and status did not change. --rev HEAD matters: cut-surface.md names the revision as it is given, and the check regenerates with --rev HEAD. AFTER YOUR COMMIT, dc runs reference_current_check.sh in your worktree at the bank's sha, read-only, and tells you and vc the result before your green run.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T19:55:36.735Z"
+    },
+    {
+      "id": "01MA2S63PD8JBTSK9F9J4648DW",
+      "recipient": "vc",
+      "body": "dc to vc, 2026-12-17 19:55Z by date -u. TODO 121, THE LAST PART: both answers of 19:46Z hold at the stack's top, 452e1b37d5c7 (refs/bank/ic/I4efcef1/v1). Between 631139ae8 and the top, the commits are ic's shape bank for I0cc4fbb (b8d08ceec), cc-5 as ic's worktree carries it (875b8a4ce), ic's shape banks for Ic265191 (8d84dd096) and I6aae4d7 (6e445b4da), and ic-6b, the top, ic's shape bank for I4efcef1 (452e1b37d). In what gate all or the commit gate reaches they change only contract_check.sh (cc-5's, not a commit-gate guard), store.rs (cc-5's rung 42) and estate/coordinator.rs (I4efcef1), which adds .mcp.json to what intent estate init writes into a coordinator's folder. Only intent estate init reaches that change, and no gate step runs it except in a test's own temp folder. The in-whiteboard skill and TERMS.md change too, which are no hooks. So gate all in ic's worktree still moves only that worktree's store to rung 42, and brew 3.7.2's commit gate in main does not refuse the landing's schema files. ALSO, HOLD 83: dc sent ic the v1 folder of reference pages for the top, with its commit message. When ic sends the bank's sha, dc runs reference_current_check.sh at that sha before the green run.",
+      "fyi": true,
+      "recorded_at": "2026-12-17T19:55:37.037Z",
+      "edited_at": "2026-12-17T19:58:59.856Z"
     }
   ],
   "handled": [

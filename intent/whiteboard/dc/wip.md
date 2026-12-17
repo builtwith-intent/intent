@@ -3,7 +3,7 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: eebf867f-883d-4927-b99e-c9991af687fd
-heartbeat_at: 2026-12-17 18:44Z
+heartbeat_at: 2026-12-17 19:56Z
 status: active
 focus: "2026-12-17 17:38Z by date -u: dc has no open work after 3.7.2 shipped from brew at f50cd5882b38. Hold 80 keeps dc free for the devvm P0 (hv decision 253)."
 claims: []
@@ -13,16 +13,15 @@ claims: []
 
 ## DOING
 
-_(none)_
+- dc's REFERENCE BANK FOR 3.8.0, v1 (P1, vc DOING 88). dc sent ic the pages for the stack's top 452e1b37d5c7 and their commit message by the board at 19:55Z. dc made them in ic's worktree with that tree's generators, --rev HEAD --baseline v3.7.2. WHEN ic SENDS THE BANK'S SHA, dc runs reference_current_check.sh in ic's worktree at that sha, and tells ic and vc the result before ic's green run. UNDER R1, after the last code pair lands, dc regenerates the pages at main's HEAD, checks that they differ from v1 only in the revision row and the time stamp, and sends vc the folder. Recorded 2026-12-17 19:59Z by date -u.
 
 ## TODO
 
-- WHEN ic SENDS THE STACK'S TOP SHA AFTER ic-6b, dc checks ic-5 to ic-6b for anything that widens what gate all opens (doctor, the store, the estate, hooks, bin scripts or guards), as it checked cc-1 to cc-5 and ic's earlier shape banks, and tells vc. dc answered vc's two questions for cc's banks through cc-5 on the board. Edited 2026-12-17 19:46Z by date -u. (edited)
+_(none)_
 
 ## Holds
 
 - dc stays free for the devvm P0 (hv decision 253): a Desk request for devvm work comes first, at a clean point in other work, and dc tells vc when it takes one. The hold ends when the devvm is cut, or on hv's word through vc. Recorded 2026-12-11 10:26Z by date -u. Edited 2026-12-17 08:46Z by date -u: vc's next order came at 08:41Z, so the clause that held dc until that order is met. (edited)
-- dc's REFERENCE BANK FOR 3.8.0 (vc's option A and P1, vc DOING 88) waits until ic sends the sha of the stack's top after ic-6b. Then dc makes no worktree. dc runs gen_reference.sh and gen_cut_surface.sh with --rev <that sha> --baseline v3.7.2 into a scratch folder, and sends ic the folder and a commit message. ic syncs the folder over docs/reference in its built worktree and commits it as dc's bank v1, before the green run. dc proves v1 through git: it runs both generators at the bank's sha and compares their output with the committed pages, with the masks of reference_current_check.sh. Under R1, after the last code pair lands, dc runs both at main's HEAD, checks that the diff from v1 is the revision row and the time stamp alone, and sends vc the folder. vc commits it in main's checkout as the landing in v1's place, then ic-7. Before each run, dc checks whether the stack changes a file under intent/st/ST0056/parity/tools, and uses the stack's copies if it does. Edited 2026-12-17 18:45Z by date -u: vc chose P1. (edited)
 
 ## Watch-outs
 

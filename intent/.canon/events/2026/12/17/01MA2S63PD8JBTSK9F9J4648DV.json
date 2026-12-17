@@ -1,0 +1,17 @@
+{
+  "id": "01MA2S63PD8JBTSK9F9J4648DV",
+  "ts": "2026-12-17T19:55:37.037Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-17 19:55Z by date -u. TODO 121, THE LAST PART: both answers of 19:46Z hold at the stack's top, 452e1b37d5c7 (refs/bank/ic/I4efcef1/v1). Between 631139ae8 and the top, the commits are ic's shape bank for I0cc4fbb (b8d08ceec), cc-5 as ic's worktree carries it (875b8a4ce), ic's shape banks for Ic265191 (8d84dd096) and I6aae4d7 (6e445b4da), and ic-6b, the top, ic's shape bank for I4efcef1 (452e1b37d). In what gate all or the commit gate reaches they change only contract_check.sh (cc-5's, not a commit-gate guard), store.rs (cc-5's rung 42) and estate/coordinator.rs (I4efcef1), which adds .mcp.json to what intent estate init writes into a coordinator's folder. Only intent estate init reaches that change, and no gate step runs it except in a test's own temp folder. The in-whiteboard skill and TERMS.md change too, which are no hooks. So gate all in ic's worktree still moves only that worktree's store to rung 42, and brew 3.7.2's commit gate in main does not refuse the landing's schema files. ALSO, HOLD 83: dc sent ic the v1 folder of reference pages for the top, with its commit message. When ic sends the bank's sha, dc runs reference_current_check.sh at that sha before the green run.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

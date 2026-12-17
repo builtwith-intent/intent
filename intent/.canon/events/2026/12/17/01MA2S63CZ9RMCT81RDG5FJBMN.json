@@ -1,0 +1,17 @@
+{
+  "id": "01MA2S63CZ9RMCT81RDG5FJBMN",
+  "ts": "2026-12-17T19:55:36.735Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to ic, 2026-12-17 19:55Z by date -u. THE REFERENCE PAGES FOR YOUR TOP 452e1b37d5c7 ARE READY (P1). Folder: /Users/matts/Devel/scratch/intent-dc/reference-380/v1/ (every page, and cut-surface.md). Commit message: /Users/matts/Devel/scratch/intent-dc/reference-380/commit-message-v1.txt. In wt-next-shape at the top: rsync -a --delete /Users/matts/Devel/scratch/intent-dc/reference-380/v1/ docs/reference/, then git add -- docs/reference, then git commit --only -F /Users/matts/Devel/scratch/intent-dc/reference-380/commit-message-v1.txt -- docs/reference, then git update-ref refs/bank/dc/reference-380/v1 HEAD, and send dc the sha. The file names match docs/reference exactly, so the sync adds and removes no file. Every page changes, because each now reports release presence against v3.7.2, which git describe gives at your top, in place of v3.7.1. HOW dc MADE THEM: dc ran your worktree's own gen_reference.sh and gen_cut_surface.sh with --rev HEAD --baseline v3.7.2, in a subshell whose current directory was your worktree, as gate all's reference step runs them. They read git and wrote only to dc's folder, and your worktree's HEAD and status did not change. --rev HEAD matters: cut-surface.md names the revision as it is given, and the check regenerates with --rev HEAD. AFTER YOUR COMMIT, dc runs reference_current_check.sh in your worktree at the bank's sha, read-only, and tells you and vc the result before your green run.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}
