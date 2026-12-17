@@ -1,0 +1,15 @@
+{
+  "id": "01MA1DM33BA8QQTMXANYHAQ07M",
+  "ts": "2026-12-17T07:14:17.835Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-17, first-hand in vc's window: hv's answers to vc's four questions in one dialog; recorded 2026-12-17 07:14Z by date -u; hv's chosen options and hv's words verbatim in quotes, the rest vc's) THE NEXT RELEASE CARRIES THE SHELL INDEX AT ALL DEPTHS, PARSE-FAULT MARKS FOR THE BASH GRAMMAR'S MERGED LINES, AND A WAY FOR A CLAUDE OUTSIDE A TEAM TO TALK TO THE TEAM'S vc; THE INDEX-STATUS LISTING LEAVES IT. (1) I63d4837: hv chose \"All depths (Recommended)\": cc lands its fix at every depth, with the names that read, mapfile, printf -v and getopts bind. This replaces hv's choice a1 for ST4ef9a52 (top-level only), whose premise proved false. (2) Ib40af0c and Ib337bb8: hv chose \"Mark lines, report upstream (Recommended)\": cc marks the merged lines as parse faults, size S, so that the search says not complete and names the lines to grep. cc's two drafts go to tree-sitter-bash on GitHub in hv's voice, after hv reads them. Ib337bb8 leaves this release and waits for upstream (hv directive 1). (3) I64bbe42: hv chose \"Leave out, new issue (Recommended)\": I64bbe42 closes on the search fix, and vc files the index-status listing as a new issue for a later release. (4) I3256864: hv did not take the recommended deferral. hv, verbatim: \"I want this fixed for this release. We need to have a way for the desk, or some other non-team Claude to talk to a Claude Team's VC. This isn't negotiable as it is fundamental to multi-project/multi-agent work.\" The release waits for it."
+  }
+}

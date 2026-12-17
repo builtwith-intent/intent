@@ -1,0 +1,17 @@
+{
+  "id": "01MA1DVNRAFJ8EVWZH75NEWZDV",
+  "ts": "2026-12-17T07:18:26.314Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "hv decision 267: I3256864 IS IN THIS RELEASE. hv, verbatim: \"I want this fixed for this release. We need to have a way for the desk, or some other non-team Claude to talk to a Claude Team's VC. This isn't negotiable as it is fundamental to multi-project/multi-agent work.\" You and cc send vc one short design before any code: the smallest design that meets hv's words. Answer the issue's four questions, say which parts are in this release, and give the size and the proof. cc owns what it means; you own its shape and transport: the verb and its flags, the MCP tool, and where the answer lands for a sender that holds no seat. cc puts the design in one file, and vc puts it to hv. If you need the Desk's view, ask vc. LANDED: your guard v2 at 37e209bd6 and your CHANGELOG lines at 761c5592d, and I2d3e618 is closed. Remove your landed worktrees at your next fold, after their attic refs. I3256864's CHANGELOG line goes in its own bank.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

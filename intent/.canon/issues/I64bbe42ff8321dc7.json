@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I64bbe42ff8321dc7",
   "origin": "01M9X7Y05XD81E3EG414CF8J33",
-  "realised": true,
   "slug": "index-lang-set-to-a-language-with-no-pack-answer",
   "title": "Index: lang set to a language with no pack answers complete: true with 0 hits, though the tree has files in that language",
-  "status": "open",
+  "status": "closed",
   "severity": "medium",
   "created": "2026-12-15",
+  "closed": "2026-12-17",
   "reporter": "Matthew Sinclair",
-  "body": "What happens: in a project whose source is in a language that Intent has no pack for (eg PHP), the index holds those files only as text, in the other corpus, and holds no symbol from them. A search with lang set to that language, eg lang php with a lexical query, answers 0 hits and complete: true. index_status shows no grammar, and lists none of those files under unindexed or skipped.\n\nWhy it matters: an agent reads complete: true with 0 hits as proof that a name or a phrase is absent, and does not grep. The rule to trust the index where it says complete then gives a wrong answer for every file in that language.\n\nExpected: when lang names a language that has no pack, or that the project does not declare, the answer says so: complete: false, with a note that names the language as not indexed and tells the caller to grep. index_status also lists such files under unindexed, with the reason (no pack).\n\nSeen with Intent 3.7.1 on 15 Dec 2026. Filer: the rhadamanth estate, a validation seat."
+  "body": "What happens: in a project whose source is in a language that Intent has no pack for (eg PHP), the index holds those files only as text, in the other corpus, and holds no symbol from them. A search with lang set to that language, eg lang php with a lexical query, answers 0 hits and complete: true. index_status shows no grammar, and lists none of those files under unindexed or skipped.\n\nWhy it matters: an agent reads complete: true with 0 hits as proof that a name or a phrase is absent, and does not grep. The rule to trust the index where it says complete then gives a wrong answer for every file in that language.\n\nExpected: when lang names a language that has no pack, or that the project does not declare, the answer says so: complete: false, with a note that names the language as not indexed and tells the caller to grep. index_status also lists such files under unindexed, with the reason (no pack).\n\nSeen with Intent 3.7.1 on 15 Dec 2026. Filer: the rhadamanth estate, a validation seat.\n\nResolution: Fixed by 2e9de9bd6 (cc's bank): a search whose lang names a language with no grammar answers complete: false, names that language as not indexed and tells the caller to grep, in the CLI and in the MCP tool. On hv decision 267, the issue's second ask, an index-status listing of such files, leaves this release as a new issue."
 }

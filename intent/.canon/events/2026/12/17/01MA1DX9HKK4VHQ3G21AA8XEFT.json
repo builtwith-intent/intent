@@ -1,0 +1,17 @@
+{
+  "id": "01MA1DX9HKK4VHQ3G21AA8XEFT",
+  "ts": "2026-12-17T07:19:19.348Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "THE DESK'S EIGHT NEEDS FOR THE I3256864 DESIGN, which the Desk sent to vc by live message when vc asked. Keep Intent's text generic. For each need, the design says whether it is in this release. (1) Wake on delivery: a board message to an idle Claude sits unread until its next turn. The new route wakes the vc, or tells the sender that nobody has read the message yet. (2) Send from anywhere: the Desk works from its own folder, not from a project root, so it names the target project, eg --project <name>. (3) The sender is the hat, not the session: Desk sessions restart, and their names and pids change. Prove the sender by estate control (the controller on this host), and record it as the Desk. (4) A relay kind: hv's words stay verbatim, with the UTC time the Desk read them, apart from the Desk's own text. A seat then sees at once that a relay is hv's word, and that the Desk's own word covers slots only. (5) The reverse route: vc, and seats on slot business, reply to the Desk's inbox, with the same wake. (6) A slot ask notifies the controller (the issue's question 4). (7) Answer threading: a reply names the message that it answers, as --re does. (8) Other agents that hold no seat: sleeve agents and estate agents need the same route to a team's vc, by hv's words \"or some other non-team Claude\".",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
