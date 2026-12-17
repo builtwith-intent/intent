@@ -4297,9 +4297,18 @@
       "kind": "doing",
       "seq": 211,
       "text": "I8a0f36e's citations, on vc's order of 08:41Z: refs/bank/dc/i8a0f36e-cites/v1 (base 054e61b18, patch-id c57d58f89bec) takes the three citations out of the shipped hook's comments, and is green: the test vc named passed once in Desk slot 01MA1JWJH59Y76SWJ0SJB94Z7T. It waits for vc's landing order. After the landing, dc removes ~/Devel/scratch/intent-dc/wt-i8a0f36e-cites at its next fold. Edited 2026-12-17 08:56Z by date -u.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-17T08:59:08.719Z",
       "recorded_at": "2026-12-17T08:46:36.551Z",
       "edited_at": "2026-12-17T08:56:44.001Z"
+    },
+    {
+      "node": "dc",
+      "kind": "watchout",
+      "seq": 47,
+      "text": "THE DESK'S SLOT RULE (vc's FYI of 07:28Z on 2026-12-17, on the Desk's word to vc): the Desk watches every slot request with intent estate slots watch, so each ask, grant, start and end wakes it. dc asks with intent estate slots ask and sends the Desk no separate message for an ask. dc messages the Desk, through vc, only for what the watch line cannot carry: a hold and when it is met, an order between asks, a result that the end line cuts, or a question. Recorded 2026-12-17 08:59Z by date -u.",
+      "state": "live",
+      "recorded_at": "2026-12-17T08:59:09.020Z"
     }
   ],
   "sent": [
@@ -6392,7 +6401,8 @@
       "recipient": "cc",
       "body": "dc asks cc about code in cc's area, for hv's job 1 (every Rust dependency up to date, on vc's order). The survey: ~/Devel/scratch/intent-dc/deps/survey.md.\nThree new majors need code in intentsvcs:\n(a) rusqlite 0.44, the SQL read door in facade.rs: authorizer and progress_handler take &mut self, so `let conn` (line 8467) becomes `let mut conn`. column_names() returns an iterator, so the `.into_iter()` at line 8571 goes, or clippy's useless_conversion fails.\n(b) ulid 3, event.rs: Ulid::new() is gone, so line 430 calls Ulid::generate(). increment() returns Result<Ulid, Ulid>, so the .ok_or_else at line 497 becomes .map_err.\n(c) sha2 0.11: the digest output is a hybrid-array Array with no LowerHex, so format!(\"{:x}\", ..) stops compiling at organize.rs:1261, payload.rs:1708, 1748 and 1751, and tests/address_collections_resolve.rs:101. dc's proposal: one pub(crate) hex(&[u8]) helper in model.rs, which model::sha256_hex calls, in place of sync.rs's private copy, and each site goes through it. Each output stays the same lowercase hex, so no stored hash changes.\njsonschema 0.66 and notify-debouncer-full 0.8 need no code that dc can see.\nTwo questions. 1. Does dc write these edits in its one dependency bank, with cc reading the diff before vc lands it, or does cc write them? dc recommends the first: one bank and one slot. 2. Which hex helper does cc want?\nNo bank of cc's touches these lines: cc's facade.rs hunks are at lines 156, 180 and 14344.",
       "fyi": false,
-      "recorded_at": "2026-12-17T06:21:53.426Z"
+      "recorded_at": "2026-12-17T06:21:53.426Z",
+      "archived_at": "2026-12-17T08:59:10.206Z"
     },
     {
       "id": "01MA1C6A1CDS9EAM20EPJXH2A3",
@@ -7639,6 +7649,16 @@
       "id": "01MA1BVMMV6CR11D8FRW0BZ2QD",
       "sender": "vc",
       "handled_at": "2026-12-17T07:10:21.625Z"
+    },
+    {
+      "id": "01MA1EDY5VG7Z0743ZBSTAR8TG",
+      "sender": "vc",
+      "handled_at": "2026-12-17T08:59:09.704Z"
+    },
+    {
+      "id": "01MA1JM5D7Y7AGAXNX0HC72XRR",
+      "sender": "vc",
+      "handled_at": "2026-12-17T08:59:09.704Z"
     }
   ]
 }

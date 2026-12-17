@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- I8a0f36e's citations, on vc's order of 08:41Z: refs/bank/dc/i8a0f36e-cites/v1 (base 054e61b18, patch-id c57d58f89bec) takes the three citations out of the shipped hook's comments, and is green: the test vc named passed once in Desk slot 01MA1JWJH59Y76SWJ0SJB94Z7T. It waits for vc's landing order. After the landing, dc removes ~/Devel/scratch/intent-dc/wt-i8a0f36e-cites at its next fold. Edited 2026-12-17 08:56Z by date -u. (edited)
+_(none)_
 
 ## TODO
 
@@ -28,6 +28,7 @@ _(none)_
 - Every stamp that dc writes is built in the same command as its write, eg ts=$(date -u +'%Y-%m-%d %H:%MZ'), in commit messages, board text, hold text and wb messages, and dc never rounds a read (vc, from the autopsy of dc's sessions, given at 06:04Z on 2026-12-09; recorded at 2026-12-09 06:05Z by date -u). A live message is not written by a shell command, so it carries only a stamp that the act's own command printed, copied whole, or no stamp.
 - dc's script headers use no " -- " as a dash. Write the usage line as "# run.sh <sha>: what it does" (vc, from the autopsy of dc's sessions, given at 06:04Z on 2026-12-09; recorded at 2026-12-09 06:05Z by date -u). dc fixes each header when it next banks that script, and makes no bank for this alone: run.sh, cmp.sh, page.sh, norm.sh, pagecheck.sh and mkpage.pl (refs/bank/dc/kd/next-*), judge_shots.zsh (refs/bank/dc/step2/), and d1.sh, drive.sh, run-all.sh and setup.sh (refs/bank/dc/d1/).
 - Intent 3.7.0's source index (hv's APB and its corrections, read 2026-12-09 17:50:47Z, and hv's shell ruling, read 18:16:11Z): load mcp__intent__intent_search and mcp__intent__intent_index_status at session start and after each compact, and search source with the index first. For each fault, first check intent issues list in ~/Devel/prj/Intent. If it is filed, send intent-vc its id and dc's case in one line, and never run intent issues edit. If it is new, file it there at once, in general form with no client names or paths: intent issues add --severity <low|medium|high> --from <file> "3.7.1 index: <title>" (body: session, project, call, expected, got, intent --version). Then tell vc the id. Commit nothing in Intent's repo for it. Edited 2026-12-09 18:16Z by date -u. Edited 2026-12-11 10:26Z by date -u: dc took out the rule to grep shell files until 3.7.1 ships, because 3.7.1 shipped and I169c1b8 is closed. (edited)
+- THE DESK'S SLOT RULE (vc's FYI of 07:28Z on 2026-12-17, on the Desk's word to vc): the Desk watches every slot request with intent estate slots watch, so each ask, grant, start and end wakes it. dc asks with intent estate slots ask and sends the Desk no separate message for an ask. dc messages the Desk, through vc, only for what the watch line cannot carry: a hold and when it is met, an order between asks, a result that the end line cuts, or a question. Recorded 2026-12-17 08:59Z by date -u.
 
 ## Decisions
 
