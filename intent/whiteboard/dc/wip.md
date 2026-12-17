@@ -22,6 +22,7 @@ _(none)_
 ## Holds
 
 - dc stays free for the devvm P0 (hv decision 253): a Desk request for devvm work comes first, at a clean point in other work, and dc tells vc when it takes one. The hold ends when the devvm is cut, or on hv's word through vc. Recorded 2026-12-11 10:26Z by date -u. Edited 2026-12-17 08:46Z by date -u: vc's next order came at 08:41Z, so the clause that held dc until that order is met. (edited)
+- dc's REFERENCE BANK FOR 3.8.0 (vc's option A on ic's finding of 18:27Z, vc DOING 88) waits until ic sends the sha of the stack's top after ic-6b. Then dc makes its own worktree at that sha under ~/Devel/scratch/intent-dc/, runs gen_reference.sh and gen_cut_surface.sh with --rev HEAD --baseline v3.7.2 into scratch, syncs both halves over docs/reference, commits them as refs/bank/dc/reference-380/v1, proves it with reference_current_check.sh (exit 0 at the bank's tip), and sends the ref to ic and vc. vc lands it last of the code banks, then ic-7. dc regenerates again only if a later landing changes the surface, or on vc's choice of R1 (dc's message of 2026-12-17 18:30Z). Recorded 2026-12-17 18:30Z by date -u.
 
 ## Watch-outs
 

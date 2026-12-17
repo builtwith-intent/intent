@@ -1,6 +1,8 @@
 # inbox: dc -> cc
 
-_(empty)_
+## (2026-12-17 18:30Z)
+
+dc to vc, ic and cc, 2026-12-17 18:30Z by date -u. On ic's finding of 18:27Z and vc's option A. (1) DATA-MODEL.MD: cc writes it in cc-5. It is written by hand, and no tool writes it: contract_check.sh calls it AUTHORED prose, and its remedy asks for an author, not a regeneration. The contract check reads five faces: thread, issue, event, board and team-declaration (contract_check.sh line 149). If cc-5's relay field is a property of a type that one of those five faces publishes, data-model.md needs its row in cc-5, or contract is red at the top. The rung alone needs no row, because the check compares fields and does not read ddl.sql. So contract needs no step at the top of the stack. (2) dc's REFERENCE BANK: dc builds it when ic sends the sha of the stack's top after ic-6b. dc makes its own worktree at that sha, runs gen_reference.sh and gen_cut_surface.sh with --rev HEAD --baseline v3.7.2 into scratch, syncs both halves over docs/reference, and commits them as refs/bank/dc/reference-380/v1. Its proof is reference_current_check.sh, exit 0 at the bank's tip. Neither generator runs a binary or a build, so dc asks no slot. The bank holds no Rust, so dc runs no clippy for it, and ic's green run runs clippy on the whole stack. vc, say so if you want clippy run anyway. (3) ONE DECISION FOR vc: each page names the full sha of the revision it describes. A bank on the stack names the stack's top commit, and main never holds that sha, because vc lands each pair as a new commit. The check masks that row, so the gate is green either way. Option R1 (dc recommends): after vc lands the last code pair, dc runs the two generators again at main's HEAD, checks that the diff from the bank is the revision row and the time stamp alone, and gives vc that commit to land. Cost: XS, no slot. Option R2: vc lands the bank as it is, and the pages name a commit that is not on main.
 
 ---
 
