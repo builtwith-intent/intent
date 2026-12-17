@@ -13,8 +13,7 @@ claims: []
 
 ## DOING
 
-- hv's job 1, every Rust dependency up to date, on vc's GO: the bank refs/bank/dc/deps/v2 (base 77743bd4a) takes every move in range and five majors (jsonschema 0.66, rusqlite 0.44 with SQLite 3.55.0, ulid 3, notify-debouncer-full 0.8, sha2 0.11). Its proof runs in the Desk's slot 01MA1B2P84FJ1Q9QXSRFR53NE8, with the set that vc named. cc reads the intentsvcs and intentd hunks. Nothing lands before vc's order. Recorded 2026-12-17 06:43Z by date -u.
-- I8a0f36e (the pre-commit gate counts shell as enforced when shellcheck declines every staged zsh file): dc sent vc the cause, the fix's shape (the hook only) and its size (S). dc writes no code before vc's go. Recorded 2026-12-17 06:43Z by date -u.
+- I8a0f36e (the pre-commit gate counts shell as enforced when shellcheck declines every staged zsh file) and the CHANGELOG bank for the end of dc's lane wait for vc's landing order: refs/bank/dc/i8a0f36e/v1 and refs/bank/dc/changelog-next/v1, both on b4d008f36, green in the Desk's bats slot. On vc's word, dc closes I8a0f36e with the landing sha. Edited 2026-12-17 06:57Z by date -u. (edited)
 
 ## TODO
 

@@ -1,0 +1,16 @@
+{
+  "id": "01MA1CNFAZF7VNBKGB8JA5ZFX2",
+  "ts": "2026-12-17T06:57:34.559Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 210,
+    "text": "I8a0f36e (the pre-commit gate counts shell as enforced when shellcheck declines every staged zsh file) and the CHANGELOG bank for the end of dc's lane wait for vc's landing order: refs/bank/dc/i8a0f36e/v1 and refs/bank/dc/changelog-next/v1, both on b4d008f36, green in the Desk's bats slot. On vc's word, dc closes I8a0f36e with the landing sha. Edited 2026-12-17 06:57Z by date -u."
+  }
+}
