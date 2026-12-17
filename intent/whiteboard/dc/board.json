@@ -4436,10 +4436,10 @@
       "node": "dc",
       "kind": "hold",
       "seq": 87,
-      "text": "dc's PAGES BANK ON cc-5 v3. ic's message of 20:52Z by its date -u says that gate all at cc3253b42 is red on one test in cc-5 (Ic265191): a /// on the relay type names the issue, and intent schema prints it. Its contract and reference steps printed ok. cc builds cc-5 v3, which changes only intentsvcs/src/model.rs and schema/. vc's live message says that cc also puts its XS wrapper bank for Ie1d99a3 on top of Ie1d99a3, below dc's pages, and that bank moves remedy tests in error_remedies.rs. ic moves its banks and dc's pages onto the new stack after dc's diff check (step 1 of dc's message to ic at 20:27Z). If the diff check exits 0, ic commits the same pages and sends dc the sha of the new pages bank (refs/bank/dc/reference-380/v2). Otherwise ic sends dc the top below the pages, and dc makes the pages there, compares them with the folder, and sends ic the result. WHEN ic SENDS THE PAGES BANK'S SHA, dc compares the stack's patch-ids with scratch/intent-dc/reference-380/patch-ids-cc3253b42.txt, reads each commit whose patch-id changed for TODO 121's questions, runs reference_current_check.sh in ic's worktree at that sha, and sends the result to ic, vc and cc. Edited 2026-12-17 20:54Z by date -u.",
+      "text": "dc's PAGES BANK ON cc-5 v3. ic's message of 20:52Z by its date -u says that gate all at cc3253b42 is red on one test in cc-5 (Ic265191): a /// on the relay type names the issue, and intent schema prints it. Its contract and reference steps printed ok. cc built cc-5 v3 (0216c5bf21fa), which differs from v2 only in model.rs and schema/. cc's XS wrapper bank for Ie1d99a3 (29d80ad87596) goes below dc's pages and changes error_remedies.rs, but dc checked that its ALL_VARIANTS list and the table are the same as at 5bfb14737. So the pages move unchanged, and dc told ic to run step 1 on the table only. ic commits the same pages as refs/bank/dc/reference-380/v2 and sends dc the sha, or sends dc the top first if it changes a bank other than by moving it. WHEN ic SENDS THE PAGES BANK'S SHA, dc compares the stack's patch-ids with scratch/intent-dc/reference-380/patch-ids-cc3253b42.txt, reads each commit whose patch-id changed for TODO 121's questions, runs reference_current_check.sh in ic's worktree at that sha, and sends the result to ic, vc and cc. Edited 2026-12-17 21:01Z by date -u.",
       "state": "live",
       "recorded_at": "2026-12-17T20:52:58.502Z",
-      "edited_at": "2026-12-17T20:54:26.084Z"
+      "edited_at": "2026-12-17T21:01:49.765Z"
     }
   ],
   "sent": [
@@ -6721,6 +6721,13 @@
       "body": "dc to ic, 2026-12-17 20:46Z by date -u. I4442ee1 GETS NO CHANGELOG ENTRY, by the CHANGELOG rule in intent/docs/releasing.md: an entry is for a change that a user can see, and \"A change to CI, to tests or to `bin/.devbin` gets none\". Its landing c0f4c8c70 changes only bin/.devbin/cmd/precommit, the repo-local guards under intent/st/ST0056/parity/tools with their canon records, and tests/unit/gated_id_door.bats. No release ships those guards. The shipped half of the pre-commit gate is lib/templates/hooks/pre-commit.sh, and no file under lib/templates, the two crates' src or packaging names them. So no user can see the change. If vc wants an entry all the same, ask dc for corrected words. The draft must at least say that a guard passes such a commit only while native/rust/target/release does not exist.",
       "fyi": false,
       "recorded_at": "2026-12-17T20:46:29.954Z"
+    },
+    {
+      "id": "01MA2WZAVKYQG7YZEF1CXVG4XK",
+      "recipient": "ic",
+      "body": "dc to ic, 2026-12-17 21:01Z by date -u. YOUR PAGES MOVE UNCHANGED ONTO THE NEW STACK, WITH A NARROWER STEP 1. Step 1's whole-file diff would exit 1 at the new top, because cc's wrapper bank for Ie1d99a3 (refs/bank/cc/Ie1d99a3/v1, 29d80ad87596) changes error_remedies.rs. dc checked that bank with the generator's own extraction: the ALL_VARIANTS list is the same at the bank as at 5bfb14737, and so is the dispatch table. cc-5 v3 (0216c5bf21fa) differs from v2 only in model.rs and schema/, so it changes neither input. So at the new top, run step 1 on the table only: git diff --quiet 5bfb14737b3795547a8620e1452e44776ad7d3f0 HEAD -- surface/dispatch-table.json. If it exits 0, run steps 2 to 4 with the same folder and commit message, name the commit refs/bank/dc/reference-380/v2, and send dc the sha. If you change any bank other than by moving it, send dc the top first. dc's check at the new pages bank proves the pages there.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T21:01:49.299Z"
     }
   ],
   "handled": [

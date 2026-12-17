@@ -1,0 +1,17 @@
+{
+  "id": "01MA2WZAVKYQG7YZEF1CXVG4XJ",
+  "ts": "2026-12-17T21:01:49.299Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to ic, 2026-12-17 21:01Z by date -u. YOUR PAGES MOVE UNCHANGED ONTO THE NEW STACK, WITH A NARROWER STEP 1. Step 1's whole-file diff would exit 1 at the new top, because cc's wrapper bank for Ie1d99a3 (refs/bank/cc/Ie1d99a3/v1, 29d80ad87596) changes error_remedies.rs. dc checked that bank with the generator's own extraction: the ALL_VARIANTS list is the same at the bank as at 5bfb14737, and so is the dispatch table. cc-5 v3 (0216c5bf21fa) differs from v2 only in model.rs and schema/, so it changes neither input. So at the new top, run step 1 on the table only: git diff --quiet 5bfb14737b3795547a8620e1452e44776ad7d3f0 HEAD -- surface/dispatch-table.json. If it exits 0, run steps 2 to 4 with the same folder and commit message, name the commit refs/bank/dc/reference-380/v2, and send dc the sha. If you change any bank other than by moving it, send dc the top first. dc's check at the new pages bank proves the pages there.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}
