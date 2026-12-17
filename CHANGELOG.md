@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [X.Y.Z] - in progress
+
+### Changed
+
+- **The bundled SQLite is 3.55.0, and each Rust dependency is at its newest release.** `rusqlite` moves from 0.40 to 0.44, `jsonschema` from 0.49 to 0.66, `ulid` from 1 to 3, `notify-debouncer-full` from 0.7 to 0.8 with `notify` 9, and `sha2` from 0.10 to 0.11. Each other crate takes its newest release in its current range. Each stored hash and each id keeps its form. On Linux, `intentd` no longer reloads its list of projects when a file in that folder is only opened, eg to read it.
+
+### Fixed
+
+- **The pre-commit gate does not count a language as enforced when a rule's tool declined every staged file of that language** (issue I8a0f36e). For example, shellcheck declines a zsh script. The gate now prints the critic's line that names each declined file, with its pointer to the `critic-<lang>` subagent. Its summary line names the language as not checked, and the commit is not blocked. A language with a rule that ran on some staged files stays counted, and the critic's line names the declined files. Before, the gate counted shell as enforced over zsh scripts that nothing examined, and it did not print the line that named them.
+
 ## [3.7.1] - 2026-12-10
 
 **Warning: after you upgrade, Intent 3.7.0 cannot open the store.** The first verb of this release that opens a project's store moves the store to schema rung 40. The move goes one way. Intent 3.7.0 refuses a store at rung 40, and its error says to upgrade Intent. So after the upgrade, open the project only with this release or a later one.
