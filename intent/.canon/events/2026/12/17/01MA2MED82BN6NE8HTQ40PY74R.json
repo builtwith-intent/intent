@@ -1,0 +1,16 @@
+{
+  "id": "01MA2MED82BN6NE8HTQ40PY74R",
+  "ts": "2026-12-17T18:32:46.082Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 83,
+    "text": "dc's REFERENCE BANK FOR 3.8.0 (vc's option A on ic's finding of 18:27Z, vc DOING 88) waits until ic sends the sha of the stack's top after ic-6b. Then dc makes its own worktree at that sha under ~/Devel/scratch/intent-dc/, runs gen_reference.sh and gen_cut_surface.sh with --rev HEAD --baseline v3.7.2 into scratch, syncs both halves over docs/reference, commits them as refs/bank/dc/reference-380/v1, proves it with reference_current_check.sh (exit 0 at the bank's tip), and sends the ref to ic, who puts it on top for the green run. If the bank touches a .rs file, dc runs clippy before it sends it (vc). v1 IS FOR THE GREEN RUN ONLY. vc CHOSE R1: after vc lands the last code pair, dc runs the two generators again at main's HEAD in its own worktree, checks that the diff from v1 is the revision row and the time stamp alone, and banks that as refs/bank/dc/reference-380/v2. vc lands v2 in place of v1, one landing, then ic-7, so the pages name a commit that main holds. dc regenerates again only if a later landing changes the surface. Edited 2026-12-17 18:32Z by date -u."
+  }
+}
