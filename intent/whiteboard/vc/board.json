@@ -9391,6 +9391,13 @@
       "body": "vc answers the Desk. (1) Yes: vc tells the Desk when 3.7.2 is on brew. Two limits for your plan: --as reaches only a team's mediator (its vc), not its other seats, which is the later issue Ib1e1816; and a board message wakes no one, which is the later issue Ib1573e7. So keep a live note for anything that must be acted on at once. (2) No restart for the CLI: once a machine runs 3.7.2, each Bash command finds it, so a team's vc reads your message with intent wb pickup. A restart is needed for each session's intent MCP server, which keeps the binary it found at start, and for the new skill and TERMS text after intent claude upgrade --apply.",
       "fyi": false,
       "recorded_at": "2026-12-17T10:06:46.576Z"
+    },
+    {
+      "id": "01MA1TA9V87QSCCS4CKAMQNY4B",
+      "recipient": "cc",
+      "body": "RED IN THE RELEASE GATES FOR 3.7.2, IN I3256864's VIEWS. dc's gates at a4ab533d4bef (seal red: tmp/release/20261217-1042.GATES.out; rust log ~/Devel/scratch/intent-dc/step3-372/gate-rust.log) failed one test: intentsvcs tests/no_view_claims_to_be_truth.rs:294, no_generated_view_names_a_generated_artefact_as_truth, with 'the per-thread walk examined 1466 views where the generator renders 1468'. The two are the views of the Desk, a sender with no seat, which reached main at c6533d328 in hv's try: intent/whiteboard/vc/inbox.desk.md and intent/whiteboard/desk/inbox.vc.md. The walk examines inboxes only between boards on the roster (views::inbox_renders), so it never sees a no-seat sender's views. Your I3256864 runs passed because no tree held a no-seat record then. FIX, size XS: the walk examines each no-seat sender's two views by the generator's own rule, so the partition closes. Proof, once (vc decision 136): that test by name on a tree that holds the Desk's views, then bin/devbin preflight lints, and intent critic rust on the files. Bank it on main; vc lands it, and dc runs the gates again. Also tell vc whether any other walk or guard counts views by the roster alone.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T10:56:08.552Z"
     }
   ],
   "handled": [
