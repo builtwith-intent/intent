@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- SITE UPDATE FOR 3.7.2, on vc's GO. hv asked ac directly, read by 11:10Z on ac's date -u: "Are you also looking after the update to ../Sites/intent to update for 3.7.2?" WAITS FOR THIS EVENING: the cut waits for hv's return (hv decision 276), and the site update waits with it. The two /howto lines sit uncommitted in ~/Devel/prj/Sites/intent/howto.md until brew smoke passes: slots step 1 (the Desk watches every ask, the Desk's rule 1) and the mediator line in Who does what (the Desk writes to vc on the team's whiteboard, I3256864). hv's look is done (hv decision 274), so ac starts no local server. vc tells ac when brew smoke passes. Then ac commits the two lines, then writes and commits db/release.json (version 3.7.2, the released date, the tag's release url), as releasing.md step 5 says. vc scans and pushes with bin/devbin sites gitpush --sites=intent, dry run first, on hv's word. Then ac reads the version on builtwithintent.dev. (edited)
+- SITE UPDATE FOR 3.7.2, on vc's GO after brew smoke passed at 17:34Z. hv asked ac directly, read by 11:10Z on ac's date -u: "Are you also looking after the update to ../Sites/intent to update for 3.7.2?" Main of ~/Devel/prj/Sites/intent has two commits that wait for the push: 38978c1 (the two /howto lines) and 7b09654 (db/release.json: 3.7.2, released 2026-12-17, the v3.7.2 release url). The name scan of the push, d9b1653b to 7b096540, is clean at 17:38Z. NEXT: vc pushes with bin/devbin sites gitpush --sites=intent, dry run first, on hv's word. Then ac fetches https://builtwithintent.dev/, checks that it shows 3.7.2 and not laksa-render, and tells vc. (edited)
 
 ## TODO
 
