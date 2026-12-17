@@ -828,15 +828,22 @@ impl Faults {
 /// **A LINE OF TWO OR MORE ASSIGNMENTS AND THE COMMAND ON THE NEXT LINE CAN
 /// PARSE AS ONE COMMAND, WITH NO ERROR NODE.** tree-sitter-bash 0.25.1 reads
 /// `A=1 B=2`, a newline and `echo x` as `echo x` with `A` and `B` in its
-/// environment (upstream #365), so the two names give no variable row.
-/// Measured with tree-sitter 0.27.3, it does so in a function's body and at
-/// the end of a file. In a body it also reads a `for` or an `if` on the next
-/// line as the command's name (upstream #228 and #342). bash ends a command
-/// at each newline that no backslash escapes, so a command with such a
-/// newline before its name is two commands that the grammar merged, and its
-/// rows are a fault. `LC_ALL=C \`, a newline and `sort` are one command, and
-/// no fault. The rows do not spread ([`spread`]): a merge opens no string
-/// that runs on.
+/// environment (upstream #365), so the two names give no variable row. It can
+/// also read a `for`, a `while` or an `if` on the next line as the command's
+/// name (upstream #228 and #342).
+///
+/// **WHETHER IT MERGES DEPENDS ON THE LINE'S PLACE AND ON ITS VALUES, SO THIS
+/// READS THE TREE AND ASSUMES NO RULE.** Measured with tree-sitter 0.27.3, it
+/// merges a line of numbers or plain quoted values in three places: a
+/// function's body, the end of a file, and the top level before a `while`. It
+/// does not merge `A="${x%% *}" B="${x#* }"` before a `printf` in a body, so
+/// that line gives its names and no fault.
+///
+/// bash ends a command at each newline that no backslash escapes, so a command
+/// with such a newline before its name is two commands that the grammar
+/// merged, and its rows are a fault. `LC_ALL=C \`, a newline and `sort` are
+/// one command, and no fault. The rows do not spread ([`spread`]): a merge
+/// opens no string that runs on.
 fn merged(root: tree_sitter::Node<'_>, bytes: &[u8], rows: &mut std::collections::BTreeSet<usize>) {
   let mut cursor = root.walk();
   let mut pending = vec![root];
