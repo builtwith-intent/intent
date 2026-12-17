@@ -1,0 +1,16 @@
+{
+  "id": "01MA1RNAJDZ4QTNCDDK7ETV7XA",
+  "ts": "2026-12-17T10:27:12.590Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 84,
+    "text": "NEXT RELEASE, 3.7.2 by the version rule (a patch), for hv at the cut (hv directive 1; hv decisions 253, 254, 260, 261 and 267 to 273). MAIN HOLDS THE WHOLE RELEASE; its last code is cc's doc comment on symbols::merged at 92b313140. dc's step 2 is done: the known-defects page for v3.7.2 (8eed31383), docs/reference (a46b20d81) after Ia28ba45 (919d019ba), and no new shot. hv's TRY PASSED (hv decision 272) on the pair at 46a75cf3a. Since hv's intent use dev at 10:00Z, the machine runs the dev build and Intent's store is at rung 41. NOW: dc's bin/devbin release gates, queued in the cargo lane behind Papillon's docs run and Laksa's runs; START and END go to the seats, and no seat commits between them. THEN: vc stops intentd (hv decision 273); dc's dry run, with every board committed first; vc asks the Desk about kovacs, because devbin-vc does not run (watchout 38); hv types the cut with the release's build first on PATH, because it moves the schema (releasing.md, step 1); after the tap moves: brew upgrade, intent use brew and intent daemon restart, and vc tells the Desk that 3.7.2 has shipped."
+  }
+}
