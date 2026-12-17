@@ -1,0 +1,16 @@
+{
+  "id": "01MA1MYZMDZ03M7YAV4QSZGF42",
+  "ts": "2026-12-17T09:22:34.765Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 84,
+    "text": "NEXT RELEASE, 3.7.2 by the version rule (a patch), for hv at the cut (hv directive 1; hv decisions 253, 254, 260, 261 and 267 to 270). EVERYTHING IS ON MAIN: I3256864 landed at 70b4fd0b2 and is closed, with the store warning (rung 40 to 41) and every CHANGELOG line. Out of this release by hv's word: Ib337bb8 (posted upstream as tree-sitter-bash #382 and a comment on #351), I2fa6b47, and I3256864's five later issues. NOW: dc's step 2 on main (build all first, then the known-defects page, the shots and docs/reference), and the try steps from cc, dc and ic. THEN, in order: hv's try of dc's pair with intent use dev, which moves each store it opens to rung 41, as soon as build all ends; release gates on a slot at the final HEAD; the dry run; devbin-vc's word on kovacs (watchout 38); hv types the cut (hv decision 3)."
+  }
+}

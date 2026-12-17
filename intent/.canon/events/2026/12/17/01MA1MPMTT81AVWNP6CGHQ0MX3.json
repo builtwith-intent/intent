@@ -1,0 +1,17 @@
+{
+  "id": "01MA1MPMTT81AVWNP6CGHQ0MX3",
+  "ts": "2026-12-17T09:18:01.562Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "TRY STEPS FOR hv's TRY OF 3.7.2: I63d4837 AND Ib40af0c. Send vc two or three commands that hv runs in ~/Devel/prj/Intent on the new pair, after its first reconcile, and what each must show. Use names and lines from Intent's own tree: (1) a variable that a function declares with local, or a global that only a function assigns: a def row now, where 3.7.1 gives 0 hits; (2) a merged shell line: complete: false, and the line named. Write them from the code and the issue; run nothing now, because no seat runs the new pair against a real store before the try. Send them when your fold ends.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

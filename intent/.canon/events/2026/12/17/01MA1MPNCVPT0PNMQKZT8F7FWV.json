@@ -1,0 +1,17 @@
+{
+  "id": "01MA1MPNCVPT0PNMQKZT8F7FWV",
+  "ts": "2026-12-17T09:18:02.139Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "TRY STEPS FOR hv's TRY OF 3.7.2: I3256864. Send vc the commands for the try, after hv's intent use dev, and what each must print: (1) the Desk sends vc a real message with --as desk --project ~/Devel/prj/Intent; vc answers with --node vc; the Desk reads the answer with wb show and marks it handled with wb clear --as desk; (2) two refusals from hv's terminal, which write nothing: --as desk from a session that does not hold estate control, and --as cc. No test message goes in the record: the Desk's message is a real one. Send them with your green handover.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

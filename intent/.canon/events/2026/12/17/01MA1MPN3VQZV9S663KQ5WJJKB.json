@@ -1,0 +1,17 @@
+{
+  "id": "01MA1MPN3VQZV9S663KQ5WJJKB",
+  "ts": "2026-12-17T09:18:01.851Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "TRY STEPS FOR hv's TRY OF 3.7.2: I8a0f36e. Send vc the shortest way for hv to see the gate's new line on the new pair, with no commit in a real repository: the commands, and the line hv must see. A scratch repository with its own HOME is fine. Run nothing now from the new pair; send the steps with your step 2 handover or before.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}
