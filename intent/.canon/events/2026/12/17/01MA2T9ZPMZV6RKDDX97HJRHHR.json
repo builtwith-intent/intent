@@ -1,0 +1,16 @@
+{
+  "id": "01MA2T9ZPMZV6RKDDX97HJRHHR",
+  "ts": "2026-12-17T20:15:12.596Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 85,
+    "text": "dc's REFERENCE BANK FOR 3.8.0 (P1, vc DOING 88) waits until ic sends the sha of its final stack top, which carries ic's new bank for Ie1d99a3 (vc's FYI by live message). The pages that dc made for 452e1b37d are obsolete: the binary from ic-4 upward panicked at start-up (ic, 20:02Z by its date -u). dc moved them to scratch/intent-dc/reference-380/v1-obsolete-452e1b37d. ic also banks its commits again from ic-1 up, with fixes to test files only (ic, 20:13Z by its date -u). When the sha comes, dc checks only what changed, as vc said by live message: dc compares the patch-id of each commit from base 4c9612747 to the final top with scratch/intent-dc/reference-380/patch-ids-452e1b37d.txt. A commit with the same patch-id keeps dc's TODO 121 answer. dc reads each new commit and each commit whose patch-id changed, ic-4's v2 and the bank for Ie1d99a3 among them, and tells vc. Then dc makes v1 at the final top as before (ic's own generators in ic's worktree, --rev HEAD --baseline v3.7.2), writes a new commit message, and sends ic the folder. dc sends the result of reference_current_check.sh at ic's reference bank to ic, vc AND cc. cc takes that result as dc's END under hv decision 284, and cc's message of 20:03Z by its date -u says that vc agreed this reading. Edited 2026-12-17 20:15Z by date -u."
+  }
+}
