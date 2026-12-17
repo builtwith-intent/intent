@@ -1,0 +1,15 @@
+{
+  "id": "01MA1TNF58PHKWHVP7XXH9K87C",
+  "ts": "2026-12-17T11:02:14.440Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Fix the one red of the 3.7.2 gates and two gaps it showed, in two stacked banks, on vc's order (option 1, 2026-12-17; both cite I3256864). Bank 1: the walk in no_view_claims_to_be_truth.rs examines each no-seat sender's two views through views::no_seat_views. Bank 2: (a) doctor's half-commit check holds each no-seat sender's pairs, and (b) search indexes the two views, with one test each. Proof once in one cargo slot: the three tests by name, bin/devbin preflight lints, and intent critic rust on the changed files. vc lands both banks together, and dc runs the gates once."
+  }
+}

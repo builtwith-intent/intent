@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- Fix the one red of the 3.7.2 gates and two gaps it showed, in two stacked banks, on vc's order (option 1, 2026-12-17; both cite I3256864). Bank 1: the walk in no_view_claims_to_be_truth.rs examines each no-seat sender's two views through views::no_seat_views. Bank 2: (a) doctor's half-commit check holds each no-seat sender's pairs, and (b) search indexes the two views, with one test each. Proof once in one cargo slot: the three tests by name, bin/devbin preflight lints, and intent critic rust on the changed files. vc lands both banks together, and dc runs the gates once.
 
 ## TODO
 
