@@ -1,0 +1,16 @@
+{
+  "id": "01MA1FRNEEJSJKF1R5QB02Y9ZA",
+  "ts": "2026-12-17T07:51:44.846Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 188,
+    "text": "I3256864 BUILD (hv decisions 268 and 269; vc's orders of 2026-12-17): ic's half is written in ~/Devel/scratch/intent-ic/wt-i3256864-cli and waits for cc's core bank before it compiles. It holds --as on wb ask and wb clear, the --project refusal lifted by --as, the CLI routing and the wb show render for a sender with no seat, TERMS.md, the whiteboard skill and the CHANGELOG line. RED DONE: refs/bank/ic/i3256864/red-v1 failed 6 of 6 on main 8c54c31ac for the right reason (slot released). red-v2 adds hv 269's check to arm 1, and red-v3 is red-v2 after rustfmt, with no new run (vc). The Desk commits nothing: its files print as re-rendered (<mediator>'s), and the mediator's next write prints them under wrote:. The declared sender's commit rule waits for hv. The later issues are filed: Ib1573e7, Ic265191, I0cc4fbb, Ib1e1816 and I6aae4d7. NEXT: compile against cc's bank, then the green with preflight lints and intent critic rust on the banks' files."
+  }
+}

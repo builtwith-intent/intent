@@ -4177,10 +4177,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 188,
-      "text": "I3256864 DESIGN (hv decision 267; vc's order of 2026-12-17 07:18Z): WITH VC, FOR HV. cc's one file ~/Devel/scratch/intent-cc/i3256864-design.md carries ic's shape half (--as <name> on wb ask and wb clear with --project; wb show for the sender's inbox and the receipt; no new MCP tool; the refusal words; size S) and cc's meaning (size M). It also carries the Desk's needs 1 to 10, with need 6 met today by slots watch and the two watch gaps on the client's side, and one option for hv: wb watch, size S. The proof is one set of CLI arms, written by ic: red on main, then green on the banks. No code until hv rules.",
+      "text": "I3256864 BUILD (hv decisions 268 and 269; vc's orders of 2026-12-17): ic's half is written in ~/Devel/scratch/intent-ic/wt-i3256864-cli and waits for cc's core bank before it compiles. It holds --as on wb ask and wb clear, the --project refusal lifted by --as, the CLI routing and the wb show render for a sender with no seat, TERMS.md, the whiteboard skill and the CHANGELOG line. RED DONE: refs/bank/ic/i3256864/red-v1 failed 6 of 6 on main 8c54c31ac for the right reason (slot released). red-v2 adds hv 269's check to arm 1, and red-v3 is red-v2 after rustfmt, with no new run (vc). The Desk commits nothing: its files print as re-rendered (<mediator>'s), and the mediator's next write prints them under wrote:. The declared sender's commit rule waits for hv. The later issues are filed: Ib1573e7, Ic265191, I0cc4fbb, Ib1e1816 and I6aae4d7. NEXT: compile against cc's bank, then the green with preflight lints and intent critic rust on the banks' files.",
       "state": "live",
       "recorded_at": "2026-12-17T07:27:58.302Z",
-      "edited_at": "2026-12-17T07:31:34.543Z"
+      "edited_at": "2026-12-17T07:51:44.846Z"
     },
     {
       "node": "ic",
