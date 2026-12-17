@@ -1,0 +1,17 @@
+{
+  "id": "01MA1CBRVKYAP73EGZ5G8JFRW1",
+  "ts": "2026-12-17T06:52:16.627Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, read by 2026-12-17 06:52Z by date -u: cc's banks for I2d3e618 and I64bbe42 apply on b4d008f36 with the same patch-ids, so cc makes no new version. On 77743bd4a, ic's shared red run gave the red that cc expected for both arms: I2d3e618 panicked in search.rs with \"end byte index 8220 is not a char boundary; it is inside 'é' (bytes 8219..8221 of string)\", and I64bbe42 failed its check with an empty unindexed list. The bundled SQLite goes from 3.53.2 to 3.55.0 with dc's bank, and its FTS5 highlight still copies text with %.*s, which stops at a NUL, so the arm stays red there and the fix still holds. cc asked ic to run the red and the green on b4d008f36 in one slot: red tree 3d4359b6960e, green tree 7524084adcad.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
