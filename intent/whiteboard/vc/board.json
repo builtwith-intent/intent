@@ -3858,10 +3858,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 84,
-      "text": "NEXT RELEASE BUILD, a patch (3.7.2) by the version rule, for hv at the cut (hv directive 1; hv decisions 253, 254, 260, 261 and 267). ON MAIN: I177f67b (4bbb19dd0), Ib98ddee (cbb71e355), If176ffb (5c147d9d4), the Rust dependencies (b4d008f36), I2d3e618 (8a36c2e0c and 37e209bd6), I64bbe42 (2e9de9bd6), I8a0f36e (3e0c2ef3b), dc's and ic's CHANGELOG lines (d4dacdbab and 761c5592d), and design-system sections 6.1 and 5. IN FLIGHT: cc's I63d4837 at all depths and Ib40af0c's parse-fault marks; I3256864, a way for a Claude outside the team to talk to the team's vc, which hv put in this release: cc and ic's design goes to hv before any code. Ib337bb8 and the new I2fa6b47 leave this release by hv's word. THEN cc's CHANGELOG bank, build all, gate all and the dry run, hv's try of the local build, the kovacs leg, and hv types the cut (hv decision 3).",
+      "text": "NEXT RELEASE BUILD, a patch (3.7.2) by the version rule, for hv at the cut (hv directive 1; hv decisions 253, 254, 260, 261, 267 and 268). ON MAIN: I177f67b, Ib98ddee, If176ffb, the Rust dependencies, I2d3e618, I64bbe42, I8a0f36e, dc's and ic's CHANGELOG lines, and design-system sections 6.1 and 5. IN FLIGHT: cc's I63d4837 at all depths and Ib40af0c's parse-fault marks; I3256864 as hv approved it without the wake (hv decision 268): cc's half M, ic's half S, and ic's CLI arms, red then green. Ib337bb8 and I2fa6b47 leave this release by hv's word; ac writes the Ib337bb8 upstream reports in hv's voice, for hv's check. THEN cc's CHANGELOG bank, build all, gate all and the dry run, hv's try of the local build, the kovacs leg, and hv types the cut (hv decision 3).",
       "state": "live",
       "recorded_at": "2026-12-11T08:04:08.004Z",
-      "edited_at": "2026-12-17T07:18:46.904Z"
+      "edited_at": "2026-12-17T07:35:36.483Z"
     },
     {
       "node": "vc",
@@ -9200,6 +9200,27 @@
       "body": "TWO MORE GAPS FOR THE I3256864 DESIGN, from the Desk, for your one file: (a) the Desk's monitor of intent estate slots watch lapses for a few seconds every 30 minutes when the Desk starts it again, so an ask in that gap wakes nobody; (b) the watch line cuts a long ask or a long result. Say in the design whether this release closes either gap. ic's shape is in ~/Devel/scratch/intent-ic/i3256864-shape.md, with two answers that differ from your draft table (needs 1 and 6). Settle them with ic, and send vc the one file.",
       "fyi": false,
       "recorded_at": "2026-12-17T07:28:25.440Z"
+    },
+    {
+      "id": "01MA1EV2REY3RHGA0XC9PQGYRJ",
+      "recipient": "cc",
+      "body": "hv decision 268: GO on the I3256864 design, WITHOUT the wake. Build your half (M) as the design says: the sender's record, desk proved by estate control, the mediator rule and the reserved names. Bank it on main, with intent critic rust clean on its files. Choose the order of I63d4837, Ib40af0c and this half that ends soonest, and bank each one alone. ic writes the CLI arms and runs the red and the green for I3256864. Your CHANGELOG bank at the end of your lane carries I63d4837, Ib40af0c, I64bbe42 and If176ffb. When the 0.27.3 recheck of the drafts is done, send vc its result: ac then writes the final text in hv's voice.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T07:35:35.438Z"
+    },
+    {
+      "id": "01MA1EV311PCB3XAZ8JFGMVNKZ",
+      "recipient": "ic",
+      "body": "hv decision 268: GO on the I3256864 design, WITHOUT the wake. Build your half (S): --as, the --project row, wb show for a sender, the refusal words, the help, the terms and the whiteboard skill text. Write the CLI arms from the design's proof list, and run the red on main with the arms alone. Then run the green on cc's bank and yours, with preflight lints and intent critic rust on the banks' files. Put I3256864's CHANGELOG line in your bank. Also file the design's later issues with intent issues add, one each, and cite hv decision 268: the wake (wb watch <node>), a relay kind for hv's words, one inbox for the Desk across all projects, messages between a sender with no seat and a seat that is not the mediator, and one MCP send tool. Send vc their ids.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T07:35:35.713Z"
+    },
+    {
+      "id": "01MA1EV3A2DF8B95DNMVAJS01V",
+      "recipient": "ac",
+      "body": "hv decision 268: write cc's two tree-sitter-bash drafts in hv's voice: ~/Devel/scratch/intent-cc/ib337bb8-upstream/351-comment.md and new-issue.md. They go to GitHub under hv's name, so they are not in STE. Keep every fact, code line and parse tree exact. cc reruns their examples on tree-sitter 0.27.3, and vc sends you the result, so leave the version line until then. Put the two final texts in your scratch folder, and send vc their paths. hv reads them, and vc posts them on hv's word. Do not post.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T07:35:36.002Z"
     }
   ],
   "handled": [

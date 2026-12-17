@@ -1,0 +1,17 @@
+{
+  "id": "01MA1EV311PCB3XAZ8JFGMVNKY",
+  "ts": "2026-12-17T07:35:35.713Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "hv decision 268: GO on the I3256864 design, WITHOUT the wake. Build your half (S): --as, the --project row, wb show for a sender, the refusal words, the help, the terms and the whiteboard skill text. Write the CLI arms from the design's proof list, and run the red on main with the arms alone. Then run the green on cc's bank and yours, with preflight lints and intent critic rust on the banks' files. Put I3256864's CHANGELOG line in your bank. Also file the design's later issues with intent issues add, one each, and cite hv decision 268: the wake (wb watch <node>), a relay kind for hv's words, one inbox for the Desk across all projects, messages between a sender with no seat and a seat that is not the mediator, and one MCP send tool. Send vc their ids.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

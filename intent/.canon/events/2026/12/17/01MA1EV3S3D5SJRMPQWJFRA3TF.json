@@ -1,0 +1,16 @@
+{
+  "id": "01MA1EV3S3D5SJRMPQWJFRA3TF",
+  "ts": "2026-12-17T07:35:36.483Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 84,
+    "text": "NEXT RELEASE BUILD, a patch (3.7.2) by the version rule, for hv at the cut (hv directive 1; hv decisions 253, 254, 260, 261, 267 and 268). ON MAIN: I177f67b, Ib98ddee, If176ffb, the Rust dependencies, I2d3e618, I64bbe42, I8a0f36e, dc's and ic's CHANGELOG lines, and design-system sections 6.1 and 5. IN FLIGHT: cc's I63d4837 at all depths and Ib40af0c's parse-fault marks; I3256864 as hv approved it without the wake (hv decision 268): cc's half M, ic's half S, and ic's CLI arms, red then green. Ib337bb8 and I2fa6b47 leave this release by hv's word; ac writes the Ib337bb8 upstream reports in hv's voice, for hv's check. THEN cc's CHANGELOG bank, build all, gate all and the dry run, hv's try of the local build, the kovacs leg, and hv types the cut (hv decision 3)."
+  }
+}

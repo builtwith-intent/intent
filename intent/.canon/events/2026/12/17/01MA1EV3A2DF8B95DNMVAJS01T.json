@@ -1,0 +1,17 @@
+{
+  "id": "01MA1EV3A2DF8B95DNMVAJS01T",
+  "ts": "2026-12-17T07:35:36.002Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "hv decision 268: write cc's two tree-sitter-bash drafts in hv's voice: ~/Devel/scratch/intent-cc/ib337bb8-upstream/351-comment.md and new-issue.md. They go to GitHub under hv's name, so they are not in STE. Keep every fact, code line and parse tree exact. cc reruns their examples on tree-sitter 0.27.3, and vc sends you the result, so leave the version line until then. Put the two final texts in your scratch folder, and send vc their paths. hv reads them, and vc posts them on hv's word. Do not post.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ac"
+  }
+}
