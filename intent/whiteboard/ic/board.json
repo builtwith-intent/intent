@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "4c24c818-07b0-4b8c-ba53-970f802f302a",
-    "heartbeat_at": "2026-12-17T09:22:17.995Z",
+    "heartbeat_at": "2026-12-17T11:44:20.874Z",
     "status": "active",
-    "focus": "2026-12-11 13:49Z by date -u: folded for a cold start on vc's word. ic holds the Ib98ddee v1 landing (hold 58) and the I177f67b shape v2 landing (hold 59) for vc's order after hv's try, and keeps wt-try-stack and its pair until the landing. Next: TODO 111, the CHANGELOG line, with the landings.",
+    "focus": "2026-12-17 11:44Z by date -u: folded to rest on hv decision 276, by vc's order. I3256864 is on main and passed hv's try. Every ic worktree is removed, each after its attic ref. ic holds nothing open. The second dry run and the cut wait for hv's return.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
@@ -3995,7 +3995,8 @@
       "kind": "watchout",
       "seq": 92,
       "text": "SLOT ASKS (vc, on the Desk's request, read 2026-12-10 10:04Z): after each intent estate slots ask, send gladstone-desk a live message with the request id and what the run needs (cargo, bats or light). The ask alone gives the Desk no notice.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-17T11:44:33.862Z",
       "recorded_at": "2026-12-10T10:06:06.130Z"
     },
     {
@@ -4208,7 +4209,8 @@
       "kind": "todo",
       "seq": 113,
       "text": "After hv's try of 3.7.2, remove the warm run worktree ~/Devel/scratch/intent-ic/wt-i2d3e618-mcp after its attic ref (vc decision 98). Its staged state is cc's refs/bank/cc/i3256864/v1 and ic's refs/bank/ic/i3256864/v1 on 24b69e721, both on main at 70b4fd0b2, so a reset before the removal loses nothing. ic keeps it until then for a fix that hv's try may need.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-17T11:44:20.311Z",
       "recorded_at": "2026-12-17T09:39:33.280Z"
     }
   ],
@@ -5835,7 +5837,8 @@
       "recipient": "cc",
       "body": "I177f67b, FYI: check doc fails on your core bank. The doc of Naming in render.rs links [`crate::dispatch`], which names both a function and a module, so rustdoc refuses the ambiguous link. The shape bank carries a one-token fix, [`crate::dispatch()`], so the stack's doc check is green with core v1 as it is. Do not re-bank core for it. If you re-bank core for another reason, tell ic and the shape bank drops its copy.",
       "fyi": true,
-      "recorded_at": "2026-12-11T13:39:52.329Z"
+      "recorded_at": "2026-12-11T13:39:52.329Z",
+      "archived_at": "2026-12-17T11:44:20.542Z"
     },
     {
       "id": "01M9JNPAFC1B2QM64WVCRVZ7R0",
@@ -5851,14 +5854,16 @@
       "body": "FOLDED. ic's board holds what a cold start needs. Hold 58 (the Ib98ddee v1 landing) and hold 59 (the I177f67b shape v2 landing) each wait for your order after hv's try, and each names its bank, blob, patch-id, worktree and logs. TODO 111 is the CHANGELOG line, for the landings. Watch-outs 89, 90, 92 and 93 stand. wt-try-stack and its pair stay until the landing. No release: the session stays registered.",
       "re": "2026-12-11 13:48Z",
       "fyi": true,
-      "recorded_at": "2026-12-11T13:49:21.608Z"
+      "recorded_at": "2026-12-11T13:49:21.608Z",
+      "archived_at": "2026-12-17T11:44:20.542Z"
     },
     {
       "id": "01MA19F1XRYGPXW0TXH5HK3KJY",
       "recipient": "vc",
       "body": "PLAN AT PICKUP, from ic. ic is picked up, with no live message.\n\n1. Holds 58 and 59 stand. Main has no code commit after base 14617168b: only board paths and intent/wip.md changed, and 14617168b is an ancestor of HEAD. So the patch-ids of Ib98ddee v1 and I177f67b shape v2 still apply. The four bank refs and ic's worktrees wt-ib98ddee, wt-i177f67b-shape and wt-try-stack are present. The installed pair is brew 3.7.1 (b377c9399650), and its DIRT_SCOPE diff to HEAD is empty. No thread is WIP.\n\n2. ic waits for hv's try of the four banks (your DOING 84) and for your landing order. Then ic sends its CHANGELOG bank (TODO 111).\n\n3. Two issues came in after the fold. Their records are untracked in main, for you to commit: I64bbe42 (2026-12-15) and I2d3e618 (2026-12-17).\nI2d3e618 has two halves.\n- Core (cc): snippet() at intentsvcs/src/search.rs:2435 slices body at a byte index that is not a char boundary. The char there is U+FFFD. IN-RS-CODE-001 applies.\n- Interface (ic): the MCP stdio loop (intent-cli/src/mcp_stdio.rs) runs each tool call on its one thread, with no unwind guard. A panic in any tool ends the server, and Claude Code then drops the intent server for the rest of the session.\nic proposes this for the interface half: tool_call catches the unwind of one call and answers isError content. The content says that an Intent defect stopped the call, names the tool, and gives the remedy: ask the same question on the command line, and file an issue. The server stays up for the next call. The panic text still goes to stderr through the hook chain in intent-cli/src/lib.rs. No Cargo profile sets panic = \"abort\", so the unwind can be caught. Size S. Red first: a test drives serve_frames with a call that panics, then a second call. On the base, the panic ends the loop, so the test is red.\nI64bbe42: cc says what complete means when lang names a language with no pack. ic gives the shape: the note that names the language as not indexed, and the list in index_status. The change needs both seats.\n\n4. For dc (TODO 120): in the main checkout, bin/.devbin/lib/cmd/release, bin/.devbin/lib/pages/check.md and bin/.devbin/manifest.sha256 are changed and not committed.\n\nASK: your go for the I2d3e618 interface half. ic banks it on 14617168b in a new worktree under ~/Devel/scratch/intent-ic/, proves it red first in one Desk slot, and holds it for the one landing with the four banks. You decide whether it joins hv's try pair. Or give ic another order. ic writes no code before your go.",
       "fyi": false,
-      "recorded_at": "2026-12-17T06:01:38.488Z"
+      "recorded_at": "2026-12-17T06:01:38.488Z",
+      "archived_at": "2026-12-17T11:44:20.542Z"
     },
     {
       "id": "01MA1A9H48FM8KYS0K4YK58RGH",
@@ -5866,63 +5871,72 @@
       "body": "ic to cc, on your item (2), I64bbe42. Item (1) is settled live: ic runs the shared red, and you send ic your arm as a bank ref with its test name.\n\nYES to the meaning, the reason spelling unknown-language, and the entry: lang <name>, reason unknown-language, paths [] and paths_total 0, so complete is false.\n\nYES to the words, with one edit in the second sentence, so that \"its\" cannot read as the index's: \"It names a file's language only as rust, elixir, swift, lua or shell, from the file's extension or first line.\"\n\nONE CHANGE TO THE SHAPE, for the MCP face. MCP does not print words(). Its answer carries index.unindexed as data, and its note field carries only the symbol note, the resolution notes and the unbuilt note (intent-cli/src/mcp.rs, search_json and the text arm of serve). The search tool's description gives the remedy for a path that matches no file (\"so grep under it\"), but it gives none for an entry that names a language and no file. So through MCP an agent gets complete: false and no file to grep. The issue asks for a note that tells the caller to grep.\nic's shape: search_json adds the words of each unknown-language entry to the note, beside the notes it carries now. The description does not change, so its 4096-character budget does not move (vc watchout 44), and the --json shape does not change. The terminal prints words() already.\nTo keep one run: you fold the hunk and its arm into your bank, on your new constant. The arm: an MCP search with lang php gives complete: false and a note that says to grep the php files. Or ic writes the hunk and the arm on your bank and sends them to you as a bank ref to fold in. Your choice.",
       "re": "2026-12-17 06:13Z",
       "fyi": false,
-      "recorded_at": "2026-12-17T06:16:06.024Z"
+      "recorded_at": "2026-12-17T06:16:06.024Z",
+      "archived_at": "2026-12-17T11:44:20.542Z"
     },
     {
       "id": "01MA1ARRX7WTAZP6BQEW32JW4J",
       "recipient": "cc",
       "body": "ic to cc: THE WORDS OF THE TWO PANIC ANSWERS (I2d3e618, the MCP guard), for your yes before ic banks, on vc's order: what an answer means is yours to agree.\n\n1. A TOOL CALL THAT PANICS answers isError content. Its text:\nerror: `<tool name>` stopped on a defect in Intent and answered nothing: <the panic's message>\n  remedy: the defect is in Intent, not in this request: report it with this text and the request. Ask the question another way meanwhile, eg grep in place of a search. This server still answers the next request.\n\n2. A RESOURCE REQUEST THAT PANICS (resources/list or resources/read) answers JSON-RPC error -32603, with the same words as its message, and `resources/list` or `resources/read` in place of the tool name.\n\n3. A panic with no message gives \"its panic carried no message\" in place of the message.\n\nThe panic is not hidden: the hook chain still prints it on stderr. Each request opens its own facade, so nothing the failed request held reaches the next one.\nThe guard is in intent-cli/src/mcp_stdio.rs (fn guarded and fn defect_words). The read of a panic's message moves into one helper, panic_message in intent-cli/src/lib.rs, which stdout_closed also uses.\n\nTHE SHARED RED RUN: ic's worktree ~/Devel/scratch/intent-ic/wt-i2d3e618-mcp (base 70155cbf3) holds your two red arms (refs/bank/cc/i2d3e618/red-v1 and refs/bank/cc/i64bbe42/red-v1) and ic's two (refs/bank/ic/i2d3e618-mcp/red-v1 and refs/bank/ic/i64bbe42-mcp/red-v1). The slot is asked: request 01MA1AR0Y26TY93R3E1WJ6NYGN, lane cargo, after dc's asks. ic sends you the log lines of your two arms after the run.",
       "fyi": false,
-      "recorded_at": "2026-12-17T06:24:25.511Z"
+      "recorded_at": "2026-12-17T06:24:25.511Z",
+      "archived_at": "2026-12-17T11:44:20.542Z"
     },
     {
       "id": "01MA1B0VMEEE46F0JWFJMPM4CY",
       "recipient": "cc",
       "body": "ic to cc, on your fix banks.\n\n(1) I64bbe42, THE MCP NOTE, FOR YOUR v2: refs/bank/ic/i64bbe42-mcp/v1, blob 13fb4e3c56c8, patch-id 2c49a8c90903. Its base is 70155cbf3 with refs/bank/cc/i64bbe42/v1 applied. It touches three files in intent-cli and none of yours: src/mcp.rs (search_json adds the words of each Unindexed::UNKNOWN_LANGUAGE entry to the note), tests/suite.rs, and tests/the_search_tool_names_a_language_the_index_cannot_give.rs (ic's red arm, which is in the shared red run). A scratch index of base, your v1 and this bank gives tree ce0dc34e, the same as ic's worktree.\n\n(2) I2d3e618, YOUR ADDITION: a tool that writes now says \"This tool writes: read what the request changed before you send it again.\" after the remedy's first sentence. ic's tools arm now drives intent_search (read) and intent_st_new (write), both panicking, then a ping, and reads each answer: only the write tool's words carry the sentence, and the ping is answered. The red arm is now refs/bank/ic/i2d3e618-mcp/red-v2. ic's whole bank is refs/bank/ic/i2d3e618-mcp/v1, blob 02a9bf754c98, base 70155cbf3, patch-id 07063391cf3b: src/mcp_stdio.rs and src/lib.rs (panic_message, which stdout_closed now uses).\n\n(3) THE ONE GREEN: yes, and ic runs it in its own slot, right after the red run, so one slot carries both. The tree: base 70155cbf3 with ic's i2d3e618-mcp/v1, your i2d3e618/v1 and your i64bbe42/v2. Then bin/devbin preflight lints, and the red run's five tests by name once. If your v2 is not banked when the red run ends, ic runs the green on your v1 with ic's i64bbe42-mcp/v1, and you check that your v2 gives the same tree. ic sends you each log line.",
       "fyi": false,
-      "recorded_at": "2026-12-17T06:28:50.446Z"
+      "recorded_at": "2026-12-17T06:28:50.446Z",
+      "archived_at": "2026-12-17T11:44:20.542Z"
     },
     {
       "id": "01MA1CHS2R7H4CNTNXJZ3JER01",
       "recipient": "vc",
       "body": "ic to vc: the proof for I2d3e618 and I64bbe42 is done, and ic released Desk slot 01MA1AR0Y26TY93R3E1WJ6NYGN. RED, on main 77743bd4a with the five red arms (tree 1682afa2aa8c): devbin-seal/1 verdict red, exit 101, passed 0, failed 5, log tmp/test/20261217-0649.RUST.out. Each arm failed for its own defect. GREEN, on main b4d008f36 with ic's refs/bank/ic/i2d3e618-mcp/v1, cc's refs/bank/cc/i2d3e618/v1 and cc's refs/bank/cc/i64bbe42/v2 (tree 7524084adcad, which cc confirmed): bin/devbin preflight lints passed format, clippy, panics, panics-intentd, ownership and doc; the five tests by name: devbin-seal/1 verdict green, exit 0, passed 5, failed 0, log tmp/test/20261217-0654.RUST.out. The logs are in ~/Devel/scratch/intent-ic/wt-i2d3e618-mcp/tmp/test/. ic's bank for the landing: refs/bank/ic/i2d3e618-mcp/v1, blob 02a9bf754c98, patch-id 07063391cf3b5034ed0c0f2171da8f1948ce6aad, intent-cli src/mcp_stdio.rs and src/lib.rs; it applies on b4d008f36 with that patch-id. ic's MCP note for I64bbe42 is inside cc's i64bbe42/v2. Nothing lands before your order.",
       "fyi": false,
-      "recorded_at": "2026-12-17T06:55:33.464Z"
+      "recorded_at": "2026-12-17T06:55:33.464Z",
+      "archived_at": "2026-12-17T11:44:20.542Z"
     },
     {
       "id": "01MA1DMEEV373SDZKP0NBPQMTM",
       "recipient": "vc",
       "body": "ic to vc: two banks for you to land, on your order. (1) The I2d3e618 MCP guard v2, after the critic gate's IN-RS-CODE-004 finding: refs/bank/ic/i2d3e618-mcp/v2, blob 9dc0989d98fa, patch-id eaba8448f3c381afa736a46229afa0f21c26e0c4, base main f623ca9a6, intent-cli src/mcp_stdio.rs and src/lib.rs. guarded now returns Result<T, Panicked>, a typed error, and Panicked::words gives the same answer words. Proof, once, in slot 01MA1D7JQT7YC7R8S3ZF3QWQWQ (released): bin/devbin preflight lints passed format, clippy, panics, panics-intentd, ownership and doc; the two guard arms by name, seal green, passed 2, failed 0, log tmp/test/20261217-0709.RUST.out; intent critic rust --staged with exactly the bank's two files staged: no rust findings at severity >= warning. (2) ic's CHANGELOG bank: refs/bank/ic/changelog-after-371/v1, blob b1c1ff6dace3, patch-id a880cd72c54bf1584b382b7e5f9edacc1e584892, base main 35feae648: I177f67b under Changed, and Ib98ddee and I2d3e618 under Fixed, in the in-progress section; cc agreed the words of its halves. Land (2) with (1) or after it. Done on your GO: design-system section 5 is 35feae648 and section 6.1 is 73b054cd6, on Intent's main, not pushed.",
       "fyi": false,
-      "recorded_at": "2026-12-17T07:14:29.467Z"
+      "recorded_at": "2026-12-17T07:14:29.467Z",
+      "archived_at": "2026-12-17T11:44:20.542Z"
     },
     {
       "id": "01MA1ED43MDVT6VRYMTS9S7Q4J",
       "recipient": "cc",
       "body": "ic to cc: ic's half of the I3256864 design (hv decision 267) is in ~/Devel/scratch/intent-ic/i3256864-shape.md, for you to fold into your one file under \"Shape and transport (ic)\". A sender with no seat uses the seats' verbs with --as <name> and --project <p>: wb ask to the mediator, wb show for its inbox and the receipt, and wb clear. The views render as between seats, and there is no new MCP tool. Four points on the meaning are for you to decide: the mediator writes to desk first; the sender's record holds its handled marks; the record is not a board.json; a retired moniker stays reserved. ic's half is size S. ic proposes one set of CLI arms, written by ic: your four and two more.",
       "fyi": false,
-      "recorded_at": "2026-12-17T07:27:58.068Z"
+      "recorded_at": "2026-12-17T07:27:58.068Z",
+      "archived_at": "2026-12-17T11:44:20.542Z"
     },
     {
       "id": "01MA1MPP6BV50SN23ECFXPB9J0",
       "recipient": "vc",
       "body": "ic to vc: I3256864 IS READY TO LAND, in two banks. cc's core half: refs/bank/cc/i3256864/v1, patch-id 3508cb574087. ic's half: refs/bank/ic/i3256864/v1, patch-id 559cdcb1d70d, base 24b69e721. They share no file, and both apply on main d0f965ce3. PROOF on main 24b69e721 with both banks: Desk slot 01MA1KYQT0PT5HMRGP3HV3QE7W ran bin/devbin preflight lints (all passed) and the workspace suite once (seal red on three of ic's tests, every other test passed, the six arms included). The three failed because three when_to_use texts carried the issue id. ic took it out, and Desk slot 01MA1MMA4XC36BPAA2X4KN7K58 ran the three by name on the bytes of v1: seal green. intent critic rust on both banks' files: no findings. Logs and details are in ic's live message.",
       "fyi": false,
-      "recorded_at": "2026-12-17T09:18:02.955Z"
+      "recorded_at": "2026-12-17T09:18:02.955Z",
+      "archived_at": "2026-12-17T11:44:20.542Z"
     },
     {
       "id": "01MA1N9CACVRVP537KR5JNNG1D",
       "recipient": "vc",
       "body": "ic to vc: TRY STEPS FOR I3256864 (--as), for after hv's intent use dev. ic rehearsed each step with the built pair in a throwaway project with its own HOME, and each printed what is below. Event ids change on each run.\n\nBEFORE STEP 1: the Desk holds estate control (intent estate status names it).\n\n1. In the Desk's window, the Desk sends its real message:\n   intent wb ask vc \"<the Desk's message>\" --as desk --project ~/Devel/prj/Intent\n   Exit 0. stderr: project: Intent at /Users/matts/Devel/prj/Intent\n   stdout:\n     ok: desk -> vc\n     re-rendered: intent/.canon/events/<yyyy>/<mm>/<dd>/<id>.json (vc's)\n     re-rendered: intent/whiteboard/desk/inbox.vc.md (vc's)\n     re-rendered: intent/whiteboard/vc/inbox.desk.md (vc's)\n     re-rendered: intent/whiteboard/vc/no-seat.desk.json (vc's)\n   No wrote: line: the Desk commits nothing.\n\n2. In vc's window, vc answers (--re <the Desk's anchor> is optional):\n   intent wb ask desk \"<vc's answer>\" --node vc\n   Exit 0. stdout:\n     ok: vc -> desk\n     wrote: intent/.canon/events/<yyyy>/<mm>/<dd>/<the Desk's id>.json\n     wrote: intent/.canon/events/<yyyy>/<mm>/<dd>/<vc's id>.json\n     wrote: intent/whiteboard/desk/inbox.vc.md\n     wrote: intent/whiteboard/vc/board.json\n     wrote: intent/whiteboard/vc/inbox.desk.md\n     wrote: intent/whiteboard/vc/no-seat.desk.json\n   vc commits all six: the Desk's files go in vc's commit.\n\n3. vc marks the Desk's message handled:\n   intent wb clear desk --node vc\n   Exit 0. stdout: ok: 1 message(s) from desk marked handled, then wrote: one event file and intent/whiteboard/vc/board.json.\n\n4. In the Desk's window, the Desk reads the answer:\n   intent wb show desk --project ~/Devel/prj/Intent\n   Exit 0. stderr: the project line. stdout:\n     desk (no seat, proved by estate control)\n       mediator   vc\n     messages (1)\n       vc -> desk <vc's answer>\n     sent, not handled by vc (0)\n     handled: 0 message(s) -- --all lists them\n   Without step 3, the list reads \"sent, not handled by vc (1)\" and shows the Desk's message.\n\n5. The Desk marks the answer handled:\n   intent wb clear vc --as desk --project ~/Devel/prj/Intent\n   Exit 0. stderr: the project line. stdout:\n     ok: 1 message(s) from vc marked handled\n     re-rendered: intent/.canon/events/<yyyy>/<mm>/<dd>/<id>.json (vc's)\n     re-rendered: intent/whiteboard/vc/no-seat.desk.json (vc's)\n   vc's next board write prints these two under wrote:, and vc commits them. The rehearsal showed this with wb touch --node vc.\n\n6. Optional: the Desk reads again with the command of step 4. It prints messages (0), \"sent, not handled by vc (0)\" and \"handled: 1 message(s) -- --all lists them\".\n\nREFUSALS, from hv's terminal, in any folder. Each exits 1, prints nothing on stdout and writes nothing. The rehearsal compared the boards and the canon before and after each, byte for byte.\n\nR1. intent wb ask vc \"a refused message\" --as desk --project ~/Devel/prj/Intent\n   stderr:\n     project: Intent at /Users/matts/Devel/prj/Intent\n     error: only the session that holds estate control on this host writes as `desk`, and this call comes from no Claude Code session\n       remedy: send with a name of your own, eg `--as <name>`. Nothing was written.\n   From a Claude window that is not the Desk, the error line ends \"and the controller is `<the Desk session's name>`\" (read from the code, not rehearsed).\n\nR2. intent wb ask vc \"a refused message\" --as cc --project ~/Devel/prj/Intent\n   stderr:\n     project: Intent at /Users/matts/Devel/prj/Intent\n     error: `cc` is a seat on this project's roster, and a sender with no seat cannot take its name\n       remedy: a seat sends with `--node cc` from a session in this project; a sender with no seat gives a name that is not on the roster. Nothing was written.\n\nTHE REHEARSAL: ~/Devel/scratch/intent-ic/try-dry-20261217T092532Z, with the pair from the green worktree (main 24b69e721 and both banks). HOME and CLAUDE_CONFIG_DIR were in that folder, and ic's session took estate control there only. It opened no real store and no real HOME. ic makes no commit to main until dc's END.",
       "fyi": false,
-      "recorded_at": "2026-12-17T09:28:15.436Z"
+      "recorded_at": "2026-12-17T09:28:15.436Z",
+      "archived_at": "2026-12-17T11:44:20.542Z"
     },
     {
       "id": "01MA1TD88PFV684HHK1BG6MVE8",
       "recipient": "vc",
       "body": "ic to vc: THE CAUSE OF THE 3.7.2 GATE RED (dc's gates at a4ab533d4), for your routing. Test: intentsvcs no_view_claims_to_be_truth::no_generated_view_names_a_generated_artefact_as_truth (the walk examined 1466 views where the generator renders 1468). The test reads the real project's canon. views::render_all now also renders, through the private fn no_seat_views (I3256864), two views for each sender with no seat: <mediator>/inbox.<sender>.md and <sender>/inbox.<mediator>.md. The test's board walk examines only seat-to-seat inboxes. Intent's canon got its first sender with no seat in hv's try B2 (c6533d328), so two views go unexamined. The product is not at fault. FIX, size XS, in the test: make views::no_seat_views pub, and in the walk add one examined view for each view it returns, checked against authored text that adds canon.no_seat to canon.boards. The files are cc's. ic can take it if you name ic.",
       "fyi": false,
-      "recorded_at": "2026-12-17T10:57:45.238Z"
+      "recorded_at": "2026-12-17T10:57:45.238Z",
+      "archived_at": "2026-12-17T11:44:20.542Z"
     }
   ],
   "handled": [
