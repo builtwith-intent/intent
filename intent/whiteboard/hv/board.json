@@ -2682,6 +2682,14 @@
       "text": "(hv, 2026-12-17, first-hand in vc's question dialog in vc's window, read by 2026-12-17 20:52Z on vc's date -u; recorded 2026-12-17 20:52Z by date -u; the question's wording vc's, the choice hv's) cc GOES ON WITH ITS 3.8.0 WORK: THE HOLD OF hv DECISION 284 IS MET. vc asked whether cc may go on: ic read and picked cc's banks at 19:51Z, dc's check of cc's banks and of the stack ended at 19:55Z, and dc had no run in flight. hv chose \"cc goes on now (Recommended)\": cc gives ic its view on Ie1d99a3, checks ic's picks of its banks, and sends ic its CHANGELOG words. The other option was \"cc waits for dc's next check\". Before the answer reached vc, cc had gone on at 20:41Z on its own reading of hv decision 284, with dc's reference check at 20:39Z as dc's END, and set its v2 and v3 refs; hv's answer agrees with that step.",
       "state": "live",
       "recorded_at": "2026-12-17T20:52:25.480Z"
+    },
+    {
+      "node": "hv",
+      "kind": "directive",
+      "seq": 6,
+      "text": "(hv, 2026-12-17, in gladstone-desk's window, read by 20:55:37Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-17 20:56Z by date -u; hv's words verbatim in quotes, the rest the Desk's and vc's) WHAT hv RUNS GOES IN A SCRIPT FILE, AND hv PRESSES RETURN. hv: \"pleasse let all VCs know that if i need to run anytning then it needs to go into a script file and then have the running of that acript typed into a terminal so i can run it by pressing return\". So a seat puts anything that hv must run into a script file. The line that runs it, eg zsh /path/to/script.zsh, is typed with no Enter into a plain shell (not a Claude pane), and vc tells hv which terminal. hv presses Return. A seat that cannot type into a Herdr terminal sends the Desk the script's path and the terminal, and the Desk stages the line. This holds for every step of hv's, eg hv's try of a local build and hv's cut.",
+      "state": "live",
+      "recorded_at": "2026-12-17T20:56:23.729Z"
     }
   ],
   "sent": [],
