@@ -1,0 +1,16 @@
+{
+  "id": "01MA1MFMG33WXHYXWZK880SD7T",
+  "ts": "2026-12-17T09:14:11.843Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 84,
+    "text": "NEXT RELEASE, 3.7.2 by the version rule (a patch), for hv at the cut (hv directive 1; hv decisions 253, 254, 260, 261 and 267 to 270). ON MAIN: every fix but I3256864, the fixes of the four reds that today's landings made (60f11adeb, 471b06310), and every CHANGELOG line but I3256864's (cc's at 7866cac6e). IN FLIGHT: I3256864 as approved (hv decisions 268 to 270), in ic's green slot: cc's refs/bank/cc/i3256864/v1, and ic's CLI bank with its arms, its CHANGELOG line and the store warning (rung 40 to 41, one way). Out of this release by hv's word: Ib337bb8 (posted upstream as tree-sitter-bash #382 and a comment on #351), I2fa6b47, and I3256864's five later issues. THEN, in order: vc lands I3256864 and closes it; dc's step 2 at that HEAD (build all, the known-defects page, the shots, docs/reference); hv's try of that pair with intent use dev, which moves each store it opens to rung 41; release gates on a slot; the dry run; devbin-vc's word on kovacs (watchout 38); hv types the cut (hv decision 3)."
+  }
+}

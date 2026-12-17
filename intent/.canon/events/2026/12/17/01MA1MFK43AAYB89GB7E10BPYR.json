@@ -1,0 +1,17 @@
+{
+  "id": "01MA1MFK43AAYB89GB7E10BPYR",
+  "ts": "2026-12-17T09:14:10.435Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "RELEASE STEP 2 FOR 3.7.2: START WHEN I3256864 LANDS. vc sends you its commit. At that HEAD, do step 2 of intent/docs/releasing.md as you did for 3.7.1: (1) bin/devbin build all, which makes the pair that hv tries; (2) docs/known-defects.md re-driven whole against that pair, and retitled for 3.7.2, the version that the version rule gives; (3) the explorer shots, with a PNG committed only where its magick AE count is not zero; (4) both halves of docs/reference against --baseline v3.7.1. Commit each by path, and send vc the commits. vc has read the CHANGELOG against each issue closed since v3.7.1, and no line is missing; ic's I3256864 bank adds its own line and the store warning. THE NEW PAIR MOVES A STORE TO RUNG 41, ONE WAY, and brew 3.7.1, which every seat runs, refuses a moved store. So no step may run the new pair against a real project's store, Intent's own included. The drive and the shots use their own HOME. Check that build all and the reference generators open no real store, and say so in your handover. Book each slot with intent estate slots ask. Main stays still from your build all's START to its END (vc watchout 39). Prepare now what does not need the HEAD.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

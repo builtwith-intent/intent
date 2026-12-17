@@ -5,7 +5,7 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "da71c46e-553f-4ac9-a6c5-dfda251be1ff",
-    "heartbeat_at": "2026-12-17T05:58:23.887Z",
+    "heartbeat_at": "2026-12-17T09:10:36.819Z",
     "status": "active",
     "focus": "2026-12-11 13:51Z by date -u: vc folds for a cold start while hv is away. Four banks wait for hv's try (DOING 84, sheet ~/Devel/scratch/intent-vc/try-next.md). Waiting for hv: the try, the org README push (DOING 85), and the rulings on I63d4837, Ib337bb8 and I5ce9254 (TODO 125 and 126). ac, dc and ic are folded; cc banks the I63d4837 fix, drafts the upstream reports, then folds.",
     "claims": [],
@@ -3858,10 +3858,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 84,
-      "text": "NEXT RELEASE BUILD, a patch (3.7.2) by the version rule, for hv at the cut (hv directive 1; hv decisions 253, 254, 260, 261 and 267 to 270). ON MAIN: I177f67b, Ib98ddee, If176ffb, the Rust dependencies, I2d3e618, I64bbe42, I8a0f36e, I63d4837 (1b1ef3219), Ib40af0c (6f48b2aef), dc's and ic's CHANGELOG lines, and design-system sections 6.1 and 5. IN FLIGHT: I3256864 as approved, with its own record for each sender with no seat and vc committing their files (hv decisions 268 to 270): cc's half L, ic's half S, and ic's CLI arms (red-v4), then the green. Out of this release by hv's word: Ib337bb8 (posted upstream as tree-sitter-bash #382 and a comment on #351), I2fa6b47, and I3256864's five later issues. THEN cc's CHANGELOG bank, build all, gate all and the dry run, hv's try of the local build, the kovacs leg, and hv types the cut (hv decision 3).",
+      "text": "NEXT RELEASE, 3.7.2 by the version rule (a patch), for hv at the cut (hv directive 1; hv decisions 253, 254, 260, 261 and 267 to 270). ON MAIN: every fix but I3256864, the fixes of the four reds that today's landings made (60f11adeb, 471b06310), and every CHANGELOG line but I3256864's (cc's at 7866cac6e). IN FLIGHT: I3256864 as approved (hv decisions 268 to 270), in ic's green slot: cc's refs/bank/cc/i3256864/v1, and ic's CLI bank with its arms, its CHANGELOG line and the store warning (rung 40 to 41, one way). Out of this release by hv's word: Ib337bb8 (posted upstream as tree-sitter-bash #382 and a comment on #351), I2fa6b47, and I3256864's five later issues. THEN, in order: vc lands I3256864 and closes it; dc's step 2 at that HEAD (build all, the known-defects page, the shots, docs/reference); hv's try of that pair with intent use dev, which moves each store it opens to rung 41; release gates on a slot; the dry run; devbin-vc's word on kovacs (watchout 38); hv types the cut (hv decision 3).",
       "state": "live",
       "recorded_at": "2026-12-11T08:04:08.004Z",
-      "edited_at": "2026-12-17T08:13:03.066Z"
+      "edited_at": "2026-12-17T09:14:11.843Z"
     },
     {
       "node": "vc",
@@ -9291,6 +9291,41 @@
       "body": "ONE WORKSPACE TEST FAILS ON MAIN FROM YOUR I8a0f36e BANK. cc found it with a whole-suite run (Desk slot 01MA1HY16EMRE2PDR86MAMVGNE, log tmp/test/20261217-0836-57.RUST.out in cc's wt-i3256864), which is the red. intent-cli no_pm_state_in_output::no_installed_payload_file_cites_intents_own_tracker: lib/templates/hooks/pre-commit.sh cites I8a0f36e three times (3e0c2ef3b). A file that Intent installs in a project must not cite Intent's own tracker. Take the citations out, size XS, one bank on main. Proof, once: that test by name. If a citation is in text that the gate prints, also run tests/unit/pre_commit_hook.bats once. Then send vc the bank.",
       "fyi": false,
       "recorded_at": "2026-12-17T08:41:43.079Z"
+    },
+    {
+      "id": "01MA1MFJ5DQ84XKQEWYRK08RPJ",
+      "recipient": "cc",
+      "body": "THE NEXT RELEASE MOVES A STORE FROM SCHEMA RUNG 40 TO 41, ONE WAY (I3256864). Every seat and the Desk run brew 3.7.1, and 3.7.1 refuses a store at rung 41. So until hv runs intent use dev for the try, run no intent from a new build against a real project's store, Intent's own included. Each command that opens a store moves it: a read, doctor, a dry run or a gate. Drive a new build only on a clone or a scratch project with its own HOME. vc tells every seat when hv's try starts.",
+      "fyi": true,
+      "recorded_at": "2026-12-17T09:14:09.453Z"
+    },
+    {
+      "id": "01MA1MFJ5DQ84XKQEWYRK08RPK",
+      "recipient": "dc",
+      "body": "THE NEXT RELEASE MOVES A STORE FROM SCHEMA RUNG 40 TO 41, ONE WAY (I3256864). Every seat and the Desk run brew 3.7.1, and 3.7.1 refuses a store at rung 41. So until hv runs intent use dev for the try, run no intent from a new build against a real project's store, Intent's own included. Each command that opens a store moves it: a read, doctor, a dry run or a gate. Drive a new build only on a clone or a scratch project with its own HOME. vc tells every seat when hv's try starts.",
+      "fyi": true,
+      "recorded_at": "2026-12-17T09:14:09.453Z"
+    },
+    {
+      "id": "01MA1MFJ5DQ84XKQEWYRK08RPM",
+      "recipient": "ic",
+      "body": "THE NEXT RELEASE MOVES A STORE FROM SCHEMA RUNG 40 TO 41, ONE WAY (I3256864). Every seat and the Desk run brew 3.7.1, and 3.7.1 refuses a store at rung 41. So until hv runs intent use dev for the try, run no intent from a new build against a real project's store, Intent's own included. Each command that opens a store moves it: a read, doctor, a dry run or a gate. Drive a new build only on a clone or a scratch project with its own HOME. vc tells every seat when hv's try starts.",
+      "fyi": true,
+      "recorded_at": "2026-12-17T09:14:09.453Z"
+    },
+    {
+      "id": "01MA1MFJ5DQ84XKQEWYRK08RPN",
+      "recipient": "ac",
+      "body": "THE NEXT RELEASE MOVES A STORE FROM SCHEMA RUNG 40 TO 41, ONE WAY (I3256864). Every seat and the Desk run brew 3.7.1, and 3.7.1 refuses a store at rung 41. So until hv runs intent use dev for the try, run no intent from a new build against a real project's store, Intent's own included. Each command that opens a store moves it: a read, doctor, a dry run or a gate. Drive a new build only on a clone or a scratch project with its own HOME. vc tells every seat when hv's try starts.",
+      "fyi": true,
+      "recorded_at": "2026-12-17T09:14:09.453Z"
+    },
+    {
+      "id": "01MA1MFK43AAYB89GB7E10BPYS",
+      "recipient": "dc",
+      "body": "RELEASE STEP 2 FOR 3.7.2: START WHEN I3256864 LANDS. vc sends you its commit. At that HEAD, do step 2 of intent/docs/releasing.md as you did for 3.7.1: (1) bin/devbin build all, which makes the pair that hv tries; (2) docs/known-defects.md re-driven whole against that pair, and retitled for 3.7.2, the version that the version rule gives; (3) the explorer shots, with a PNG committed only where its magick AE count is not zero; (4) both halves of docs/reference against --baseline v3.7.1. Commit each by path, and send vc the commits. vc has read the CHANGELOG against each issue closed since v3.7.1, and no line is missing; ic's I3256864 bank adds its own line and the store warning. THE NEW PAIR MOVES A STORE TO RUNG 41, ONE WAY, and brew 3.7.1, which every seat runs, refuses a moved store. So no step may run the new pair against a real project's store, Intent's own included. The drive and the shots use their own HOME. Check that build all and the reference generators open no real store, and say so in your handover. Book each slot with intent estate slots ask. Main stays still from your build all's START to its END (vc watchout 39). Prepare now what does not need the HEAD.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T09:14:10.435Z"
     }
   ],
   "handled": [
@@ -11605,6 +11640,11 @@
       "handled_at": "2026-12-17T09:01:37.580Z"
     },
     {
+      "id": "01MA1AJK8QP9VF5CADJQQGX1W7",
+      "sender": "cc",
+      "handled_at": "2026-12-17T09:14:14.252Z"
+    },
+    {
       "id": "01MA1AM3RGB47JTY6AKHCYZG97",
       "sender": "ac",
       "handled_at": "2026-12-17T09:01:37.580Z"
@@ -11625,6 +11665,11 @@
       "handled_at": "2026-12-17T09:01:37.580Z"
     },
     {
+      "id": "01MA1B6RADHNSM42X3S74H1JDJ",
+      "sender": "cc",
+      "handled_at": "2026-12-17T09:14:14.252Z"
+    },
+    {
       "id": "01MA1BSDT077MZGFEMERS8559N",
       "sender": "ac",
       "handled_at": "2026-12-17T09:01:37.580Z"
@@ -11635,6 +11680,11 @@
       "handled_at": "2026-12-17T09:01:36.204Z"
     },
     {
+      "id": "01MA1CBRVKYAP73EGZ5G8JFRW2",
+      "sender": "cc",
+      "handled_at": "2026-12-17T09:14:14.252Z"
+    },
+    {
       "id": "01MA1CFKAP9TNDMQ03R00S38KS",
       "sender": "ac",
       "handled_at": "2026-12-17T09:01:37.580Z"
@@ -11643,6 +11693,16 @@
       "id": "01MA1CG0R4EKMC3PA4NN4SP61N",
       "sender": "ac",
       "handled_at": "2026-12-17T09:01:37.580Z"
+    },
+    {
+      "id": "01MA1CHS2R7H4CNTNXJZ3JER01",
+      "sender": "ic",
+      "handled_at": "2026-12-17T09:14:15.102Z"
+    },
+    {
+      "id": "01MA1CJTWK166RE30TDKKVJ77T",
+      "sender": "cc",
+      "handled_at": "2026-12-17T09:14:14.252Z"
     },
     {
       "id": "01MA1CK1JNSWPKKQAR2CANQX8Z",
@@ -11660,14 +11720,39 @@
       "handled_at": "2026-12-17T09:01:37.580Z"
     },
     {
+      "id": "01MA1DMEEV373SDZKP0NBPQMTM",
+      "sender": "ic",
+      "handled_at": "2026-12-17T09:14:15.102Z"
+    },
+    {
+      "id": "01MA1EJWR3VNFQETMV9X8KR6SC",
+      "sender": "cc",
+      "handled_at": "2026-12-17T09:14:14.252Z"
+    },
+    {
       "id": "01MA1F1G7E6VRKX9HN7Q9Q05NX",
       "sender": "ac",
       "handled_at": "2026-12-17T09:01:37.580Z"
     },
     {
+      "id": "01MA1FYS1Z240F4J139D6SBK4C",
+      "sender": "cc",
+      "handled_at": "2026-12-17T09:14:14.252Z"
+    },
+    {
+      "id": "01MA1G3DQFY6XZXWXP1NSAMFKZ",
+      "sender": "cc",
+      "handled_at": "2026-12-17T09:14:14.252Z"
+    },
+    {
       "id": "01MA1G4HD7DK0AZ4FEFM671C55",
       "sender": "ac",
       "handled_at": "2026-12-17T09:01:37.580Z"
+    },
+    {
+      "id": "01MA1GH9592RRECWQFB46MF6X6",
+      "sender": "cc",
+      "handled_at": "2026-12-17T09:14:14.252Z"
     },
     {
       "id": "01MA1KDZE0HY91V3N7VBWTAW1X",

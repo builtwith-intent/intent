@@ -1,0 +1,20 @@
+{
+  "id": "01MA1MFJ5DQ84XKQEWYRK08RPH",
+  "ts": "2026-12-17T09:14:09.453Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "THE NEXT RELEASE MOVES A STORE FROM SCHEMA RUNG 40 TO 41, ONE WAY (I3256864). Every seat and the Desk run brew 3.7.1, and 3.7.1 refuses a store at rung 41. So until hv runs intent use dev for the try, run no intent from a new build against a real project's store, Intent's own included. Each command that opens a store moves it: a read, doctor, a dry run or a gate. Drive a new build only on a clone or a scratch project with its own HOME. vc tells every seat when hv's try starts.",
+    "recipients": [
+      "cc",
+      "dc",
+      "ic",
+      "ac"
+    ]
+  }
+}
