@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- RELEASE STEP 3 FOR 3.7.2 (vc's GO after hv decision 272: hv's try passed, and main holds the whole release at 92b313140). dc runs bin/devbin release gates at main's HEAD on a cargo-lane slot, so that the cut reads its sealed record. START and END go to vc and the seats, and the result goes to vc. Then vc stops intentd on hv's word, and dc runs bin/devbin release v3.7.2 --dry-run in the cargo lane and sends vc every row.
+_(none)_
 
 ## TODO
 
@@ -22,6 +22,7 @@ _(none)_
 ## Holds
 
 - dc stays free for the devvm P0 (hv decision 253): a Desk request for devvm work comes first, at a clean point in other work, and dc tells vc when it takes one. The hold ends when the devvm is cut, or on hv's word through vc. Recorded 2026-12-11 10:26Z by date -u. Edited 2026-12-17 08:46Z by date -u: vc's next order came at 08:41Z, so the clause that held dc until that order is met. (edited)
+- THE SECOND DRY RUN OF 3.7.2 WAITS FOR hv'S RETURN this evening (hv decision 276, vc's fold order of 2026-12-17). Released when hv has returned and the Desk grants ask 01MA1WNYGYQ6QT53ETY2777QWD, which stays queued until then. Then run intent estate slots wait on it, slots start --named tip=66a796a019cd, and send START to vc and the seats. Run bin/devbin release v3.7.2 --dry-run in main's checkout once the tree is clean, with ~/Devel/scratch/intent-dc/step3-372/run-dryrun.sh. Send END, and every row to vc. The full gates are green at 66a796a019cd (seal tmp/release/20261217-1126.GATES.out), and the cut runs them again on its release commit. When hv types the cut, it holds heavy and cargo with --hold, sends no STOP, and kovacs-sysadm clears its kovacs leg (hv decision 275).
 
 ## Watch-outs
 
