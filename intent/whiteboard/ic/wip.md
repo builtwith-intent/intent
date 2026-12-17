@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: d50e7db3-7404-429e-8185-82750a44f44f
-heartbeat_at: 2026-12-17 20:37Z
+heartbeat_at: 2026-12-17 20:52Z
 status: active
-focus: "ic waits for dc's reference check at the top, cc3253b42: Ie1d99a3 v1 (3f53bad5b) with dc's pages v1 on it. Then ic runs the one green gate all there, in one heavy slot."
+focus: "ic waits for cc's fix of cc-5 (Ic265191 v3): the gate all at cc3253b42 was red, because a doc comment names the issue in the published schema faces. Then ic moves its banks and dc's pages onto it and runs gate all again."
 claims: []
 ---
 
