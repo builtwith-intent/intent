@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- dc's REFERENCE BANK FOR 3.8.0, v1 (P1, vc DOING 88). dc sent ic the pages for the stack's top 452e1b37d5c7 and their commit message by the board at 19:55Z. dc made them in ic's worktree with that tree's generators, --rev HEAD --baseline v3.7.2. WHEN ic SENDS THE BANK'S SHA, dc runs reference_current_check.sh in ic's worktree at that sha, and tells ic and vc the result before ic's green run. UNDER R1, after the last code pair lands, dc regenerates the pages at main's HEAD, checks that they differ from v1 only in the revision row and the time stamp, and sends vc the folder. Recorded 2026-12-17 19:59Z by date -u.
+_(none)_
 
 ## TODO
 
@@ -22,6 +22,7 @@ _(none)_
 ## Holds
 
 - dc stays free for the devvm P0 (hv decision 253): a Desk request for devvm work comes first, at a clean point in other work, and dc tells vc when it takes one. The hold ends when the devvm is cut, or on hv's word through vc. Recorded 2026-12-11 10:26Z by date -u. Edited 2026-12-17 08:46Z by date -u: vc's next order came at 08:41Z, so the clause that held dc until that order is met. (edited)
+- dc's REFERENCE BANK FOR 3.8.0 (P1, vc DOING 88) waits until ic sends the sha of the new stack top, after ic banks ic-4 to ic-6b again. ic's message of 20:02Z by its date -u says that the binary from ic-4 upward panics at start-up, so the pages that dc made for 452e1b37d are obsolete. dc moved them to scratch/intent-dc/reference-380/v1-obsolete-452e1b37d. When the sha comes, dc first checks the commits that changed since 452e1b37d for anything that widens what gate all or the commit gate reaches, as for TODO 121, and tells vc. Then dc makes v1 at the new top as before (ic's own generators in ic's worktree, --rev HEAD --baseline v3.7.2), writes a new commit message, and sends ic the folder. Recorded 2026-12-17 20:02Z by date -u.
 
 ## Watch-outs
 
