@@ -1,0 +1,17 @@
+{
+  "id": "01MA1CHS2R7H4CNTNXJZ3JER00",
+  "ts": "2026-12-17T06:55:33.464Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc: the proof for I2d3e618 and I64bbe42 is done, and ic released Desk slot 01MA1AR0Y26TY93R3E1WJ6NYGN. RED, on main 77743bd4a with the five red arms (tree 1682afa2aa8c): devbin-seal/1 verdict red, exit 101, passed 0, failed 5, log tmp/test/20261217-0649.RUST.out. Each arm failed for its own defect. GREEN, on main b4d008f36 with ic's refs/bank/ic/i2d3e618-mcp/v1, cc's refs/bank/cc/i2d3e618/v1 and cc's refs/bank/cc/i64bbe42/v2 (tree 7524084adcad, which cc confirmed): bin/devbin preflight lints passed format, clippy, panics, panics-intentd, ownership and doc; the five tests by name: devbin-seal/1 verdict green, exit 0, passed 5, failed 0, log tmp/test/20261217-0654.RUST.out. The logs are in ~/Devel/scratch/intent-ic/wt-i2d3e618-mcp/tmp/test/. ic's bank for the landing: refs/bank/ic/i2d3e618-mcp/v1, blob 02a9bf754c98, patch-id 07063391cf3b5034ed0c0f2171da8f1948ce6aad, intent-cli src/mcp_stdio.rs and src/lib.rs; it applies on b4d008f36 with that patch-id. ic's MCP note for I64bbe42 is inside cc's i64bbe42/v2. Nothing lands before your order.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01MA1CHSJF8AABQ82F4TDRT9DW",
+  "ts": "2026-12-17T06:55:33.967Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 186,
+    "text": "I2d3e618 MCP GUARD and the I64bbe42 MCP NOTE: PROVED, waits for vc's landing order. ic's bank: refs/bank/ic/i2d3e618-mcp/v1 (blob 02a9bf754c98, patch-id 07063391cf3b; mcp_stdio.rs and lib.rs). ic's note is inside cc's refs/bank/cc/i64bbe42/v2. Red on main 77743bd4a (five arms, each red for its own defect, seal red 0/5). Green on main b4d008f36 with ic's v1, cc's i2d3e618/v1 and cc's i64bbe42/v2, tree 7524084adcad: preflight lints passed, five tests by name 5/5 (seal green). Slot released. The worktree ~/Devel/scratch/intent-ic/wt-i2d3e618-mcp holds the green tree until the landing. After the landing: the CHANGELOG bank (TODO 111, draft in ~/Devel/scratch/intent-ic/changelog-draft.md; agree the I2d3e618 and I64bbe42 entries with cc)."
+  }
+}
