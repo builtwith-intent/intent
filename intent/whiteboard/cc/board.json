@@ -3564,8 +3564,17 @@
       "kind": "watchout",
       "seq": 60,
       "text": "Until hv runs intent use dev for the try, run no intent from a new build against a real project's store, Intent's own included (vc's announce, 2026-12-17). I3256864 moves a store from rung 40 to 41, one way, and brew 3.7.1 refuses rung 41. Each command that opens a store moves it. Drive a new build only on a clone or a scratch project with its own HOME.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-17T10:00:49.368Z",
       "recorded_at": "2026-12-17T09:16:31.969Z"
+    },
+    {
+      "node": "cc",
+      "kind": "watchout",
+      "seq": 61,
+      "text": "Until 3.7.2 ships from brew, use intent through Bash only (vc's announce, 2026-12-17 10:00Z by date -u). hv ran intent use dev, so the shell runs the new build and Intent's store is at rung 41. This session's intent MCP server still runs 3.7.1, and the store refuses it. For a code lookup, run intent search in Bash, as AGENTS.md says for a project with no server.",
+      "state": "live",
+      "recorded_at": "2026-12-17T10:00:50.000Z"
     }
   ],
   "sent": [
@@ -7287,6 +7296,11 @@
       "id": "01MA1MPMTT81AVWNP6CGHQ0MX4",
       "sender": "vc",
       "handled_at": "2026-12-17T09:22:54.870Z"
+    },
+    {
+      "id": "01MA1Q44WS4M90CEGDYSH9XV08",
+      "sender": "vc",
+      "handled_at": "2026-12-17T10:00:50.956Z"
     }
   ]
 }

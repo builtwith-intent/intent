@@ -1,0 +1,15 @@
+{
+  "id": "01MA1Q512G9X5FF0KH4GR1SWXB",
+  "ts": "2026-12-17T10:00:50.000Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "Until 3.7.2 ships from brew, use intent through Bash only (vc's announce, 2026-12-17 10:00Z by date -u). hv ran intent use dev, so the shell runs the new build and Intent's store is at rung 41. This session's intent MCP server still runs 3.7.1, and the store refuses it. For a code lookup, run intent search in Bash, as AGENTS.md says for a project with no server."
+  }
+}
