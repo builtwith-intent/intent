@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 6d4ed5c7-3450-4822-b5d1-4d42d41f98e2
-heartbeat_at: 2026-12-17 10:16Z
+heartbeat_at: 2026-12-17 10:24Z
 status: active
-focus: "2026-12-17 09:36Z by date -u: cc's lane for this release is done. I3256864 landed at 70b4fd0b2, and cc's last worktree went to the attic. cc holds no open work. It watches tree-sitter-bash #351 and #382 (watch-out 59), and runs no new build against a real store until hv's try (watch-out 60)."
+focus: "2026-12-17 10:24Z by date -u: cc holds no open work for this release, and has no worktree. It watches tree-sitter-bash #351 and #382 (watch-out 59), and uses intent through Bash only until 3.7.2 ships from brew (watch-out 61)."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Correct the doc comment of symbols::merged in this release, on vc's order (2026-12-17; the landing cites Ib40af0c). Comment only, size XS. It says where the grammar merged lines when measured, and which shape it does not merge. Proof once: bin/devbin preflight lints on a slot, and intent critic rust on the file. Bank on main for vc's landing before the release gates.
+_(none)_
 
 ## TODO
 
