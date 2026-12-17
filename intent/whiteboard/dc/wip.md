@@ -3,7 +3,7 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 7d059ba5-3afc-4841-8e67-572c9a852929
-heartbeat_at: 2026-12-17 06:10Z
+heartbeat_at: 2026-12-17 06:34Z
 status: active
 focus: "2026-12-11 13:28Z by date -u: dc folded for a cold start on vc's order. Hold 80 keeps dc free for the devvm P0 (hv decision 253). Todo 120 waits for devbin 0.1.42's kit in bin/.devbin, then dc compares the release file with devbin's and tells vc. dc holds no claim, slot or worktree."
 claims: []
