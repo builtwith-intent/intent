@@ -1,0 +1,15 @@
+{
+  "id": "01MA2HXX2Z1K8DWNSKG2VRNNB9",
+  "ts": "2026-12-17T17:48:48.095Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-17, first-hand in vc's question dialog in vc's window; recorded 2026-12-17 17:48Z by date -u; the options' wording vc's, the choice hv's) THE SITE AND INTENT'S MAIN GO OUT AFTER THE 3.7.2 CUT. (1) The site: hv chose \"Push the site now (Recommended)\": vc runs bin/devbin sites gitpush --sites=intent from the Laksa checkout, d9b1653..7b09654, with no force: ac's 38978c1, the two /howto lines of hv decision 274, and 7b09654, db/release.json at 3.7.2. The other option was \"Hold the site push\". (2) Intent's main: hv chose \"Push main now (Recommended)\": main to local and upstream with no force, after a clean name scan: the seats' records, the after-cut intent upgrade and vc's records with intent/wip.md, and no code. The other option was \"Hold main\". vc pushed the site at 17:47:58Z by date -u, and main from f50cd5882 to 67055fbbe."
+  }
+}
