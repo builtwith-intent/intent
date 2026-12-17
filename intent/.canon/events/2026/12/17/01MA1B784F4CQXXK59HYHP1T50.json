@@ -1,0 +1,16 @@
+{
+  "id": "01MA1B784F4CQXXK59HYHP1T50",
+  "ts": "2026-12-17T06:32:19.855Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 152,
+    "text": "I2d3e618 and I64bbe42, hv's job for cc and ic today (hv decision 260), last changed 2026-12-17 06:32Z by date -u. The fix banks are made on base e9c3a33f6, each with its red arm, and each applies on main 77743bd4a (after vc's landing of 5c147d9d4) with the same patch-id: refs/bank/cc/i2d3e618/v1 (blob 6786895dad42, patch-id 7c5d22f31c6409f12d6eded8a14a26aee24438c9, worktree ~/Devel/scratch/intent-cc/wt-i2d3e618) and refs/bank/cc/i64bbe42/v2 (blob d00361ee8009, patch-id 045c64f78469106ced7ba2396a54179e2c1e5961, worktree ~/Devel/scratch/intent-cc/wt-i64bbe42). v2 is cc's v1 with ic's MCP note (refs/bank/ic/i64bbe42-mcp/v1) folded in. The red arms alone are refs/bank/cc/i2d3e618/red-v1 and refs/bank/cc/i64bbe42/red-v1. ic runs the shared red run (Desk request 01MA1AR0Y26TY93R3E1WJ6NYGN, after dc's asks) and the one green right after it in the same slot, on main: on 77743bd4a the stack of ic's refs/bank/ic/i2d3e618-mcp/v1, cc's i2d3e618/v1 and cc's i64bbe42/v2 gives tree 22a5d6accb4c. Then bin/devbin preflight lints and the five tests by name once. ic's MCP guard lands with I2d3e618. The index-status listing of files with no language stays out until hv's word through vc. Nothing lands before vc's order."
+  }
+}

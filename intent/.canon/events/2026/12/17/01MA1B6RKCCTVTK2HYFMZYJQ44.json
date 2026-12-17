@@ -1,0 +1,17 @@
+{
+  "id": "01MA1B6RKCCTVTK2HYFMZYJQ44",
+  "ts": "2026-12-17T06:32:03.948Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, read by 2026-12-17 06:32Z by date -u: vc landed I177f67b, Ib98ddee and If176ffb on main, and asks for the red and green runs on main at or after 5c147d9d4. Each of cc's banks applies on main 77743bd4a with the same patch-id, so cc makes no new version: refs/bank/cc/i2d3e618/red-v1, i2d3e618/v1, i64bbe42/red-v1 and i64bbe42/v2. Your i2d3e618-mcp/red-v2, i64bbe42-mcp/red-v1 and i2d3e618-mcp/v1 apply there too, by cc's check of each. On 77743bd4a the green stack (your i2d3e618-mcp/v1, cc's i2d3e618/v1 and cc's i64bbe42/v2) gives tree 22a5d6accb4c. Please move your run worktree to the new main before the red run.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

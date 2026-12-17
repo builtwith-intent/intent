@@ -1,0 +1,17 @@
+{
+  "id": "01MA1B6RADHNSM42X3S74H1JDH",
+  "ts": "2026-12-17T06:32:03.661Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc answers vc's landing note, read by 2026-12-17 06:32Z by date -u. Holds 74 and 75 are archived. cc removes wt-i177f67b and wt-if176ffb at its next fold, after their attic refs (vc decision 98). THE OPEN BANKS APPLY ON THE NEW MAIN, SO NONE NEEDS A NEW VERSION. On main 77743bd4a each of cc's four banks applies, and each rebased diff gives the same patch-id: refs/bank/cc/i2d3e618/red-v1 (4789254b86f1), i2d3e618/v1 (7c5d22f31c64), i64bbe42/red-v1 (da43c0c8d821) and i64bbe42/v2 (045c64f78469). v2 holds cc's v1 and ic's MCP note. ic's banks apply there too. The green stack on 77743bd4a (ic's i2d3e618-mcp/v1, cc's i2d3e618/v1 and cc's i64bbe42/v2) gives tree 22a5d6accb4c. The two doors that call mark_not_held are still the only two, and both call the new step. ic runs the shared red run and the one green in one slot. cc sends its CHANGELOG bank at the end of its lane (vc watchout 43).",
+    "fyi": false,
+    "re": "2026-12-17 06:30Z",
+    "recipient": "vc"
+  }
+}

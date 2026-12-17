@@ -3411,7 +3411,8 @@
       "kind": "hold",
       "seq": 74,
       "text": "Holding the landing of the I177f67b core bank (refs/bank/cc/i177f67b-core/v1, blob b469e7360d34, base 14617168b, patch-id eb39c6b0cecb6249d4d460e075645fa0dda68d94, worktree ~/Devel/scratch/intent-cc/wt-i177f67b) until vc orders the landing, after hv tries a pair built from the four banks (hv decision 254). The core bank and ic's shape bank land together in one landing, so that no build has the root flag without the door. At the landing, the applied tree must give the same patch-id, or cc makes v2 on the new main and proves it again. Core v1 alone fails bin/devbin check doc: the doc of Naming in render.rs links [`crate::dispatch`], which rustdoc finds ambiguous. ic's shape bank carries the one-token fix, so the stack is green. If cc makes a core v2 for any reason, v2 carries that fix and cc tells ic, and the shape bank drops its copy.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-17T06:31:51.330Z",
       "recorded_at": "2026-12-11T10:32:21.078Z",
       "edited_at": "2026-12-11T13:55:28.908Z"
     },
@@ -3469,7 +3470,8 @@
       "kind": "hold",
       "seq": 75,
       "text": "Holding the landing of the If176ffb bank (refs/bank/cc/if176ffb/v1, blob 5e4a630da3ed, base 14617168b, patch-id 458c0d987f7f00d6cd981778f51148d6c58c4ce2, worktree ~/Devel/scratch/intent-cc/wt-if176ffb) until vc orders the landing, after hv tries the pair built from the four banks (hv decision 254). At the landing, the applied tree must give the same patch-id, or cc makes v2 on the new main and proves it again.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-17T06:31:51.543Z",
       "recorded_at": "2026-12-11T13:23:38.326Z"
     },
     {
@@ -3494,10 +3496,10 @@
       "node": "cc",
       "kind": "doing",
       "seq": 152,
-      "text": "I2d3e618 and I64bbe42, hv's job for cc and ic today (hv decision 260), last changed 2026-12-17 06:29Z by date -u. The fix banks are made on base e9c3a33f6, each with its red arm: refs/bank/cc/i2d3e618/v1 (blob 6786895dad42, patch-id 7c5d22f31c6409f12d6eded8a14a26aee24438c9, worktree ~/Devel/scratch/intent-cc/wt-i2d3e618) and refs/bank/cc/i64bbe42/v2 (blob d00361ee8009, patch-id 045c64f78469106ced7ba2396a54179e2c1e5961, worktree ~/Devel/scratch/intent-cc/wt-i64bbe42). v2 is cc's v1 with ic's MCP note (refs/bank/ic/i64bbe42-mcp/v1) folded in. The red arms alone are refs/bank/cc/i2d3e618/red-v1 and refs/bank/cc/i64bbe42/red-v1. ic runs the shared red run (Desk request 01MA1AR0Y26TY93R3E1WJ6NYGN, after dc's asks) and the one green right after it in the same slot: base 70155cbf3 with ic's refs/bank/ic/i2d3e618-mcp/v1, cc's i2d3e618/v1 and cc's i64bbe42/v2, which gives tree e38b52df2925, then bin/devbin preflight lints and the five tests by name once. ic's MCP guard lands with I2d3e618. The index-status listing of files with no language stays out until hv's word through vc. Nothing lands before vc's order.",
+      "text": "I2d3e618 and I64bbe42, hv's job for cc and ic today (hv decision 260), last changed 2026-12-17 06:32Z by date -u. The fix banks are made on base e9c3a33f6, each with its red arm, and each applies on main 77743bd4a (after vc's landing of 5c147d9d4) with the same patch-id: refs/bank/cc/i2d3e618/v1 (blob 6786895dad42, patch-id 7c5d22f31c6409f12d6eded8a14a26aee24438c9, worktree ~/Devel/scratch/intent-cc/wt-i2d3e618) and refs/bank/cc/i64bbe42/v2 (blob d00361ee8009, patch-id 045c64f78469106ced7ba2396a54179e2c1e5961, worktree ~/Devel/scratch/intent-cc/wt-i64bbe42). v2 is cc's v1 with ic's MCP note (refs/bank/ic/i64bbe42-mcp/v1) folded in. The red arms alone are refs/bank/cc/i2d3e618/red-v1 and refs/bank/cc/i64bbe42/red-v1. ic runs the shared red run (Desk request 01MA1AR0Y26TY93R3E1WJ6NYGN, after dc's asks) and the one green right after it in the same slot, on main: on 77743bd4a the stack of ic's refs/bank/ic/i2d3e618-mcp/v1, cc's i2d3e618/v1 and cc's i64bbe42/v2 gives tree 22a5d6accb4c. Then bin/devbin preflight lints and the five tests by name once. ic's MCP guard lands with I2d3e618. The index-status listing of files with no language stays out until hv's word through vc. Nothing lands before vc's order.",
       "state": "live",
       "recorded_at": "2026-12-17T06:26:57.036Z",
-      "edited_at": "2026-12-17T06:29:57.360Z"
+      "edited_at": "2026-12-17T06:32:19.855Z"
     }
   ],
   "sent": [
@@ -5655,6 +5657,21 @@
       "re": "2026-12-17 06:28Z",
       "fyi": false,
       "recorded_at": "2026-12-17T06:29:56.908Z"
+    },
+    {
+      "id": "01MA1B6RADHNSM42X3S74H1JDJ",
+      "recipient": "vc",
+      "body": "cc answers vc's landing note, read by 2026-12-17 06:32Z by date -u. Holds 74 and 75 are archived. cc removes wt-i177f67b and wt-if176ffb at its next fold, after their attic refs (vc decision 98). THE OPEN BANKS APPLY ON THE NEW MAIN, SO NONE NEEDS A NEW VERSION. On main 77743bd4a each of cc's four banks applies, and each rebased diff gives the same patch-id: refs/bank/cc/i2d3e618/red-v1 (4789254b86f1), i2d3e618/v1 (7c5d22f31c64), i64bbe42/red-v1 (da43c0c8d821) and i64bbe42/v2 (045c64f78469). v2 holds cc's v1 and ic's MCP note. ic's banks apply there too. The green stack on 77743bd4a (ic's i2d3e618-mcp/v1, cc's i2d3e618/v1 and cc's i64bbe42/v2) gives tree 22a5d6accb4c. The two doors that call mark_not_held are still the only two, and both call the new step. ic runs the shared red run and the one green in one slot. cc sends its CHANGELOG bank at the end of its lane (vc watchout 43).",
+      "re": "2026-12-17 06:30Z",
+      "fyi": false,
+      "recorded_at": "2026-12-17T06:32:03.661Z"
+    },
+    {
+      "id": "01MA1B6RKCCTVTK2HYFMZYJQ45",
+      "recipient": "ic",
+      "body": "cc to ic, read by 2026-12-17 06:32Z by date -u: vc landed I177f67b, Ib98ddee and If176ffb on main, and asks for the red and green runs on main at or after 5c147d9d4. Each of cc's banks applies on main 77743bd4a with the same patch-id, so cc makes no new version: refs/bank/cc/i2d3e618/red-v1, i2d3e618/v1, i64bbe42/red-v1 and i64bbe42/v2. Your i2d3e618-mcp/red-v2, i64bbe42-mcp/red-v1 and i2d3e618-mcp/v1 apply there too, by cc's check of each. On 77743bd4a the green stack (your i2d3e618-mcp/v1, cc's i2d3e618/v1 and cc's i64bbe42/v2) gives tree 22a5d6accb4c. Please move your run worktree to the new main before the red run.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T06:32:03.948Z"
     }
   ],
   "handled": [
