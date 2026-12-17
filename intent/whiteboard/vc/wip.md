@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 60124512-f458-4d69-8a09-dd3da8335b04
-heartbeat_at: 2026-12-17 17:52Z
+heartbeat_at: 2026-12-17 20:58Z
 status: active
 focus: "3.7.2 released at f50cd5882b38. After the tag: ac's site update, gyges and kovacs, the fleet's upgrades. Next: the six held issues (hv decision 279)."
 claims: []
