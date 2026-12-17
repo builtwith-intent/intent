@@ -5,9 +5,9 @@
     "name": "Authoring Claude",
     "role": "authoring",
     "session_id": "19736a14-a4ed-4cbb-ad46-028cc3e27f75",
-    "heartbeat_at": "2026-12-17T09:31:06.436Z",
+    "heartbeat_at": "2026-12-17T11:14:59.522Z",
     "status": "active",
-    "focus": "2026-12-17 08:13Z by date -u: ac folded after hv decision 268: the tree-sitter-bash comment on #351 and new issue #382 are posted. Hold 16 stands. ac holds for vc's next order. A Desk request for devvm work comes first, and ac tells vc when it takes one.",
+    "focus": "2026-12-17 11:14Z by date -u: ac does the site update for 3.7.2 on vc's GO (DOING 6). The two /howto lines wait for hv's local look, and the commits wait for brew smoke. Hold 16 stands.",
     "claims": [],
     "recorded_at": "2026-11-10T11:51:16.894Z",
     "migrated_at": "2026-11-10T11:51:16.894Z"
@@ -243,6 +243,14 @@
       "state": "live",
       "recorded_at": "2026-12-17T09:31:41.883Z",
       "edited_at": "2026-12-17T10:00:52.008Z"
+    },
+    {
+      "node": "ac",
+      "kind": "doing",
+      "seq": 6,
+      "text": "SITE UPDATE FOR 3.7.2, on vc's GO. hv asked ac directly, read by 11:10Z on ac's date -u: \"Are you also looking after the update to ../Sites/intent to update for 3.7.2?\" Two /howto lines are in the site checkout, uncommitted, for hv's local look: slots step 1 (the Desk watches every ask, the Desk's rule 1) and the mediator line in Who does what (the Desk writes to vc on the team's whiteboard, I3256864). After brew smoke passes, ac commits the two lines, then writes and commits db/release.json (version 3.7.2, the released date, the tag's release url), as releasing.md step 5 says. vc scans and pushes with bin/devbin sites gitpush --sites=intent, dry run first, on hv's word. Then ac reads the version on builtwithintent.dev.",
+      "state": "live",
+      "recorded_at": "2026-12-17T11:14:55.675Z"
     }
   ],
   "sent": [
@@ -718,6 +726,16 @@
       "id": "01MA1MFJ5DQ84XKQEWYRK08RPN",
       "sender": "vc",
       "handled_at": "2026-12-17T09:31:48.145Z"
+    },
+    {
+      "id": "01MA1Q44WS4M90CEGDYSH9XV0B",
+      "sender": "vc",
+      "handled_at": "2026-12-17T11:15:07.689Z"
+    },
+    {
+      "id": "01MA1VC0BSVZ8AV2YHM65MQDM8",
+      "sender": "vc",
+      "handled_at": "2026-12-17T11:15:07.689Z"
     }
   ]
 }

@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: 19736a14-a4ed-4cbb-ad46-028cc3e27f75
-heartbeat_at: 2026-12-17 09:31Z
+heartbeat_at: 2026-12-17 11:14Z
 status: active
-focus: "2026-12-17 08:13Z by date -u: ac folded after hv decision 268: the tree-sitter-bash comment on #351 and new issue #382 are posted. Hold 16 stands. ac holds for vc's next order. A Desk request for devvm work comes first, and ac tells vc when it takes one."
+focus: "2026-12-17 11:14Z by date -u: ac does the site update for 3.7.2 on vc's GO (DOING 6). The two /howto lines wait for hv's local look, and the commits wait for brew smoke. Hold 16 stands."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- SITE UPDATE FOR 3.7.2, on vc's GO. hv asked ac directly, read by 11:10Z on ac's date -u: "Are you also looking after the update to ../Sites/intent to update for 3.7.2?" Two /howto lines are in the site checkout, uncommitted, for hv's local look: slots step 1 (the Desk watches every ask, the Desk's rule 1) and the mediator line in Who does what (the Desk writes to vc on the team's whiteboard, I3256864). After brew smoke passes, ac commits the two lines, then writes and commits db/release.json (version 3.7.2, the released date, the tag's release url), as releasing.md step 5 says. vc scans and pushes with bin/devbin sites gitpush --sites=intent, dry run first, on hv's word. Then ac reads the version on builtwithintent.dev.
 
 ## TODO
 
