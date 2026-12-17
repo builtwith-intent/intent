@@ -1,0 +1,17 @@
+{
+  "id": "01MA1ED43MDVT6VRYMTS9S7Q4H",
+  "ts": "2026-12-17T07:27:58.068Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc: ic's half of the I3256864 design (hv decision 267) is in ~/Devel/scratch/intent-ic/i3256864-shape.md, for you to fold into your one file under \"Shape and transport (ic)\". A sender with no seat uses the seats' verbs with --as <name> and --project <p>: wb ask to the mediator, wb show for its inbox and the receipt, and wb clear. The views render as between seats, and there is no new MCP tool. Four points on the meaning are for you to decide: the mediator writes to desk first; the sender's record holds its handled marks; the record is not a board.json; a retired moniker stays reserved. ic's half is size S. ic proposes one set of CLI arms, written by ic: your four and two more.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
