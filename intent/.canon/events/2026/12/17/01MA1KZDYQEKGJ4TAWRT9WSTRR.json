@@ -1,0 +1,16 @@
+{
+  "id": "01MA1KZDYQEKGJ4TAWRT9WSTRR",
+  "ts": "2026-12-17T09:05:20.855Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 188,
+    "text": "I3256864 BUILD (hv decisions 268 to 270; vc's orders of 2026-12-17): THE GREEN RUNS in Desk slot 01MA1KYQT0PT5HMRGP3HV3QE7W, in ~/Devel/scratch/intent-ic/wt-i2d3e618-mcp: main 24b69e721 with cc's core bank refs/bank/cc/i3256864/v1 and ic's half (patch-id 5de8e00a9e3d). It runs bin/devbin preflight lints, then the workspace suite once, because ic's half changes the dispatch table and the three wb verbs. intent critic rust is clean on both banks' files. ic's half: --as on wb ask and wb clear, the --project refusal lifted by --as, the CLI routing, the wb show render and its MCP call, the node-or-sender argument type, TERMS.md, the whiteboard skill and the CHANGELOG. The CHANGELOG carries the entry whose core words cc agreed, and the store warning at the section's head (vc: option A). The arms are red-v4 with the WbNoSeatFromSeat check that cc asked for. NEXT: bank ic's half as v1, then send vc both banks with the seal."
+  }
+}

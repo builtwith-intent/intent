@@ -4177,10 +4177,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 188,
-      "text": "I3256864 BUILD (hv decisions 268, 269 and 270; vc's orders of 2026-12-17): ic's half is written in ~/Devel/scratch/intent-ic/wt-i3256864-cli and waits for cc's API bank before it compiles. The seam is agreed (cc's word in ic's inbox; no_seat_mark is a facade method). ic's half holds --as on wb ask and wb clear, the --project refusal lifted by --as, the CLI routing, the wb show render for a sender with no seat and its MCP call, TERMS.md, the whiteboard skill and the CHANGELOG line. ONE RULE FOR ALL (hv 270): a sender with no seat commits nothing. Its files print as re-rendered (<mediator>'s), and the mediator's next write prints them under wrote:. RED DONE: red-v1 failed 6 of 6 on main 8c54c31ac for the right reason. refs/bank/ic/i3256864/red-v4 adds the checks of hv 269 and 270 to arms 1 and 3, with no new run (vc decision 149). The later issues are filed: Ib1573e7, Ic265191, I0cc4fbb, Ib1e1816 and I6aae4d7. NEXT: compile against cc's API bank, bank ic's v1, then the green with preflight lints and intent critic rust on the banks' files.",
+      "text": "I3256864 BUILD (hv decisions 268 to 270; vc's orders of 2026-12-17): THE GREEN RUNS in Desk slot 01MA1KYQT0PT5HMRGP3HV3QE7W, in ~/Devel/scratch/intent-ic/wt-i2d3e618-mcp: main 24b69e721 with cc's core bank refs/bank/cc/i3256864/v1 and ic's half (patch-id 5de8e00a9e3d). It runs bin/devbin preflight lints, then the workspace suite once, because ic's half changes the dispatch table and the three wb verbs. intent critic rust is clean on both banks' files. ic's half: --as on wb ask and wb clear, the --project refusal lifted by --as, the CLI routing, the wb show render and its MCP call, the node-or-sender argument type, TERMS.md, the whiteboard skill and the CHANGELOG. The CHANGELOG carries the entry whose core words cc agreed, and the store warning at the section's head (vc: option A). The arms are red-v4 with the WbNoSeatFromSeat check that cc asked for. NEXT: bank ic's half as v1, then send vc both banks with the seal.",
       "state": "live",
       "recorded_at": "2026-12-17T07:27:58.302Z",
-      "edited_at": "2026-12-17T08:12:57.476Z"
+      "edited_at": "2026-12-17T09:05:20.855Z"
     },
     {
       "node": "ic",
@@ -4195,7 +4195,8 @@
       "kind": "doing",
       "seq": 189,
       "text": "MAIN REDS (vc's order of 2026-12-17): three tests fail on main from ic's landings. ic's fix is banked as refs/bank/ic/main-reds/v1 on 054e61b18, and the critic is clean on its files. (1) no_second_resolver_exists: the MCP guard's test and Ib98ddee's render test spelled the address scheme. They now build the address through intentsvcs::address. (2) the_door_set_is_the_facades_own_and_announces_a_fifth: Facade::edit_in_place goes into NOT_DOORS for edit's reason, as ic proposes to cc. cc's word is pending. (3) a_slots_parent_carries_only_the_flags_its_bare_command_reads: the test now leaves out the copies of root-level flags (I177f67b), which the spine's own test guards. NEXT: the tests by name and preflight lints in slot 01MA1K0SQ3W38BKNJ57HDJWTM8, then the report to vc.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-17T09:05:18.139Z",
       "recorded_at": "2026-12-17T08:49:17.962Z"
     }
   ],
