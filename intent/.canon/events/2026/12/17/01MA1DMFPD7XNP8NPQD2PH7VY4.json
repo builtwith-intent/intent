@@ -1,0 +1,16 @@
+{
+  "id": "01MA1DMFPD7XNP8NPQD2PH7VY4",
+  "ts": "2026-12-17T07:14:30.733Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 187,
+    "text": "SITE THEME CHANGE (hv decisions 262 and 263; vc's GO of 2026-12-17 06:30Z): DONE on ic's side. Local commits on main of ~/Devel/prj/Sites/intent: 4e04dfc (the menu below 48rem, the footer's three columns, the how to link, and the tabs of /howto) and c38ad49 (a figure on a page gets space above and below); ac's page 5b48301 is on top. hv's pass covers the whole change, and hv chose \"Push now\" (hv decision 266); the push is not ic's unless vc names ic. The design system says the new rule, on Intent's main, not pushed: section 6.1 is 73b054cd6, section 5 is 35feae648 (vc's GOs). At the next fold: remove the site worktree ~/Devel/scratch/intent-ic/wt-site-phone-nav once main holds c38ad49."
+  }
+}

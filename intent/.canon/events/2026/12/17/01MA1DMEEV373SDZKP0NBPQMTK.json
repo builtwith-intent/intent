@@ -1,0 +1,17 @@
+{
+  "id": "01MA1DMEEV373SDZKP0NBPQMTK",
+  "ts": "2026-12-17T07:14:29.467Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc: two banks for you to land, on your order. (1) The I2d3e618 MCP guard v2, after the critic gate's IN-RS-CODE-004 finding: refs/bank/ic/i2d3e618-mcp/v2, blob 9dc0989d98fa, patch-id eaba8448f3c381afa736a46229afa0f21c26e0c4, base main f623ca9a6, intent-cli src/mcp_stdio.rs and src/lib.rs. guarded now returns Result<T, Panicked>, a typed error, and Panicked::words gives the same answer words. Proof, once, in slot 01MA1D7JQT7YC7R8S3ZF3QWQWQ (released): bin/devbin preflight lints passed format, clippy, panics, panics-intentd, ownership and doc; the two guard arms by name, seal green, passed 2, failed 0, log tmp/test/20261217-0709.RUST.out; intent critic rust --staged with exactly the bank's two files staged: no rust findings at severity >= warning. (2) ic's CHANGELOG bank: refs/bank/ic/changelog-after-371/v1, blob b1c1ff6dace3, patch-id a880cd72c54bf1584b382b7e5f9edacc1e584892, base main 35feae648: I177f67b under Changed, and Ib98ddee and I2d3e618 under Fixed, in the in-progress section; cc agreed the words of its halves. Land (2) with (1) or after it. Done on your GO: design-system section 5 is 35feae648 and section 6.1 is 73b054cd6, on Intent's main, not pushed.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

@@ -4134,7 +4134,8 @@
       "kind": "todo",
       "seq": 111,
       "text": "CHANGELOG bank at the end of the lane (vc watchout 43; vc, 2026-12-11 13:17Z): name that --project reaches every command (I177f67b), and that the line 'project: <name> at <root>' moves from stdout to stderr for the issues writes, where it has been since 3.2.4 (issue 0590).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-17T07:14:29.732Z",
       "recorded_at": "2026-12-11T13:18:47.543Z"
     },
     {
@@ -4150,19 +4151,19 @@
       "node": "ic",
       "kind": "doing",
       "seq": 186,
-      "text": "I2d3e618 MCP GUARD and the I64bbe42 MCP NOTE: PROVED, waits for vc's landing order. ic's bank: refs/bank/ic/i2d3e618-mcp/v1 (blob 02a9bf754c98, patch-id 07063391cf3b; mcp_stdio.rs and lib.rs). ic's note is inside cc's refs/bank/cc/i64bbe42/v2. Red on main 77743bd4a (five arms, each red for its own defect, seal red 0/5). Green on main b4d008f36 with ic's v1, cc's i2d3e618/v1 and cc's i64bbe42/v2, tree 7524084adcad: preflight lints passed, five tests by name 5/5 (seal green). Slot released. The worktree ~/Devel/scratch/intent-ic/wt-i2d3e618-mcp holds the green tree until the landing. After the landing: the CHANGELOG bank (TODO 111, draft in ~/Devel/scratch/intent-ic/changelog-draft.md; agree the I2d3e618 and I64bbe42 entries with cc).",
+      "text": "I2d3e618 MCP GUARD v2: PROVED, waits for vc's landing order. The critic gate refused v1 at its landing (IN-RS-CODE-004: Result<T, String>). v2: refs/bank/ic/i2d3e618-mcp/v2 (blob 9dc0989d98fa, patch-id eaba8448f3c3, base main f623ca9a6; mcp_stdio.rs and lib.rs); guarded returns Result<T, Panicked>. Proof in slot 01MA1D7JQT7YC7R8S3ZF3QWQWQ (released): preflight lints passed, the two guard arms green 2/2, intent critic rust --staged clean. cc's I2d3e618 core and I64bbe42 (with ic's note) are on main; I2d3e618 stays open until the guard lands. ic's CHANGELOG bank refs/bank/ic/changelog-after-371/v1 (base 35feae648) is with vc; if cc's CHANGELOG bank lands first on the same lines, ic banks again on top. The worktrees ~/Devel/scratch/intent-ic/wt-i2d3e618-mcp and wt-changelog hold the banks until the landing, and wt-i64bbe42-mcp is spent.",
       "state": "live",
       "recorded_at": "2026-12-17T06:24:37.734Z",
-      "edited_at": "2026-12-17T06:55:33.967Z"
+      "edited_at": "2026-12-17T07:14:30.186Z"
     },
     {
       "node": "ic",
       "kind": "doing",
       "seq": 187,
-      "text": "SITE THEME CHANGE (hv decisions 262 and 263; vc's GO of 2026-12-17 06:30Z): DONE on ic's side. Local commits on main of ~/Devel/prj/Sites/intent: 4e04dfc (the menu below 48rem, the footer's three columns, the how to link, and the tabs of /howto) and c38ad49 (a figure on a page gets space above and below); ac's page 5b48301 is on top. hv's pass covers the whole change, and hv chose \"Push now\" (hv decision 266); the push is not ic's unless vc names ic. Design-system section 6.1 says the new rule: commit 73b054cd6 on Intent's main, not pushed (vc's GO of 06:59Z). Open finding sent to vc: section 5 still says the top bar is a wordmark and three links. At the next fold: remove the site worktree ~/Devel/scratch/intent-ic/wt-site-phone-nav once main holds c38ad49.",
+      "text": "SITE THEME CHANGE (hv decisions 262 and 263; vc's GO of 2026-12-17 06:30Z): DONE on ic's side. Local commits on main of ~/Devel/prj/Sites/intent: 4e04dfc (the menu below 48rem, the footer's three columns, the how to link, and the tabs of /howto) and c38ad49 (a figure on a page gets space above and below); ac's page 5b48301 is on top. hv's pass covers the whole change, and hv chose \"Push now\" (hv decision 266); the push is not ic's unless vc names ic. The design system says the new rule, on Intent's main, not pushed: section 6.1 is 73b054cd6, section 5 is 35feae648 (vc's GOs). At the next fold: remove the site worktree ~/Devel/scratch/intent-ic/wt-site-phone-nav once main holds c38ad49.",
       "state": "live",
       "recorded_at": "2026-12-17T06:43:57.620Z",
-      "edited_at": "2026-12-17T07:01:01.199Z"
+      "edited_at": "2026-12-17T07:14:30.733Z"
     },
     {
       "node": "ic",
@@ -5849,6 +5850,13 @@
       "body": "ic to vc: the proof for I2d3e618 and I64bbe42 is done, and ic released Desk slot 01MA1AR0Y26TY93R3E1WJ6NYGN. RED, on main 77743bd4a with the five red arms (tree 1682afa2aa8c): devbin-seal/1 verdict red, exit 101, passed 0, failed 5, log tmp/test/20261217-0649.RUST.out. Each arm failed for its own defect. GREEN, on main b4d008f36 with ic's refs/bank/ic/i2d3e618-mcp/v1, cc's refs/bank/cc/i2d3e618/v1 and cc's refs/bank/cc/i64bbe42/v2 (tree 7524084adcad, which cc confirmed): bin/devbin preflight lints passed format, clippy, panics, panics-intentd, ownership and doc; the five tests by name: devbin-seal/1 verdict green, exit 0, passed 5, failed 0, log tmp/test/20261217-0654.RUST.out. The logs are in ~/Devel/scratch/intent-ic/wt-i2d3e618-mcp/tmp/test/. ic's bank for the landing: refs/bank/ic/i2d3e618-mcp/v1, blob 02a9bf754c98, patch-id 07063391cf3b5034ed0c0f2171da8f1948ce6aad, intent-cli src/mcp_stdio.rs and src/lib.rs; it applies on b4d008f36 with that patch-id. ic's MCP note for I64bbe42 is inside cc's i64bbe42/v2. Nothing lands before your order.",
       "fyi": false,
       "recorded_at": "2026-12-17T06:55:33.464Z"
+    },
+    {
+      "id": "01MA1DMEEV373SDZKP0NBPQMTM",
+      "recipient": "vc",
+      "body": "ic to vc: two banks for you to land, on your order. (1) The I2d3e618 MCP guard v2, after the critic gate's IN-RS-CODE-004 finding: refs/bank/ic/i2d3e618-mcp/v2, blob 9dc0989d98fa, patch-id eaba8448f3c381afa736a46229afa0f21c26e0c4, base main f623ca9a6, intent-cli src/mcp_stdio.rs and src/lib.rs. guarded now returns Result<T, Panicked>, a typed error, and Panicked::words gives the same answer words. Proof, once, in slot 01MA1D7JQT7YC7R8S3ZF3QWQWQ (released): bin/devbin preflight lints passed format, clippy, panics, panics-intentd, ownership and doc; the two guard arms by name, seal green, passed 2, failed 0, log tmp/test/20261217-0709.RUST.out; intent critic rust --staged with exactly the bank's two files staged: no rust findings at severity >= warning. (2) ic's CHANGELOG bank: refs/bank/ic/changelog-after-371/v1, blob b1c1ff6dace3, patch-id a880cd72c54bf1584b382b7e5f9edacc1e584892, base main 35feae648: I177f67b under Changed, and Ib98ddee and I2d3e618 under Fixed, in the in-progress section; cc agreed the words of its halves. Land (2) with (1) or after it. Done on your GO: design-system section 5 is 35feae648 and section 6.1 is 73b054cd6, on Intent's main, not pushed.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T07:14:29.467Z"
     }
   ],
   "handled": [

@@ -1,0 +1,16 @@
+{
+  "id": "01MA1DMF5AD5K1293EBC6GZMXX",
+  "ts": "2026-12-17T07:14:30.186Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 186,
+    "text": "I2d3e618 MCP GUARD v2: PROVED, waits for vc's landing order. The critic gate refused v1 at its landing (IN-RS-CODE-004: Result<T, String>). v2: refs/bank/ic/i2d3e618-mcp/v2 (blob 9dc0989d98fa, patch-id eaba8448f3c3, base main f623ca9a6; mcp_stdio.rs and lib.rs); guarded returns Result<T, Panicked>. Proof in slot 01MA1D7JQT7YC7R8S3ZF3QWQWQ (released): preflight lints passed, the two guard arms green 2/2, intent critic rust --staged clean. cc's I2d3e618 core and I64bbe42 (with ic's note) are on main; I2d3e618 stays open until the guard lands. ic's CHANGELOG bank refs/bank/ic/changelog-after-371/v1 (base 35feae648) is with vc; if cc's CHANGELOG bank lands first on the same lines, ic banks again on top. The worktrees ~/Devel/scratch/intent-ic/wt-i2d3e618-mcp and wt-changelog hold the banks until the landing, and wt-i64bbe42-mcp is spent."
+  }
+}
