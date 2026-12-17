@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: d50e7db3-7404-429e-8185-82750a44f44f
-heartbeat_at: 2026-12-17 20:52Z
+heartbeat_at: 2026-12-17 21:09Z
 status: active
-focus: "ic waits for cc's fix of cc-5 (Ic265191 v3): the gate all at cc3253b42 was red, because a doc comment names the issue in the published schema faces. Then ic moves its banks and dc's pages onto it and runs gate all again."
+focus: "ic waits for the heavy lane (Laksa's release) to move ic-5, ic-6, ic-6b and Ie1d99a3 onto cc-5 v3 (0216c5bf2), with cc's Ie1d99a3 bank v2 (4538b784a) on top. Then dc's pages and one gate all. hv's try script is with vc."
 claims: []
 ---
 
