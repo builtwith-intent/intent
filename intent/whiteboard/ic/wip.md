@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- I3256864 (hv decisions 268 to 270): LANDED by vc at 70b4fd0b2, both banks in one commit; the issue is closed. ic sent vc the try steps for hv's try after intent use dev, with what each step must print (live and on vc's board). ic rehearsed them with the built pair in a throwaway project with its own HOME: the Desk's send, vc's answer and clear, the Desk's read and clear, and the two refusals, which wrote nothing. NEXT: hv's try. ic fixes what it finds. (edited)
+- I3256864 (hv decisions 268 to 270): LANDED by vc at 70b4fd0b2; the issue is closed. hv's try of 3.7.2 passed B2, ic's try steps (vc's e9f68f4ea). dc's release gates at a4ab533d4 are red at one intentsvcs test, which is I3256864's: the views test's walk does not examine the two views of a sender with no seat, and Intent's canon has one since B2. ic sent vc the cause and an XS fix in the test (live and on vc's board). NEXT: vc routes the fix. ic takes it if vc names ic. (edited)
 
 ## TODO
 

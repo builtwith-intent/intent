@@ -1,0 +1,17 @@
+{
+  "id": "01MA1TD88PFV684HHK1BG6MVE7",
+  "ts": "2026-12-17T10:57:45.238Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc: THE CAUSE OF THE 3.7.2 GATE RED (dc's gates at a4ab533d4), for your routing. Test: intentsvcs no_view_claims_to_be_truth::no_generated_view_names_a_generated_artefact_as_truth (the walk examined 1466 views where the generator renders 1468). The test reads the real project's canon. views::render_all now also renders, through the private fn no_seat_views (I3256864), two views for each sender with no seat: <mediator>/inbox.<sender>.md and <sender>/inbox.<mediator>.md. The test's board walk examines only seat-to-seat inboxes. Intent's canon got its first sender with no seat in hv's try B2 (c6533d328), so two views go unexamined. The product is not at fault. FIX, size XS, in the test: make views::no_seat_views pub, and in the walk add one examined view for each view it returns, checked against authored text that adds canon.no_seat to canon.boards. The files are cc's. ic can take it if you name ic.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

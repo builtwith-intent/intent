@@ -1,0 +1,16 @@
+{
+  "id": "01MA1TD8SF8QKD4W32ERKK1EWN",
+  "ts": "2026-12-17T10:57:45.775Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 188,
+    "text": "I3256864 (hv decisions 268 to 270): LANDED by vc at 70b4fd0b2; the issue is closed. hv's try of 3.7.2 passed B2, ic's try steps (vc's e9f68f4ea). dc's release gates at a4ab533d4 are red at one intentsvcs test, which is I3256864's: the views test's walk does not examine the two views of a sender with no seat, and Intent's canon has one since B2. ic sent vc the cause and an XS fix in the test (live and on vc's board). NEXT: vc routes the fix. ic takes it if vc names ic."
+  }
+}
