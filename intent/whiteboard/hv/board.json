@@ -2650,6 +2650,14 @@
       "text": "(hv, 2026-12-17, first-hand in vc's window except where a part names another channel; recorded 2026-12-17 17:57Z by date -u; hv's words verbatim in quotes, the rest vc's) hv'S ONE SEARCH PASSES, hv CUTS 3.7.2, intentd RUNS FROM BREW ON hv'S ASK, AND hv MOVES GYGES AND KOVACS. (1) The one search of hv decision 276: hv typed intent search \"moves all Claude-to-Claude messages\" in vc's window at about 15:40Z on vc's date -u. Its first hit was intent/whiteboard/vc/inbox.desk.md:7, the Desk's message, so the search half of I3256864 (cc's 8b61dde40) passes. (2) The cut (hv decision 3): hv pasted vc's line into the Herdr shell t9n from a phone, the run started at 16:52:49Z, and hv typed y at the confirm (the Desk read t9n). The run ended at 17:34:08Z with \"release: v3.7.2 is released.\", and hv pasted that end into vc's window. (3) After the cut, hv: \"Can you restart intentd, too, please?\" vc ran intent use brew and intent daemon restart, and intentd 3.7.2 runs from /opt/homebrew/bin under launchd. (4) hv: \"I'll get gyges and kovacs to update now.\" hv moves gyges and kovacs to brew 3.7.2, and vc does not. Parts (3) and (4) were read after the cut's END and before this record.",
       "state": "live",
       "recorded_at": "2026-12-17T17:57:04.180Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 282,
+      "text": "(hv, 2026-12-17, first-hand in vc's question dialog in vc's window; recorded 2026-12-17 18:01Z by date -u; the options' wording vc's, the choice hv's) THE RELEASE AFTER 3.7.2 IS 3.8.0. hv chose \"3.8.0 (Recommended)\": a minor version, because the six issues of hv decision 279 add new surface that existing projects see: the MCP tool that sends a board message is in every session, and index status shows new rows. The release also carries two new verbs (intent wb watch and intent estate inbox), the --relay flag and store rung 42, which brew 3.7.2 cannot open. The other option was \"3.7.3\", a patch as 3.7.1 and 3.7.2 were. ic-7, the one CHANGELOG bank, takes the heading 3.8.0.",
+      "state": "live",
+      "recorded_at": "2026-12-17T18:01:21.838Z"
     }
   ],
   "sent": [],

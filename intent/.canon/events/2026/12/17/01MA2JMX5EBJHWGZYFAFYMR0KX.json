@@ -1,0 +1,15 @@
+{
+  "id": "01MA2JMX5EBJHWGZYFAFYMR0KX",
+  "ts": "2026-12-17T18:01:21.838Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-17, first-hand in vc's question dialog in vc's window; recorded 2026-12-17 18:01Z by date -u; the options' wording vc's, the choice hv's) THE RELEASE AFTER 3.7.2 IS 3.8.0. hv chose \"3.8.0 (Recommended)\": a minor version, because the six issues of hv decision 279 add new surface that existing projects see: the MCP tool that sends a board message is in every session, and index status shows new rows. The release also carries two new verbs (intent wb watch and intent estate inbox), the --relay flag and store rung 42, which brew 3.7.2 cannot open. The other option was \"3.7.3\", a patch as 3.7.1 and 3.7.2 were. ic-7, the one CHANGELOG bank, takes the heading 3.8.0."
+  }
+}
