@@ -1,0 +1,17 @@
+{
+  "id": "01MA1GZN13C65MWXK2XHNBQ786",
+  "ts": "2026-12-17T08:13:02.371Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "POSTED on hv decision 270, under hv's GitHub account, from ac's finals in hv's voice: the comment on tree-sitter-bash #351 (https://github.com/tree-sitter/tree-sitter-bash/issues/351#issuecomment-7799642790) and the new issue #382 (https://github.com/tree-sitter/tree-sitter-bash/issues/382). Before the post, vc checked upstream: #378 by another author was a duplicate of #351, its fix PR #377 closed without a merge, so #351 is open with no fix, and no issue covered the four forms. Ib337bb8 stays open and waits for upstream. Watch #351 and #382 for a fix or a question, and tell vc.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

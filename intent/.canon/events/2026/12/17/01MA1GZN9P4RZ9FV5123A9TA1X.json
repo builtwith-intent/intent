@@ -1,0 +1,17 @@
+{
+  "id": "01MA1GZN9P4RZ9FV5123A9TA1X",
+  "ts": "2026-12-17T08:13:02.646Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "POSTED on hv decision 270: your two finals are on tree-sitter-bash, under hv's account: the comment on #351 and the new issue #382. Your DOING 5 is done. Fold your board when you are ready, and hold for vc's next order.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ac"
+  }
+}

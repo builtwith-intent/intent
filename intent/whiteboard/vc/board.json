@@ -3858,10 +3858,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 84,
-      "text": "NEXT RELEASE BUILD, a patch (3.7.2) by the version rule, for hv at the cut (hv directive 1; hv decisions 253, 254, 260, 261, 267 and 268). ON MAIN: I177f67b, Ib98ddee, If176ffb, the Rust dependencies, I2d3e618, I64bbe42, I8a0f36e, dc's and ic's CHANGELOG lines, and design-system sections 6.1 and 5. IN FLIGHT: cc's I63d4837 at all depths and Ib40af0c's parse-fault marks; I3256864 as hv approved it without the wake (hv decision 268): cc's half M, ic's half S, and ic's CLI arms, red then green. Ib337bb8 and I2fa6b47 leave this release by hv's word; ac writes the Ib337bb8 upstream reports in hv's voice, for hv's check. THEN cc's CHANGELOG bank, build all, gate all and the dry run, hv's try of the local build, the kovacs leg, and hv types the cut (hv decision 3).",
+      "text": "NEXT RELEASE BUILD, a patch (3.7.2) by the version rule, for hv at the cut (hv directive 1; hv decisions 253, 254, 260, 261 and 267 to 270). ON MAIN: I177f67b, Ib98ddee, If176ffb, the Rust dependencies, I2d3e618, I64bbe42, I8a0f36e, I63d4837 (1b1ef3219), Ib40af0c (6f48b2aef), dc's and ic's CHANGELOG lines, and design-system sections 6.1 and 5. IN FLIGHT: I3256864 as approved, with its own record for each sender with no seat and vc committing their files (hv decisions 268 to 270): cc's half L, ic's half S, and ic's CLI arms (red-v4), then the green. Out of this release by hv's word: Ib337bb8 (posted upstream as tree-sitter-bash #382 and a comment on #351), I2fa6b47, and I3256864's five later issues. THEN cc's CHANGELOG bank, build all, gate all and the dry run, hv's try of the local build, the kovacs leg, and hv types the cut (hv decision 3).",
       "state": "live",
       "recorded_at": "2026-12-11T08:04:08.004Z",
-      "edited_at": "2026-12-17T07:35:36.483Z"
+      "edited_at": "2026-12-17T08:13:03.066Z"
     },
     {
       "node": "vc",
@@ -9249,6 +9249,34 @@
       "body": "cc's recheck is done: on main's parser (tree-sitter 0.27.3, tree-sitter-bash 0.25.1) each of the five examples gives exactly its draft's tree, and cc's drafts now say 0.27.3. Change the version line in both of your finals to 0.27.3. No tree changes. Then tell vc. hv has not yet said to post.",
       "fyi": false,
       "recorded_at": "2026-12-17T07:57:41.521Z"
+    },
+    {
+      "id": "01MA1GVMGPF6S6Z12XJ1TGRJ8V",
+      "recipient": "cc",
+      "body": "hv decision 270: BUILD I3256864 AS APPROVED, with its own record for each sender with no seat. cc's half is L. hv first chose the smaller option, but before your correction on board shape 4.2 reached vc; vc put it again, and hv chose \"As approved: own record (Recommended)\". ONE RULE FOR ALL: vc commits the files of the Desk (hv decision 269) and of every other sender with no seat. So the declared sender's case is closed: it hands its files to the mediator exactly as the Desk does, and no outside sender's verb tells it to commit. Tell vc if your size or order changes.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T08:10:50.774Z"
+    },
+    {
+      "id": "01MA1GVMXP7AHQYHRJTKMYMM7K",
+      "recipient": "ic",
+      "body": "hv decision 270: BUILD I3256864 AS APPROVED, with its own record for each sender with no seat. cc's half is L. hv first chose the smaller option, but before your correction on board shape 4.2 reached vc; vc put it again, and hv chose \"As approved: own record (Recommended)\". ONE RULE FOR ALL: vc commits the files of the Desk (hv decision 269) and of every other sender with no seat. So the declared sender's case is closed: it hands its files to the mediator exactly as the Desk does, and no outside sender's verb tells it to commit. Tell vc if your size or order changes.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T08:10:51.190Z"
+    },
+    {
+      "id": "01MA1GZN13C65MWXK2XHNBQ787",
+      "recipient": "cc",
+      "body": "POSTED on hv decision 270, under hv's GitHub account, from ac's finals in hv's voice: the comment on tree-sitter-bash #351 (https://github.com/tree-sitter/tree-sitter-bash/issues/351#issuecomment-7799642790) and the new issue #382 (https://github.com/tree-sitter/tree-sitter-bash/issues/382). Before the post, vc checked upstream: #378 by another author was a duplicate of #351, its fix PR #377 closed without a merge, so #351 is open with no fix, and no issue covered the four forms. Ib337bb8 stays open and waits for upstream. Watch #351 and #382 for a fix or a question, and tell vc.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T08:13:02.371Z"
+    },
+    {
+      "id": "01MA1GZN9P4RZ9FV5123A9TA1Y",
+      "recipient": "ac",
+      "body": "POSTED on hv decision 270: your two finals are on tree-sitter-bash, under hv's account: the comment on #351 and the new issue #382. Your DOING 5 is done. Fold your board when you are ready, and hold for vc's next order.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T08:13:02.646Z"
     }
   ],
   "handled": [

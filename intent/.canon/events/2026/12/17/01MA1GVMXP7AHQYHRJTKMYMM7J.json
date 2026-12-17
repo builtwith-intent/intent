@@ -1,0 +1,17 @@
+{
+  "id": "01MA1GVMXP7AHQYHRJTKMYMM7J",
+  "ts": "2026-12-17T08:10:51.190Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "hv decision 270: BUILD I3256864 AS APPROVED, with its own record for each sender with no seat. cc's half is L. hv first chose the smaller option, but before your correction on board shape 4.2 reached vc; vc put it again, and hv chose \"As approved: own record (Recommended)\". ONE RULE FOR ALL: vc commits the files of the Desk (hv decision 269) and of every other sender with no seat. So the declared sender's case is closed: it hands its files to the mediator exactly as the Desk does, and no outside sender's verb tells it to commit. Tell vc if your size or order changes.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

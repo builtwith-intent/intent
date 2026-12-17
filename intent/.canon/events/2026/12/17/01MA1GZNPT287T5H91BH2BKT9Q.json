@@ -1,0 +1,16 @@
+{
+  "id": "01MA1GZNPT287T5H91BH2BKT9Q",
+  "ts": "2026-12-17T08:13:03.066Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 84,
+    "text": "NEXT RELEASE BUILD, a patch (3.7.2) by the version rule, for hv at the cut (hv directive 1; hv decisions 253, 254, 260, 261 and 267 to 270). ON MAIN: I177f67b, Ib98ddee, If176ffb, the Rust dependencies, I2d3e618, I64bbe42, I8a0f36e, I63d4837 (1b1ef3219), Ib40af0c (6f48b2aef), dc's and ic's CHANGELOG lines, and design-system sections 6.1 and 5. IN FLIGHT: I3256864 as approved, with its own record for each sender with no seat and vc committing their files (hv decisions 268 to 270): cc's half L, ic's half S, and ic's CLI arms (red-v4), then the green. Out of this release by hv's word: Ib337bb8 (posted upstream as tree-sitter-bash #382 and a comment on #351), I2fa6b47, and I3256864's five later issues. THEN cc's CHANGELOG bank, build all, gate all and the dry run, hv's try of the local build, the kovacs leg, and hv types the cut (hv decision 3)."
+  }
+}
