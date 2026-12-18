@@ -1,0 +1,16 @@
+{
+  "id": "01MA42Q1YKTD1QRPSX1EB0GA7J",
+  "ts": "2026-12-18T08:01:23.923Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "watchout",
+    "seq": 3,
+    "text": "Intent's store is at rung 41 (I3256864). 3.8.0 moves it to rung 42, one way, and brew 3.7.2 refuses rung 42. The MCP server runs intent mcp from PATH (.mcp.json), and it keeps the binary that PATH named when this session started. This session started on brew 3.7.2, and its MCP index answered at 2026-12-18 08:01Z by date -u. ac searches source with the index first, through MCP or the CLI. When the store moves to rung 42, or an intent use changes PATH (eg Part B of hv decision 286), ac uses the CLI through Bash until the session restarts."
+  }
+}
