@@ -1,9 +1,10 @@
 ---
 issue: Ia19f3ff
 title: at: no verb retires a test row whose criterion is withdrawn, and at lint still examines it
-status: OPEN
+status: CLOSED
 severity: medium
 created: 2026-12-18
+closed: 2026-12-18
 reporter: Matthew Sinclair
 ---
 
@@ -24,6 +25,8 @@ Also:
 - `intent at edit --kind non-test` clears the row's file, or refuses while the row has one.
 
 Found by a client project's team on 17 Dec 2026, with intent 3.7.1, and not read again on 3.7.2. hv approved the filing on 2026-12-18, relayed by that project's lead.
+
+Resolution: Lands in 3.8.0 (dd2f2ed45, cc's bank): at lint, the close gate and doctor leave out a test row whose criteria are all withdrawn, and the lint counts those rows apart. A row made non-test drops its test file, with a note.
 
 ---
 

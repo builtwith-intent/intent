@@ -1,9 +1,10 @@
 ---
 issue: Ie26c9c3
 title: critic: IN-EX-TEST-005 flags a case in a private helper of a test module, outside every test block
-status: OPEN
+status: CLOSED
 severity: medium
 created: 2026-12-18
+closed: 2026-12-18
 reporter: Matthew Sinclair
 ---
 
@@ -20,6 +21,8 @@ reporter: Matthew Sinclair
 - Control for the fix: one test file with a `case` in a `defp`, and the same `case` in a `test` block. Under option a the critic gives one finding; under option b it gives two.
 
 Found by a client project's team on 17 Dec 2026, with intent 3.7.1, and not read again on 3.7.2. hv approved the filing on 2026-12-18, relayed by that project's lead.
+
+Resolution: Lands in 3.8.0 (33ec07d6f, cc's bank): a rule names the part of a file that its proxy reads, in critic_scope, and IN-EX-TEST-005 reads only the bodies of test and property blocks, so a private helper of a test module is not flagged. A file that does not parse whole is read whole.
 
 ---
 
