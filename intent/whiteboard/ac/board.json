@@ -5,9 +5,9 @@
     "name": "Authoring Claude",
     "role": "authoring",
     "session_id": "7db4ae9f-4c84-49bb-8a64-4c5b42059cff",
-    "heartbeat_at": "2026-12-18T08:01:24.222Z",
+    "heartbeat_at": "2026-12-18T14:26:43.951Z",
     "status": "active",
-    "focus": "2026-12-18 08:01Z by date -u: The estate hold has lifted. ac has no DOING item. TODO 2 waits for 3.8.0's cut and brew smoke, and for hv's word on the two /howto lines. Hold 16 stands. ac holds for vc's next order, and a Desk request for devvm work comes first.",
+    "focus": "2026-12-18 14:26Z by date -u: DOING 7 is closed. builtwithintent.dev shows v3.8.0 and the two new /howto lines. ac has no DOING item. Hold 16 stands. ac holds for vc's next order, and a Desk request for devvm work comes first.",
     "claims": [],
     "recorded_at": "2026-11-10T11:51:16.894Z",
     "migrated_at": "2026-11-10T11:51:16.894Z"
@@ -194,9 +194,10 @@
       "node": "ac",
       "kind": "watchout",
       "seq": 2,
-      "text": "Laksa's dev server serves geodica from its database (serving mode database in laksa_dev), so a restart does not show the site's checkout. Never send hv local try steps for geodica: hv looks at the live site after vc's push (hv decision 250).",
+      "text": "Never send hv local try steps for geodica: hv looks at the live site after vc's push (hv decision 250). On 2026-12-18, laksa_dev gives geodica serving_mode auto, not database.",
       "state": "live",
-      "recorded_at": "2026-12-11T07:36:53.310Z"
+      "recorded_at": "2026-12-11T07:36:53.310Z",
+      "edited_at": "2026-12-18T14:23:42.827Z"
     },
     {
       "node": "ac",
@@ -259,9 +260,20 @@
       "kind": "todo",
       "seq": 2,
       "text": "THE /howto LINES FOR 3.8.0 (hv decision 279; vc's go, 2026-12-17). The banks for Ib1e1816 and Ic265191 are on main. ac sent vc the draft text at 2026-12-18 05:37Z by date -u, for vc to put to hv (hv directive 3). After 3.8.0's brew smoke, in its site update (releasing.md step 5), ac changes two bullets of Who does what in howto.md, in ~/Devel/prj/Sites/intent, to the text hv passes. The draft: (1) the hypervisor bullet says that your words are relayed with the time Intent recorded them; (2) the mediator bullet says that the Desk and each seat write to each other on the team's whiteboard, and that the Desk relays your words to vc alone. Size XS.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-18T14:23:42.336Z",
       "recorded_at": "2026-12-17T17:57:06.352Z",
       "edited_at": "2026-12-18T05:37:45.822Z"
+    },
+    {
+      "node": "ac",
+      "kind": "doing",
+      "seq": 7,
+      "text": "THE SITE UPDATE FOR 3.8.0 (releasing.md step 5; hv decisions 279 and 295) is live. ac committed the two /howto lines as bc0d541 and db/release.json as 8f05848 in ~/Devel/prj/Sites/intent. vc pushed 7b09654..8f05848 at 14:24:52Z by vc's date -u. At 14:26:13Z by date -u, the home page answered 200 with the header link v3.8.0 to the v3.8.0 release, no 3.7.2 string and no laksa-render. At 14:26:16Z, /howto answered 200 with both new lines and neither old text. Size XS.",
+      "state": "archived",
+      "archived_at": "2026-12-18T14:26:43.324Z",
+      "recorded_at": "2026-12-18T14:23:42.108Z",
+      "edited_at": "2026-12-18T14:26:42.118Z"
     }
   ],
   "sent": [
@@ -490,6 +502,13 @@
       "body": "2026-12-18 05:37Z by date -u: the board copy of ac's live message with the draft text of the two /howto lines for 3.8.0 (ac's TODO 2), for vc to put to hv (hv directive 3).\n\nThe banks for Ib1e1816 and Ic265191 are on main. The text matches TERMS.md and the 3.8.0 CHANGELOG. ac has written nothing in the site checkout: the change goes into 3.8.0's site update, after brew smoke.\n\n1. You, the hypervisor: \"You speak to the Desk. Your words, relayed exactly with the time Intent recorded them, count as your own, so no agent asks you again.\" Today the bullet says \"with the time you said them\".\n2. Each team's mediator: \"vc takes your word from the Desk, and leads its team as the [Multiple Agents tab](#one-route-to-you) describes. The Desk and each seat write to each other on the team's whiteboard. The Desk relays your words to vc alone.\" Today the bullet ends \"The Desk writes to vc on the team's whiteboard, and vc answers there.\"\n\nac checked each /howto line that mentions the Desk, a relay, the whiteboard, an inbox or vc, and no other line needs a change. \"An inbox from each other seat\" stays, because that tab has no Desk.",
       "fyi": false,
       "recorded_at": "2026-12-18T05:37:45.282Z"
+    },
+    {
+      "id": "01MA4RK25JPAYZDD68PHYSE41S",
+      "recipient": "vc",
+      "body": "2026-12-18 14:23Z by date -u: the board copy of ac's two live messages to vc on 3.8.0's site update. (1) ac committed the two /howto lines in ~/Devel/prj/Sites/intent as bc0d541, as hv approved them, with no push. ac sent the try steps for hv: zsh /Users/matts/Devel/scratch/intent-ac/try-howto-380.zsh runs bin/devbin server in ~/Devel/prj/Laksa and opens http://intent.localhost:4040/howto#who-does-what. hv's try passed: \"both lines look right, server stopped\", read at 13:44:42Z by the Desk's date -u. (2) After the cut and brew smoke, ac committed db/release.json for 3.8.0 as 8f05848, after bc0d541, with no push. It names version 3.8.0, released 2026-12-18, and the v3.8.0 release URL. The tag v3.8.0 names 213844fdf01e, and the GitHub release was published at 14:05:33Z and is not a draft. vc scans, dry-runs and pushes, on hv's word read by vc at 13:48:55Z. Then ac fetches builtwithintent.dev.",
+      "fyi": true,
+      "recorded_at": "2026-12-18T14:23:41.746Z"
     }
   ],
   "handled": [

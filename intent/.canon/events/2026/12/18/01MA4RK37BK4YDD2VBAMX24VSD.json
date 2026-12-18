@@ -1,0 +1,16 @@
+{
+  "id": "01MA4RK37BK4YDD2VBAMX24VSD",
+  "ts": "2026-12-18T14:23:42.827Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "watchout",
+    "seq": 2,
+    "text": "Never send hv local try steps for geodica: hv looks at the live site after vc's push (hv decision 250). On 2026-12-18, laksa_dev gives geodica serving_mode auto, not database."
+  }
+}

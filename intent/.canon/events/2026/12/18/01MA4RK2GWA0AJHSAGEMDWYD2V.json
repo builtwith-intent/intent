@@ -1,0 +1,15 @@
+{
+  "id": "01MA4RK2GWA0AJHSAGEMDWYD2V",
+  "ts": "2026-12-18T14:23:42.108Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "THE SITE UPDATE FOR 3.8.0 (releasing.md step 5; hv decisions 279 and 295) is live. ac committed the two /howto lines as bc0d541 and db/release.json as 8f05848 in ~/Devel/prj/Sites/intent. vc pushed 7b09654..8f05848 at 14:24:52Z by vc's date -u. At 14:26:13Z by date -u, the home page answered 200 with the header link v3.8.0 to the v3.8.0 release, no 3.7.2 string and no laksa-render. At 14:26:16Z, /howto answered 200 with both new lines and neither old text. Size XS."
+  }
+}
