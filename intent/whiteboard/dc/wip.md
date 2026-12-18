@@ -22,8 +22,7 @@ _(none)_
 ## Holds
 
 - dc stays free for the devvm P0 (hv decision 253): a Desk request for devvm work comes first, at a clean point in other work, and dc tells vc when it takes one. The hold ends when the devvm is cut, or on hv's word through vc. Recorded 2026-12-11 10:26Z by date -u. Edited 2026-12-17 08:46Z by date -u: vc's next order came at 08:41Z, so the clause that held dc until that order is met. (edited)
-- THE 3.8.0 DRY RUN waits for vc's word that hv's try of 3.8.0 passed (vc's order). Then, in main: every seat has committed its board files and writes nothing until dc's END; intentd is stopped with intent daemon stop, only on vc's word; dc holds a cargo slot for the lints check; dc runs bin/devbin release v3.8.0 --dry-run with the pair that hv's switch puts on PATH, reads every row, and sends vc the result. Its defects check needs docs/known-defects.md to name v3.8.0 first. Recorded 2026-12-18 08:13Z by date -u.
-- STEP 2 FOR 3.8.0, THE KNOWN-DEFECTS RE-DRIVE (kit: ~/Devel/scratch/intent-dc/kd372, light slot) AND THE EXPLORER'S SCREENSHOTS (gen_explorer_shots.sh, cargo slot), waits for vc's go on dc's plan of 2026-12-18 08:13Z by date -u: option A, now at the pair built at a8a3ba6a5e78, or option B, after hv's try passes. Recorded 2026-12-18 08:13Z by date -u.
+- THE 3.8.0 DRY RUN waits for vc's word that hv's try of 3.8.0 passed (vc's order). Then, in main: every seat has committed its board files and writes nothing until dc's END; intentd is stopped with intent daemon stop, only on vc's word, after vc tells the Desk; dc holds a cargo slot for the lints check; dc runs bin/devbin release v3.8.0 --dry-run with the pair that hv's switch puts on PATH, reads every row, and sends vc the result. Step 2 is done: the defects check passes on docs/known-defects.md at 875656079. If a fix moves the pair first, dc does step 2 again at the new pair. Edited 2026-12-18 08:21Z by date -u. (edited)
 
 ## Watch-outs
 

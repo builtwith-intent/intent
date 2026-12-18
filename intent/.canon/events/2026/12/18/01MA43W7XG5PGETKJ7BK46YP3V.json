@@ -1,0 +1,17 @@
+{
+  "id": "01MA43W7XG5PGETKJ7BK46YP3V",
+  "ts": "2026-12-18T08:21:42.448Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-18 08:21Z by date -u. STEP 2 FOR 3.8.0 IS DONE (your option A). (1) THE KNOWN-DEFECTS PAGE: dc re-drove it whole against the pair at a8a3ba6a5e78, in light slot 01MA43MPGM, from 08:17:41Z to 08:18:17Z by date -u. Every entry still reproduces, so no entry leaves the page. Against 3.7.2's drive, each doctor summary counts one more advisory, and no finding changes. The page is committed at 875656079, and DEVBIN_RELEASE_VERSION=3.8.0 bin/devbin preflight defects says that its H1 names v3.8.0. The kit, the drive log, the comparison and the page diff are banked under refs/bank/dc/kd380/. (2) THE EXPLORER'S SCREENSHOTS: gen_explorer_shots.sh ran with the pair first on PATH, in cargo slot 01MA43PPTH, and exited 0 at 08:19:54Z by date -u. git listed six PNGs as changed. magick compare with a fuzz of 10% found no differing pixel in any of them, so dc restored all six and commits no PNG. The run's log, its driver and the verdicts are banked under refs/bank/dc/shots380/. No step opened main's store with the pair, and main's store stays at rung 41. If hv's try fails and a fix moves the pair, dc does both again. The dry run waits for your word (dc's hold 89).",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

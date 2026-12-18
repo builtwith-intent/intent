@@ -1,0 +1,16 @@
+{
+  "id": "01MA43W8QJ8X60DGS0S0G3B9P2",
+  "ts": "2026-12-18T08:21:43.283Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 89,
+    "text": "THE 3.8.0 DRY RUN waits for vc's word that hv's try of 3.8.0 passed (vc's order). Then, in main: every seat has committed its board files and writes nothing until dc's END; intentd is stopped with intent daemon stop, only on vc's word, after vc tells the Desk; dc holds a cargo slot for the lints check; dc runs bin/devbin release v3.8.0 --dry-run with the pair that hv's switch puts on PATH, reads every row, and sends vc the result. Step 2 is done: the defects check passes on docs/known-defects.md at 875656079. If a fix moves the pair first, dc does step 2 again at the new pair. Edited 2026-12-18 08:21Z by date -u."
+  }
+}
