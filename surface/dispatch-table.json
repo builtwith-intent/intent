@@ -5443,6 +5443,28 @@
           "note": "**AN ABSENT NODE IS A REFUSAL AND NEVER AN EMPTY BOARD.** The two render almost identically -- no items, no messages -- and mean opposite things: a node with nothing to say, against a question about somebody who is not here. The refusal LISTS THE ROSTER rather than repeating the moniker back, because a typo is fixed by retyping and an unregistered node by `wb register`, which are not the same next move. **The empty sections are printed rather than skipped**, for the reason `index status` gives about unfired reasons: no `messages` heading cannot be told from a build that does not carry messages. **HANDLED MESSAGES ARE COUNTED AND NOT LISTED UNLESS `--all`** (hv, 2026-09-13): a read measured at hv's terminal was almost entirely the bodies of messages already handled, with no live message on the board, so the default answer to what a node's state is had become its archive. The count is in every answer, `handled_count` on the JSON face included, so an empty archive and a left-out one read differently; `wb clear` stays the one door that moves a message from live to handled."
         },
         {
+          "path": "wb watch",
+          "help": "Print one line for each message that reaches a node or a sender with no seat, and one for each edit to a live one, until the reader goes",
+          "when_to_use": "USE IT to wake a Claude when a board message reaches it: run it under a Monitor, which gives the Claude each line as it comes. It opens with one line for each live message to the name, oldest first. Then it prints one line for each new message and one for each edit to a live message. A handled mark prints nothing, because `wb show` gives the receipt. Each line puts its step word first, `message:` or `edited:`, then the anchor that `wb edit message` and `wb ask --re` take, who to whom, and the body on one line, with each line break printed as \" / \". `--json` gives one object on each line, with the body exactly. DO NOT USE IT to read a board once: `wb show` answers and ends. The watch reads the store and writes nothing, so it refuses a project with no store and a store at an older schema, and the remedy names the step that makes the store readable. A seat watches its moniker in its project, and a sender with no seat gives `--project <p>`. The watch ends with exit 0 when its reader goes.",
+          "args": [{ "name": "node", "type": "node-or-sender", "arity": "1" }],
+          "basis": "Issue Ib1573e7, in the release that hv decision 279 shapes: a Claude learns of a board message only at its next pickup, so a Monitor needs one line for each message as it lands.",
+          "target": { "state": "new-surface" },
+          "disposition": "new-surface",
+          "exposed_on_mcp": false,
+          "read_or_mutate": "read",
+          "flags": [
+            {
+              "spellings": ["--json"],
+              "type": "bool",
+              "help": "Emit one JSON object for each line instead of prose: the step, the anchor, whether the sender is a seat, and the message as `wb show --json` gives it",
+              "disposition": "keep",
+              "exposed_on_mcp": false
+            }
+          ],
+          "facade": "wb_watch",
+          "note": "A watch never returns, so it has no MCP tool: a tool call answers once. Its lines take the shape of `estate slots watch`, with the step word first, so that a Monitor can filter on the first word. It reads the store again after each pause of `estate slots watch`, and only when the store's data version moved. A reader that goes away ends it with exit 0. A refusal or a failed read ends it with the error and its remedy, so a Monitor always sees it end."
+        },
+        {
           "path": "wb brief",
           "help": "Print a seat's brief: its team, its name, role and remit, the mediator and its route to hv, and every other seat",
           "when_to_use": "USE IT to read what a seat is told at pickup without picking up as it: it writes nothing, so it is safe to ask of any seat, yours or a peer's. `--launch` prints the context `intent claude start` hands a session in that seat. DO NOT USE IT to start a session: `--launch` launches nothing, and `intent claude start <moniker>` is the verb that does.",
@@ -8360,6 +8382,10 @@
         "why": "writes WHEN INVOKED BARE outside a project -- it renders the coordinator's AGENTS.md, CLAUDE.md and .claude/settings.json into the current directory, or into the directory the probe's sentinel names (ST0086 AC-04.5)."
       },
       {
+        "path": "wb watch",
+        "why": "never returns while its name has a record: it prints one line for each message until its reader goes, so a timeout would report a working watch as a hang, as it would `mcp` (issue Ib1573e7)."
+      },
+      {
         "path": "estate todo",
         "why": "writes WHEN INVOKED with the probe's values by a session that holds the Desk: its `update` verb writes the estate's todo view under the operator's state directory (STae4f787). Its `list` and `done` write nothing, and `notdone` and `toggle` refuse."
       }
@@ -8497,6 +8523,7 @@
       "wb",
       "wb status",
       "wb show",
+      "wb watch",
       "wb brief",
       "wb ask",
       "wb announce",
@@ -8685,6 +8712,7 @@
       "wb",
       "wb status",
       "wb show",
+      "wb watch",
       "wb brief",
       "wb ask",
       "wb announce",

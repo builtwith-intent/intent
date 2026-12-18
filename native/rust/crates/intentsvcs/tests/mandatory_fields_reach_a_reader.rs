@@ -413,6 +413,10 @@ fn demanded_field(err: &FacadeError) -> Option<&'static str> {
     | FacadeError::WbNoSeatToSeat { .. }
     | FacadeError::WbNoSeatFromSeat { .. }
     | FacadeError::WbNameReserved { .. }
+    // A watch refused on the store it found (issue Ib1573e7): the remedy is
+    // a verb that makes or migrates the store, never a field left out.
+    | FacadeError::WbWatchNoStore { .. }
+    | FacadeError::WbStoreOlder { .. }
     | FacadeError::NoResolver { .. }
     // A search by target refused on the store's state or on the target's
     // spelling: the caller supplied every field, and the remedy is a run or

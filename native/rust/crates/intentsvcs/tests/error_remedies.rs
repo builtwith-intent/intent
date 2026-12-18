@@ -1280,6 +1280,38 @@ fn provoked_errors() -> Vec<(&'static str, FacadeError)> {
       .edit_in_place(&address(&blocked), "info")
       .expect_err("the read of its metadata fails"),
   ));
+  // A watch refuses the store it finds before its first event (issue
+  // Ib1573e7): a project with no store on disk, and a store one schema back,
+  // which a watch reads only as it stands.
+  let bare = Fixture::new();
+  out.push((
+    "a watch of a project with no store on disk",
+    intentsvcs::wbwatch::watch(
+      bare.project(),
+      facade_ctx(),
+      "cc",
+      std::time::Duration::ZERO,
+      |_| false,
+    )
+    .expect_err("there is no store to read"),
+  ));
+  let older = Fixture::new();
+  drop(older.facade_on_disk());
+  rusqlite::Connection::open(older.project().db_path())
+    .expect("open the store")
+    .pragma_update(None, "user_version", intentsvcs::store::SCHEMA_VERSION - 1)
+    .expect("stamp the store one schema back");
+  out.push((
+    "a watch of a store one schema back",
+    intentsvcs::wbwatch::watch(
+      older.project(),
+      facade_ctx(),
+      "cc",
+      std::time::Duration::ZERO,
+      |_| false,
+    )
+    .expect_err("the store would have to migrate"),
+  ));
 
   out
 }
@@ -1466,6 +1498,8 @@ fn variant(err: &FacadeError) -> &'static str {
     FacadeError::WbNoSeatToSeat { .. } => "WbNoSeatToSeat",
     FacadeError::WbNoSeatFromSeat { .. } => "WbNoSeatFromSeat",
     FacadeError::WbNameReserved { .. } => "WbNameReserved",
+    FacadeError::WbWatchNoStore { .. } => "WbWatchNoStore",
+    FacadeError::WbStoreOlder { .. } => "WbStoreOlder",
     FacadeError::NoResolver { .. } => "NoResolver",
     FacadeError::NothingResolved { .. } => "NothingResolved",
     FacadeError::NoSuchTarget { .. } => "NoSuchTarget",
@@ -1637,6 +1671,8 @@ const ALL_VARIANTS: &[&str] = &[
   "WbNoSeatToSeat",
   "WbNoSeatFromSeat",
   "WbNameReserved",
+  "WbWatchNoStore",
+  "WbStoreOlder",
   "NoResolver",
   "NothingResolved",
   "NoSuchTarget",

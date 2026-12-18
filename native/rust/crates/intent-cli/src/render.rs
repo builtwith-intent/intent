@@ -4835,6 +4835,7 @@ fn wb(m: &ArgMatches) -> Result<(), Failure> {
         intentsvcs::facade::Shown::NoSeat(inbox) => report_no_seat(&f, &inbox, json, all),
       }
     }
+    Some(("watch", m)) => wb_watch(m),
     Some(("ask", m)) => {
       let writer = writer_of(m)?;
       let to = arg(m, "recipient")?;
@@ -5548,6 +5549,83 @@ fn message_line(f: &Facade, msg: &intentsvcs::model::WbMessage) -> String {
     intentsvcs::views::archived_mark(msg.archived_at.as_ref()),
     intentsvcs::views::edited_mark(msg.edited_at.as_ref()),
     msg.body
+  )
+}
+
+/// `intent wb watch <name>` (issue Ib1573e7): one line for each live message
+/// to a seat or a sender with no seat, oldest first, then one for each new
+/// message and each edit to a live one, in the shape that a Monitor reads.
+///
+/// **A READER THAT GOES AWAY ENDS IT, EXIT 0**, as `estate slots watch` ends:
+/// each line is written with `writeln!`, and the first write that fails ends
+/// the watch. A refusal and a failed read come back as the facade's typed
+/// error with its remedy, so a Monitor always sees the watch end.
+fn wb_watch(m: &ArgMatches) -> Result<(), Failure> {
+  use std::io::Write;
+  let (project, ctx) = context()?;
+  let name = arg(m, "node")?;
+  let json = m.get_flag("json");
+  let mut out = std::io::stdout().lock();
+  // A line that cannot be made ends the watch, and the error is said after
+  // it, because `emit` answers only whether to go on.
+  let mut unmade = None;
+  intentsvcs::wbwatch::watch(
+    project,
+    ctx,
+    &name,
+    intentsvcs::estate::slots::PAUSE,
+    |event| {
+      let line = if json {
+        match serde_json::to_string(event) {
+          Ok(line) => line,
+          Err(e) => {
+            unmade = Some(e.to_string());
+            return false;
+          }
+        }
+      } else {
+        watch_line(event)
+      };
+      writeln!(out, "{line}").is_ok()
+    },
+  )
+  .map_err(fail)?;
+  match unmade {
+    Some(e) => Err(Failure::Error(format!(
+      "error: a line of the watch could not be made: {e}"
+    ))),
+    None => Ok(()),
+  }
+}
+
+/// One line of `wb watch`: the step word first, as `slot_line` puts it, then
+/// the message as [`message_tail`] gives it.
+fn watch_line(event: &intentsvcs::wbwatch::WatchEvent) -> String {
+  format!(
+    "{}: {}",
+    event.step.word(),
+    message_tail(&event.anchor, event.mark(), &event.message)
+  )
+}
+
+/// A watched message after its step word: the anchor that `wb edit message`
+/// and `wb ask --re` take, who to whom with the mark of a sender with no
+/// seat, and the body on one line, each line break printed as ` / `. `wb
+/// watch` and `estate inbox` print it alike.
+fn message_tail(anchor: &str, mark: &str, msg: &intentsvcs::model::WbMessage) -> String {
+  format!(
+    "{} {} -> {}{}{}{}: {}",
+    anchor,
+    msg.sender,
+    msg.recipient,
+    mark,
+    if msg.fyi { " fyi" } else { "" },
+    msg
+      .re
+      .as_ref()
+      .map(|re| format!(" re {re}"))
+      .unwrap_or_default(),
+    msg.body.lines().collect::<Vec<_>>().join(" / ")
   )
 }
 

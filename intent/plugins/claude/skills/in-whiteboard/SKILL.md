@@ -71,6 +71,7 @@ A node session is started with `intent claude start <node>`, which binds it to i
 ## Each verb, and the judgement it cannot carry
 
 - **`pickup`** cannot read your inboxes FOR you: surface what came in to the user. An entry nobody mentions is an entry nobody handles.
+- **`watch`** wakes you when a message reaches you: run `intent wb watch <moniker>` under your client's Monitor. A line is a wake, not a handling: read the message and act on it as at `pickup`. The watch writes nothing, so it does not touch your heartbeat.
 - **`ask`** returns when the message is stored, not when a reader has acted on it. **Durable things go in the inbox; things that must be ACTED ON get said twice**: in the inbox and again on a live channel.
 - **`announce`** is one FYI to every other node, for a 1-to-all signal (a shared layer you are about to touch, a protocol change). A thing that needs an answer is an `ask`.
 - **`claim` / `unclaim`** take a thread as `ST0000` or `ST3f9a2c1d4e5f6a7b`, a work package as `ST0000/01` or `ST3f9a2c1d4e5f6a7b/c2e41a0b`, or an issue as `ISSUE:0000` or `ISSUE:I3f9a2c1d4e5f6a7b`, a git-style id copied whole from the `created:` line that made it. **Check who holds it first** (`intent wb status --json`); if an active peer does, surface the overlap to the mediator, or to `hv` on a board with no team, rather than claiming alongside.

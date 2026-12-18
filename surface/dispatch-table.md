@@ -2873,6 +2873,7 @@ The whiteboard: read the node boards, and send between them
 | `wb`          | <command>          | --                                        | The whiteboard: read the node boards, and send between them                                                                                                                                       | new-surface |
 | `wb status`   | --                 | --all, --json                             | List the registered nodes: role, status, heartbeat, and what each is working on                                                                                                                   | new-surface |
 | `wb show`     | <node>             | --all, --json                             | Read one node's board: its header, its items, the messages still live, and a count of the handled ones; or the inbox of a sender with no seat                                                     | new-surface |
+| `wb watch`    | <node>             | --json                                    | Print one line for each message that reaches a node or a sender with no seat, and one for each edit to a live one, until the reader goes                                                          | new-surface |
 | `wb brief`    | <moniker>          | --launch, --json                          | Print a seat's brief: its team, its name, role and remit, the mediator and its route to hv, and every other seat                                                                                  | new-surface |
 | `wb ask`      | <recipient> <body> | --node, --as, --re, --fyi                 | Send one message from the acting node into another node's board, or from a sender with no seat: `desk` to any seat but the human's, and any other name to the mediator                            | new-surface |
 | `wb announce` | <body>             | --node                                    | Send one message to every other registered node, except the human seat on a board that declares a profile, a node on a pair the profile closes, a retired node, and a seat that was never started | new-surface |
@@ -2950,6 +2951,23 @@ Read one node's board: its header, its items, the messages still live, and a cou
 - **acceptance:** AC-14.7
 - **facade:** board
 - **note:** **AN ABSENT NODE IS A REFUSAL AND NEVER AN EMPTY BOARD.** The two render almost identically -- no items, no messages -- and mean opposite things: a node with nothing to say, against a question about somebody who is not here. The refusal LISTS THE ROSTER rather than repeating the moniker back, because a typo is fixed by retyping and an unregistered node by `wb register`, which are not the same next move. **The empty sections are printed rather than skipped**, for the reason `index status` gives about unfired reasons: no `messages` heading cannot be told from a build that does not carry messages. **HANDLED MESSAGES ARE COUNTED AND NOT LISTED UNLESS `--all`** (hv, 2026-09-13): a read measured at hv's terminal was almost entirely the bodies of messages already handled, with no live message on the board, so the default answer to what a node's state is had become its archive. The count is in every answer, `handled_count` on the JSON face included, so an empty archive and a left-out one read differently; `wb clear` stays the one door that moves a message from live to handled.
+
+### `wb watch`
+
+Print one line for each message that reaches a node or a sender with no seat, and one for each edit to a live one, until the reader goes
+
+- **Arguments:**
+  - `node` (node-or-sender, arity `1`)
+- **Flags:**
+  - `--json` (bool) -- Emit one JSON object for each line instead of prose: the step, the anchor, whether the sender is a seat, and the message as `wb show --json` gives it
+    - **disposition:** keep
+    - **exposed on mcp:** false
+- **Target:** `new-surface`
+- **MCP:** not exposed -- read-only
+- **when to use:** USE IT to wake a Claude when a board message reaches it: run it under a Monitor, which gives the Claude each line as it comes. It opens with one line for each live message to the name, oldest first. Then it prints one line for each new message and one for each edit to a live message. A handled mark prints nothing, because `wb show` gives the receipt. Each line puts its step word first, `message:` or `edited:`, then the anchor that `wb edit message` and `wb ask --re` take, who to whom, and the body on one line, with each line break printed as " / ". `--json` gives one object on each line, with the body exactly. DO NOT USE IT to read a board once: `wb show` answers and ends. The watch reads the store and writes nothing, so it refuses a project with no store and a store at an older schema, and the remedy names the step that makes the store readable. A seat watches its moniker in its project, and a sender with no seat gives `--project <p>`. The watch ends with exit 0 when its reader goes.
+- **basis:** Issue Ib1573e7, in the release that hv decision 279 shapes: a Claude learns of a board message only at its next pickup, so a Monitor needs one line for each message as it lands.
+- **facade:** wb_watch
+- **note:** A watch never returns, so it has no MCP tool: a tool call answers once. Its lines take the shape of `estate slots watch`, with the step word first, so that a Monitor can filter on the first word. It reads the store again after each pause of `estate slots watch`, and only when the store's data version moved. A reader that goes away ends it with exit 0. A refusal or a failed read ends it with the error and its remedy, so a Monitor always sees it end.
 
 ### `wb brief`
 

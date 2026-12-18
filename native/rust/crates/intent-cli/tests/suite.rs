@@ -91,6 +91,8 @@ mod a_store_under_dropbox_is_marked_ignored;
 mod a_tool_description_comes_from_its_row;
 #[path = "a_verb_takes_only_the_flags_its_slot_declares.rs"]
 mod a_verb_takes_only_the_flags_its_slot_declares;
+#[path = "a_watch_prints_each_message_to_its_name.rs"]
+mod a_watch_prints_each_message_to_its_name;
 #[path = "a_write_keeps_a_cover_edit_it_could_carry.rs"]
 mod a_write_keeps_a_cover_edit_it_could_carry;
 #[path = "a_write_names_the_view_it_rewrote.rs"]

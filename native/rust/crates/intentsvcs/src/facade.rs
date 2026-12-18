@@ -954,13 +954,14 @@ fn first_words(body: &str) -> String {
   }
 }
 
-/// Each message's address among `rows`, one sender's messages to one recipient
-/// in send order: its heading stamp, with `#<n>` where its minute holds
-/// several, which is the form [`message_address`] reads back.
-fn addresses(rows: &[crate::store::MessageRow]) -> Vec<String> {
-  let stamps: Vec<String> = rows
-    .iter()
-    .map(|r| crate::views::board_stamp(&r.recorded_at))
+/// Each message's address among one sender's messages to one recipient, given
+/// as their stored stamps in send order: its heading stamp, with `#<n>` where
+/// its minute holds several, which is the form [`message_address`] reads back.
+/// A watch gives each of its events this address (issue Ib1573e7).
+pub(crate) fn addresses<'a>(recorded: impl IntoIterator<Item = &'a str>) -> Vec<String> {
+  let stamps: Vec<String> = recorded
+    .into_iter()
+    .map(crate::views::board_stamp)
     .collect();
   stamps
     .iter()
@@ -989,7 +990,10 @@ fn could_have_meant(
 ) -> (String, bool) {
   const SHOWN: usize = 5;
   let all: Vec<(String, &crate::store::MessageRow)> =
-    addresses(rows).into_iter().zip(rows).collect();
+    addresses(rows.iter().map(|r| r.recorded_at.as_str()))
+      .into_iter()
+      .zip(rows)
+      .collect();
   if all.is_empty() {
     return (
       format!("; `{sender}` has sent `{recipient}` no message"),
@@ -3270,6 +3274,22 @@ pub enum FacadeError {
     "`{name}` is the name that the session holding estate control gives, and no seat can take it"
   )]
   WbNameReserved { name: String },
+  /// `wb watch` of a project with no store on disk (issue Ib1573e7): a
+  /// read-only open would answer from a copy in memory that never moves.
+  #[error("`{root}` has no store on disk, so a watch of `{name}` has nothing to read")]
+  WbWatchNoStore { name: String, root: String },
+  /// A read of the messages to a name, by `wb watch` or the estate inbox, in a
+  /// store at an older schema than this build reads (issues Ib1573e7 and
+  /// I0cc4fbb): reading it means migrating it, and these reads write nothing.
+  #[error(
+    "the store in `{root}` is at schema {from} and this build reads schema {build}, so the messages to `{name}` there are not read until it migrates"
+  )]
+  WbStoreOlder {
+    name: String,
+    root: String,
+    from: i32,
+    build: i32,
+  },
   /// `intent index resolve` was asked for level 3 where this build carries no
   /// resolver (ST0076 WP-05): for the language named, or for every language
   /// the project declares. `built` names the languages it does carry, or says
@@ -4036,6 +4056,12 @@ impl crate::remedy::Remedy for FacadeError {
       Self::WbNoSeatToSeat { mediator, .. } => format!("send it to `{mediator}`, who passes it on. Nothing was written."),
       Self::WbNoSeatFromSeat { mediator, .. } => format!("ask `{mediator}` to pass it on. Nothing was written."),
       Self::WbNameReserved { .. } => "register the seat under another moniker. Nothing was written.".to_string(),
+      Self::WbWatchNoStore { name, root } => format!(
+        "run `intent wb show {name} --project {root}`, which makes the store from the committed canon, then watch again. Nothing was written."
+      ),
+      Self::WbStoreOlder { name, root, .. } => format!(
+        "run `intent wb show {name} --project {root}` to migrate the store, then run this command again. A migration is one way, so take `intent backup` first if an older Intent must go on reading it. Nothing was written."
+      ),
       Self::NoResolver { built, .. } if built.is_empty() => "nothing was run. This build carries no level-3 resolver for any language yet, so references answer at levels 1 and 2: `intent search --kind ref <name>`".to_string(),
       Self::NoResolver { built, .. } => format!(
         "nothing was run. Name a language this build resolves: `intent index resolve --lang <lang>`, for {built}"
