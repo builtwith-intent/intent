@@ -1504,3 +1504,106 @@ fn a_tool_the_runner_does_not_drive_is_out_of_context_and_not_asked() {
   );
   assert!(!text.contains("PARTLY RUN"), "{text}");
 }
+
+/// Issue Ie26c9c3: IN-EX-TEST-005 is about control flow in a test body, and its
+/// pattern also matched a `case` in a private helper of the same test module,
+/// so the gate refused a commit for code that the rule allows. The same `case`
+/// in the helper and in the test is now one finding, at the test's line, and an
+/// `if` in a `setup` is none.
+#[test]
+fn control_flow_is_a_finding_in_a_test_body_and_not_in_a_helper() {
+  const CASE: &str = "    case String.split(href, \"#\", parts: 2) do";
+  let source = format!(
+    "defmodule PartsTest do
+  use ExUnit.Case, async: true
+
+  setup do
+    if local?() do
+      start_supervised!(Parts)
+    end
+
+    :ok
+  end
+
+  defp page(href) do
+{CASE}
+      [page | _] -> page
+    end
+  end
+
+  test \"a part\" do
+    href = \"a#b\"
+
+{CASE}
+      [page | _] -> assert page == page(href)
+    end
+  end
+end
+"
+  );
+  let in_the_test = source
+    .lines()
+    .enumerate()
+    .filter(|(_, line)| *line == CASE)
+    .map(|(at, _)| at as u64 + 1)
+    .last();
+  let dir = tempfile::tempdir().expect("tempdir");
+  // The rule applies to a test file in a `test` folder.
+  let file = dir.path().join("test/parts_test.exs");
+  std::fs::create_dir_all(dir.path().join("test")).expect("mkdir");
+  std::fs::write(&file, source).expect("write");
+
+  let o = critic(&[
+    "elixir",
+    "--files",
+    file.to_str().expect("utf-8 path"),
+    "--format",
+    "json",
+  ]);
+  let v: serde_json::Value = serde_json::from_str(&out(&o)).expect("json");
+  let lines: Vec<Option<u64>> = v["findings"]
+    .as_array()
+    .expect("findings")
+    .iter()
+    .filter(|f| f["rule"] == "IN-EX-TEST-005")
+    .map(|f| f["line"].as_u64())
+    .collect();
+  assert_eq!(lines, [in_the_test], "{v}");
+}
+
+/// Issue Ie26c9c3: a `critic_scope` that the critic cannot apply to the rule's
+/// language is refused and named, as a severity that does not parse is. To read
+/// every line in its place would report code that the rule is not about.
+#[test]
+fn a_critic_scope_that_the_critic_cannot_apply_is_refused() {
+  let dir = tempfile::tempdir().expect("tempdir");
+  let root = dir.path();
+  let rules = planted_rules(root, &[]);
+  // Intent names the test bodies of Elixir, and of no other language.
+  plant_rule(
+    &rules,
+    "lua",
+    "IN-LU-TEST-955",
+    "critic_scope: test-body\n",
+    "Greppable proxy (not authoritative):\n\n```bash\ngrep -nE 'PLANTED'\n```",
+  );
+  std::fs::write(root.join("m.lua"), "-- PLANTED\n").expect("write");
+  let o = crate::common::intent()
+    .args([
+      "critic",
+      "lua",
+      "--rules",
+      rules.to_str().expect("utf-8 path"),
+      "--files",
+      "m.lua",
+    ])
+    .current_dir(root)
+    .output()
+    .expect("run the v3 binary");
+  assert_eq!(o.status.code(), Some(2), "{}{}", out(&o), err(&o));
+  let refusal = err(&o);
+  assert!(
+    refusal.contains("IN-LU-TEST-955") && refusal.contains("critic_scope `test-body`"),
+    "{refusal}"
+  );
+}

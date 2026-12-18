@@ -35,6 +35,7 @@ YAML frontmatter between `---` delimiters. Every key is a column-zero scalar, st
 | `critic_tool`         | string       | An external tool that enforces the rule (`shellcheck`, `clippy`). `classify` in `critic.rs` reads it, and it takes precedence over a greppable proxy.                                           |
 | `critic_tool_context` | enum         | `per-file` (the default) or `workspace`. Any value but `per-file` reports the rule `not-run:out-of-context` in a per-file run.                                                                  |
 | `critic_tool_codes`   | list[string] | The tool's diagnostic codes that the rule claims (`[SC2086, SC2046]`). The runner keeps only these. With no codes, the rule reports nothing.                                                    |
+| `critic_scope`        | enum         | The lines that the proxy is tried on: `file` (the default), or `test-body`, the block of a `test` or `property` call in Elixir. A value that does not fit the language is refused at exit 2.    |
 
 When `intent claude rules validate` refuses a key that `critic.rs` reads, declare the key here. Do not delete it from the rules: the runner depends on it.
 
@@ -81,7 +82,7 @@ Every rule has these sections, in this order. A section with nothing to say hold
 ### Section headings are load-bearing
 
 - Use the exact H2 headings above. Critics read sections by name. `intent claude rules validate` does not check the body.
-- Under `## Detection`, a line that names a `Greppable proxy`, followed by a fence opened as ` ```bash `, arms the headless critic. A line that says `No greppable proxy is authoritative for this rule` declares that the rule has none. A `critic_tool` in the frontmatter takes precedence over both. The critic contract gives the Strict-proxy contract.
+- Under `## Detection`, a line that names a `Greppable proxy`, followed by a fence opened as ` ```bash `, arms the headless critic. A line that says `No greppable proxy is authoritative for this rule` declares that the rule has none. A `critic_tool` in the frontmatter takes precedence over both. A `critic_scope` in the frontmatter narrows the proxy to a part of each file. The critic contract gives the Strict-proxy contract.
 
 ## Examples
 

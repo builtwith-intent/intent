@@ -432,6 +432,58 @@ fn zsh_grammar() -> Result<Grammar, NoSymbols> {
   })
 }
 
+/// Intent's query for the body of each test in a file of `lang`, or `None` for
+/// a language whose test bodies Intent does not name (issue Ie26c9c3).
+///
+/// **IT DOES NOT DEPEND ON THE BUILD**, so a critic rule that reads only test
+/// bodies is valid for a language, or not, in every build.
+pub(crate) fn test_bodies(lang: &str) -> Option<&'static str> {
+  match lang {
+    "elixir" => Some(include_str!("queries/elixir.test_bodies.scm")),
+    _ => None,
+  }
+}
+
+/// The lines of each test body in `bytes`, a file of `lang` (issue Ie26c9c3).
+/// `None` when this build cannot parse the file whole, so that the caller reads
+/// every line.
+///
+/// **ONE PARSE ERROR ANYWHERE GIVES `None`**, because the error is not the only
+/// line that the parse loses: after a stray `)` the grammar does not find the
+/// next `test` at all. So a check of test bodies reads too much of a file with
+/// an error, and never goes quiet over a test in it.
+pub(crate) fn test_body_lines(lang: &str, bytes: &[u8]) -> Option<Vec<crate::index::LineRange>> {
+  use tree_sitter::StreamingIterator;
+  let grammar = grammar(lang)?;
+  let query = compiled(&grammar, test_bodies(lang)?)?;
+  let body = query.capture_index_for_name("body")?;
+  let mut parser = tree_sitter::Parser::new();
+  parser.set_language(&grammar.language).ok()?;
+  let tree = parser.parse(bytes, None)?;
+
+  let mut faults = Faults::default();
+  faults.read(&grammar, &tree, bytes);
+  if faults.any() {
+    return None;
+  }
+  let mut rows = std::collections::BTreeSet::new();
+  let mut cursor = tree_sitter::QueryCursor::new();
+  let mut matches = cursor.matches(&query, tree.root_node(), bytes);
+  while let Some(m) = matches.next() {
+    for capture in m.captures() {
+      if capture.index == body {
+        rows.extend(rows_between(
+          capture.node.start_position(),
+          capture.node.end_position(),
+        ));
+      }
+    }
+  }
+  Some(crate::index::ranges_of(
+    rows.into_iter().map(|row| row as u32 + 1),
+  ))
+}
+
 /// A bats file with each `@test "..."` header masked to spaces, up to the `{`
 /// that opens the test's body. The body is then a brace group of plain bash,
 /// and the test names no symbol: the text tier still finds its description.
@@ -2421,6 +2473,87 @@ end
       "a call in the template is in the module around it"
     );
     assert!(!ex.parse_errors, "the module and its template parse whole");
+  }
+
+  /// Issue Ie26c9c3: the body of a `test` or a `property` is named in both forms
+  /// of a block, at any depth, and a helper, a `setup` and a `describe` are not.
+  #[test]
+  fn the_lines_of_each_test_body_are_found_and_a_helpers_are_not() {
+    let src = "defmodule PartsTest do
+  use ExUnit.Case, async: true
+
+  setup do
+    prepare()
+  end
+
+  defp part(href) do
+    case String.split(href, \"#\") do
+      [page | _] -> page
+    end
+  end
+
+  describe \"a part\" do
+    helper_call()
+
+    test \"one\", %{page: page} do
+      assert part(page) == page
+    end
+
+    property \"any\" do
+      check all(href <- string(:ascii)) do
+        assert is_binary(part(href))
+      end
+    end
+  end
+
+  test \"short\",
+    do: assert(part(\"x\") == \"x\")
+end
+";
+    let lines = test_body_lines("elixir", src.as_bytes())
+      .expect("the elixir grammar is in the default build");
+    let line = |needle: &str| {
+      let at = src.lines().position(|l| l.contains(needle));
+      at.expect("the fixture holds the line") as u32 + 1
+    };
+    for body in [
+      "assert part(page)",
+      "check all",
+      "assert is_binary",
+      "do: assert",
+    ] {
+      assert!(
+        crate::index::in_ranges(&lines, line(body)),
+        "`{body}` is in a test body: {lines:?}"
+      );
+    }
+    for outside in [
+      "prepare()",
+      "case String.split",
+      "[page | _]",
+      "helper_call()",
+    ] {
+      assert!(
+        !crate::index::in_ranges(&lines, line(outside)),
+        "`{outside}` is in no test body: {lines:?}"
+      );
+    }
+  }
+
+  /// Issue Ie26c9c3: after a syntax error the grammar does not find the next
+  /// `test`, so a file that does not parse whole names no test bodies, and a
+  /// check of test bodies reads every line of it.
+  #[test]
+  fn a_file_that_does_not_parse_whole_names_no_test_bodies() {
+    let src = "defmodule PartsTest do
+  @limit 5 )
+
+  test \"one\" do
+    assert part(1)
+  end
+end
+";
+    assert_eq!(test_body_lines("elixir", src.as_bytes()), None);
   }
 
   /// ST4ef9a52 AT-9aa3a24d.5: a context question for an Elixir function finds

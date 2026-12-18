@@ -72,6 +72,7 @@ use std::path::{Path, PathBuf};
 
 use thiserror::Error;
 
+use crate::index::symbols;
 use crate::rules::{Library, RulesError};
 
 /// The languages that have a HEADLESS code critic -- the roster `--languages`
@@ -1059,6 +1060,48 @@ fn tool_available(tool: &str) -> bool {
     .is_ok()
 }
 
+/// The lines of each file that a rule's greppable proxy reads (issue Ie26c9c3).
+///
+/// **A LINE PATTERN CANNOT SAY WHICH BLOCK ITS LINE IS IN.** IN-EX-TEST-005 is
+/// about control flow in a test body, and its pattern also matched a `case` in
+/// a private helper of the same test module, so the gate refused a commit for
+/// code that the rule allows. So a rule names the part of a file that it is
+/// about, in its `critic_scope`, and the runner finds that part.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Scope {
+  /// Every line: the default.
+  File,
+  /// The lines of each test body, or every line of a file that does not parse
+  /// whole ([`symbols::test_body_lines`]).
+  TestBody,
+}
+
+impl Scope {
+  /// The scope that a rule of `lang` declares.
+  ///
+  /// **A SCOPE THAT THIS BUILD CANNOT APPLY TO THE LANGUAGE IS AN ERROR**, as a
+  /// severity that does not parse is. To read every line in its place would
+  /// report code that the rule is not about.
+  fn of(body: &str, rule_id: &str, lang: &str) -> Result<Self, CriticError> {
+    match frontmatter_scalar(body, "critic_scope").as_deref() {
+      None | Some("file") => Ok(Self::File),
+      Some("test-body") if symbols::test_bodies(lang).is_some() => Ok(Self::TestBody),
+      Some(other) => Err(CriticError::Uncompilable {
+        rule_id: rule_id.to_string(),
+        detail: format!("critic_scope `{other}` is not one this build knows for `{lang}`"),
+      }),
+    }
+  }
+
+  /// The lines of `text` that the scope admits, or `None` for every line.
+  fn lines(self, lang: &str, text: &str) -> Option<Vec<crate::index::LineRange>> {
+    match self {
+      Self::File => None,
+      Self::TestBody => symbols::test_body_lines(lang, text.as_bytes()),
+    }
+  }
+}
+
 /// Classify one rule on both axes, and collect its patterns if it has any.
 ///
 /// The last value says whether any line of the rule's proxy was refused
@@ -1470,6 +1513,7 @@ pub fn run(
       continue;
     };
     let (arming, mut disposition, by, patterns, partly_refused) = classify(&body);
+    let scope = Scope::of(&body, &rule.id, lang)?;
     let mut declined: Vec<String> = Vec::new();
 
     // A mixed block ran its simple lines, and its refused ones are reported as
@@ -1592,6 +1636,11 @@ pub fn run(
         // line is two facts rather than a duplicate -- which is why the key
         // is scoped to this rule and reset below.
         let mut hits: BTreeSet<(PathBuf, usize)> = BTreeSet::new();
+        // Each file is parsed once, whatever the number of patterns.
+        let scoped: Vec<(&Text, Option<Vec<crate::index::LineRange>>)> = applicable
+          .iter()
+          .map(|t| (*t, scope.lines(lang, &t.text)))
+          .collect();
         for pat in &patterns {
           // **THE ENGINE IS THE RUST `regex` CRATE, WHATEVER THE PROXY LINE'S
           // FLAGS SAID** (its comment named "ERE" until issue 0677). v2 ran
@@ -1606,9 +1655,12 @@ pub fn run(
             rule_id: rule.id.clone(),
             detail: e.to_string(),
           })?;
-          for t in &applicable {
+          for (t, lines) in &scoped {
             for (i, line) in t.text.lines().enumerate() {
-              if re.is_match(line) {
+              let admitted = lines
+                .as_ref()
+                .is_none_or(|lines| crate::index::in_ranges(lines, i as u32 + 1));
+              if admitted && re.is_match(line) {
                 hits.insert((t.path.clone(), i + 1));
               }
             }

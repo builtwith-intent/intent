@@ -7,14 +7,15 @@ title: No control flow in test bodies
 summary: >
   Test bodies are straight-line: setup, action, assert. Never use `if`, `case`,
   `cond`, `||`, or `&&` to decide which branch the test is on. Each branch is a
-  separate test. Helpers in `test/support/` may use normal Elixir; test bodies
-  may not.
+  separate test. A helper may use normal Elixir, in `test/support/` or as a
+  private function of a test module; a test body may not.
 applies_to:
   - "test/**/*_test.exs"
 references:
   - IN-EX-CODE-001
 related_rules:
   - IN-EX-TEST-001
+critic_scope: test-body
 status: active
 ---
 
@@ -47,6 +48,8 @@ Greppable proxy:
 ```bash
 grep -rnE '^[[:space:]]+(if|unless|case|cond) ' test/
 ```
+
+The headless critic reads this pattern only inside a test body: the block of a `test` or a `property` call (`critic_scope: test-body`). A private function of a test module is a helper, not a test body, so its control flow is no finding. A file that the critic cannot parse whole is read whole.
 
 The reliable structural signal is "is the test making a decision about what to assert?" If yes, split it.
 
@@ -98,7 +101,7 @@ Each test has one path. Each failure points at a specific assertion. Adding a fo
 ## When This Does Not Apply
 
 - **Pattern-match assertions.** `assert {:ok, v} = call()` is a match, not a branch. It is the preferred form.
-- **`test/support/` helpers.** A fixture helper or test utility may use `if`, `case`, `cond`, pipes, `with`: helpers are normal Elixir.
+- **Helpers.** A fixture helper or test utility may use `if`, `case`, `cond`, pipes, `with`: helpers are normal Elixir. That is so in `test/support/`, and in a private function of a test module.
 - **`ExUnit.Case` tag-based selection.** `@tag :integration` or `@moduletag :skip` is a _test selection_ mechanism, not an in-test branch.
 - **Per-describe setup.** Each describe block has its own setup; each test body still runs straight-line.
 
