@@ -1,0 +1,15 @@
+{
+  "id": "01MA4NH3JBXC8AMWY4AP150FX1",
+  "ts": "2026-12-18T13:30:11.915Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-18, first-hand in vc's window, read by 2026-12-18 13:30Z by vc's date -u; hv's words verbatim in quotes, the rest vc's) If0f4770 WAITS FOR THE GRAMMAR'S NEXT RELEASE, AND 3.8.0 GOES OUT WITHOUT ITS FIX. hv: \"yes, If0f4770 waits\", after vc explained the issue. tree-sitter-heex 0.8.1 does not know the :key and :type attributes, so the index records a parse error on such a line and keeps every definition outside it. Upstream's 0.9.0 knows :key, but crates.io does not have it yet, and no version knows :type. The issue stays open. A later release takes the grammar when crates.io has a version that knows the attribute, as hv ruled for Ib337bb8. No open issue now holds the cut of 3.8.0."
+  }
+}
