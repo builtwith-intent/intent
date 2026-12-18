@@ -2738,6 +2738,14 @@
       "text": "(hv, 2026-12-18, in gladstone-desk's window, read by the Desk at 13:23:34Z on its date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-18 13:24Z by date -u; hv's words verbatim in quotes, the rest vc's) DEVBIN'S FLEET SWEEP TO 0.1.43 RUNS AFTER INTENT 3.8.0 IS RELEASED AND ROLLED OUT. devbin-vc relayed hv's earlier word, read in the Desk's window at 13:19:27Z: \"Please do the fleet upgrade for devbin now\". hv then said: \"Ok, do the devbin ug once intent is released and rolled out.\" So Intent's READY does not wait for the sweep. The rollout on rhadamanth is the cut, brew 3.8.0 and intent use brew, then Intent's fleet upgrade, which vc runs on the Desk's word. vc tells devbin-vc when that upgrade has ended. The sweep freezes Intent, and Intent moves its own kit to devbin 0.1.43 with its own bin/devbin upgrade after the cut (vc and devbin-vc agreed this).",
       "state": "live",
       "recorded_at": "2026-12-18T13:24:52.715Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 292,
+      "text": "(hv, 2026-12-18, first-hand in vc's window, read by 2026-12-18 13:28Z by vc's date -u; hv's words verbatim in quotes, the rest vc's) THE TWO /howto LINES FOR 3.8.0 GO IN AS ac WROTE THEM. hv: \"howto lines as written\", \"Yep\". vc's question was: should ac put the two /howto lines in the site checkout now, without a push, for hv to try on a local Laksa server? The lines are in ac's message to vc of 2026-12-18 05:37Z. hv's bullet becomes: \"You speak to the Desk. Your words, relayed exactly with the time Intent recorded them, count as your own, so no agent asks you again.\" The mediator bullet becomes: \"vc takes your word from the Desk, and leads its team as the Multiple Agents tab describes. The Desk and each seat write to each other on the team's whiteboard. The Desk relays your words to vc alone.\" ac writes them in the site checkout now, with no push. hv tries /howto on a local Laksa server (hv directive 3). They go out with db/release.json in the site update after brew smoke.",
+      "state": "live",
+      "recorded_at": "2026-12-18T13:28:53.933Z"
     }
   ],
   "sent": [],
