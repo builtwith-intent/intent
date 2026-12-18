@@ -1,5 +1,5 @@
 # INTENT_VER: 3.7.2
-# SCHEMA_SDL_VER: 25
+# SCHEMA_SDL_VER: 26
 
 enum AcKind {
   TEST
@@ -771,6 +771,23 @@ enum WbNodeStatus {
 }
 
 """
+hv's words that a message relays, verbatim, in a field of their own, apart
+from the relayer's own text in the body. A reader tells hv's words from the
+relayer's by the record, not by reading the body.
+
+Their time is the message's own `recorded_at`, which the service reads at
+the write: hv said the words at or before it. The relayer is the message's
+sender. So neither is a field here.
+"""
+type WbRelay {
+  """
+  hv's words, as hv said them. `wb edit message` never changes them: a
+  wrong relay is answered by a new one.
+  """
+  words: String!
+}
+
+"""
 A node's retirement from the roster.
 """
 type WbRetired {
@@ -838,6 +855,13 @@ type WbSent {
   one field two writers.
   """
   archivedAt: String
+  """
+  The words of hv's that this message relays, apart from the sender's own
+  text in `body`. Only the routes that the relay's rule allows carry one: to
+  the board's mediator, from a seat or from `desk`, and from the mediator to
+  `desk`. A message with no relay carries no field.
+  """
+  relay: WbRelay
 }
 
 type WorkPackage {

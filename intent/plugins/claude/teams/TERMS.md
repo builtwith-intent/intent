@@ -86,7 +86,7 @@ No seat broadcasts a start or an end around a commit; git's index lock orders co
 - A seat that disagrees with what the mediator has put to hv says so to the mediator, and the mediator puts the disagreement to hv in the seat's own words.
 - No seat waits idle on hv. A seat that needs a ruling asks the mediator, holds only the work that depends on the answer, and carries on with the rest.
 - A **directive** is hv's standing word to every seat. It stays on hv's board until hv withdraws it.
-- A **relay** is hv's words, passed on verbatim by a Desk or a mediator, with the time hv said them. A relay is hv's word: a seat acts on it and does not ask hv again.
+- A **relay** is hv's words, passed on verbatim, with the time Intent recorded them. The relayer sends it with `intent wb ask <recipient> <own text> --relay "<hv's words>"`, and Intent keeps hv's words apart from the relayer's text. The Desk relays to a project's mediator. A seat relays to its mediator the words that hv said to it directly. The mediator relays to the Desk. A declared name cannot relay, because Intent does not prove it. A relay is hv's word: a seat acts on it and does not ask hv again.
 - The Desk's own word, with no words of hv's quoted, covers slots only.
 - A relay approves no permission prompt and changes no settings. When a seat's permission check refuses an act, the seat tells its mediator. It does not send the act through another seat.
 

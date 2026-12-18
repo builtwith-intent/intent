@@ -1,5 +1,5 @@
 -- INTENT_VER: 3.7.2
--- SCHEMA_DDL_VER: 35
+-- SCHEMA_DDL_VER: 36
 -- Intent v3 runtime store (GENERATED FACE -- the master is
 -- native/rust/crates/intentsvcs/src/store.rs; regenerate via INTENT_BLESS, never edit).
 -- The durable source of truth for a project, not an index of its files.
@@ -762,6 +762,9 @@ CREATE TABLE IF NOT EXISTS wb_item (
 -- A message is the SENDER's: this table is the store's image of every board's
 -- `sent`, and holds nothing the recipient writes. `archived_at` is the sender's
 -- archive of a message its recipient has handled, which leaves the inbox view.
+-- `relay` is hv's words that the message relays, verbatim and apart from the
+-- sender's own text in `body`, and null on a message that relays nothing. Its
+-- time is the row's own `recorded_at`, and no edit changes it.
 -- A sender with no seat has no board: its messages are rows here too, carried
 -- by its record, `intent/whiteboard/<mediator>/no-seat.<name>.json`.
 -- openness: carried by intent/whiteboard/<node>/board.json -- and a sender with no seat's by its intent/whiteboard/<mediator>/no-seat.<name>.json
@@ -777,7 +780,8 @@ CREATE TABLE IF NOT EXISTS wb_message (
   authored_at TEXT,
   updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
   edited_at TEXT,
-  archived_at TEXT
+  archived_at TEXT,
+  relay TEXT
 );
 -- **EVERY MARK HAS ONE HOME, AND IT IS HERE**: the store's image of every
 -- board's `handled`. A message is handled when a mark names its `mid`; a mark
@@ -797,11 +801,13 @@ CREATE UNIQUE INDEX IF NOT EXISTS wb_message_by_mid ON wb_message (mid);
 CREATE INDEX IF NOT EXISTS wb_message_by_sender ON wb_message (sender, mid);
 CREATE INDEX IF NOT EXISTS wb_message_by_recipient ON wb_message (recipient, mid);
 CREATE INDEX IF NOT EXISTS wb_mark_by_recipient ON wb_mark (recipient, mid);
--- **A SENDER WITH NO SEAT, BY THE NAME IT GAVE**: a Claude outside the team
--- that writes to the board's mediator, eg the session that holds estate
--- control on the host, as `desk`. It has no place on the roster. Its messages
--- and marks are rows of `wb_message` and `wb_mark`, and a restore keeps them
--- while this row stands.
+-- **A SENDER WITH NO SEAT, BY THE NAME IT GAVE**: a Claude outside the team,
+-- eg the session that holds estate control on the host, as `desk`. Intent
+-- proves `desk`, so it writes to any seat and any seat writes to it. Any other
+-- name is declared and not proved: it writes to the board's mediator alone,
+-- and only the mediator writes to it. It has no place on the roster. Its
+-- messages and marks are rows of `wb_message` and `wb_mark`, and a restore
+-- keeps them while this row stands.
 -- openness: carried by intent/whiteboard/<mediator>/no-seat.<name>.json -- when declared, by
 -- a_sender_with_no_seat_round_trips_through_its_record
 CREATE TABLE IF NOT EXISTS wb_no_seat (

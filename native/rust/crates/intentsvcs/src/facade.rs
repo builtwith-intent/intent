@@ -3290,6 +3290,28 @@ pub enum FacadeError {
     from: i32,
     build: i32,
   },
+  /// A relay of hv's words off its routes (issue Ic265191): a relay goes to
+  /// the mediator, from a seat or from `desk`, or from the mediator to `desk`.
+  #[error(
+    "`{sender}` cannot relay hv's words to `{recipient}`: a relay goes to this project's mediator, `{mediator}`, or from `{mediator}` to `desk`"
+  )]
+  WbRelayRoute {
+    sender: String,
+    recipient: String,
+    mediator: String,
+  },
+  /// A relay from a sender with a declared name (issue Ic265191): Intent
+  /// does not prove the name, so the words it relays are not hv's word.
+  #[error(
+    "`{name}` is a declared name, and Intent does not prove it, so its relay is not hv's word"
+  )]
+  WbRelayUnproved { name: String, mediator: String },
+  /// A relay on a board that declares no team (issue Ic265191): a relay
+  /// passes the mediator, and such a board has none.
+  #[error(
+    "this board declares no team, so it has no mediator, and `{sender}` cannot relay hv's words"
+  )]
+  WbRelayNoTeam { sender: String },
   /// `intent index resolve` was asked for level 3 where this build carries no
   /// resolver (ST0076 WP-05): for the language named, or for every language
   /// the project declares. `built` names the languages it does carry, or says
@@ -4062,6 +4084,13 @@ impl crate::remedy::Remedy for FacadeError {
       Self::WbStoreOlder { name, root, .. } => format!(
         "run `intent wb show {name} --project {root}` to migrate the store, then run this command again. A migration is one way, so take `intent backup` first if an older Intent must go on reading it. Nothing was written."
       ),
+      Self::WbRelayRoute { mediator, .. } => format!(
+        "relay hv's words to `{mediator}`, who records hv's ruling on hv's board. A message to a seat names the decision and carries no relay. Nothing was written."
+      ),
+      Self::WbRelayUnproved { mediator, .. } => format!(
+        "send it to `{mediator}` as your own text, without the relay, and `{mediator}` puts it to hv. Nothing was written."
+      ),
+      Self::WbRelayNoTeam { .. } => "send hv's words as your own text, or declare the team with `intent wb init`. Nothing was written.".to_string(),
       Self::NoResolver { built, .. } if built.is_empty() => "nothing was run. This build carries no level-3 resolver for any language yet, so references answer at levels 1 and 2: `intent search --kind ref <name>`".to_string(),
       Self::NoResolver { built, .. } => format!(
         "nothing was run. Name a language this build resolves: `intent index resolve --lang <lang>`, for {built}"
@@ -13060,9 +13089,9 @@ impl Facade {
             &message.sender,
             &message.recipient,
             &message.body,
-            message.re.as_deref(),
-            message.fyi,
+            (message.re.as_deref(), message.fyi),
             message.authored_at.as_deref(),
+            None,
           )?;
         }
         Ok(())
@@ -14038,8 +14067,51 @@ impl Facade {
     re: Option<&str>,
     fyi: bool,
   ) -> Result<(), FacadeError> {
+    self.ask(sender, recipient, body, (re, fyi), None)
+  }
+
+  /// Relay hv's `words` from `sender`, a seat, to `recipient`, with `body`,
+  /// the sender's own text (issue Ic265191). The words are kept verbatim and
+  /// apart from the body, so a reader tells them apart by the record.
+  ///
+  /// **A RELAY GOES TO THE MEDIATOR, OR FROM THE MEDIATOR TO `desk`** (hv
+  /// decision 279). A seat relays to its mediator the words that hv said to it
+  /// directly, and the mediator relays to `desk` a word of hv's for the whole
+  /// estate. The mediator does not relay to its own seats: hv's board is the
+  /// one home of hv's words in a project. Every other route is refused, and
+  /// nothing is written.
+  ///
+  /// **THE RELAY'S TIME IS THE MESSAGE'S OWN STAMP**, read at the write, as
+  /// every stamp is: hv said the words at or before it. No parameter takes a
+  /// stamp. The body bound applies to the body alone, so no bound cuts hv's
+  /// words, and `wb edit message` changes the body and never the words.
+  pub fn wb_relay(
+    &mut self,
+    sender: &str,
+    recipient: &str,
+    words: &str,
+    body: &str,
+    re: Option<&str>,
+    fyi: bool,
+  ) -> Result<(), FacadeError> {
+    self.ask(sender, recipient, body, (re, fyi), Some(words))
+  }
+
+  /// The checks of a seat's message, then its write: who the sender is, the
+  /// relay's route where it carries one, then where the sender may write.
+  fn ask(
+    &mut self,
+    sender: &str,
+    recipient: &str,
+    body: &str,
+    (re, fyi): (Option<&str>, bool),
+    relay: Option<&str>,
+  ) -> Result<(), FacadeError> {
     self.require_writer_as(sender)?;
     self.require_registered(sender)?;
+    if relay.is_some() {
+      self.require_relay_route(sender, recipient)?;
+    }
     // **A SENDER WITH NO SEAT HAS NO BOARD** (issue I3256864). Any seat
     // writes to `desk`, and only the mediator to a declared name (issue
     // Ib1e1816). The human seat reads no inbox, so the team's pair rule keeps
@@ -14059,13 +14131,33 @@ impl Facade {
       }
     }
     let no_seat = to_no_seat.then_some(recipient);
-    self.send(sender, recipient, body, (re, fyi), no_seat)
+    self.send(sender, recipient, body, (re, fyi), no_seat, relay)
+  }
+
+  /// Refuse a relay from `sender` to `recipient` off its routes (issue
+  /// Ic265191), before any write. A relay passes the mediator that the
+  /// board's team declares, so a board that declares no team takes none.
+  fn require_relay_route(&self, sender: &str, recipient: &str) -> Result<(), FacadeError> {
+    let Some(declaration) = self.store.wb_declaration().map_err(FacadeError::Store)? else {
+      return Err(FacadeError::WbRelayNoTeam {
+        sender: sender.to_string(),
+      });
+    };
+    match crate::seat::relay_route(sender, recipient, &declaration.mediator) {
+      true => Ok(()),
+      false => Err(FacadeError::WbRelayRoute {
+        sender: sender.to_string(),
+        recipient: recipient.to_string(),
+        mediator: declaration.mediator,
+      }),
+    }
   }
 
   /// The one write of a message, after its sender's door has checked who may
   /// write it: the reply it answers, the live bound, the event, the row and
   /// the landing. `no_seat` names the party with no seat, which the same
-  /// write records (issue I3256864).
+  /// write records (issue I3256864). `relay` is hv's words that the message
+  /// relays, after its door has checked the route (issue Ic265191).
   fn send(
     &mut self,
     sender: &str,
@@ -14073,6 +14165,7 @@ impl Facade {
     body: &str,
     (re, fyi): (Option<&str>, bool),
     no_seat: Option<&str>,
+    relay: Option<&str>,
   ) -> Result<(), FacadeError> {
     // Issue 0610: `re` is resolved, never stored as typed. It names a message
     // the addressee sent this node, the one being answered, through the
@@ -14098,18 +14191,20 @@ impl Facade {
         });
       }
     }
-    let event = self.wb_event(
-      "wb.ask",
-      sender,
-      json!({ "recipient": recipient, "body": body, "re": re, "fyi": fyi }),
-    )?;
+    // A relay's event carries hv's words, and a message that relays nothing
+    // has the payload it had before (issue Ic265191).
+    let mut payload = json!({ "recipient": recipient, "body": body, "re": re, "fyi": fyi });
+    if let Some(words) = relay {
+      payload["relay"] = json!(words);
+    }
+    let event = self.wb_event("wb.ask", sender, payload)?;
     self
       .store
       .wb_write(&event, |w| {
         if let Some(name) = no_seat {
           w.insert_no_seat(name)?;
         }
-        w.insert_message(sender, recipient, body, re.as_deref(), fyi, None)
+        w.insert_message(sender, recipient, body, (re.as_deref(), fyi), None, relay)
           .map(|_| ())
       })
       .map_err(FacadeError::Store)?;
@@ -14201,7 +14296,7 @@ impl Facade {
       .store
       .wb_write(&event, |w| {
         for r in &recipients {
-          w.insert_message(sender, r, body, None, true, None)?;
+          w.insert_message(sender, r, body, (None, true), None, None)?;
         }
         Ok(())
       })
@@ -14264,22 +14359,62 @@ impl Facade {
     re: Option<&str>,
     fyi: bool,
   ) -> Result<(), FacadeError> {
+    self.ask_as(name, recipient, body, (re, fyi), None)
+  }
+
+  /// Relay hv's `words` as `name`, a sender with no seat, to `recipient`,
+  /// with `body`, the sender's own text (issue Ic265191). Only `desk`, which
+  /// Intent proves, relays, and only to the mediator: a declared name is not
+  /// proved, so its relay would not be hv's word. [`Self::wb_relay`] says
+  /// what a relay keeps and when it was written.
+  pub fn wb_relay_as(
+    &mut self,
+    name: &str,
+    recipient: &str,
+    words: &str,
+    body: &str,
+    re: Option<&str>,
+    fyi: bool,
+  ) -> Result<(), FacadeError> {
+    self.ask_as(name, recipient, body, (re, fyi), Some(words))
+  }
+
+  /// The checks of a message from a sender with no seat, then its write: who
+  /// the sender is, where it may write, and the relay's route where it
+  /// carries one.
+  fn ask_as(
+    &mut self,
+    name: &str,
+    recipient: &str,
+    body: &str,
+    (re, fyi): (Option<&str>, bool),
+    relay: Option<&str>,
+  ) -> Result<(), FacadeError> {
     self.require_no_seat_name(name)?;
     if name == crate::seat::DESK {
       self.require_desk("wb ask --as desk")?;
     }
     let mediator = self.no_seat_mediator(name)?;
+    if relay.is_some() && name != crate::seat::DESK {
+      return Err(FacadeError::WbRelayUnproved {
+        name: name.to_string(),
+        mediator,
+      });
+    }
     if name != crate::seat::DESK && recipient != mediator {
       return Err(FacadeError::WbNoSeatToSeat {
         name: name.to_string(),
         mediator,
       });
     }
+    if relay.is_some() {
+      self.require_relay_route(name, recipient)?;
+    }
     self.require_migrated(recipient)?;
     self.refuse_retired_recipient(recipient)?;
     self.check_body_bound(name, body)?;
     self.refuse_closed_pair(name, recipient, body)?;
-    self.send(name, recipient, body, (re, fyi), Some(name))
+    self.send(name, recipient, body, (re, fyi), Some(name), relay)
   }
 
   /// Mark handled, as `name`, a sender with no seat, every live message that

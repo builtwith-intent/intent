@@ -2685,8 +2685,35 @@ pub fn wb_inbox_body(sender: &str, recipient: &str, sent: &[crate::model::WbSent
     }
     out.push_str(edited_mark(m.edited_at.as_ref()));
     out.push_str("\n\n");
+    // A relay prints hv's words first, and then the sender's own text (issue
+    // Ic265191).
+    if let Some(relay) = &m.relay {
+      out.push_str(&relay_quote(sender, &m.recorded_at, &relay.words));
+      out.push('\n');
+    }
     out.push_str(&m.body);
     out.push_str("\n\n");
+  }
+  out
+}
+
+/// hv's words that a message relays, as a reader is shown them (issue
+/// Ic265191): a mark that names hv, the relayer and the message's own stamp,
+/// then the words, each line quoted. hv said the words at or before the
+/// stamp, which the service read at the write.
+///
+/// **ONE HOME FOR THE MARK**: the inbox view and every skin that prints a
+/// relay ask this, so a reader meets the same words wherever it reads.
+pub fn relay_quote(sender: &str, recorded_at: &str, words: &str) -> String {
+  let mut out = format!(
+    "> hv, relayed by {sender}, written {}:\n",
+    board_stamp(recorded_at)
+  );
+  for line in words.lines() {
+    match line.is_empty() {
+      true => out.push_str(">\n"),
+      false => out.push_str(&format!("> {line}\n")),
+    }
   }
   out
 }

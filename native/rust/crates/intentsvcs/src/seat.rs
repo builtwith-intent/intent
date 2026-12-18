@@ -44,6 +44,19 @@ pub fn no_seat_name_ok(name: &str) -> bool {
       .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
 }
 
+/// Whether a relay of hv's words from `sender` to `recipient` is on its routes
+/// (issue Ic265191, hv decision 279): to `mediator` from any other sender, or
+/// from `mediator` to [`DESK`]. The mediator does not relay to its own seats,
+/// because hv's board is the one home of hv's words in a project.
+///
+/// The sender's proof is not this rule's: the door refuses a declared name
+/// before it asks.
+pub fn relay_route(sender: &str, recipient: &str, mediator: &str) -> bool {
+  let to_mediator = recipient == mediator && sender != mediator;
+  let to_desk = sender == mediator && recipient == DESK;
+  to_mediator || to_desk
+}
+
 /// The node a session sits as: the moniker of the board, in the project the
 /// session's `cwd` stands in (folded out of a worktree), whose header records
 /// `session_id`. `None` for a session in no project, or bound to no board.

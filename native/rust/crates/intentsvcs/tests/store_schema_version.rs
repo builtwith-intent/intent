@@ -452,8 +452,13 @@ fn the_schema_version_is_bumped_whenever_the_ddl_changes() {
   // 41 is a sender with no seat (issue I3256864): `wb_no_seat`, each such
   // sender by name, and `wb_handover`, the files its writes landed for the
   // mediator to commit. Two new tables; existing stores start them empty.
-  const PINNED_SCHEMA_HASH: u64 = 0xd749_0769_5e70_ad50;
-  const PINNED_FOR_VERSION: i32 = 41;
+  //
+  // 42 is a relay of hv's words (issue Ic265191): `wb_message.relay`, the words
+  // apart from the sender's text. One rebuild, for rung 15's reason, as rung
+  // 33 added `archived_at`; existing rows start null, since nothing relayed
+  // before the rung.
+  const PINNED_SCHEMA_HASH: u64 = 0x7dd0_2e94_aa3f_bce2;
+  const PINNED_FOR_VERSION: i32 = 42;
 
   assert_eq!(
     SCHEMA_VERSION, PINNED_FOR_VERSION,
@@ -733,6 +738,68 @@ fn rung_40_adds_the_lines_of_a_files_parse_errors_and_claims_none() {
   assert_eq!(
     lines, None,
     "no row before the rung recorded the lines of its errors"
+  );
+}
+
+/// Issue Ic265191: **RUNG 42 CARRIES EVERY MESSAGE ACROSS AND RELAYS NONE.** A
+/// store at 41 holds `wb_message` without `relay`. The rebuild keeps each row,
+/// its `mid`, its body and its sender's archive, and the new column is null,
+/// because nothing relayed before the rung.
+#[test]
+fn rung_42_carries_every_message_and_relays_none() {
+  let dir = tempfile::tempdir().expect("tempdir");
+  let path = dir.path().join("intent.db");
+  {
+    let conn = Connection::open(&path).expect("create");
+    conn.execute_batch(DDL).expect("apply the current DDL");
+    conn
+      .execute_batch(
+        "DROP TABLE wb_message;
+         CREATE TABLE wb_message (
+           id INTEGER PRIMARY KEY,
+           mid TEXT NOT NULL,
+           sender TEXT NOT NULL,
+           recipient TEXT NOT NULL,
+           body TEXT NOT NULL,
+           re TEXT,
+           fyi INTEGER NOT NULL DEFAULT 0,
+           recorded_at TEXT NOT NULL,
+           authored_at TEXT,
+           updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+           edited_at TEXT,
+           archived_at TEXT
+         );
+         INSERT INTO wb_message (mid, sender, recipient, body, fyi, recorded_at, archived_at)
+           VALUES ('01KCZ00000000000000000RL01', 'cc', 'vc', 'the kestrel', 0,
+                   '2026-12-17T12:00:00.000Z', '2026-12-17T13:00:00.000Z');",
+      )
+      .expect("lay down the shape at 41");
+    conn.pragma_update(None, "user_version", 41).expect("stamp");
+  }
+
+  drop(Store::open(&path).expect("a store at 41 opens and is walked forward"));
+  assert_eq!(
+    version_of(&path),
+    SCHEMA_VERSION,
+    "walked all the way forward"
+  );
+
+  let conn = Connection::open(&path).expect("reopen");
+  let row: (String, String, Option<String>, Option<String>) = conn
+    .query_row(
+      "SELECT mid, body, archived_at, relay FROM wb_message WHERE sender = 'cc'",
+      [],
+      |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)),
+    )
+    .expect("the message is carried, and the new column exists");
+  assert_eq!(
+    row,
+    (
+      "01KCZ00000000000000000RL01".to_string(),
+      "the kestrel".to_string(),
+      Some("2026-12-17T13:00:00.000Z".to_string()),
+      None
+    )
   );
 }
 

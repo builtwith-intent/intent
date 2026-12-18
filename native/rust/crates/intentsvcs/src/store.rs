@@ -20,7 +20,7 @@ use crate::event::Envelope;
 use crate::model::{
   AcceptanceTest, BOARD_SCHEMA, Board, BoardRows, Criterion, ISSUE_SCHEMA, Issue, Legacy,
   NO_SEAT_SCHEMA, NoSeat, Related, RowChange, THREAD_SCHEMA, Thread, WbHandled, WbItem, WbMessage,
-  WbMessageState, WbNode, WbSent, WorkPackage, enum_str,
+  WbMessageState, WbNode, WbRelay, WbSent, WorkPackage, enum_str,
 };
 use crate::prose::{DocSection, ProseChange};
 use crate::sync::FileEntry;
@@ -846,6 +846,9 @@ CREATE TABLE IF NOT EXISTS wb_item (
 -- A message is the SENDER's: this table is the store's image of every board's
 -- `sent`, and holds nothing the recipient writes. `archived_at` is the sender's
 -- archive of a message its recipient has handled, which leaves the inbox view.
+-- `relay` is hv's words that the message relays, verbatim and apart from the
+-- sender's own text in `body`, and null on a message that relays nothing. Its
+-- time is the row's own `recorded_at`, and no edit changes it.
 -- A sender with no seat has no board: its messages are rows here too, carried
 -- by its record, `intent/whiteboard/<mediator>/no-seat.<name>.json`.
 -- openness: carried by intent/whiteboard/<node>/board.json -- and a sender with no seat's by its intent/whiteboard/<mediator>/no-seat.<name>.json
@@ -861,7 +864,8 @@ CREATE TABLE IF NOT EXISTS wb_message (
   authored_at TEXT,
   updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
   edited_at TEXT,
-  archived_at TEXT
+  archived_at TEXT,
+  relay TEXT
 );
 -- **EVERY MARK HAS ONE HOME, AND IT IS HERE**: the store's image of every
 -- board's `handled`. A message is handled when a mark names its `mid`; a mark
@@ -881,11 +885,13 @@ CREATE UNIQUE INDEX IF NOT EXISTS wb_message_by_mid ON wb_message (mid);
 CREATE INDEX IF NOT EXISTS wb_message_by_sender ON wb_message (sender, mid);
 CREATE INDEX IF NOT EXISTS wb_message_by_recipient ON wb_message (recipient, mid);
 CREATE INDEX IF NOT EXISTS wb_mark_by_recipient ON wb_mark (recipient, mid);
--- **A SENDER WITH NO SEAT, BY THE NAME IT GAVE**: a Claude outside the team
--- that writes to the board's mediator, eg the session that holds estate
--- control on the host, as `desk`. It has no place on the roster. Its messages
--- and marks are rows of `wb_message` and `wb_mark`, and a restore keeps them
--- while this row stands.
+-- **A SENDER WITH NO SEAT, BY THE NAME IT GAVE**: a Claude outside the team,
+-- eg the session that holds estate control on the host, as `desk`. Intent
+-- proves `desk`, so it writes to any seat and any seat writes to it. Any other
+-- name is declared and not proved: it writes to the board's mediator alone,
+-- and only the mediator writes to it. It has no place on the roster. Its
+-- messages and marks are rows of `wb_message` and `wb_mark`, and a restore
+-- keeps them while this row stands.
 -- openness: carried by intent/whiteboard/<mediator>/no-seat.<name>.json -- when declared, by
 -- a_sender_with_no_seat_round_trips_through_its_record
 CREATE TABLE IF NOT EXISTS wb_no_seat (
@@ -930,7 +936,7 @@ CREATE TABLE IF NOT EXISTS wb_handover (
 /// carry `user_version = 0` and no record of which of the day's several shapes
 /// they hold, so there is no state to migrate FROM. They are refused, by name,
 /// rather than migrated on a guess -- see [`StoreError::SchemaUnstamped`].
-pub const SCHEMA_VERSION: i32 = 41;
+pub const SCHEMA_VERSION: i32 = 42;
 
 /// What opening a store does to it, decided once (issue 0717).
 ///
@@ -2425,6 +2431,41 @@ const MIGRATIONS: &[(i32, &str)] = &[(
        updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
        PRIMARY KEY (holder, path)
      );",
+  ),
+  (
+    42,
+    // 41 -> 42: issue Ic265191. `wb_message.relay`, hv's words that a message
+    // relays, apart from the sender's text. Nothing relayed before this rung,
+    // so the column starts null.
+    //
+    // **A REBUILD RATHER THAN `ALTER TABLE ADD COLUMN`, for rung 15's reason**,
+    // as rungs 30 and 33 did, with each index re-created after it. The
+    // `SELECT` names only the columns the table had before.
+    "CREATE TABLE wb_message_rebuilt (
+       id INTEGER PRIMARY KEY,
+       mid TEXT NOT NULL,
+       sender TEXT NOT NULL,
+       recipient TEXT NOT NULL,
+       body TEXT NOT NULL,
+       re TEXT,
+       fyi INTEGER NOT NULL DEFAULT 0,
+       recorded_at TEXT NOT NULL,
+       authored_at TEXT,
+       updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+       edited_at TEXT,
+       archived_at TEXT,
+       relay TEXT
+     );
+     INSERT INTO wb_message_rebuilt (id, mid, sender, recipient, body, re, fyi, recorded_at,
+       authored_at, updated_at, edited_at, archived_at)
+       SELECT id, mid, sender, recipient, body, re, fyi, recorded_at, authored_at, updated_at,
+         edited_at, archived_at
+       FROM wb_message;
+     DROP TABLE wb_message;
+     ALTER TABLE wb_message_rebuilt RENAME TO wb_message;
+     CREATE UNIQUE INDEX IF NOT EXISTS wb_message_by_mid ON wb_message (mid);
+     CREATE INDEX IF NOT EXISTS wb_message_by_sender ON wb_message (sender, mid);
+     CREATE INDEX IF NOT EXISTS wb_message_by_recipient ON wb_message (recipient, mid);",
   ),
 ];
 
@@ -4111,22 +4152,26 @@ impl WbWrite<'_> {
   /// before the message they answer -- so it is stored as text and never read as
   /// a time. See [`Self::insert_item`] for why the parameter sits on this
   /// writer rather than on a second one beside it.
+  ///
+  /// `relay` is hv's words that the message relays (issue Ic265191), kept apart
+  /// from `body`, the sender's own text. The facade's relay doors pass it, after
+  /// the route check, and every other writer passes `None`.
   pub fn insert_message(
     &mut self,
     sender: &str,
     recipient: &str,
     body: &str,
-    re: Option<&str>,
-    fyi: bool,
+    (re, fyi): (Option<&str>, bool),
     authored_at: Option<&str>,
+    relay: Option<&str>,
   ) -> Result<String, StoreError> {
     let mid = crate::event::next_id()?;
     self.moved += self.tx.execute(
       "INSERT INTO wb_message (mid, sender, recipient, body, re, fyi, recorded_at, authored_at, \
-       updated_at) \
+       updated_at, relay) \
        VALUES (?1, ?2, ?3, ?4, ?5, ?6, strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), ?7, \
-       strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))",
-      params![mid, sender, recipient, body, re, fyi, authored_at],
+       strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), ?8)",
+      params![mid, sender, recipient, body, re, fyi, authored_at, relay],
     )?;
     Ok(mid)
   }
@@ -4291,7 +4336,7 @@ impl WbWrite<'_> {
           self.moved += self.tx.execute(
             "UPDATE wb_message SET sender = ?2, recipient = ?3, body = ?4, re = ?5, fyi = ?6, \
              recorded_at = ?7, authored_at = ?8, edited_at = ?9, archived_at = ?10, \
-             updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE mid = ?1",
+             relay = ?11, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE mid = ?1",
             params![
               s.id,
               sender,
@@ -4302,7 +4347,8 @@ impl WbWrite<'_> {
               s.recorded_at,
               s.authored_at,
               s.edited_at,
-              s.archived_at
+              s.archived_at,
+              s.relay.as_ref().map(|r| r.words.as_str())
             ],
           )?;
         }
@@ -4445,8 +4491,8 @@ impl WbWrite<'_> {
         let (sender, s) = now.sent[o];
         self.moved += self.tx.execute(
           "INSERT INTO wb_message (mid, sender, recipient, body, re, fyi, recorded_at, \
-           authored_at, edited_at, archived_at, updated_at) \
-           VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, \
+           authored_at, edited_at, archived_at, relay, updated_at) \
+           VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, \
            strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))",
           params![
             s.id,
@@ -4459,6 +4505,7 @@ impl WbWrite<'_> {
             s.authored_at,
             s.edited_at,
             s.archived_at,
+            s.relay.as_ref().map(|r| r.words.as_str()),
           ],
         )?;
       }
@@ -7159,8 +7206,8 @@ impl Store {
   /// The messages `sender` sent, as its board carries them, in `mid` order.
   fn hydrate_sent(conn: &rusqlite::Connection, sender: &str) -> Result<Vec<WbSent>, StoreError> {
     let mut stmt = conn.prepare(
-      "SELECT mid, recipient, body, re, fyi, recorded_at, authored_at, edited_at, archived_at \
-       FROM wb_message WHERE sender = ?1 ORDER BY mid",
+      "SELECT mid, recipient, body, re, fyi, recorded_at, authored_at, edited_at, archived_at, \
+       relay FROM wb_message WHERE sender = ?1 ORDER BY mid",
     )?;
     let rows = stmt.query_map(params![sender], |row| {
       Ok(WbSent {
@@ -7173,6 +7220,9 @@ impl Store {
         authored_at: row.get(6)?,
         edited_at: row.get(7)?,
         archived_at: row.get(8)?,
+        relay: row
+          .get::<_, Option<String>>(9)?
+          .map(|words| WbRelay { words }),
       })
     })?;
     Ok(rows.collect::<Result<Vec<_>, _>>()?)
@@ -7204,7 +7254,7 @@ impl Store {
   pub fn wb_inbox(&self, recipient: &str) -> Result<Vec<WbMessage>, StoreError> {
     let mut stmt = self.conn.prepare(
       "SELECT m.mid, m.sender, m.recipient, m.body, m.re, m.fyi, k.handled_at, m.recorded_at, \
-       m.authored_at, m.edited_at, m.archived_at \
+       m.authored_at, m.edited_at, m.archived_at, m.relay \
        FROM wb_message m LEFT JOIN wb_mark k ON k.mid = m.mid \
        WHERE m.recipient = ?1 ORDER BY m.mid",
     )?;
@@ -7226,6 +7276,9 @@ impl Store {
         authored_at: row.get(8)?,
         edited_at: row.get(9)?,
         archived_at: row.get(10)?,
+        relay: row
+          .get::<_, Option<String>>(11)?
+          .map(|words| WbRelay { words }),
       })
     })?;
     Ok(rows.collect::<Result<Vec<_>, _>>()?)

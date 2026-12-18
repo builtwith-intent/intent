@@ -61,5 +61,5 @@
   "title": "Envelope",
   "type": "object",
   "x-intent-ver": "3.7.2",
-  "x-schema-json-ver": 29
+  "x-schema-json-ver": 30
 }

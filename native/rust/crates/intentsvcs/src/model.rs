@@ -2412,6 +2412,26 @@ pub struct WbMessage {
   /// different writers.
   #[serde(default, skip_serializing_if = "Option::is_none")]
   pub archived_at: Option<String>,
+  /// The words of hv's that it relays: [`WbSent::relay`].
+  #[serde(default, skip_serializing_if = "Option::is_none")]
+  pub relay: Option<WbRelay>,
+}
+
+// Issue Ic265191. A plain comment, because the faces publish this type's doc,
+// and a published doc names no issue of Intent's own.
+/// hv's words that a message relays, verbatim, in a field of their own, apart
+/// from the relayer's own text in the body. A reader tells hv's words from the
+/// relayer's by the record, not by reading the body.
+///
+/// Their time is the message's own `recorded_at`, which the service reads at
+/// the write: hv said the words at or before it. The relayer is the message's
+/// sender. So neither is a field here.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema, SimpleObject)]
+#[serde(deny_unknown_fields)]
+pub struct WbRelay {
+  /// hv's words, as hv said them. `wb edit message` never changes them: a
+  /// wrong relay is answered by a new one.
+  pub words: String,
 }
 
 /// One message as its SENDER's board carries it: every field only the sender
@@ -2460,6 +2480,12 @@ pub struct WbSent {
   /// one field two writers.
   #[serde(default, skip_serializing_if = "Option::is_none")]
   pub archived_at: Option<String>,
+  /// The words of hv's that this message relays, apart from the sender's own
+  /// text in `body`. Only the routes that the relay's rule allows carry one: to
+  /// the board's mediator, from a seat or from `desk`, and from the mediator to
+  /// `desk`. A message with no relay carries no field.
+  #[serde(default, skip_serializing_if = "Option::is_none")]
+  pub relay: Option<WbRelay>,
 }
 
 /// One mark as the RECIPIENT's board carries it: this node handled the message
@@ -2485,8 +2511,10 @@ pub struct WbHandled {
 /// `whiteboard/<mediator>/no-seat.<name>.json`, in the directory of the mediator, which commits it.
 ///
 /// A sender with no seat is a Claude outside the team, eg the session that
-/// holds estate control on the host, which gives the name `desk`. It writes
-/// to the board's mediator alone, and only the mediator writes to it. The
+/// holds estate control on the host, which gives the name `desk`. Intent
+/// proves `desk` by estate control, so it writes to any seat and any seat
+/// writes to it. Any other name is declared and not proved: it writes to the
+/// board's mediator alone, and only the mediator writes to it. The
 /// record holds the messages that the sender sent and its marks on the
 /// mediator's messages, in the shapes a board gives them, and nothing else:
 /// no items, no claims and no place on the roster. The mediator commits the
@@ -2698,8 +2726,10 @@ pub fn boards_from_files(files: Vec<BoardFile>) -> (Vec<Board>, Vec<UncarriedMes
           recorded_at: m.recorded_at,
           authored_at: m.authored_at,
           edited_at: m.edited_at,
-          // The old shape had no archive, so a converted message is never one.
+          // The old shape had no archive and no relay, so a converted message
+          // carries neither.
           archived_at: None,
+          relay: None,
         });
       }
     }

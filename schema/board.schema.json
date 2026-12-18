@@ -193,6 +193,20 @@
       ],
       "type": "string"
     },
+    "WbRelay": {
+      "additionalProperties": false,
+      "description": "hv's words that a message relays, verbatim, in a field of their own, apart\nfrom the relayer's own text in the body. A reader tells hv's words from the\nrelayer's by the record, not by reading the body.\n\nTheir time is the message's own `recorded_at`, which the service reads at\nthe write: hv said the words at or before it. The relayer is the message's\nsender. So neither is a field here.",
+      "properties": {
+        "words": {
+          "description": "hv's words, as hv said them. `wb edit message` never changes them: a\nwrong relay is answered by a new one.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "words"
+      ],
+      "type": "object"
+    },
     "WbRetired": {
       "additionalProperties": false,
       "description": "A node's retirement from the roster.",
@@ -261,6 +275,17 @@
         "recorded_at": {
           "description": "**The message's send instant**, written by the service from the clock,\nonce, at the write.",
           "type": "string"
+        },
+        "relay": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WbRelay"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The words of hv's that this message relays, apart from the sender's own\ntext in `body`. Only the routes that the relay's rule allows carry one: to\nthe board's mediator, from a seat or from `desk`, and from the mediator to\n`desk`. A message with no relay carries no field."
         }
       },
       "required": [
@@ -316,5 +341,5 @@
   "title": "Board",
   "type": "object",
   "x-intent-ver": "3.7.2",
-  "x-schema-json-ver": 29
+  "x-schema-json-ver": 30
 }

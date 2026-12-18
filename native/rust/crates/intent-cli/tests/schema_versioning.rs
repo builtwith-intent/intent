@@ -360,7 +360,10 @@ fn a_face_whose_contract_moves_must_bump_that_faces_version() {
     // face alone, for the same reason.
     // 35: `wb_no_seat` and `wb_handover` (issue I3256864, schema rung 41), a
     // sender with no seat and the files it hands to the mediator.
-    ("SCHEMA_DDL_VER", 35, 0x8baa_5f6f_e495_7f8a),
+    // 36: `relay` on `wb_message` (issue Ic265191, schema rung 42), hv's words
+    // that a message relays. One field on two modelled types, so all three
+    // faces move for it.
+    ("SCHEMA_DDL_VER", 36, 0x2dbe_c2c3_0566_14ec),
     // SDL and JSON move together, as they did for the AC kind: `AtStatus`
     // gained a `Fiat` variant and `AcceptanceTest` gained the optional record
     // beside it, so the wire contract now says an acceptance test can be closed
@@ -381,7 +384,9 @@ fn a_face_whose_contract_moves_must_bump_that_faces_version() {
     // are named `id`, and `origin` joins a thread, a work package and an issue.
     // 25: ST0095 WP-10: `Query.issue(number: Int!)` becomes `issue(id: String!)`,
     // and `WorkPackage.created` joins, the day its origin's event was written.
-    ("SCHEMA_SDL_VER", 25, 0x97be_4044_1378_57cc),
+    // 26: `relay` on `WbSent` and `WbMessage`, and its `WbRelay` (issue
+    // Ic265191).
+    ("SCHEMA_SDL_VER", 26, 0xc4f6_b5a1_c169_5430),
     // Same change on the JSON face. 13 -> 14. 16 -> 17 is `status_legacy`.
     // **THE COORDINATION ENTITIES GET A PUBLISHED FACE (WP-14).** 17 -> 18, and
     // it is a ONE-face result: `board.schema.json` joins the JSON contract, so
@@ -412,7 +417,10 @@ fn a_face_whose_contract_moves_must_bump_that_faces_version() {
     // a stored string under `id`, and `origin` on a hashed record.
     // 29: `no-seat.schema.json` joins the contract (issue I3256864), the
     // record of a sender with no seat. The SDL does not move.
-    ("SCHEMA_JSON_VER", 29, 0x02a7_d12f_c467_f785),
+    // 30: `relay` on the sent message of a board and of the record of a sender
+    // with no seat (issue Ic265191), omitted when null so a board that relays
+    // nothing re-emits byte for byte.
+    ("SCHEMA_JSON_VER", 30, 0xf67d_9ce1_d120_c529),
   ];
 
   let mut moved = Vec::new();

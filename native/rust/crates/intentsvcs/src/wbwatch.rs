@@ -32,7 +32,11 @@ use crate::store::{Opening, Store};
 pub enum Step {
   /// A live message to the name that the watch has not reported.
   Message,
-  /// An edit to a live message to the name.
+  /// A live message to the name that the watch has not reported, which
+  /// relays hv's words (issue Ic265191).
+  Relay,
+  /// An edit to a live message to the name: to the sender's own text, never
+  /// to the words a relay carries.
   Edited,
 }
 
@@ -41,6 +45,7 @@ impl Step {
   pub fn word(self) -> &'static str {
     match self {
       Self::Message => "message",
+      Self::Relay => "relay",
       Self::Edited => "edited",
     }
   }
@@ -138,8 +143,9 @@ pub fn watch(
 }
 
 /// The events between two reads of the messages to one name, each read in
-/// `mid` order: a live message that `before` did not hold, and a live message
-/// whose edit stamp moved. A mark, an archive and a message that came and was
+/// `mid` order: a live message that `before` did not hold, as a relay where it
+/// carries hv's words, and a live message whose edit stamp moved. A mark, an
+/// archive and a message that came and was
 /// handled between the two reads give none. `roster` is the board's seats.
 /// A watch's first events are the steps from no messages.
 pub fn steps(before: &[WbMessage], after: &[WbMessage], roster: &[String]) -> Vec<WatchEvent> {
@@ -150,6 +156,7 @@ pub fn steps(before: &[WbMessage], after: &[WbMessage], roster: &[String]) -> Ve
     .filter(|(message, _)| live(message))
     .filter_map(|(message, anchor)| {
       let step = match had.get(message.id.as_str()) {
+        None if message.relay.is_some() => Step::Relay,
         None => Step::Message,
         Some(old) if old.edited_at != message.edited_at => Step::Edited,
         Some(_) => return None,
@@ -246,6 +253,7 @@ mod tests {
       authored_at: None,
       edited_at: None,
       archived_at: None,
+      relay: None,
     }
   }
 

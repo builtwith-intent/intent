@@ -4842,14 +4842,25 @@ fn wb(m: &ArgMatches) -> Result<(), Failure> {
       let body = arg(m, "body")?;
       let re = m.get_one::<String>("re").map(String::as_str);
       let fyi = m.get_flag("fyi");
+      // Issue Ic265191: `--relay` gives hv's words, which the store keeps
+      // apart from the sender's own text in the body.
+      let relay = m.get_one::<String>("relay").map(String::as_str);
       let mut f = open()?;
       let me = match &writer {
         Writer::Seat(node) => {
-          f.wb_ask(node, &to, &body, re, fyi).map_err(fail)?;
+          match relay {
+            Some(words) => f.wb_relay(node, &to, words, &body, re, fyi),
+            None => f.wb_ask(node, &to, &body, re, fyi),
+          }
+          .map_err(fail)?;
           node
         }
         Writer::NoSeat(name) => {
-          f.wb_ask_as(name, &to, &body, re, fyi).map_err(fail)?;
+          match relay {
+            Some(words) => f.wb_relay_as(name, &to, words, &body, re, fyi),
+            None => f.wb_ask_as(name, &to, &body, re, fyi),
+          }
+          .map_err(fail)?;
           name
         }
       };
@@ -5537,9 +5548,12 @@ fn report_wb_board(
 /// One message's line in a board read: who to whom, its marks, then its body.
 /// A message from a sender with no seat says so (issue I3256864), and only
 /// the facade can tell, because a seat is a name on the roster.
+///
+/// A relay (issue Ic265191) puts hv's words first, quoted as the inbox view
+/// quotes them, then a blank line, then the sender's own text.
 fn message_line(f: &Facade, msg: &intentsvcs::model::WbMessage) -> String {
-  format!(
-    "  {} -> {}{}{}{}{}{} {}",
+  let head = format!(
+    "  {} -> {}{}{}{}{}{}",
     msg.sender,
     msg.recipient,
     f.no_seat_mark(&msg.sender),
@@ -5548,8 +5562,15 @@ fn message_line(f: &Facade, msg: &intentsvcs::model::WbMessage) -> String {
     // Issue 0627: its sender archived it, so its inbox view no longer shows it.
     intentsvcs::views::archived_mark(msg.archived_at.as_ref()),
     intentsvcs::views::edited_mark(msg.edited_at.as_ref()),
-    msg.body
-  )
+  );
+  match &msg.relay {
+    Some(relay) => format!(
+      "{head}\n{}\n{}",
+      intentsvcs::views::relay_quote(&msg.sender, &msg.recorded_at, &relay.words),
+      msg.body
+    ),
+    None => format!("{head} {}", msg.body),
+  }
 }
 
 /// `intent wb watch <name>` (issue Ib1573e7): one line for each live message
@@ -5610,11 +5631,11 @@ fn watch_line(event: &intentsvcs::wbwatch::WatchEvent) -> String {
 
 /// A watched message after its step word: the anchor that `wb edit message`
 /// and `wb ask --re` take, who to whom with the mark of a sender with no
-/// seat, and the body on one line, each line break printed as ` / `. `wb
-/// watch` and `estate inbox` print it alike.
+/// seat, and the body on one line. A relay puts hv's words first, in quotes
+/// (issue Ic265191). `wb watch` and `estate inbox` print it alike.
 fn message_tail(anchor: &str, mark: &str, msg: &intentsvcs::model::WbMessage) -> String {
   format!(
-    "{} {} -> {}{}{}{}: {}",
+    "{} {} -> {}{}{}{}: {}{}",
     anchor,
     msg.sender,
     msg.recipient,
@@ -5625,8 +5646,18 @@ fn message_tail(anchor: &str, mark: &str, msg: &intentsvcs::model::WbMessage) ->
       .as_ref()
       .map(|re| format!(" re {re}"))
       .unwrap_or_default(),
-    msg.body.lines().collect::<Vec<_>>().join(" / ")
+    msg
+      .relay
+      .as_ref()
+      .map(|relay| format!("\"{}\" / ", on_one_line(&relay.words)))
+      .unwrap_or_default(),
+    on_one_line(&msg.body)
   )
+}
+
+/// A text on one line, each line break printed as ` / `.
+fn on_one_line(text: &str) -> String {
+  text.lines().collect::<Vec<_>>().join(" / ")
 }
 
 /// `wb show` for a sender with no seat (issue I3256864): who it is, its

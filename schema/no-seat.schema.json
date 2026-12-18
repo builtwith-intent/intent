@@ -24,6 +24,20 @@
       ],
       "type": "object"
     },
+    "WbRelay": {
+      "additionalProperties": false,
+      "description": "hv's words that a message relays, verbatim, in a field of their own, apart\nfrom the relayer's own text in the body. A reader tells hv's words from the\nrelayer's by the record, not by reading the body.\n\nTheir time is the message's own `recorded_at`, which the service reads at\nthe write: hv said the words at or before it. The relayer is the message's\nsender. So neither is a field here.",
+      "properties": {
+        "words": {
+          "description": "hv's words, as hv said them. `wb edit message` never changes them: a\nwrong relay is answered by a new one.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "words"
+      ],
+      "type": "object"
+    },
     "WbSent": {
       "additionalProperties": false,
       "description": "One message as its SENDER's board carries it: every field only the sender\nwrites, and nothing the recipient does. The sender is the\nboard's own node, so it is not repeated here.",
@@ -73,6 +87,17 @@
         "recorded_at": {
           "description": "**The message's send instant**, written by the service from the clock,\nonce, at the write.",
           "type": "string"
+        },
+        "relay": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WbRelay"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The words of hv's that this message relays, apart from the sender's own\ntext in `body`. Only the routes that the relay's rule allows carry one: to\nthe board's mediator, from a seat or from `desk`, and from the mediator to\n`desk`. A message with no relay carries no field."
         }
       },
       "required": [
@@ -87,7 +112,7 @@
   },
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
-  "description": "The record of a sender with no seat on the board:\n`whiteboard/<mediator>/no-seat.<name>.json`, in the directory of the mediator, which commits it.\n\nA sender with no seat is a Claude outside the team, eg the session that\nholds estate control on the host, which gives the name `desk`. It writes\nto the board's mediator alone, and only the mediator writes to it. The\nrecord holds the messages that the sender sent and its marks on the\nmediator's messages, in the shapes a board gives them, and nothing else:\nno items, no claims and no place on the roster. The mediator commits the\nfile.",
+  "description": "The record of a sender with no seat on the board:\n`whiteboard/<mediator>/no-seat.<name>.json`, in the directory of the mediator, which commits it.\n\nA sender with no seat is a Claude outside the team, eg the session that\nholds estate control on the host, which gives the name `desk`. Intent\nproves `desk` by estate control, so it writes to any seat and any seat\nwrites to it. Any other name is declared and not proved: it writes to the\nboard's mediator alone, and only the mediator writes to it. The\nrecord holds the messages that the sender sent and its marks on the\nmediator's messages, in the shapes a board gives them, and nothing else:\nno items, no claims and no place on the roster. The mediator commits the\nfile.",
   "properties": {
     "handled": {
       "default": [],
@@ -121,5 +146,5 @@
   "title": "NoSeat",
   "type": "object",
   "x-intent-ver": "3.7.2",
-  "x-schema-json-ver": 29
+  "x-schema-json-ver": 30
 }

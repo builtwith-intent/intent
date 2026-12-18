@@ -5445,7 +5445,7 @@
         {
           "path": "wb watch",
           "help": "Print one line for each message that reaches a node or a sender with no seat, and one for each edit to a live one, until the reader goes",
-          "when_to_use": "USE IT to wake a Claude when a board message reaches it: run it under a Monitor, which gives the Claude each line as it comes. It opens with one line for each live message to the name, oldest first. Then it prints one line for each new message and one for each edit to a live message. A handled mark prints nothing, because `wb show` gives the receipt. Each line puts its step word first, `message:` or `edited:`, then the anchor that `wb edit message` and `wb ask --re` take, who to whom, and the body on one line, with each line break printed as \" / \". `--json` gives one object on each line, with the body exactly. DO NOT USE IT to read a board once: `wb show` answers and ends. The watch reads the store and writes nothing, so it refuses a project with no store and a store at an older schema, and the remedy names the step that makes the store readable. A seat watches its moniker in its project, and a sender with no seat gives `--project <p>`. The watch ends with exit 0 when its reader goes.",
+          "when_to_use": "USE IT to wake a Claude when a board message reaches it: run it under a Monitor, which gives the Claude each line as it comes. It opens with one line for each live message to the name, oldest first. Then it prints one line for each new message and one for each edit to a live message. A handled mark prints nothing, because `wb show` gives the receipt. Each line puts its step word first, `message:`, `relay:` for a new message that relays hv's words, or `edited:`, then the anchor that `wb edit message` and `wb ask --re` take, who to whom, and the body on one line, with each line break printed as \" / \". A relay gives hv's words first, in quotes. `--json` gives one object on each line, with the body exactly. DO NOT USE IT to read a board once: `wb show` answers and ends. The watch reads the store and writes nothing, so it refuses a project with no store and a store at an older schema, and the remedy names the step that makes the store readable. A seat watches its moniker in its project, and a sender with no seat gives `--project <p>`. The watch ends with exit 0 when its reader goes.",
           "args": [{ "name": "node", "type": "node-or-sender", "arity": "1" }],
           "basis": "Issue Ib1573e7, in the release that hv decision 279 shapes: a Claude learns of a board message only at its next pickup, so a Monitor needs one line for each message as it lands.",
           "target": { "state": "new-surface" },
@@ -5506,7 +5506,7 @@
         {
           "path": "wb ask",
           "help": "Send one message from the acting node into another node's board, or from a sender with no seat: `desk` to any seat but the human's, and any other name to the mediator",
-          "when_to_use": "USE IT to say something to one node and have it survive the session: the message lands on the recipient's board. DO NOT USE IT for something every node needs: `wb announce` reaches them all. The sender is the node named by `--node`, so who a message is from is a convention this layer trusts, not a guarantee it makes. A SENDER WITH NO SEAT gives `--as <name>` and `--project <p>`. `desk`, the session that holds estate control, writes to any seat but the human's, and the seat answers it with `--node`. Any other name writes only to the project's mediator, and only the mediator answers it.",
+          "when_to_use": "USE IT to say something to one node and have it survive the session: the message lands on the recipient's board. DO NOT USE IT for something every node needs: `wb announce` reaches them all. The sender is the node named by `--node`, so who a message is from is a convention this layer trusts, not a guarantee it makes. A SENDER WITH NO SEAT gives `--as <name>` and `--project <p>`. `desk`, the session that holds estate control, writes to any seat but the human's, and the seat answers it with `--node`. Any other name writes only to the project's mediator, and only the mediator answers it. A RELAY of hv's words gives them verbatim with `--relay \"<hv's words>\"`, and the body keeps the sender's own text. A relay goes to the project's mediator from `desk` or from a seat, or from the mediator to `desk`.",
           "args": [
             { "name": "recipient", "type": "node-or-sender", "arity": "1" },
             { "name": "body", "type": "string", "arity": "1" }
@@ -5549,6 +5549,14 @@
               "help": "No reply is expected",
               "disposition": "keep",
               "exposed_on_mcp": false
+            },
+            {
+              "spellings": ["--relay"],
+              "type": "string",
+              "help": "hv's words, verbatim, which the message relays apart from the sender's own text in the body",
+              "disposition": "keep",
+              "exposed_on_mcp": false,
+              "note": "Issue Ic265191 (hv decision 279, option A of its decision 2). The store keeps hv's words in a field of their own. Their time is the message's own stamp, which the service reads at the write, so hv said them at or before it. A relay goes to the project's mediator from `desk` or from a seat, or from the mediator to `desk`. Every other route is refused, and so is a relay from a declared name, because Intent does not prove the name. `wb edit message` changes the body and never hv's words."
             }
           ],
           "facade": "wb_ask",
@@ -6884,7 +6892,7 @@
         {
           "path": "estate inbox",
           "help": "The inbox of a sender with no seat, eg `desk`, in every registered Intent project at once",
-          "when_to_use": "USE IT when you hold no seat, eg as the Desk, to read the messages to you and your messages that their recipients have not handled, in every project on this host at once. `show` reads each registered project once and prints one list in stamp order. Each line puts its step word first, `message:` for a live message to the name and `sent:` for a message of the name's that its recipient has not handled, then the project's directory name, the anchor, who to whom and the body on one line. A `no record:` line counts the projects that hold no record for the name, and an `unreadable:` line names each project that could not be read, with its remedy. `watch` prints a line for each new message and each edit in any project, until its reader goes: run it under a Monitor. DO NOT USE IT for a seat's board: a seat's moniker is refused, and `intent wb show <moniker> --project <p>` reads that board. DO NOT USE IT for one project: `intent wb show <name> --project <p>` reads one. It writes nothing in any project.",
+          "when_to_use": "USE IT when you hold no seat, eg as the Desk, to read the messages to you and your messages that their recipients have not handled, in every project on this host at once. `show` reads each registered project once and prints one list in stamp order. Each line puts its step word first, `message:` for a live message to the name and `sent:` for a message of the name's that its recipient has not handled, then the project's directory name, the anchor, who to whom and the body on one line. A relay gives hv's words first, in quotes, and its new line in `watch` starts with `relay:`. A `no record:` line counts the projects that hold no record for the name, and an `unreadable:` line names each project that could not be read, with its remedy. `watch` prints a line for each new message and each edit in any project, until its reader goes: run it under a Monitor. DO NOT USE IT for a seat's board: a seat's moniker is refused, and `intent wb show <moniker> --project <p>` reads that board. DO NOT USE IT for one project: `intent wb show <name> --project <p>` reads one. It writes nothing in any project.",
           "args": [
             {
               "name": "verb",

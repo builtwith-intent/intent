@@ -353,6 +353,12 @@ fn provoked_errors() -> Vec<(&'static str, FacadeError)> {
       .expect_err("a board with no team has no mediator"),
   ));
   out.push((
+    "a relay of hv's words on a board that declares no team",
+    facade
+      .wb_relay("cc", "vc", "hv's words", "a body", None, false)
+      .expect_err("a relay passes a mediator, and a board with no team has none"),
+  ));
+  out.push((
     "an edit of an item the board does not carry",
     facade
       .wb_edit(
@@ -1500,6 +1506,9 @@ fn variant(err: &FacadeError) -> &'static str {
     FacadeError::WbNameReserved { .. } => "WbNameReserved",
     FacadeError::WbWatchNoStore { .. } => "WbWatchNoStore",
     FacadeError::WbStoreOlder { .. } => "WbStoreOlder",
+    FacadeError::WbRelayRoute { .. } => "WbRelayRoute",
+    FacadeError::WbRelayUnproved { .. } => "WbRelayUnproved",
+    FacadeError::WbRelayNoTeam { .. } => "WbRelayNoTeam",
     FacadeError::NoResolver { .. } => "NoResolver",
     FacadeError::NothingResolved { .. } => "NothingResolved",
     FacadeError::NoSuchTarget { .. } => "NoSuchTarget",
@@ -1673,6 +1682,9 @@ const ALL_VARIANTS: &[&str] = &[
   "WbNameReserved",
   "WbWatchNoStore",
   "WbStoreOlder",
+  "WbRelayRoute",
+  "WbRelayUnproved",
+  "WbRelayNoTeam",
   "NoResolver",
   "NothingResolved",
   "NoSuchTarget",
@@ -1736,6 +1748,13 @@ const NOT_PROVOKED_HERE: &[&str] = &[
   // declares one and drives them.
   "WbNoSeatToSeat",
   "WbNoSeatFromSeat",
+  // **PROVOKED WHERE A TEAM IS DECLARED** (issue Ic265191). A relay's route
+  // runs through the mediator, and a declared name is refused after its
+  // mediator is read, so both refusals need a team, which this fixture does
+  // not declare. intent-cli's `a_relay_keeps_hvs_words_apart.rs` declares one
+  // and drives them.
+  "WbRelayRoute",
+  "WbRelayUnproved",
   // **RAISED WHEN THE HOST'S ESTATE CANNOT BE READ** (issue I3256864): a
   // session with no session file, or a slot directory that does not read. It
   // carries the estate reader's own refusal, whose cases the slot verbs' arms

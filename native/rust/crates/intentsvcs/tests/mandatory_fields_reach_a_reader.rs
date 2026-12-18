@@ -417,6 +417,12 @@ fn demanded_field(err: &FacadeError) -> Option<&'static str> {
     // a verb that makes or migrates the store, never a field left out.
     | FacadeError::WbWatchNoStore { .. }
     | FacadeError::WbStoreOlder { .. }
+    // A relay refused on its route or its sender (issue Ic265191): the remedy
+    // is another recipient, or the words sent as the sender's own text, never
+    // a field left out.
+    | FacadeError::WbRelayRoute { .. }
+    | FacadeError::WbRelayUnproved { .. }
+    | FacadeError::WbRelayNoTeam { .. }
     | FacadeError::NoResolver { .. }
     // A search by target refused on the store's state or on the target's
     // spelling: the caller supplied every field, and the remedy is a run or

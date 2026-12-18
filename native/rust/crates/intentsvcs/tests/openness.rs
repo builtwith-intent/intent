@@ -635,6 +635,10 @@ fn populated() -> (Fixture, Vec<String>) {
     // Handled below and then archived by its sender (issue 0627), so the
     // round trip carries the sender's archive stamp as well as the mark.
     archived_at: Some("2026-09-23T10:00:02.000Z".to_string()),
+    // Issue Ic265191: hv's words cross the round trip apart from the body.
+    relay: Some(intentsvcs::model::WbRelay {
+      words: "go with the rec".to_string(),
+    }),
   });
   boards[0].handled.push(intentsvcs::model::WbHandled {
     id,

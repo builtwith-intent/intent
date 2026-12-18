@@ -486,9 +486,10 @@ The coordination entities, **modelled and in the store from ST0069 WP-14**, insi
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `wb_node`    | `moniker` (PK), `name`, `role`, `session_id?`, `heartbeat_at`, `status` (`active · paused`), `focus`, `claims[]`, `recorded_at`, `authored_at?`, `migrated_at?`, `remit?`, `retired?` (a `wb_retired`) |
 | `wb_item`    | `node`, `kind` (`doing · todo · decision · watchout · hold`), `seq`, `text`, `state` (`live · archived`), `archived_at?`, `recorded_at`, `authored_at?`, `edited_at?`                                  |
-| `wb_message` | `id` (the store's `mid`, minted at the send), `recipient`, `body`, `re?` (prior anchor), `fyi` (bool), `recorded_at`, `authored_at?`, `edited_at?`, `archived_at?`                                     |
+| `wb_message` | `id` (the store's `mid`, minted at the send), `recipient`, `body`, `re?` (prior anchor), `fyi` (bool), `recorded_at`, `authored_at?`, `edited_at?`, `archived_at?`, `relay?` (a `wb_relay`)            |
 | `wb_mark`    | `id` (the store's `mid`: the message this marks), `sender`, `handled_at`                                                                                                                               |
 | `wb_retired` | `at`, `reason`                                                                                                                                                                                         |
+| `wb_relay`   | `words`                                                                                                                                                                                                |
 
 Each `wb_message` and `wb_mark` row above is the face its board carries: a message in its sender's `sent`, a mark in its recipient's `handled`. The store's row adds the node the board leaves implicit, `sender` on `wb_message` and `recipient` on `wb_mark`, and names the id `mid` beside its own ROWID. A message is handled when a mark names it; a mark whose message no board carries yet is kept, counted by nothing, and joins its message when that arrives.
 
@@ -506,6 +507,8 @@ The header block is line-oriented `key: value` (D13) and the traffic runs both w
 `wb_node.remit` (ST0092 WP-03) is the remit this project set for the seat, and only that, written by `intent wb remit`. A seat with none shows its profile's default, read from the installed profile wherever a remit is shown and never copied into the row, so a later release's rewording reaches it.
 
 `wb_node.retired` (ST0092 WP-04) is the node's retirement from the roster: `at`, the service's stamp of the retirement, and `reason`, the words `intent wb retire --reason` gave, both set by `wb retire` or by `wb init --change` and both cleared by `wb register` of the same moniker, which reinstates the same node. It is roster state, never a `status` value, which a pickup moves. A retired node keeps its board and every message; `wb status` lists it only with `--all`, and a profile is reconciled without it. The store carries it as two columns, `retired_at` and `retired_reason`, set or null together.
+
+`wb_message.relay` (issue Ic265191) is hv's words that a message relays: `words`, verbatim, apart from the sender's own text in `body`, and absent on a message that relays nothing. Its time is the message's own `recorded_at`, which the service reads at the write, and its relayer is the message's sender, so neither is a field. Only a relay's routes carry one: to the board's mediator, from a seat or from `desk`, and from the mediator to `desk`. `wb edit message` changes the body and never the words. The store carries it as one column, `relay`, null on a message that relays nothing.
 
 ### wb_declaration (`whiteboard/declaration.json`; ST0092 WP-03)
 
