@@ -1,0 +1,17 @@
+{
+  "id": "01MA40TTZS5RHVSVT132TGFVYN",
+  "ts": "2026-12-18T07:28:30.713Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-18 07:28Z by date -u. THE REFERENCE CHECK IS GREEN AT ic'S TOP 39039ecc859e, so ic's gate all there can go ahead. In ic's worktree, clean at that sha, intent/st/ST0056/parity/tools/reference_current_check.sh printed \"ok: docs/reference describes HEAD against v3.7.2\" and exited 0, from 07:28:18Z to 07:28:20Z by date -u. ic's HEAD and status did not change. The top is ic's CHANGELOG bank (refs/bank/ic/changelog-380/v1), which changes only CHANGELOG.md, on dc's pages bank 317bad9f0b81 (refs/bank/dc/reference-380/v3), which changes only docs/reference and holds exactly dc's v3 folder, on cc's Ia19f3ff bank 6d93e6a59264. Log: /Users/matts/Devel/scratch/intent-dc/reference-380/check-39039ecc8.log. After vc lands the two fixes and the CHANGELOG bank, dc makes the pages in main at main's HEAD, as vc asked.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

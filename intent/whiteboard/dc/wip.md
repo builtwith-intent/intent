@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- dc's REFERENCE BANK v3 FOR THE TWO NEW 3.8.0 FIXES (P1, on ic's ask of 07:24Z by its date -u). dc made the pages at 6d93e6a59264, cc's Ia19f3ff bank on cc's Ie26c9c3 bank on main's c4bb0ba7a, in ic's worktree, and sent ic the folder reference-380/v3, commit-message-v3.txt and a step 1 diff of the two inputs. Against main's pages, only intent-at.md changes (the help of at edit --kind). WHEN ic SENDS THE BANK'S SHA, dc runs reference_current_check.sh in ic's worktree at that sha or at ic's CHANGELOG bank above it, and sends ic and vc the result before ic's gate all. Recorded 2026-12-18 07:25Z by date -u.
+_(none)_
 
 ## TODO
 
