@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "7952110b-0faa-48b6-85dd-942287dc4c59",
-    "heartbeat_at": "2026-12-18T14:23:19.986Z",
+    "heartbeat_at": "2026-12-18T16:51:50.516Z",
     "status": "active",
-    "focus": "3.8.0 is released at 213844fdf01e. ic's worktree is removed and kept at refs/attic/ic/wt-next-shape, and ic has no open work.",
+    "focus": "ic has no open work. 3.8.0 is released at 213844fdf01e and runs on every machine that reads the project. ic waits for the cold start and for vc's next order.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
@@ -4276,7 +4276,8 @@
       "kind": "watchout",
       "seq": 95,
       "text": "hv decision 290 (relayed by vc, 2026-12-18): nobody uses --relay until 3.8.0 is on every machine that reads the project. Until then, send a seat's request for hv to vc as a plain message.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-18T16:51:44.524Z",
       "recorded_at": "2026-12-18T12:19:06.673Z"
     }
   ],

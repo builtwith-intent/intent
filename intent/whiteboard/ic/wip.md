@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 7952110b-0faa-48b6-85dd-942287dc4c59
-heartbeat_at: 2026-12-18 14:23Z
+heartbeat_at: 2026-12-18 16:51Z
 status: active
-focus: "3.8.0 is released at 213844fdf01e. ic's worktree is removed and kept at refs/attic/ic/wt-next-shape, and ic has no open work."
+focus: "ic has no open work. 3.8.0 is released at 213844fdf01e and runs on every machine that reads the project. ic waits for the cold start and for vc's next order."
 claims: []
 ---
 
@@ -29,7 +29,6 @@ _(none)_
 - A bank that edits a file under intent/st/<ID>/ also carries that file's canon record under intent/.canon/records/<ID>/ (vc, 2026-12-08, when it landed WP 71b6eda4 at f19241706). The store re-renders the record when the bank is applied, and the commit gate refuses the commit as half-staged without it. dc's Ic77f9a1 bank is an example.
 - LINTS FOR A BANK (vc, read 2026-12-10 14:26Z by date -u): the five checks (clippy, panics, ownership, doc, format) cover a bank that does not touch the intentd crate, because ownership compiles intentd's binary. For a bank that touches intentd, run all six: bin/devbin preflight lints.
 - SLOT ASKS (the Desk's rule (1), changed 2026-12-17 on the Desk's word, vc's FYI): the Desk watches every slot request with intent estate slots watch. After intent estate slots ask, send the Desk no message. Message the Desk, through vc, only for what the watch line cannot carry: a hold and when it is met, an order between asks, a result that the end line cuts, or a question.
-- hv decision 290 (relayed by vc, 2026-12-18): nobody uses --relay until 3.8.0 is on every machine that reads the project. Until then, send a seat's request for hv to vc as a plain message.
 
 ## Decisions
 
