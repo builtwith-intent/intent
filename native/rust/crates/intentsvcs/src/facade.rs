@@ -398,7 +398,9 @@ pub struct DirectoryChanges {
 /// every path in [`Upgraded::wrote`] and [`Upgraded::removed`], NUL-separated,
 /// for `git add --pathspec-from-file --pathspec-file-nul`. Per-machine, under
 /// the ignored `.cache/`, and overwritten by each run; a run that writes none
-/// removes the last run's, so the file never names another run's paths.
+/// removes the last run's, so the file never names another run's paths. A run
+/// that writes it writes it anew, also when its list does not change, so the
+/// file's time is the time of this run (issue I73dd951).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum UpgradePaths {
   /// Written, at this project-relative path.
@@ -477,19 +479,26 @@ fn settle_the_ledger(
     }
   };
   let path = project.upgrade_paths();
-  let mut set = WriteSet::new();
-  set.add(
-    path.clone(),
-    stageable
-      .iter()
-      .map(|staged| format!("{staged}\0"))
-      .collect(),
-  );
-  let paths_file = match set.commit() {
-    Ok(applied) => {
-      applied.keep();
-      UpgradePaths::Written(project.relative(&path))
-    }
+  let list: String = stageable
+    .iter()
+    .map(|staged| format!("{staged}\0"))
+    .collect();
+  // **EACH RUN WRITES THE FILE, ALSO WHEN ITS LIST DOES NOT CHANGE** (issue
+  // I73dd951). A driver reads the file's time as the time of the run that
+  // wrote it. A `WriteSet` skips a path whose bytes already match, so a run
+  // whose list was the last run's left the last run's time on the file, and
+  // the driver read this run's list as stale and stopped. `write_atomically`
+  // renames a new file into place, so the file has this run's time.
+  let written = match path.parent() {
+    Some(dir) => std::fs::create_dir_all(dir).map_err(|source| WriteError::Io {
+      path: dir.display().to_string(),
+      source,
+    }),
+    None => Ok(()),
+  }
+  .and_then(|()| crate::write_set::write_atomically(&path, list.as_bytes()));
+  let paths_file = match written {
+    Ok(()) => UpgradePaths::Written(project.relative(&path)),
     Err(cause) => without_the_last_runs_paths(project, UpgradePaths::NotWritten(cause.to_string())),
   };
   (

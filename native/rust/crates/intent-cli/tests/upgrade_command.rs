@@ -596,6 +596,51 @@ fn the_upgrade_names_every_path_it_changed_and_its_two_steps_commit_them() {
   );
 }
 
+/// Issue I73dd951. **A RUN WHOSE LIST DOES NOT CHANGE STILL GIVES THE PATHS
+/// FILE THIS RUN'S TIME.** A driver reads the file's time as the time of the
+/// run that wrote it, and it stopped when a run left the last run's time on the
+/// file. The first run settles the fixture, so the next two write the same
+/// list. The file is aged between those two, so the arm needs no wait and no
+/// clock finer than the filesystem's.
+#[test]
+fn a_run_whose_list_does_not_change_still_gives_the_paths_file_its_time() {
+  let dir = tempfile::tempdir().expect("tempdir");
+  let root = dir.path();
+  let (_, err, code) = run(&["init", "paths-time-fixture"], root);
+  assert_eq!(code, 0, "init: {err}");
+  git_ready(root);
+  let (_, err, code) = run(&["upgrade"], root);
+  assert_eq!(code, 0, "the run that settles the fixture: {err}");
+  let paths_file = intentsvcs::project::Project::open(root)
+    .expect("the upgraded project")
+    .upgrade_paths();
+
+  let (_, err, code) = run(&["upgrade"], root);
+  assert_eq!(code, 0, "the first of the two runs: {err}");
+  let first = std::fs::read(&paths_file).expect("the first of the two runs writes its list");
+  let aged = std::time::SystemTime::UNIX_EPOCH;
+  std::fs::File::options()
+    .write(true)
+    .open(&paths_file)
+    .and_then(|file| file.set_modified(aged))
+    .expect("age the paths file");
+
+  let (_, err, code) = run(&["upgrade"], root);
+  assert_eq!(code, 0, "the second of the two runs: {err}");
+  assert_eq!(
+    std::fs::read(&paths_file).expect("the second of the two runs writes its list"),
+    first,
+    "the two runs wrote different lists, so this arm proves nothing: {err}"
+  );
+  let modified = std::fs::metadata(&paths_file)
+    .and_then(|meta| meta.modified())
+    .expect("the paths file's time");
+  assert!(
+    modified > aged,
+    "a run whose list did not change left the old time on the paths file: {err}"
+  );
+}
+
 /// Issue 0746 (0707's residue, hv decision 82). **A TRACKED VIEW OF A RECORD
 /// THE PROJECT NO LONGER REALISES IS REMOVED BY THE UPGRADE, AND ITS COMMIT
 /// PASSES DOCTOR.** A 3.4.0 project realised a thread with a package, so its
