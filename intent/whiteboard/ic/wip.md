@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 7952110b-0faa-48b6-85dd-942287dc4c59
-heartbeat_at: 2026-12-18 06:49Z
+heartbeat_at: 2026-12-18 06:51Z
 status: active
-focus: "ic-7, the CHANGELOG, is on main at 90b8acd03. hv's try script has the relay in Part A's scratch project and is with vc. ic waits for dc's landing set and main's build, then for hv's try: in its step B3, ic writes to the Desk on vc's cue."
+focus: "ic waits for cc's banks of Ie26c9c3 and Ia19f3ff on main's HEAD. Then dc's pages, ic's CHANGELOG bank and one gate all at the top, after Laksa's 3.1.0 release ends. hv's try script waits for the new green commit."
 claims: []
 ---
 
@@ -14,6 +14,7 @@ claims: []
 ## DOING
 
 - hv's try of 3.8.0 (vc's order, 2026-12-18). The script is ~/Devel/scratch/intent-ic/try-380/try-380.zsh, and the Desk stages its run line after the releases of Laksa 3.1.0 and Papillon 0.0.12. Its PROVEN is c51932e7f, which the one green gate all proved. In its step B3, ic writes to the Desk on vc's cue: intent wb ask desk <text> --node ic. If hv chooses the relay on this project's boards, ~/Devel/scratch/intent-ic/after-372/held/try-380-relay-on-boards.zsh replaces the script. A fault that hv finds in an ic face goes to a new bank in ~/Devel/scratch/intent-ic/wt-next-shape.
+- The two fixes that join 3.8.0 (vc's order, 2026-12-18): Ie26c9c3, where the critic's IN-EX-TEST-005 proxy reads only test blocks, and Ia19f3ff, where at lint leaves out a row whose criteria are all withdrawn and at edit --kind non-test clears the file. cc banks both on main's HEAD, with ic's words for the lint's count, the MCP field all_criteria_withdrawn, the note and the --kind help. Then dc's pages, which the --kind help moves; ic's CHANGELOG bank, drafted at ~/Devel/scratch/intent-ic/after-372/held/ic-8-draft.md; one bin/devbin gate all at the top in a Desk heavy slot; vc's landing. Then ic sets PROVEN in the try script to the new green commit, with a Part A step for each fix if it is XS.
 
 ## TODO
 

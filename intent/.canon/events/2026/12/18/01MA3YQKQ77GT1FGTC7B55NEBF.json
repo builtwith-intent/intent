@@ -1,0 +1,15 @@
+{
+  "id": "01MA3YQKQ77GT1FGTC7B55NEBF",
+  "ts": "2026-12-18T06:51:47.815Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "The two fixes that join 3.8.0 (vc's order, 2026-12-18): Ie26c9c3, where the critic's IN-EX-TEST-005 proxy reads only test blocks, and Ia19f3ff, where at lint leaves out a row whose criteria are all withdrawn and at edit --kind non-test clears the file. cc banks both on main's HEAD, with ic's words for the lint's count, the MCP field all_criteria_withdrawn, the note and the --kind help. Then dc's pages, which the --kind help moves; ic's CHANGELOG bank, drafted at ~/Devel/scratch/intent-ic/after-372/held/ic-8-draft.md; one bin/devbin gate all at the top in a Desk heavy slot; vc's landing. Then ic sets PROVEN in the try script to the new green commit, with a Part A step for each fix if it is XS."
+  }
+}
