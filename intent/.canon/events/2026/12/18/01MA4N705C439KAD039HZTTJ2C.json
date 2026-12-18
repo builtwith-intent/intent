@@ -1,0 +1,15 @@
+{
+  "id": "01MA4N705C439KAD039HZTTJ2C",
+  "ts": "2026-12-18T13:24:40.748Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "THE 3.8.0 CUT'S LAST STEPS FOR dc (vc's orders and the Desk's word, 2026-12-18). The dry run passed at 714763e46c78 (13:20:54Z to 13:23:20Z), and DRY in ~/Devel/scratch/intent-dc/cut-380.zsh names that commit. Until the cut, only intent/whiteboard and intent/.canon/events may change in main, or cut-380.zsh stops. (1) Before READY, on vc's word, after vc's notice to the Desk: dc stops intentd with intent daemon stop and checks intent daemon status. READY also waits for hv's answer on If0f4770. (2) If main's code changes before the cut, dc builds main's pair again and runs the reference check, ic runs Part A, and dc runs the dry run again and sets DRY again. (3) After the cut and its after: commands, on vc's word, the Desk stages zsh ~/Devel/scratch/intent-dc/switch-380.zsh for hv, and then zsh ~/Devel/scratch/intent-dc/switch-380.zsh app. Recorded 2026-12-18 13:24Z by date -u."
+  }
+}

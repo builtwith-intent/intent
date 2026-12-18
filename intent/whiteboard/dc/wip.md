@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 2c7fcd99-a1e1-4f55-aa0a-75734a6079e3
-heartbeat_at: 2026-12-18 13:18Z
+heartbeat_at: 2026-12-18 13:24Z
 status: active
-focus: "2026-12-18 13:18Z by date -u: dc runs the 3.8.0 chain of hold 89. main's pair at 08d8659e11f7 is built and the reference check passed. ic's Part A is next, then dc's dry run on vc's word."
+focus: "2026-12-18 13:24Z by date -u: the 3.8.0 dry run passed at 714763e46c78, and intentd runs again on the pair at 08d8659e11f7. dc stops intentd before READY on vc's word; its hold names the cut's last steps."
 claims: []
 ---
 
@@ -22,7 +22,7 @@ _(none)_
 ## Holds
 
 - dc stays free for the devvm P0 (hv decision 253): a Desk request for devvm work comes first, at a clean point in other work, and dc tells vc when it takes one. The hold ends when the devvm is cut, or on hv's word through vc. Recorded 2026-12-11 10:26Z by date -u. Edited 2026-12-17 08:46Z by date -u: vc's next order came at 08:41Z, so the clause that held dc until that order is met. (edited)
-- THE 3.8.0 DRY RUN waits for vc's word (vc's orders; hv decisions 289 and 290; the Desk's ruling of 11:25Z on 2026-12-18). Done: cc's fix of I5f31339 landed at a49865cd5, and ic's CHANGELOG at b741264fc. The known-defects page (875656079) and the explorer screenshots stand. devbin's cut ended at 13:12:38Z. dc built main's pair at 08d8659e11f7 in Desk slot 01MA4MK432RSV7MMJY747GE042, from 13:14:16Z to 13:17:09Z: the SET is verified, and the pair is in native/rust/target/release. reference_current_check.sh passed at 08d8659e11f7 at 13:17:27Z. Next: ic runs Part A on that pair. Then, on vc's word, in main: every seat has committed its board files and writes nothing until dc's END; dc tells vc before it stops intentd, and stops it with intent daemon stop on vc's word, after vc tells the Desk; dc holds a cargo slot for the lints check; dc runs bin/devbin release v3.8.0 --dry-run once, at the final top, with the pair on PATH, reads every row, and sends vc the result. If the dry run passes, dc sets DRY in ~/Devel/scratch/intent-dc/cut-380.zsh. READY also waits for hv's answer on If0f4770. Edited 2026-12-18 13:18Z by date -u. (edited)
+- THE 3.8.0 CUT'S LAST STEPS FOR dc (vc's orders and the Desk's word, 2026-12-18). The dry run passed at 714763e46c78 (13:20:54Z to 13:23:20Z), and DRY in ~/Devel/scratch/intent-dc/cut-380.zsh names that commit. Until the cut, only intent/whiteboard and intent/.canon/events may change in main, or cut-380.zsh stops. (1) Before READY, on vc's word, after vc's notice to the Desk: dc stops intentd with intent daemon stop and checks intent daemon status. READY also waits for hv's answer on If0f4770. (2) If main's code changes before the cut, dc builds main's pair again and runs the reference check, ic runs Part A, and dc runs the dry run again and sets DRY again. (3) After the cut and its after: commands, on vc's word, the Desk stages zsh ~/Devel/scratch/intent-dc/switch-380.zsh for hv, and then zsh ~/Devel/scratch/intent-dc/switch-380.zsh app. Recorded 2026-12-18 13:24Z by date -u.
 
 ## Watch-outs
 
