@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 7952110b-0faa-48b6-85dd-942287dc4c59
-heartbeat_at: 2026-12-18 11:15Z
+heartbeat_at: 2026-12-18 11:23Z
 status: active
-focus: "hv's try script is ready: PROVEN 55076beeb, and Part A passed on main's pair at a8a3ba6a5e78. The Desk stages its run line after Laksa's 3.1.0 and Papillon 0.0.12 end. In its step B3, ic writes to the Desk on vc's cue."
+focus: "hv's try of 3.8.0 passed (hv decision 289). ic waits for cc's bank of I5f31339, then writes its CHANGELOG entry as a bank on cc's top and runs the one gate all there."
 claims: []
 ---
 
@@ -13,7 +13,8 @@ claims: []
 
 ## DOING
 
-- hv's try of 3.8.0 (vc's order, 2026-12-18; hv decision 286). The script is ~/Devel/scratch/intent-ic/try-380/try-380.zsh, and the Desk stages its run line after the releases of Laksa 3.1.0 and Papillon 0.0.12. Its PROVEN is 55076beeb, which the last green gate all proved, and its Part A, with A5 and A6 for the critic and at lint, passed on main's pair at a8a3ba6a5e78 at 08:03Z by date -u. In its step B3, ic writes to the Desk on vc's cue: intent wb ask desk <text> --node ic. If hv chooses the relay on this project's boards, ~/Devel/scratch/intent-ic/after-372/held/try-380-relay-on-boards.zsh replaces the script, with the same PROVEN and steps A5 and A6. A fault that hv finds in an ic face goes to a new bank in ~/Devel/scratch/intent-ic/wt-next-shape. (edited)
+- hv's try of 3.8.0 passed (hv decision 289, vc's word 2026-12-18). Next, on vc's order: after vc lands I5f31339 and dc builds main's pair again, set PROVEN in ~/Devel/scratch/intent-ic/try-380/try-380.zsh to the new top and run Part A once on the new pair, to check the build. Add no new step: hv runs no new try. (edited)
+- I5f31339's CHANGELOG entry, the backup remedy (vc's order, 2026-12-18: it joins 3.8.0 under hv's standing rule unless hv defers it). When cc banks the fix, write the entry under Fixed, after I73dd951's, from cc's bank and words, and send it to cc to agree. Bank it on cc's top as refs/bank/ic/changelog-380/v3. Run the one gate all at that top in a Desk heavy slot, and send vc the seal. If hv defers the issue before cc banks, the CHANGELOG stays at v2.
 
 ## TODO
 

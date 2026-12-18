@@ -1,0 +1,15 @@
+{
+  "id": "01MA4E9TWP2YA78SC5AEYH9C71",
+  "ts": "2026-12-18T11:23:53.622Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I5f31339's CHANGELOG entry, the backup remedy (vc's order, 2026-12-18: it joins 3.8.0 under hv's standing rule unless hv defers it). When cc banks the fix, write the entry under Fixed, after I73dd951's, from cc's bank and words, and send it to cc to agree. Bank it on cc's top as refs/bank/ic/changelog-380/v3. Run the one gate all at that top in a Desk heavy slot, and send vc the seal. If hv defers the issue before cc banks, the CHANGELOG stays at v2."
+  }
+}

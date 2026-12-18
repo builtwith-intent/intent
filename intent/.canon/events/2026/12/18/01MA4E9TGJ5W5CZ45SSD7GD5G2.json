@@ -1,0 +1,16 @@
+{
+  "id": "01MA4E9TGJ5W5CZ45SSD7GD5G2",
+  "ts": "2026-12-18T11:23:53.234Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 192,
+    "text": "hv's try of 3.8.0 passed (hv decision 289, vc's word 2026-12-18). Next, on vc's order: after vc lands I5f31339 and dc builds main's pair again, set PROVEN in ~/Devel/scratch/intent-ic/try-380/try-380.zsh to the new top and run Part A once on the new pair, to check the build. Add no new step: hv runs no new try."
+  }
+}
