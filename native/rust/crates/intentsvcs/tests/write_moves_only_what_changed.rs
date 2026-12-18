@@ -799,9 +799,10 @@ project's store or files are written (STae4f787).",
   (
     "estate init",
     "AGENTS.md and CLAUDE.md, the coordinator's contract rendered from Intent's own templates, and \
-.claude/settings.json from the template every project gets, all in <dir> (the current directory \
-unless one is named, made if absent), and nothing in any project: it refuses inside one, and \
-refuses, writing nothing, over any of the three that is there and differs from what it renders, \
+.claude/settings.json and .mcp.json from the templates every project gets, all in <dir> (the \
+current directory unless one is named, made if absent), and nothing in any project: it refuses \
+inside one, and refuses, writing nothing, over any of its files that is there and differs from \
+what it renders, \
 while a re-run over files that match writes nothing (ST0086 WP-04). intent-cli's \
 `estate_surface.rs` drives the writes, the re-run and both refusals.",
   ),

@@ -6,7 +6,9 @@
 //! contract, from `lib/templates/estate/` through the root files' expander, and
 //! `.claude/settings.json` from the one template every project gets, so the
 //! coordinator's hooks, the prompt hook that names its asks among them, are a
-//! project's hooks.
+//! project's hooks. `.mcp.json` comes from the project template too, so the
+//! coordinator's Claude has Intent's MCP server, and each call names its
+//! project with `project` (issue I4efcef1, hv decision 283).
 //!
 //! **READ LIVE FROM THE INSTALL, NOT EMBEDDED**, as the root files and the
 //! hooks are: the directory's own hooks run `intent claude hook`, which needs
@@ -26,11 +28,12 @@ use crate::write_set::{WriteError, WriteSet};
 
 /// What `intent estate init` writes, each beside its template under the
 /// install's templates: the contract from the coordinator's own, and the hooks
-/// from the project template, so the hooks have one home.
+/// and the MCP server from the project templates, so each has one home.
 const FILES: &[(&str, &str)] = &[
   ("AGENTS.md", "estate/_AGENTS.md"),
   ("CLAUDE.md", "estate/_CLAUDE.md"),
   (".claude/settings.json", ".claude/settings.json"),
+  (".mcp.json", "_mcp.json"),
 ];
 
 /// The controller's duties, under the install's templates: one source for the
@@ -140,7 +143,7 @@ fn coordinator_config(version: &str) -> Result<Config, InitError> {
 /// running tool's.
 ///
 /// **EVERY REFUSAL COMES BEFORE ANY WRITE**: inside a project, a path that is
-/// not a directory, or any of the three files there and differing, and the
+/// not a directory, or any of its files there and differing, and the
 /// run writes nothing. The rest goes through one [`WriteSet`], which leaves a
 /// file whose bytes already match untouched and says so.
 pub fn init(dir: &Path, home: &Path, version: &str) -> Result<Vec<Rendered>, InitError> {
@@ -240,8 +243,8 @@ pub fn init(dir: &Path, home: &Path, version: &str) -> Result<Vec<Rendered>, Ini
 mod tests {
   use super::*;
 
-  /// An install root holding the three templates, and a directory under it
-  /// that is no project.
+  /// An install root holding the templates, and a directory under it that is
+  /// no project.
   struct Fixture {
     _dir: tempfile::TempDir,
     home: PathBuf,
@@ -262,6 +265,7 @@ mod tests {
     std::fs::write(templates.join("estate/_CLAUDE.md"), "@AGENTS.md\n").expect("write _CLAUDE.md");
     std::fs::write(templates.join(".claude/settings.json"), "{\"hooks\": {}}\n")
       .expect("write settings.json");
+    std::fs::write(templates.join("_mcp.json"), "{\"mcpServers\": {}}\n").expect("write _mcp.json");
     let target = dir.path().join("coordinator");
     Fixture {
       _dir: dir,

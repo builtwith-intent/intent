@@ -1472,7 +1472,12 @@ fn estate_init_renders_a_coordinator_and_never_overwrites() {
     .output()
     .expect("run estate init");
   let out = ok_out(&first);
-  for name in ["AGENTS.md", "CLAUDE.md", ".claude/settings.json"] {
+  for name in [
+    "AGENTS.md",
+    "CLAUDE.md",
+    ".claude/settings.json",
+    ".mcp.json",
+  ] {
     let line = format!("wrote: {}", desk.join(name).display());
     assert!(out.lines().any(|l| l == line), "no `{line}` in:\n{out}");
   }
@@ -1481,6 +1486,15 @@ fn estate_init_renders_a_coordinator_and_never_overwrites() {
     std::fs::read(testkit::repo_root().join("lib/templates/.claude/settings.json"))
       .expect("read the project template's settings"),
     "the coordinator's hooks are the project template's"
+  );
+  // Issue I4efcef1 (hv decision 283): the coordinator's folder declares
+  // `intent mcp` from the one template every project gets, so a coordinator
+  // sends with `intent_wb_ask`. RED ON THE BASE: no `.mcp.json` was written.
+  assert_eq!(
+    std::fs::read(desk.join(".mcp.json")).expect("read the coordinator's .mcp.json"),
+    std::fs::read(testkit::repo_root().join("lib/templates/_mcp.json"))
+      .expect("read the project template's .mcp.json"),
+    "the coordinator's MCP server is the project template's"
   );
   let agents = std::fs::read_to_string(desk.join("AGENTS.md")).expect("read AGENTS.md");
   assert!(agents.contains("`intent estate control take`"), "{agents}");
