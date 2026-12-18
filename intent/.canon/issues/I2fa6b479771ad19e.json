@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I2fa6b479771ad19e",
   "origin": "01MA1DTPQ3E2J3018B1G5GTBRX",
-  "realised": true,
   "slug": "index-status-list-the-files-in-a-language-that-n",
   "title": "Index status: list the files in a language that no pack reads, with the reason no pack",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-12-17",
+  "closed": "2026-12-18",
   "reporter": "Matthew Sinclair",
-  "body": "- Split from I64bbe42 on hv decision 267 (2026-12-17). I64bbe42 closed on the search fix, and hv ruled that this listing leaves that release.\n- What happens: in a project whose source is in a language that Intent has no pack for (eg PHP), the index holds those files only as text. Since 2e9de9bd6, a search with lang set to that language answers complete: false and tells the caller to grep. `intent index status` still lists none of those files under unindexed or skipped.\n- Why it matters: index status is where a reader looks for what the index does not read. A file that no pack reads is missing from that list.\n- Expected: `intent index status` lists such files under unindexed, with the reason no pack.\n- What it needs (cc, 2026-12-17): a roster of the languages that Intent has no pack for. The test that pins lang_of to the critic roster must allow that roster.\n"
+  "body": "- Split from I64bbe42 on hv decision 267 (2026-12-17). I64bbe42 closed on the search fix, and hv ruled that this listing leaves that release.\n- What happens: in a project whose source is in a language that Intent has no pack for (eg PHP), the index holds those files only as text. Since 2e9de9bd6, a search with lang set to that language answers complete: false and tells the caller to grep. `intent index status` still lists none of those files under unindexed or skipped.\n- Why it matters: index status is where a reader looks for what the index does not read. A file that no pack reads is missing from that list.\n- Expected: `intent index status` lists such files under unindexed, with the reason no pack.\n- What it needs (cc, 2026-12-17): a roster of the languages that Intent has no pack for. The test that pins lang_of to the critic roster must allow that roster.\n\nResolution: Lands in 3.8.0 (abc076158, cc's and ic's banks): index status and a search list each file in a language that no pack reads, with the reason no-grammar."
 }

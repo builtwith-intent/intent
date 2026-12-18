@@ -1,9 +1,10 @@
 ---
 issue: I4efcef1
 title: estate: a coordinator's folder gets no .mcp.json, so its Claude runs no intent MCP server
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-12-17
+closed: 2026-12-18
 reporter: Matthew Sinclair
 ---
 
@@ -14,6 +15,8 @@ Fix: `intent estate init` renders `.mcp.json` for a coordinator's folder from `l
 A folder that Molt renders, as the Desk's is, takes the same form through Molt's render. That change is Molt's, through Molt's vc.
 
 hv's word "yes", relayed by the Desk and read 2026-12-17T18:06:22Z on the Desk's date -u, puts this in 3.8.0 (hv decision 283).
+
+Resolution: Lands in 3.8.0 (93b50cfff, ic's bank): intent estate init renders .mcp.json for a coordinator's folder from the project template (hv decision 283).
 
 ---
 

@@ -3926,10 +3926,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 88,
-      "text": "3.8.0 (hv decision 282), THE RELEASE AFTER 3.7.2. ISSUES: the six held issues as cc and ic designed them (hv decision 279; ~/Devel/scratch/intent-cc/next-five-design.md; the sequence in ~/Devel/scratch/intent-cc/next-six-banks.md); I4efcef1, the coordinator .mcp.json (hv decision 283); Ie1d99a3, Intent's MCP server refuses every estate tool in a folder in no project (ic's bank, cc's option (a): the estate family's tools call intentsvcs::estate directly and open no project; when vc closes it, the Fix line takes that criterion, not \"a tool whose row refuses --project\"). Ib337bb8 waits for upstream (hv decision 267 (2)). STACK (bottom up): cc-1 v1, ic-1 v2, cc-2 v3, ic-2 v2, cc-3 v2, ic-3 v2, cc-4 v2, ic-4 v3, cc-5 v3 (refs/bank/cc/Ic265191/v3 0216c5bf2: the fix of gate all's one red, a plain comment in place of the /// that named Ic265191, and the three schema faces blessed again), ic-5, ic-6, ic-6b, ic's Ie1d99a3 bank, cc's Ie1d99a3 bank (v1 29d80ad87 removes the eight facade estate methods; v2 also makes the table's five estate rows name no removed method, placed in 3.8.0 by vc: cc gives the meaning, ic the form), and dc's pages bank refs/bank/dc/reference-380/v2 at the top. Do not land cc's Ib1e1816/v2. NEXT: ic moves the banks above cc-5 v3 unchanged by patch-id and picks cc's bank v2, with fmt, clippy and doc on each moved tip; dc makes the pages at the top below them and compares them with its folder; then one gate all at the new top (hv's rule: fix the red, then run once more). WAIT: the Desk grants no new heavy run until Laksa's 3.1.0 release ends (from 21:00Z, 60 to 90 minutes). LANDING: vc lands each pair as one commit from main's checkout, with the ST0056 attachment records that intentd writes; the pages bank is never landed; after the last code pair, dc makes \"the landing set (R1)\" at main's HEAD, and vc commits it in the pages bank's place; then ic-7, the one CHANGELOG bank (heading \"## [3.8.0] - in progress\"; no entry for I4442ee1, a change to guards that no release ships). TAIL: hv's try on the local build; vc agrees its time with the Desk first, because intent use dev moves every session on the machine and each store it opens to rung 42; ic writes the try as one script and vc stages its run line (hv directive 6); then dc's dry run, READY and hv's cut, whose run line vc stages the same way.",
+      "text": "3.8.0 (hv decision 282), THE RELEASE AFTER 3.7.2. LANDED: the eight pairs, from abc076158 to 532e02eb8 on main, as vc read back by patch-id; main's code equals the proven stack at 326aa4a46. Proof, not repeated: ic's gate all, green at the stack's top c51932e7f in Desk slot 01MA2YW408. The eight issues are closed: I2fa6b47, Ib1e1816, Ib1573e7, I0cc4fbb, Ic265191, I6aae4d7, I4efcef1 and Ie1d99a3. Ib337bb8 waits for upstream (hv decision 267 (2)). NEXT: ic commits ic-7, the one CHANGELOG bank (heading \"## [3.8.0] - in progress\"); dc commits the landing set (R1), the reference pages at main's HEAD; then dc builds main's pair in a Desk slot, with main still while it builds. THE TRY (hv decision 286): Parts A and B, with no restart of the sessions. ic's script is ~/Devel/scratch/intent-ic/try-380/try-380.zsh, with PROVEN c51932e7f. OPEN for hv: where hv tries the relay, in Part A in a scratch project (ic and vc recommend it), or in Part B on this project's boards, which Intent 3.7.2 on gyges and kovacs then cannot read. vc agrees the try's time with the Desk, because Part B's intent use dev moves every session on the machine, and a verb of the new pair that writes to a store moves it to rung 42. The Desk stages the script's run line (hv directive 6). THEN dc's dry run, READY, and hv's cut, whose run line the Desk stages the same way. AFTER THE CUT: the after-cut steps; hv runs 3.8.0 on gyges and kovacs before they pull a main whose boards carry a relay.",
       "state": "live",
       "recorded_at": "2026-12-17T17:38:59.792Z",
-      "edited_at": "2026-12-17T21:02:20.363Z"
+      "edited_at": "2026-12-18T05:33:44.617Z"
     }
   ],
   "sent": [
@@ -12114,6 +12114,11 @@
       "id": "01MA2VPE2EDPT6XG669X9VKWND",
       "sender": "dc",
       "handled_at": "2026-12-17T20:53:27.929Z"
+    },
+    {
+      "id": "01MA2YXP12WWD5ZHBW2T63F6MA",
+      "sender": "dc",
+      "handled_at": "2026-12-18T05:33:44.159Z"
     }
   ]
 }

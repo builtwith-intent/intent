@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I6aae4d7e012b5021",
   "origin": "01MA1EY3HJ6SNB8MW2TNAR2C9X",
-  "realised": true,
   "slug": "mcp-no-mcp-tool-sends-a-board-message",
   "title": "mcp: no MCP tool sends a board message",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-12-17",
+  "closed": "2026-12-18",
   "reporter": "Matthew Sinclair",
-  "body": "Deferred from issue I3256864 by hv decision 268.\n\n- Today: `intent wb ask` has no MCP tool, for a seat or for a sender with no seat. Each sender runs the CLI.\n- The gap: a client that has the MCP server and no shell cannot send a board message.\n- The option: one MCP send tool for seats and for senders with no seat. It proves `desk` as the CLI does."
+  "body": "Deferred from issue I3256864 by hv decision 268.\n\n- Today: `intent wb ask` has no MCP tool, for a seat or for a sender with no seat. Each sender runs the CLI.\n- The gap: a client that has the MCP server and no shell cannot send a board message.\n- The option: one MCP send tool for seats and for senders with no seat. It proves `desk` as the CLI does.\n\nResolution: Lands in 3.8.0 (bd06ca7e3, ic's bank): the MCP tool intent_wb_ask sends a board message by the CLI's rules and words."
 }

@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Ib1573e71c5860344",
   "origin": "01MA1EY2KB1YE7KW0BKQ0BWS5V",
-  "realised": true,
   "slug": "wb-a-claude-is-not-woken-when-a-board-message-re",
   "title": "wb: a Claude is not woken when a board message reaches it",
-  "status": "open",
+  "status": "closed",
   "severity": "medium",
   "created": "2026-12-17",
+  "closed": "2026-12-18",
   "reporter": "Matthew Sinclair",
-  "body": "Deferred from issue I3256864 by hv decision 268, which took that design without the wake.\n\n- The gap: a board message to an idle Claude waits unread until that Claude's next turn. Today a sender that needs an action says it twice: on the board and as a live message.\n- The design's option: `intent wb watch <node>`, which reads only. It prints one line for each new message to the node. It opens with a line for each live message, so a restarted watch loses no message. A seat, or a sender with no seat with `--project`, runs it under its client's monitor, as the Desk runs `intent estate slots watch`.\n- Size: S, by ic and cc."
+  "body": "Deferred from issue I3256864 by hv decision 268, which took that design without the wake.\n\n- The gap: a board message to an idle Claude waits unread until that Claude's next turn. Today a sender that needs an action says it twice: on the board and as a live message.\n- The design's option: `intent wb watch <node>`, which reads only. It prints one line for each new message to the node. It opens with a line for each live message, so a restarted watch loses no message. A seat, or a sender with no seat with `--project`, runs it under its client's monitor, as the Desk runs `intent estate slots watch`.\n- Size: S, by ic and cc.\n\nResolution: Lands in 3.8.0 (85958f309, cc's and ic's banks): intent wb watch prints each message that reaches a name as the store takes it in, so a seat runs it under its client's Monitor and is woken."
 }

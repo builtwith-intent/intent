@@ -2690,6 +2690,14 @@
       "text": "(hv, 2026-12-17, in gladstone-desk's window, read by 20:55:37Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-17 20:56Z by date -u; hv's words verbatim in quotes, the rest the Desk's and vc's) WHAT hv RUNS GOES IN A SCRIPT FILE, AND hv PRESSES RETURN. hv: \"pleasse let all VCs know that if i need to run anytning then it needs to go into a script file and then have the running of that acript typed into a terminal so i can run it by pressing return\". So a seat puts anything that hv must run into a script file. The line that runs it, eg zsh /path/to/script.zsh, is typed with no Enter into a plain shell (not a Claude pane), and vc tells hv which terminal. hv presses Return. A seat that cannot type into a Herdr terminal sends the Desk the script's path and the terminal, and the Desk stages the line. This holds for every step of hv's, eg hv's try of a local build and hv's cut.",
       "state": "live",
       "recorded_at": "2026-12-17T20:56:23.729Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 286,
+      "text": "(hv, first-hand in vc's question dialog in vc's window, read by 2026-12-18 05:23Z on vc's date -u; recorded 2026-12-18 05:33Z by date -u; the question's wording vc's from ic's premises, the choice hv's) hv TRIES 3.8.0 IN PARTS A AND B, WITH NO RESTART OF THE SESSIONS. hv chose \"A and B, no restart (Recommended)\". Part A runs the new build in a scratch folder, and shows there the .mcp.json that estate init writes for a coordinator's folder, and the estate tools that its MCP server answers. Part B runs intent use dev, and shows the Desk's inbox, the watch and a relay in real sessions. The other option restarted every session after Part B, so that hv could try the MCP send tool and the Desk's estate tools in real sessions. At 21:21Z ic corrected two facts of the question. Main's build and hv's switch need not come back to back, because the commit gate opens main's store read-only. The inbox step moves no store, because it reads each project read-only. Neither fact changes the choice. ic also found that a relay in Part B puts on main a board that carries a relay, and Intent 3.7.2, which gyges and kovacs run, cannot read such a board. So vc asks hv again where hv tries the relay.",
+      "state": "live",
+      "recorded_at": "2026-12-18T05:33:30.109Z"
     }
   ],
   "sent": [],

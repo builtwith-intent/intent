@@ -1,0 +1,15 @@
+{
+  "id": "01MA3T883XX9KDHDW265ZACV2M",
+  "ts": "2026-12-18T05:33:30.109Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, first-hand in vc's question dialog in vc's window, read by 2026-12-18 05:23Z on vc's date -u; recorded 2026-12-18 05:33Z by date -u; the question's wording vc's from ic's premises, the choice hv's) hv TRIES 3.8.0 IN PARTS A AND B, WITH NO RESTART OF THE SESSIONS. hv chose \"A and B, no restart (Recommended)\". Part A runs the new build in a scratch folder, and shows there the .mcp.json that estate init writes for a coordinator's folder, and the estate tools that its MCP server answers. Part B runs intent use dev, and shows the Desk's inbox, the watch and a relay in real sessions. The other option restarted every session after Part B, so that hv could try the MCP send tool and the Desk's estate tools in real sessions. At 21:21Z ic corrected two facts of the question. Main's build and hv's switch need not come back to back, because the commit gate opens main's store read-only. The inbox step moves no store, because it reads each project read-only. Neither fact changes the choice. ic also found that a relay in Part B puts on main a board that carries a relay, and Intent 3.7.2, which gyges and kovacs run, cannot read such a board. So vc asks hv again where hv tries the relay."
+  }
+}

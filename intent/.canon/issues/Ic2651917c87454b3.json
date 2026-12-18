@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Ic2651917c87454b3",
   "origin": "01MA1EY2TDEW69QH9YD2G8BX1V",
-  "realised": true,
   "slug": "wb-a-relay-of-hv-s-words-has-no-kind-of-its-own",
   "title": "wb: a relay of hv's words has no kind of its own",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-12-17",
+  "closed": "2026-12-18",
   "reporter": "Matthew Sinclair",
-  "body": "Deferred from issue I3256864 by hv decision 268.\n\n- Today: a relay is a message from `desk` whose body gives hv's words verbatim, with the UTC time that the Desk read them. The proved sender makes it hv's word.\n- The gap: a reader tells a relay from the Desk's own word only by reading the body, and hv's time is text in the body, not a field.\n- To decide: a relay kind that keeps hv's words apart from the Desk's text. No verb takes a timestamp, so the design must say where hv's time comes from."
+  "body": "Deferred from issue I3256864 by hv decision 268.\n\n- Today: a relay is a message from `desk` whose body gives hv's words verbatim, with the UTC time that the Desk read them. The proved sender makes it hv's word.\n- The gap: a reader tells a relay from the Desk's own word only by reading the body, and hv's time is text in the body, not a field.\n- To decide: a relay kind that keeps hv's words apart from the Desk's text. No verb takes a timestamp, so the design must say where hv's time comes from.\n\nResolution: Lands in 3.8.0 (2f2d98035, cc's and ic's banks): wb ask --relay keeps hv's words apart from the relayer's text, and the relay's own stamp is the time (hv decision 279). The store moves to rung 42."
 }
