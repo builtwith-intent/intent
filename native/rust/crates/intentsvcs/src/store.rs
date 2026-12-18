@@ -2764,6 +2764,17 @@ impl StoreError {
   }
 }
 
+/// **THE ONE HOME FOR THE WORDS THAT TWO REFUSALS OF AN OLDER STORE GIVE**
+/// (issue I5f31339): the read-only door's, and the watch's for the store of
+/// another project. They said "take `intent backup` first". This build's
+/// `intent backup` opens the store, and the open migrates it, before it takes
+/// the snapshot. So the snapshot was at this build's schema, and the older
+/// Intent could not read it. A snapshot is a rollback at its own schema only
+/// (`backup.rs`), so the older Intent must take it.
+pub const BACKUP_BEFORE_MIGRATING: &str = "A migration is one way. To keep a snapshot that an \
+  older Intent can read, first run `intent backup` in the project with that older Intent, by its \
+  path. This build's `intent backup` migrates the store before it takes the snapshot";
+
 impl crate::remedy::Remedy for StoreError {
   /// What the operator should DO. Distinct per variant -- a remedy that fits
   /// two causes is telling the operator to guess which one they hit.
@@ -2806,10 +2817,9 @@ impl crate::remedy::Remedy for StoreError {
       // that turns an in-memory store into a file.** A remedy proposing one
       // would send an operator looking for a flag that does not exist.
       Self::NoReadOnlyDoor => "the read-only door reads a store on disk, and this process opened one in memory. Run the command in a project, where the store is a file".to_string(),
-      Self::WouldWrite { opening: Opening::Migrate { .. }, .. } => "run the command without \
-        --read-only to migrate the store. A migration is one way, so take `intent backup` first \
-        if an older Intent must go on reading it"
-        .to_string(),
+      Self::WouldWrite { opening: Opening::Migrate { .. }, .. } => format!(
+        "run the command without --read-only to migrate the store. {BACKUP_BEFORE_MIGRATING}"
+      ),
       Self::WouldWrite { .. } => "run the command without --read-only, or any verb, to make the \
         store at this build's schema from the committed canon"
         .to_string(),

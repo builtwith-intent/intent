@@ -4091,7 +4091,8 @@ impl crate::remedy::Remedy for FacadeError {
         "run `intent wb show {name} --project {root}`, which makes the store from the committed canon, then watch again. Nothing was written."
       ),
       Self::WbStoreOlder { name, root, .. } => format!(
-        "run `intent wb show {name} --project {root}` to migrate the store, then run this command again. A migration is one way, so take `intent backup` first if an older Intent must go on reading it. Nothing was written."
+        "run `intent wb show {name} --project {root}` to migrate the store, then run this command again. {}. Nothing was written.",
+        crate::store::BACKUP_BEFORE_MIGRATING
       ),
       Self::WbRelayRoute { mediator, .. } => format!(
         "relay hv's words to `{mediator}`, who records hv's ruling on hv's board. A message to a seat names the decision and carries no relay. Nothing was written."

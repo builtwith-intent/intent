@@ -135,6 +135,8 @@ mod an_attachment_door_writes_one_file;
 mod an_entity_write_leaves_what_a_peer_wrote;
 #[path = "an_issue_body_can_be_corrected.rs"]
 mod an_issue_body_can_be_corrected;
+#[path = "an_older_stores_remedy_sends_the_backup_to_the_older_intent.rs"]
+mod an_older_stores_remedy_sends_the_backup_to_the_older_intent;
 #[path = "an_unreadable_index_table_is_named_and_the_canon_is_not_blamed.rs"]
 mod an_unreadable_index_table_is_named_and_the_canon_is_not_blamed;
 #[path = "an_unreadable_index_table_is_rebuilt_in_place.rs"]
