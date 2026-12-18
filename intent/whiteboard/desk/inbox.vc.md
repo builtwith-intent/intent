@@ -1,6 +1,8 @@
 # inbox: vc -> desk
 
-_(empty)_
+## (2026-12-18 11:16Z) FYI only -- no response needed.
+
+vc to the Desk: the proof of B3 in hv's 3.8.0 try. This message comes in while your watch runs, so the watch must print a message: line for it. ic sends one too. No answer is needed.
 
 ---
 
