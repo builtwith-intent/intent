@@ -818,6 +818,22 @@ impl Refusal {
   pub fn unless_id(&self) -> Option<&str> {
     self.unless.as_deref().map(|f| f.trim_start_matches('-'))
   }
+
+  /// The words of this refusal to the command at `path`, given `--{id}`: the
+  /// reason after the command's path, then the remedy. The CLI and the MCP
+  /// tools say them from here, so the two refuse in one voice (issue
+  /// I6aae4d7).
+  pub fn words(&self, path: &str, id: &str) -> String {
+    let without = self
+      .unless
+      .as_deref()
+      .map(|lift| format!(" without {lift}"))
+      .unwrap_or_default();
+    format!(
+      "`intent {path}` does not take --{id}{without}: {}\n  remedy: {}",
+      self.why, self.remedy
+    )
+  }
 }
 
 impl Global {
@@ -838,9 +854,12 @@ impl Global {
   }
 
   /// Whether the command at `path` takes the flag: it ships, and no refusal
-  /// covers the path.
+  /// covers the path, or a flag lifts the refusal that covers it. A command
+  /// whose refusal a flag lifts takes the flag with that flag, so its MCP tool
+  /// publishes both, and the call is refused without the lift (issue
+  /// I6aae4d7).
   pub fn reaches(&self, path: &str) -> bool {
-    self.flag.ships() && self.refusal_for(path).is_none()
+    self.flag.ships() && !self.hides(path)
   }
 }
 

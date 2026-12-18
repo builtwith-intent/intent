@@ -546,7 +546,7 @@ impl ServeError {
 /// end-to-end by `tests::every_roster_path_reaches_an_arm`. A row gaining its
 /// door joins `tools()` by regeneration and this list by hand -- the gate is
 /// what makes forgetting either half a red test rather than a silent gap.
-pub const SERVED: [&str; 85] = [
+pub const SERVED: [&str; 86] = [
   "st new",
   "st start",
   "st done",
@@ -610,6 +610,7 @@ pub const SERVED: [&str; 85] = [
   "wb status",
   "wb show",
   "wb brief",
+  "wb ask",
   "wb clear",
   "wb archive",
   "wb pickup",
@@ -733,6 +734,20 @@ fn tool_answer(
           }
         ),
       ));
+    }
+  }
+  // **A ROOT-LEVEL PARAMETER THAT ANOTHER ONE LIFTS IS REFUSED WITHOUT IT, IN
+  // THE CLI'S WORDS** (issue I6aae4d7). The schema cannot say "`project` only
+  // with `as`", so `project` is published, and a seat's send that names it is
+  // refused here, as `intent wb ask --project` is refused without `--as`.
+  for global in &table.globals {
+    if let Some(id) = global.flag.arg_id()
+      && let Some(refusal) = global.refusal_for(path)
+      && let Some(lift) = refusal.unless_id()
+      && map.contains_key(&id)
+      && !map.contains_key(lift)
+    {
+      return Err(args_err(path, refusal.words(path, &id)));
     }
   }
 
@@ -1579,24 +1594,65 @@ fn tool_answer(
       let launch = opt_b(path, map, "launch")?;
       Ok(json!(f.seat_brief(moniker, launch)?))
     }
+    // A seat clears with `node`, and a sender with no seat with `as` (issue
+    // I6aae4d7), through the facade function that the CLI calls for each.
     "wb clear" => {
-      let node = str_arg(args, "node", path)?;
       let sender = str_arg(args, "sender", path)?;
-      let handled = f.wb_clear(node, sender)?;
+      let (me, handled) = match writer(path, map)? {
+        (Some(node), None) => (node, f.wb_clear(node, sender)?),
+        (None, Some(name)) => (name, f.wb_clear_as(name, sender)?),
+        _ => return Err(FacadeError::WbNoActingNode.into()),
+      };
       Ok(
-        json!({ "recipient": node, "sender": sender, "handled": handled, "written": f.take_written(node), "notes": intentsvcs::facade::notes_json(&f.take_notes()) }),
+        json!({ "recipient": me, "sender": sender, "handled": handled, "written": f.take_written(me), "notes": intentsvcs::facade::notes_json(&f.take_notes()) }),
       )
     }
-    // **`wb ask`, `wb announce` AND `wb decide` ARE NOT SERVED HERE, AND THE
-    // FIELD DECIDES IT RATHER THAN THIS MATCH.** All three are `one-way` in the
-    // register -- nothing on this surface un-sends a message or un-decides a
-    // decision, and `wb clear` PRESERVES rather than deletes -- so the withhold
-    // follows `recoverability` the way `st attach`'s does. The reason it matters
-    // more here than the label suggests: `--node` is the acting-node parameter,
-    // so exposure would let an agent write a permanent entry onto any board AS
-    // any node, on the tier where nobody types the flag by hand. Revisit on the
-    // row if the acting node ever comes from somewhere the caller does not
-    // choose (ic's finding, vc's ruling, 2026-09-12).
+    // **THE SEND TOOL** (issue I6aae4d7, hv decision 279). A seat sends with
+    // `node`, and a sender with no seat with `as`, through the facade
+    // functions that the CLI calls, so the tool applies the CLI's rules and
+    // refuses in its words. Nothing here proves `desk`: the facade proves it
+    // by the session that started this server, never by an argument. A send
+    // as a sender with no seat names its files as `re-rendered`, with the
+    // mediator's name, because the mediator commits them (hv decisions 269
+    // and 270).
+    //
+    // **`wb announce` AND `wb decide` ARE NOT SERVED HERE, AND THE FIELD
+    // DECIDES IT RATHER THAN THIS MATCH.** Both are `one-way`, and `--node` is
+    // the acting-node parameter, so exposure would let an agent write a
+    // permanent entry onto any board AS any node, on the tier where nobody
+    // types the flag by hand (ic's finding, vc's ruling, 2026-09-12). The send
+    // tool is the one exception that an issue asked for.
+    "wb ask" => {
+      let to = str_arg(args, "recipient", path)?;
+      let body = str_arg(args, "body", path)?;
+      let re = opt_s(path, map, "re")?;
+      let fyi = opt_b(path, map, "fyi")?;
+      // Issue Ic265191: `relay` gives hv's words, apart from the body, as
+      // `--relay` gives them on the CLI.
+      let relay = opt_s(path, map, "relay")?;
+      let me = match (writer(path, map)?, relay) {
+        ((Some(node), None), Some(words)) => {
+          f.wb_relay(node, to, words, body, re, fyi)?;
+          node
+        }
+        ((Some(node), None), None) => {
+          f.wb_ask(node, to, body, re, fyi)?;
+          node
+        }
+        ((None, Some(name)), Some(words)) => {
+          f.wb_relay_as(name, to, words, body, re, fyi)?;
+          name
+        }
+        ((None, Some(name)), None) => {
+          f.wb_ask_as(name, to, body, re, fyi)?;
+          name
+        }
+        _ => return Err(FacadeError::WbNoActingNode.into()),
+      };
+      Ok(
+        json!({ "sender": me, "recipient": to, "written": f.take_written(me), "notes": intentsvcs::facade::notes_json(&f.take_notes()) }),
+      )
+    }
     "wb pickup" => {
       let node = str_arg(args, "node", path)?;
       // The MCP server runs as the session's child and carries its id, so an
@@ -1954,6 +2010,22 @@ fn opt_s<'a>(
       format!("`{key}` must be a string, not {other}"),
     )),
   }
+}
+
+/// The writer that a board write names (issue I6aae4d7): `node` for a seat,
+/// or `as` for a sender with no seat. The two together are refused in the
+/// CLI's words. The caller refuses neither, as the CLI does, with the
+/// facade's error.
+fn writer<'a>(
+  path: &str,
+  map: &'a Map<String, Value>,
+) -> Result<(Option<&'a str>, Option<&'a str>), ServeError> {
+  let node = opt_s(path, map, "node")?;
+  let name = opt_s(path, map, "as")?;
+  if node.is_some() && name.is_some() {
+    return Err(args_err(path, crate::render::BOTH_WRITERS));
+  }
+  Ok((node, name))
 }
 
 /// Optional boolean parameter -- absent is `false`, a non-bool is refused.

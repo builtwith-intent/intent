@@ -3003,30 +3003,31 @@ Send one message from the acting node into another node's board, or from a sende
   - `--node` (string) -- The moniker of the node writing
     - **THE ACTING NODE, AND ITS ABSENCE REFUSES RATHER THAN DEFAULTING.** Picking a node would write one node's words under another's name -- the single-writer invariant broken by the mechanism built to serve it, and invisible afterwards. **AN `INTENT_NODE` FALLBACK WAS BUILT AND TAKEN BACK OUT**: the shipped surface reads exactly one environment variable, and a second needs an hv ruling and a row in that guard's allow-list rather than a quiet addition. Every machine in this estate would have had it set, so nothing here would have failed and the binary meeting a machine with no developer environment is the one that would have discovered it.
     - **disposition:** keep
-    - **exposed on mcp:** false
+    - **exposed on mcp:** true
   - `--as` (string) -- Send as a sender with no seat on this board: `desk`, the session that holds estate control on this host, to any seat but the human's, and any other name, the sender's own, to the mediator alone
     - Issue I3256864 (hv decisions 267 to 270) and issue Ib1e1816 (hv decision 279). The proved `desk` writes to every seat but the human's, and each of those seats writes to `desk`. Any other name writes to the team's mediator and to no other seat, because Intent does not prove it. `--node` names a seat and `--as` names a sender with no seat, and a send gives one of the two. With `--as` the command takes `--project`, so a sender in a folder in no project names the project. `desk` is proved by the check that a slot grant makes. A sender with no seat commits nothing (hv decisions 269 and 270): its send prints each file that it landed as `re-rendered:` with the mediator's name, and the mediator's next board write prints those files under `wrote:`.
     - **disposition:** keep
-    - **exposed on mcp:** false
+    - **exposed on mcp:** true
   - `--re` (string) -- The anchor of the message this answers
     - **disposition:** keep
-    - **exposed on mcp:** false
+    - **exposed on mcp:** true
   - `--fyi` (bool) -- No reply is expected
     - **disposition:** keep
-    - **exposed on mcp:** false
+    - **exposed on mcp:** true
   - `--relay` (string) -- hv's words, verbatim, which the message relays apart from the sender's own text in the body
     - Issue Ic265191 (hv decision 279, option A of its decision 2). The store keeps hv's words in a field of their own. Their time is the message's own stamp, which the service reads at the write, so hv said them at or before it. A relay goes to the project's mediator from `desk` or from a seat, or from the mediator to `desk`. Every other route is refused, and so is a relay from a declared name, because Intent does not prove the name. `wb edit message` changes the body and never hv's words.
     - **disposition:** keep
-    - **exposed on mcp:** false
+    - **exposed on mcp:** true
 - **Target:** `new-surface`
-- **MCP:** not exposed -- **mutates**
+- **MCP:** exposed as an agent tool -- **mutates**
 - **when to use:** USE IT to say something to one node and have it survive the session: the message lands on the recipient's board. DO NOT USE IT for something every node needs: `wb announce` reaches them all. The sender is the node named by `--node`, so who a message is from is a convention this layer trusts, not a guarantee it makes. A SENDER WITH NO SEAT gives `--as <name>` and `--project <p>`. `desk`, the session that holds estate control, writes to any seat but the human's, and the seat answers it with `--node`. Any other name writes only to the project's mediator, and only the mediator answers it. A RELAY of hv's words gives them verbatim with `--relay "<hv's words>"`, and the body keeps the sender's own text. A relay goes to the project's mediator from `desk` or from a seat, or from the mediator to `desk`.
 - **basis:** ST0056/WP/14 info.md -- the inherited design ST0069 WP-14 builds. ST0069's own design.md says of itself that it is the SEARCH leg and that the coordination model keeps its inherited design in ST0056's cancelled work package, so that is the document cited here. The `intent wb` family covers the `/in-whiteboard` verbs, `ask` among them. There is no v2 antecedent.
 - **owner wp:** WP-14
 - **acceptance:** AC-14.5
 - **recoverability:** one-way
+- **recoverability anomaly:** ONE-WAY AND ON MCP BY DESIGN: issue I6aae4d7 (hv decision 279) asks for a send tool. A sent message cannot be unsent, and `wb edit message` corrects its text. The tool calls the facade functions that `intent wb ask` calls, so it writes nothing that the CLI would refuse, and only the session that started the server proves `desk`. `wb announce` and `wb decide`, the other one-way board writes, stay off MCP.
 - **facade:** wb_ask
-- **note:** **THE SINGLE-WRITER INVARIANT IS A CONVENTION AT THIS LAYER AND NOT A GUARANTEE, AND THE FIRST DRAFT OF THIS NOTE CLAIMED OTHERWISE** (ic, measured against the surface). `--node` IS the impersonation parameter wearing another name: `intent wb ask --node dc vc ...` lands in vc's board as dc from any session. The markdown form held the rule by the FILESYSTEM -- you wrote your own file -- and moving it into an API moved it to whoever types the flag. Making it structural means taking the acting node from somewhere the caller does not choose, which is a larger design than this cut. What the door does hold is narrower and real: a message reaches only a REGISTERED node and lands on the RECIPIENT's board. **NO PARAMETER TAKES A TIMESTAMP**, so the fabricated-stamp class closes by construction rather than by detection -- nothing to supply, nothing to validate, the store reading the clock at the write. **The migration is the one writer that does take a stamp, by design**: `authored_at` carries verbatim what a board's markdown claimed, a doorway rather than a hole, kept as a claim and never read as a time. The bounds are refusals stating the bound and the remedy, never truncation. On a board that declares a team, a write as the human seat is INV-12's, checked in the facade for this verb as for every node-taking one.
+- **note:** **THE SINGLE-WRITER INVARIANT IS A CONVENTION AT THIS LAYER AND NOT A GUARANTEE, AND THE FIRST DRAFT OF THIS NOTE CLAIMED OTHERWISE** (ic, measured against the surface). `--node` IS the impersonation parameter wearing another name: `intent wb ask --node dc vc ...` lands in vc's board as dc from any session. The markdown form held the rule by the FILESYSTEM -- you wrote your own file -- and moving it into an API moved it to whoever types the flag. Making it structural means taking the acting node from somewhere the caller does not choose, which is a larger design than this cut. What the door does hold is narrower and real: a message reaches only a REGISTERED node and lands on the RECIPIENT's board. **NO PARAMETER TAKES A TIMESTAMP**, so the fabricated-stamp class closes by construction rather than by detection -- nothing to supply, nothing to validate, the store reading the clock at the write. **The migration is the one writer that does take a stamp, by design**: `authored_at` carries verbatim what a board's markdown claimed, a doorway rather than a hole, kept as a claim and never read as a time. The bounds are refusals stating the bound and the remedy, never truncation. On a board that declares a team, a write as the human seat is INV-12's, checked in the facade for this verb as for every node-taking one. Issue I6aae4d7 (hv decision 279) puts the send on MCP. The tool calls the facade functions that the CLI calls, so it applies the same rules and refuses in the same words. A seat names `node`, as on the CLI. `desk` is proved by the session that started the server, and never by an argument.
 
 ### `wb announce`
 
@@ -3260,7 +3261,7 @@ Mark every live message one sender sent the acting node handled
   - `--as` (string) -- Clear as a sender with no seat on this board: the messages that one seat sent it, which for any name but `desk` is the mediator. `desk` is the session that holds estate control on this host
     - Issue I3256864: a sender with no seat marks the mediator's answers handled, so that the mediator's `wb archive message --handled` can archive them. Issue Ib1e1816: `desk` also marks the messages of any seat that wrote to it. With `--as` the command takes `--project`, as `wb ask --as` does.
     - **disposition:** keep
-    - **exposed on mcp:** false
+    - **exposed on mcp:** true
 - **Target:** `new-surface`
 - **MCP:** exposed as an agent tool -- **mutates**
 - **when to use:** USE IT when you have acted on what a node sent you, to take those messages out of the live count -- that count is what the per-inbox bound measures, so clearing is how an inbox that refuses a write starts accepting again. The recipient is the node named by `--node`, so ownership here stands exactly as far as authorship does on `wb ask` and no further. It reports what MOVED, so clearing an already-clear inbox reports nothing rather than its size. A sender with no seat clears the messages of one seat to it with `--as <name>` and `--project <p>`: `desk` clears any seat's, and any other name the mediator's.

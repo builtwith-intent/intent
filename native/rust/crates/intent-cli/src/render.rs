@@ -1016,14 +1016,9 @@ fn refuse_declared(table: &crate::dispatch::Table, matches: &ArgMatches) -> Resu
       {
         continue;
       }
-      let without = refusal
-        .unless
-        .as_deref()
-        .map(|lift| format!(" without {lift}"))
-        .unwrap_or_default();
       return Err(Failure::Error(format!(
-        "error: `intent {path}` does not take --{id}{without}: {}\n  remedy: {}",
-        refusal.why, refusal.remedy
+        "error: {}",
+        refusal.words(&path, &id)
       )));
     }
   }
@@ -5316,14 +5311,16 @@ enum Writer {
   NoSeat(String),
 }
 
+/// The refusal of a write that names both a seat and a sender with no seat,
+/// in the words that the CLI and the MCP tool both give (issue I6aae4d7).
+pub(crate) const BOTH_WRITERS: &str = "`--node` names a seat and `--as` names a sender with no seat, and a write comes from one of the two\n  remedy: a seat gives `--node <moniker>`, from a session in its board's project. A sender with no seat gives `--as <name>`";
+
 /// The writer of `wb ask` or `wb clear`: one of `--node` and `--as`. The two
 /// together are refused. With neither, the refusal is the one that a missing
 /// `--node` always gave.
 fn writer_of(m: &ArgMatches) -> Result<Writer, Failure> {
   match (m.get_one::<String>("node"), m.get_one::<String>("as")) {
-    (Some(_), Some(_)) => Err(Failure::Error(
-      "error: `--node` names a seat and `--as` names a sender with no seat, and a write comes from one of the two\n  remedy: a seat gives `--node <moniker>`, from a session in its board's project. A sender with no seat gives `--as <name>`".to_string(),
-    )),
+    (Some(_), Some(_)) => Err(Failure::Error(format!("error: {BOTH_WRITERS}"))),
     (Some(node), None) => Ok(Writer::Seat(node.clone())),
     (None, Some(name)) => Ok(Writer::NoSeat(name.clone())),
     (None, None) => Err(fail(FacadeError::WbNoActingNode)),

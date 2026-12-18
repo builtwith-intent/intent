@@ -109,6 +109,8 @@ mod agents_sync_parity;
 mod an_absent_rule_library_is_visible_at_the_process_surface;
 #[path = "an_address_where_a_thread_id_is_wanted_is_refused_whole.rs"]
 mod an_address_where_a_thread_id_is_wanted_is_refused_whole;
+#[path = "an_mcp_tool_sends_a_board_message.rs"]
+mod an_mcp_tool_sends_a_board_message;
 #[path = "another_projects_address_is_refused_by_name.rs"]
 mod another_projects_address_is_refused_by_name;
 #[path = "bootstrap_door.rs"]
