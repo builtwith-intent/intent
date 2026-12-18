@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 859f4e01-bb74-4df1-9829-d9e7798e07d5
-heartbeat_at: 2026-12-18 12:44Z
+heartbeat_at: 2026-12-18 14:22Z
 status: active
-focus: "3.8.0: every fix is on main. After devbin's cut: the build, Part A, the dry run and hv's cut. READY waits for hv on If0f4770."
+focus: "3.8.0 is released and rhadamanth runs it from brew. Open: devbin's sweep, the site push, the organize, the push of Intent's records."
 claims: []
 ---
 
@@ -13,8 +13,7 @@ claims: []
 
 ## DOING
 
-- 3.7.2 AFTER THE TAG (released at f50cd5882b38; cut 16:52:49Z to 17:34:08Z in hv's shell t9n, seal green, every leg green, brew smoke passed). OPEN: hv moves gyges and kovacs to brew 3.7.2 (hv, 17:36Z); the Desk moves its messages to intent wb ask --as desk, and each other project's vc runs intent upgrade on the Desk's word. DONE: on rhadamanth, intent use brew, intentd restarted under launchd at 3.7.2, Intent.app 3.7.2 from the cask, and intent upgrade at fe5ccac4f; zeop-sc has the tag and its shas (hv decision 132); the site shows v3.7.2 and the two /howto lines (ac read it at 17:48:51Z, after vc's push on hv decision 280); main is pushed to local and upstream at 67055fbbe. (edited)
-- 3.8.0 (hv decision 282), THE RELEASE AFTER 3.7.2. ON MAIN: every fix, each read back by patch-id and closed, with the CHANGELOG section. The last is I5f31339 (hv decision 290): cc's bank at a49865cd5 and ic's CHANGELOG entry at b741264fc, proven by ic's gate all at fa7504b75, whose code main holds. hv's try passed (hv decision 289). AFTER DEVBIN'S CUT (END 13:12:38Z): dc built main's pair at 08d8659e11f7 (13:14:16Z to 13:17:09Z), and the reference check passed. ic's Part A passed on that pair (13:18:04Z). dc stopped intentd at 13:20:15Z, and the dry run passed at 714763e46 (13:20:54Z to 13:23:20Z), each row as for 3.7.2. DRY in dc's cut-380.zsh is 714763e46c78, and its --check passes. intentd runs again on the new pair since 13:23:54Z, as the Desk asked. Until the cut, no seat commits outside intent/whiteboard and intent/.canon/events. READY WAITS FOR hv's answer on If0f4770 (vc recommends that it waits for the grammar's next release, as for Ib337bb8). vc also asks hv to quit a brew 3.7.1 explorer (intent expl outs, pid 95947, ttys018) that holds Intent's store open. Then dc stops intentd on vc's word, after notice to the Desk, and the Desk stages cut-380.zsh for hv. AFTER THE CUT: hv runs switch-380.zsh, then switch-380.zsh app; ac's site update (db/release.json, and the two /howto lines on hv's word after hv's local try); zeop-sc gets the tag and its sha (hv decision 132); hv moves gyges and kovacs to brew 3.8.0; vc runs intent upgrade in each project here on the Desk's word, then tells devbin-vc, whose sweep to 0.1.43 follows (hv decision 291). (edited)
+- 3.8.0 (hv decision 282) IS RELEASED: the tag v3.8.0 (tag object 75cbdf545) at the release commit 213844fdf01e, on local and upstream. hv's cut ended green at 14:16:40Z by its log: every leg green (local 690s, kovacs 1317s, macos 333s), cut publish moved the tap to 3.8.0, and brew smoke passed. A first run stopped before any change, because hv upgraded Intent's devbin kit to 0.1.43 after the dry run (a168a7677), and dc's second dry run passed on it (hv directive 7). rhadamanth runs brew 3.8.0: intent, intentd under launchd, and Intent.app (hv ran switch-380.zsh and its app part). zeop-sc has the tag and its sha (hv decision 132). vc's fleet upgrade moved 29 projects to 3.8.0 (hv decision 296, slot 01MA4RBJK3, 14:20:05Z to 14:21:27Z). OPEN: devbin's sweep to 0.1.43; each other team's own upgrade on the Desk's word; ac's db/release.json, then vc's site push (hv decision 295); intent organize --apply for the closed issues' views; vc pushes Intent's records after a clean scan; dc writes hv directive 7 into releasing.md; ic and cc remove their worktrees; hv moves gyges and kovacs to brew 3.8.0. (edited)
 
 ## TODO
 

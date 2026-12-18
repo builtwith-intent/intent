@@ -1,0 +1,15 @@
+{
+  "id": "01MA4REC7DQ1BKMS5JG911W7K5",
+  "ts": "2026-12-18T14:21:08.205Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-18; first-hand in vc's window, read by 14:19:09Z by vc's date -u; and in gladstone-desk's window, about 14:19Z by the Desk's reading, relayed by the Desk; recorded 2026-12-18 14:21Z by date -u; hv's words verbatim in quotes, the rest the Desk's and vc's) THE FLEET MOVES TO INTENT 3.8.0, AND DEVBIN'S SWEEP FOLLOWS AT ONCE. hv to vc, after the cut: \"yes, run the fleet upgrade after the switch\". hv to the Desk: \"Ok, do the fleet upgrades for intent and devbin now, please.\" The switch passed first: intent 3.8.0 (brew, 213844fdf01e) release on PATH, intentd 3.8.0 from /opt/homebrew/bin/intentd, and Intent.app 3.8.0. vc runs hv decision 287's method with brew's intent 3.8.0 in the Desk's light slot 01MA4RBJK3, over the projects of the 3.7.2 run (hv decisions 287 and 288) and Herdrtool, whose vc has exited (the Desk's request). Apprvr, sparks, Cybri and Molt-flynn stay out. Each other team's vc upgrades its own projects on the Desk's word. devbin's sweep to 0.1.43 runs right after vc's END, which brings hv decision 291 forward."
+  }
+}

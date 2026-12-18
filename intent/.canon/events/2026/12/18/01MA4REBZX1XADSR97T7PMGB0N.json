@@ -1,0 +1,15 @@
+{
+  "id": "01MA4REBZX1XADSR97T7PMGB0N",
+  "ts": "2026-12-18T14:21:07.965Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-18; in gladstone-desk's window, read at 13:44:42Z by the Desk's date -u and relayed by the Desk; and first-hand in vc's window, read by 13:48:55Z by vc's date -u; recorded 2026-12-18 14:21Z by date -u; hv's words verbatim in quotes, the rest vc's) THE /howto LINES PASS hv's LOCAL TRY, AND THE SITE GOES OUT AFTER BREW SMOKE. After ac's try-howto-380.zsh on a local Laksa server (hv directive 3), hv said: \"both lines look right, server stopped\". To vc's question whether vc pushes the site as soon as brew smoke passes, hv said: \"Yes\". So ac writes db/release.json for 3.8.0 in the site checkout and commits it with bc0d541. Then vc scans the new site commits, runs bin/devbin sites gitpush --sites=intent --dry-run from the Laksa checkout, and pushes. ac then fetches builtwithintent.dev and checks that it shows v3.8.0."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01MA4REBR2K1AHJ68ED1JQ6M7Z",
+  "ts": "2026-12-18T14:21:07.714Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-18; first-hand in vc's window, read between 13:33Z and 13:42:44Z by vc's date -u, and in gladstone-desk's window, about 13:39Z by the Desk's reading, relayed by the Desk; recorded 2026-12-18 14:21Z by date -u; hv's words verbatim in quotes, the rest vc's) INTENT'S 3.8.0 CUT WENT AHEAD OF PAPILLON'S RUN, AND NOTHING OF PAPILLON'S STOPPED. To vc's note that Papillon's run held the heavy slot until about 14:50Z, hv said: \"Yes, do Intent first. I'll tell gladstone, too.\" To the Desk, hv said: \"Heads up: I want the intent release/cut to happen before the pap stuff. Don't stop anything pap related, but be sure that Intent goes next off the rank.\" So the cut ran beside Papillon's run, in place of the empty heavy lane of hv decision 275. The Desk put the conflict with hv decision 45 (no rhadamanth run beside the kovacs leg) to hv; the cut's kovacs leg ran green in 1317s."
+  }
+}

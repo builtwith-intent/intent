@@ -1,14 +1,13 @@
 ---
-verblock: "18 Dec 2026:v5.31: vc - DOING and TODO only"
-intent_version: 3.7.2
+verblock: "18 Dec 2026:v5.32: vc - DOING and TODO only"
+intent_version: 3.8.0
 ---
 
 # Work In Progress
 
 ## DOING
 
-- 3.8.0 (hv decision 282): after devbin's cut, the build, Part A, the dry run and hv's cut. READY waits for hv's answer on If0f4770.
-- After the 3.8.0 tag: the brew switch and the app, the site, zeop-sc, gyges and kovacs, and each project's `intent upgrade` on the Desk's word.
+- After the 3.8.0 tag: the fleet upgrade, then devbin's sweep; the site update; gyges and kovacs; the organize of closed issues' views; the push of Intent's records.
 - The devvm cut is P0 (hv decision 253): a devvm request through the Desk comes before the next release's work.
 
 ## TODO

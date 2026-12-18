@@ -1,0 +1,16 @@
+{
+  "id": "01MA4RG2E5ZFZZCG6WGRZ43KC9",
+  "ts": "2026-12-18T14:22:03.717Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 88,
+    "text": "3.8.0 (hv decision 282) IS RELEASED: the tag v3.8.0 (tag object 75cbdf545) at the release commit 213844fdf01e, on local and upstream. hv's cut ended green at 14:16:40Z by its log: every leg green (local 690s, kovacs 1317s, macos 333s), cut publish moved the tap to 3.8.0, and brew smoke passed. A first run stopped before any change, because hv upgraded Intent's devbin kit to 0.1.43 after the dry run (a168a7677), and dc's second dry run passed on it (hv directive 7). rhadamanth runs brew 3.8.0: intent, intentd under launchd, and Intent.app (hv ran switch-380.zsh and its app part). zeop-sc has the tag and its sha (hv decision 132). vc's fleet upgrade moved 29 projects to 3.8.0 (hv decision 296, slot 01MA4RBJK3, 14:20:05Z to 14:21:27Z). OPEN: devbin's sweep to 0.1.43; each other team's own upgrade on the Desk's word; ac's db/release.json, then vc's site push (hv decision 295); intent organize --apply for the closed issues' views; vc pushes Intent's records after a clean scan; dc writes hv directive 7 into releasing.md; ic and cc remove their worktrees; hv moves gyges and kovacs to brew 3.8.0."
+  }
+}

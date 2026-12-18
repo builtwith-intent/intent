@@ -1,0 +1,15 @@
+{
+  "id": "01MA4REBF22FDR59H8ZG5TT3AQ",
+  "ts": "2026-12-18T14:21:07.426Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "directive",
+    "text": "(hv, 2026-12-18, first-hand in vc's window, read between 13:33Z and 13:42:44Z by vc's date -u; recorded 2026-12-18 14:21Z by date -u; hv's words verbatim in quotes, the rest vc's) NEVER CUT A RELEASE ON AN OUTDATED DEVBIN. hv: \"We should never cut a release on an outdated devbin.\" Before a release's dry run, the project's vendored devbin kit (devbin_version in bin/.devbin/manifest.sha256) is at brew's devbin version. If the kit is behind, its upgrade is committed before the dry run, never after the cut. It came at 3.8.0's cut: devbin 0.1.43 shipped at 13:12:38Z, vc had planned Intent's kit upgrade for after the cut, and bin/devbin told hv that the kit was behind. hv upgraded the kit (a168a7677), the cut script refused because the tree had changed since the dry run, and the dry run ran again on the new kit."
+  }
+}

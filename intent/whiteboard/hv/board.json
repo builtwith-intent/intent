@@ -2754,6 +2754,38 @@
       "text": "(hv, 2026-12-18, first-hand in vc's window, read by 2026-12-18 13:30Z by vc's date -u; hv's words verbatim in quotes, the rest vc's) If0f4770 WAITS FOR THE GRAMMAR'S NEXT RELEASE, AND 3.8.0 GOES OUT WITHOUT ITS FIX. hv: \"yes, If0f4770 waits\", after vc explained the issue. tree-sitter-heex 0.8.1 does not know the :key and :type attributes, so the index records a parse error on such a line and keeps every definition outside it. Upstream's 0.9.0 knows :key, but crates.io does not have it yet, and no version knows :type. The issue stays open. A later release takes the grammar when crates.io has a version that knows the attribute, as hv ruled for Ib337bb8. No open issue now holds the cut of 3.8.0.",
       "state": "live",
       "recorded_at": "2026-12-18T13:30:11.915Z"
+    },
+    {
+      "node": "hv",
+      "kind": "directive",
+      "seq": 7,
+      "text": "(hv, 2026-12-18, first-hand in vc's window, read between 13:33Z and 13:42:44Z by vc's date -u; recorded 2026-12-18 14:21Z by date -u; hv's words verbatim in quotes, the rest vc's) NEVER CUT A RELEASE ON AN OUTDATED DEVBIN. hv: \"We should never cut a release on an outdated devbin.\" Before a release's dry run, the project's vendored devbin kit (devbin_version in bin/.devbin/manifest.sha256) is at brew's devbin version. If the kit is behind, its upgrade is committed before the dry run, never after the cut. It came at 3.8.0's cut: devbin 0.1.43 shipped at 13:12:38Z, vc had planned Intent's kit upgrade for after the cut, and bin/devbin told hv that the kit was behind. hv upgraded the kit (a168a7677), the cut script refused because the tree had changed since the dry run, and the dry run ran again on the new kit.",
+      "state": "live",
+      "recorded_at": "2026-12-18T14:21:07.426Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 294,
+      "text": "(hv, 2026-12-18; first-hand in vc's window, read between 13:33Z and 13:42:44Z by vc's date -u, and in gladstone-desk's window, about 13:39Z by the Desk's reading, relayed by the Desk; recorded 2026-12-18 14:21Z by date -u; hv's words verbatim in quotes, the rest vc's) INTENT'S 3.8.0 CUT WENT AHEAD OF PAPILLON'S RUN, AND NOTHING OF PAPILLON'S STOPPED. To vc's note that Papillon's run held the heavy slot until about 14:50Z, hv said: \"Yes, do Intent first. I'll tell gladstone, too.\" To the Desk, hv said: \"Heads up: I want the intent release/cut to happen before the pap stuff. Don't stop anything pap related, but be sure that Intent goes next off the rank.\" So the cut ran beside Papillon's run, in place of the empty heavy lane of hv decision 275. The Desk put the conflict with hv decision 45 (no rhadamanth run beside the kovacs leg) to hv; the cut's kovacs leg ran green in 1317s.",
+      "state": "live",
+      "recorded_at": "2026-12-18T14:21:07.714Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 295,
+      "text": "(hv, 2026-12-18; in gladstone-desk's window, read at 13:44:42Z by the Desk's date -u and relayed by the Desk; and first-hand in vc's window, read by 13:48:55Z by vc's date -u; recorded 2026-12-18 14:21Z by date -u; hv's words verbatim in quotes, the rest vc's) THE /howto LINES PASS hv's LOCAL TRY, AND THE SITE GOES OUT AFTER BREW SMOKE. After ac's try-howto-380.zsh on a local Laksa server (hv directive 3), hv said: \"both lines look right, server stopped\". To vc's question whether vc pushes the site as soon as brew smoke passes, hv said: \"Yes\". So ac writes db/release.json for 3.8.0 in the site checkout and commits it with bc0d541. Then vc scans the new site commits, runs bin/devbin sites gitpush --sites=intent --dry-run from the Laksa checkout, and pushes. ac then fetches builtwithintent.dev and checks that it shows v3.8.0.",
+      "state": "live",
+      "recorded_at": "2026-12-18T14:21:07.965Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 296,
+      "text": "(hv, 2026-12-18; first-hand in vc's window, read by 14:19:09Z by vc's date -u; and in gladstone-desk's window, about 14:19Z by the Desk's reading, relayed by the Desk; recorded 2026-12-18 14:21Z by date -u; hv's words verbatim in quotes, the rest the Desk's and vc's) THE FLEET MOVES TO INTENT 3.8.0, AND DEVBIN'S SWEEP FOLLOWS AT ONCE. hv to vc, after the cut: \"yes, run the fleet upgrade after the switch\". hv to the Desk: \"Ok, do the fleet upgrades for intent and devbin now, please.\" The switch passed first: intent 3.8.0 (brew, 213844fdf01e) release on PATH, intentd 3.8.0 from /opt/homebrew/bin/intentd, and Intent.app 3.8.0. vc runs hv decision 287's method with brew's intent 3.8.0 in the Desk's light slot 01MA4RBJK3, over the projects of the 3.7.2 run (hv decisions 287 and 288) and Herdrtool, whose vc has exited (the Desk's request). Apprvr, sparks, Cybri and Molt-flynn stay out. Each other team's vc upgrades its own projects on the Desk's word. devbin's sweep to 0.1.43 runs right after vc's END, which brings hv decision 291 forward.",
+      "state": "live",
+      "recorded_at": "2026-12-18T14:21:08.205Z"
     }
   ],
   "sent": [],
