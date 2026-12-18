@@ -145,6 +145,6 @@
   ],
   "title": "NoSeat",
   "type": "object",
-  "x-intent-ver": "3.7.2",
+  "x-intent-ver": "3.8.0",
   "x-schema-json-ver": 30
 }

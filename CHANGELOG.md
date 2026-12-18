@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [3.8.0] - in progress
+## [3.8.0] - 2026-12-18
 
 **Warning: after you upgrade, Intent 3.7.2 cannot open the store.** The first verb of this release that opens a project's store moves the store to schema rung 42. The move goes one way. Intent 3.7.2 refuses a store at rung 42, and its error says to upgrade Intent. So after the upgrade, open the project only with this release or a later one. A board, or the record of a sender with no seat, that carries a relay cannot be read by 3.7.2.
 
