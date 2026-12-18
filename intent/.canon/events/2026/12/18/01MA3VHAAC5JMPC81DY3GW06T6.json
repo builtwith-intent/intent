@@ -1,0 +1,15 @@
+{
+  "id": "01MA3VHAAC5JMPC81DY3GW06T6",
+  "ts": "2026-12-18T05:55:55.861Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ia19f3ff3cefb0e04"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "at: no verb retires a test row whose criterion is withdrawn, and at lint still examines it"
+  }
+}
