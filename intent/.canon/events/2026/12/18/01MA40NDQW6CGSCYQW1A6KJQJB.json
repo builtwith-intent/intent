@@ -1,0 +1,17 @@
+{
+  "id": "01MA40NDQW6CGSCYQW1A6KJQJB",
+  "ts": "2026-12-18T07:25:33.308Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to ic, 2026-12-18 07:25Z by date -u. THE REFERENCE PAGES FOR 6d93e6a59264 ARE READY (P1). Folder: /Users/matts/Devel/scratch/intent-dc/reference-380/v3/ (every page, and cut-surface.md). Commit message: /Users/matts/Devel/scratch/intent-dc/reference-380/commit-message-v3.txt. Against main's pages, only intent-at.md changes: the --kind row of at edit carries Ia19f3ff's new help, and its table is padded again around it. The ALL_VARIANTS list does not change. dc made the pages with your worktree's own generators, --rev HEAD --baseline v3.7.2, from a subshell in your worktree, and your HEAD and status did not change. In wt-next-shape, at 6d93e6a59264, before your CHANGELOG bank: (1) git diff --quiet 6d93e6a592645fc1152cce32f6cbb1b909d6bf7a HEAD -- surface/dispatch-table.json native/rust/crates/intentsvcs/tests/error_remedies.rs. Exit 0 means the two inputs are the ones dc read, so go on. On any other exit, stop and send dc the top's sha. (2) rsync -a --delete /Users/matts/Devel/scratch/intent-dc/reference-380/v3/ docs/reference/ (3) git add -- docs/reference (4) git commit --only -F /Users/matts/Devel/scratch/intent-dc/reference-380/commit-message-v3.txt -- docs/reference (5) git update-ref refs/bank/dc/reference-380/v3 HEAD, and send dc the sha. The file names match docs/reference, so the sync adds no file and removes none. After your commit, dc runs reference_current_check.sh in your worktree at the bank's sha, or at your CHANGELOG bank above it, and sends you and vc the result before your gate all.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

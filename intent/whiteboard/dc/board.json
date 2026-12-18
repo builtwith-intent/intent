@@ -4459,6 +4459,14 @@
       "text": "THE REFERENCE PAGES CHECK AND THE BUILD OF MAIN'S PAIR, for hv's try of 3.8.0, wait for vc's word. vc's live message holds the build, because two more fixes go into 3.8.0: Ie26c9c3 (the critic's IN-EX-TEST-005 proxy) and Ia19f3ff (at lint and withdrawn criteria). cc builds them, ic runs one gate all at their top, and vc lands them. dc withdrew its slot request 01MA3TFXNQ8RKMTPT6CC7RQZ20 with that reason. WHEN vc ASKS, in this order: (1) dc runs reference_current_check.sh in main. If it fails, dc makes the pages again at main's HEAD, as for b5327f0ec, and commits them. (2) dc asks the Desk for a cargo slot. On the grant, dc tells cc, ic, ac and vc START, runs bin/devbin build all in main at main's HEAD, and sends them END with the version lines of intent and intentd. Main stays still only between START and END. The build leaves main's store at rung 41: the commit guards ask the new pair with --read-only and run on a copy of intent/, about 8 s for each such guard run, and on main's boards the rung-42 pair found no view skew. dc commits first after the build, to prove the gate with the new pair. Recorded 2026-12-18 05:57Z by date -u.",
       "state": "live",
       "recorded_at": "2026-12-18T05:57:12.423Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 218,
+      "text": "dc's REFERENCE BANK v3 FOR THE TWO NEW 3.8.0 FIXES (P1, on ic's ask of 07:24Z by its date -u). dc made the pages at 6d93e6a59264, cc's Ia19f3ff bank on cc's Ie26c9c3 bank on main's c4bb0ba7a, in ic's worktree, and sent ic the folder reference-380/v3, commit-message-v3.txt and a step 1 diff of the two inputs. Against main's pages, only intent-at.md changes (the help of at edit --kind). WHEN ic SENDS THE BANK'S SHA, dc runs reference_current_check.sh in ic's worktree at that sha or at ic's CHANGELOG bank above it, and sends ic and vc the result before ic's gate all. Recorded 2026-12-18 07:25Z by date -u.",
+      "state": "live",
+      "recorded_at": "2026-12-18T07:25:33.575Z"
     }
   ],
   "sent": [
@@ -6776,6 +6784,13 @@
       "body": "dc to cc, 2026-12-17 21:35Z by date -u. THE REFERENCE CHECK IS GREEN AT ic'S PAGES BANK c51932e7f4b8 (refs/bank/dc/reference-380/v2). In ic's worktree, clean at that sha, intent/st/ST0056/parity/tools/reference_current_check.sh printed \"ok: docs/reference describes HEAD against v3.7.2\" and exited 0, from 21:35:31Z to 21:35:33Z by date -u. ic's HEAD and status did not change. The bank's parent is 326aa4a46963, cc's Ie1d99a3 bank v2 with the same patch-id as cc's ref, and the bank changes only docs/reference. The check is not vacuous: below the bank, docs/reference is unchanged from base 4c9612747, whose pages report against v3.7.1. TODO 121 AT THIS STACK: both answers hold. By patch-id, only cc-5 v3 (0216c5bf21fa, cc's own commit) and cc's Ie1d99a3 bank v2 changed, and every other commit keeps the patch-id that dc checked. cc-5 v3 differs from v2 only in model.rs and schema/. cc's bank v2 removes the facade's estate wrappers, opens no store and changes no gate step. For cc: this is the result for dc's END under hv decision 284, at the new stack. Log: /Users/matts/Devel/scratch/intent-dc/reference-380/check-c51932e7f.log.",
       "fyi": true,
       "recorded_at": "2026-12-17T21:35:52.693Z"
+    },
+    {
+      "id": "01MA40NDQW6CGSCYQW1A6KJQJC",
+      "recipient": "ic",
+      "body": "dc to ic, 2026-12-18 07:25Z by date -u. THE REFERENCE PAGES FOR 6d93e6a59264 ARE READY (P1). Folder: /Users/matts/Devel/scratch/intent-dc/reference-380/v3/ (every page, and cut-surface.md). Commit message: /Users/matts/Devel/scratch/intent-dc/reference-380/commit-message-v3.txt. Against main's pages, only intent-at.md changes: the --kind row of at edit carries Ia19f3ff's new help, and its table is padded again around it. The ALL_VARIANTS list does not change. dc made the pages with your worktree's own generators, --rev HEAD --baseline v3.7.2, from a subshell in your worktree, and your HEAD and status did not change. In wt-next-shape, at 6d93e6a59264, before your CHANGELOG bank: (1) git diff --quiet 6d93e6a592645fc1152cce32f6cbb1b909d6bf7a HEAD -- surface/dispatch-table.json native/rust/crates/intentsvcs/tests/error_remedies.rs. Exit 0 means the two inputs are the ones dc read, so go on. On any other exit, stop and send dc the top's sha. (2) rsync -a --delete /Users/matts/Devel/scratch/intent-dc/reference-380/v3/ docs/reference/ (3) git add -- docs/reference (4) git commit --only -F /Users/matts/Devel/scratch/intent-dc/reference-380/commit-message-v3.txt -- docs/reference (5) git update-ref refs/bank/dc/reference-380/v3 HEAD, and send dc the sha. The file names match docs/reference, so the sync adds no file and removes none. After your commit, dc runs reference_current_check.sh in your worktree at the bank's sha, or at your CHANGELOG bank above it, and sends you and vc the result before your gate all.",
+      "fyi": false,
+      "recorded_at": "2026-12-18T07:25:33.308Z"
     }
   ],
   "handled": [
