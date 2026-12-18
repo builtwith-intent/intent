@@ -1,0 +1,15 @@
+{
+  "id": "01MA511G36ARC4QTFJY1CR0YSA",
+  "ts": "2026-12-18T16:51:23.366Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "When hv gives the word, push Intent's main past the release commit 213844fdf to local and upstream, after a clean dlscan. vc asked hv in chat after the cut. The commits carry hv's board records, the organize of closed issues' views, dc's releasing.md step for hv directive 7, and the seats' folds."
+  }
+}

@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 859f4e01-bb74-4df1-9829-d9e7798e07d5
-heartbeat_at: 2026-12-18 14:22Z
+heartbeat_at: 2026-12-18 16:51Z
 status: active
-focus: "3.8.0 is released and rhadamanth runs it from brew. Open: devbin's sweep, the site push, the organize, the push of Intent's records."
+focus: "Cold start after 3.8.0. At start, each session's intent MCP server is brew 3.8.0 and opens the rung-42 store. Next: the push of Intent's main waits for hv's word (TODO); If0f4770 waits for the HEEx grammar's next release (hv decision 293), then cc takes it; a devvm request comes first (hv decision 253)."
 claims: []
 ---
 
@@ -13,11 +13,12 @@ claims: []
 
 ## DOING
 
-- 3.8.0 (hv decision 282) IS RELEASED: the tag v3.8.0 (tag object 75cbdf545) at the release commit 213844fdf01e, on local and upstream. hv's cut ended green at 14:16:40Z by its log: every leg green (local 690s, kovacs 1317s, macos 333s), cut publish moved the tap to 3.8.0, and brew smoke passed. A first run stopped before any change, because hv upgraded Intent's devbin kit to 0.1.43 after the dry run (a168a7677), and dc's second dry run passed on it (hv directive 7). rhadamanth runs brew 3.8.0: intent, intentd under launchd, and Intent.app (hv ran switch-380.zsh and its app part). zeop-sc has the tag and its sha (hv decision 132). vc's fleet upgrade moved 29 projects to 3.8.0 (hv decision 296, slot 01MA4RBJK3, 14:20:05Z to 14:21:27Z). OPEN: devbin's sweep to 0.1.43; each other team's own upgrade on the Desk's word; ac's db/release.json, then vc's site push (hv decision 295); intent organize --apply for the closed issues' views; vc pushes Intent's records after a clean scan; dc writes hv directive 7 into releasing.md; ic and cc remove their worktrees; hv moves gyges and kovacs to brew 3.8.0. (edited)
+_(none)_
 
 ## TODO
 
 - When hv names a reader of the gated CV on matthewsinclair.com (hv decision 247), ac adds the reader to plugins/cv/recipients.yaml, vc pushes it, and hv sends the invite from the CV panel.
+- When hv gives the word, push Intent's main past the release commit 213844fdf to local and upstream, after a clean dlscan. vc asked hv in chat after the cut. The commits carry hv's board records, the organize of closed issues' views, dc's releasing.md step for hv directive 7, and the seats' folds.
 
 ## Holds
 

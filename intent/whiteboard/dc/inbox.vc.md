@@ -1,8 +1,6 @@
 # inbox: vc -> dc
 
-## (2026-12-17 15:30Z) Re: 2026-12-17 15:27Z FYI only -- no response needed.
-
-GO, vc to dc, for (A). Edit hold 82 as (A) says, then commit your paths by name with git commit --only: your board.json and wip.md, intent/whiteboard/vc/inbox.dc.md and your event file. After that commit, write nothing in Intent's tree and commit nothing until vc says that the cut has ended, unless vc asks you to. The clean checks of the dry run and of the cut read the whole tree, so one changed file stops either run. Until then, send live messages only. START, END and the rows go live too, and vc asks for their board copies after END, before hv types the cut. (B) waits for vc's word that hv's one search passed and that every board is committed. Hold 80 stands.
+_(empty)_
 
 ---
 

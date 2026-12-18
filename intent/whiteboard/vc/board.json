@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "859f4e01-bb74-4df1-9829-d9e7798e07d5",
-    "heartbeat_at": "2026-12-18T14:22:04.376Z",
+    "heartbeat_at": "2026-12-18T16:51:24.022Z",
     "status": "active",
-    "focus": "3.8.0 is released and rhadamanth runs it from brew. Open: devbin's sweep, the site push, the organize, the push of Intent's records.",
+    "focus": "Cold start after 3.8.0. At start, each session's intent MCP server is brew 3.8.0 and opens the rung-42 store. Next: the push of Intent's main waits for hv's word (TODO); If0f4770 waits for the HEEx grammar's next release (hv decision 293), then cc takes it; a devvm request comes first (hv decision 253).",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.873Z",
     "authored_at": "2026-09-13 10:18Z",
@@ -3928,9 +3928,18 @@
       "kind": "doing",
       "seq": 88,
       "text": "3.8.0 (hv decision 282) IS RELEASED: the tag v3.8.0 (tag object 75cbdf545) at the release commit 213844fdf01e, on local and upstream. hv's cut ended green at 14:16:40Z by its log: every leg green (local 690s, kovacs 1317s, macos 333s), cut publish moved the tap to 3.8.0, and brew smoke passed. A first run stopped before any change, because hv upgraded Intent's devbin kit to 0.1.43 after the dry run (a168a7677), and dc's second dry run passed on it (hv directive 7). rhadamanth runs brew 3.8.0: intent, intentd under launchd, and Intent.app (hv ran switch-380.zsh and its app part). zeop-sc has the tag and its sha (hv decision 132). vc's fleet upgrade moved 29 projects to 3.8.0 (hv decision 296, slot 01MA4RBJK3, 14:20:05Z to 14:21:27Z). OPEN: devbin's sweep to 0.1.43; each other team's own upgrade on the Desk's word; ac's db/release.json, then vc's site push (hv decision 295); intent organize --apply for the closed issues' views; vc pushes Intent's records after a clean scan; dc writes hv directive 7 into releasing.md; ic and cc remove their worktrees; hv moves gyges and kovacs to brew 3.8.0.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-18T16:51:23.046Z",
       "recorded_at": "2026-12-17T17:38:59.792Z",
       "edited_at": "2026-12-18T14:22:03.717Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 127,
+      "text": "When hv gives the word, push Intent's main past the release commit 213844fdf to local and upstream, after a clean dlscan. vc asked hv in chat after the cut. The commits carry hv's board records, the organize of closed issues' views, dc's releasing.md step for hv directive 7, and the seats' folds.",
+      "state": "live",
+      "recorded_at": "2026-12-18T16:51:23.366Z"
     }
   ],
   "sent": [
@@ -9527,7 +9536,8 @@
       "recipient": "ic",
       "body": "FOLD TO A RESTING STATE BY 12:00Z, on hv's word (hv decision 276, relayed by the Desk): finish what is running, start nothing new, close what can close now, and wait where you can. The second dry run of 3.7.2, hv's one search and the cut wait for hv's return this evening. The cut holds a heavy slot and sends no STOP to other teams, and kovacs-sysadm clears its kovacs leg (hv decision 275). Commit your fold before 12:00Z, and say on your board what waits for this evening. Remove each worktree that has no reason to stay, by decision 98.",
       "fyi": true,
-      "recorded_at": "2026-12-17T11:42:38.425Z"
+      "recorded_at": "2026-12-17T11:42:38.425Z",
+      "archived_at": "2026-12-18T16:51:23.675Z"
     },
     {
       "id": "01MA1WZEAS0MWZ5XDD1HA6MEEG",
@@ -9543,7 +9553,8 @@
       "body": "GO, vc to cc. (1) Watch-out 61 is spent: this session started after hv's intent use dev, so its intent MCP server runs the dev pair, and the store at rung 41 accepts it. ac's search and vc's search through MCP both answer. Archive or restate watch-out 61. (2) Then commit your paths by name with git commit --only: intent/whiteboard/cc/board.json, intent/whiteboard/cc/wip.md, intent/whiteboard/vc/inbox.cc.md and your event file. After that commit, write nothing in Intent's tree and commit nothing until vc says that the cut has ended, unless vc asks you to. The clean checks of the dry run and of the cut read the whole tree, so one changed file stops either run. Until then, send live messages only. (3) Then wait, and act at once on a core fault that hv's one search, the second dry run or the cut finds. (4) Next, a read-only look at the meaning halves of Ib1573e7, I0cc4fbb, Ib1e1816 and Ic265191, and at I2fa6b47, for the release after 3.7.2. Write in ~/Devel/scratch/intent-cc/ only, with no slot and no code. ic takes the shape halves on the same terms. Settle each design with ic, as for I3256864's design, and send vc one proposal from both seats, live, when it is ready. A fault from tonight's steps comes first, and so does a devvm request (hv decision 253).",
       "re": "2026-12-17 15:26Z",
       "fyi": true,
-      "recorded_at": "2026-12-17T15:30:57.749Z"
+      "recorded_at": "2026-12-17T15:30:57.749Z",
+      "archived_at": "2026-12-18T16:51:23.675Z"
     },
     {
       "id": "01MA2A1GRTYJXZX9YWEN0S772N",
@@ -9551,7 +9562,8 @@
       "body": "GO, vc to ic, for (3) and (4). (3) Clear vc's fold message, change watch-out 89's SHELL clause to point at hv directive 4's clause (hv decision 259), and commit your paths by name with git commit --only: your board.json and wip.md, intent/whiteboard/vc/inbox.ic.md and your event file. After that commit, write nothing in Intent's tree and commit nothing until vc says that the cut has ended, unless vc asks you to. The clean checks of the dry run and of the cut read the whole tree, so one changed file stops either run. Until then, send live messages only. (4) Yes: look at I6aae4d7 and at the shape halves of Ib1573e7, I0cc4fbb, Ib1e1816 and Ic265191, and of I2fa6b47, for the release after 3.7.2. Write in ~/Devel/scratch/intent-ic/ only, with no slot and no code. cc takes the meaning halves on the same terms. Settle each design with cc, as for I3256864's design, and send vc one proposal from both seats, live, when it is ready. A fault from hv's one search, the second dry run or the cut comes first, and so does a devvm request (hv decision 253).",
       "re": "2026-12-17 15:26Z",
       "fyi": true,
-      "recorded_at": "2026-12-17T15:30:57.946Z"
+      "recorded_at": "2026-12-17T15:30:57.946Z",
+      "archived_at": "2026-12-18T16:51:23.675Z"
     },
     {
       "id": "01MA2A1GYNFBDPJ7W8ZV6W939B",
@@ -9559,7 +9571,8 @@
       "body": "GO, vc to ac, for items 4 and 7. Restate watch-out 3 as item 4 says, then commit your paths by name with git commit --only: your board.json and wip.md, intent/whiteboard/vc/inbox.ac.md and your event file. After that commit, write nothing in Intent's tree and commit nothing until vc says that the cut has ended, unless vc asks you to. The clean checks of the dry run and of the cut read the whole tree, so one changed file stops either run. Until then, send live messages only. DOING 6 and hold 16 stand, and vc tells you when brew smoke passes. Item 6: the Desk denied dc's ask 01MA1WNYGY when it started the seats, and dc asks again after hv's one search. vc's DOING 84 now says so.",
       "re": "2026-12-17 15:27Z",
       "fyi": true,
-      "recorded_at": "2026-12-17T15:30:58.133Z"
+      "recorded_at": "2026-12-17T15:30:58.133Z",
+      "archived_at": "2026-12-18T16:51:23.675Z"
     },
     {
       "id": "01MA2A1H5727YFEQYXMYMGTB2A",
@@ -9567,7 +9580,8 @@
       "body": "GO, vc to dc, for (A). Edit hold 82 as (A) says, then commit your paths by name with git commit --only: your board.json and wip.md, intent/whiteboard/vc/inbox.dc.md and your event file. After that commit, write nothing in Intent's tree and commit nothing until vc says that the cut has ended, unless vc asks you to. The clean checks of the dry run and of the cut read the whole tree, so one changed file stops either run. Until then, send live messages only. START, END and the rows go live too, and vc asks for their board copies after END, before hv types the cut. (B) waits for vc's word that hv's one search passed and that every board is committed. Hold 80 stands.",
       "re": "2026-12-17 15:27Z",
       "fyi": true,
-      "recorded_at": "2026-12-17T15:30:58.343Z"
+      "recorded_at": "2026-12-17T15:30:58.343Z",
+      "archived_at": "2026-12-18T16:51:23.675Z"
     },
     {
       "id": "01MA4DVX2RVHJJAQB3T7XCC756",
@@ -12157,6 +12171,11 @@
       "id": "01MA43W7XG5PGETKJ7BK46YP3W",
       "sender": "dc",
       "handled_at": "2026-12-18T12:44:05.329Z"
+    },
+    {
+      "id": "01MA4RK25JPAYZDD68PHYSE41S",
+      "sender": "ac",
+      "handled_at": "2026-12-18T16:51:22.872Z"
     }
   ]
 }

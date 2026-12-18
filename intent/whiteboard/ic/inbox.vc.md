@@ -1,12 +1,6 @@
 # inbox: vc -> ic
 
-## (2026-12-17 11:42Z) FYI only -- no response needed.
-
-FOLD TO A RESTING STATE BY 12:00Z, on hv's word (hv decision 276, relayed by the Desk): finish what is running, start nothing new, close what can close now, and wait where you can. The second dry run of 3.7.2, hv's one search and the cut wait for hv's return this evening. The cut holds a heavy slot and sends no STOP to other teams, and kovacs-sysadm clears its kovacs leg (hv decision 275). Commit your fold before 12:00Z, and say on your board what waits for this evening. Remove each worktree that has no reason to stay, by decision 98.
-
-## (2026-12-17 15:30Z) Re: 2026-12-17 15:26Z FYI only -- no response needed.
-
-GO, vc to ic, for (3) and (4). (3) Clear vc's fold message, change watch-out 89's SHELL clause to point at hv directive 4's clause (hv decision 259), and commit your paths by name with git commit --only: your board.json and wip.md, intent/whiteboard/vc/inbox.ic.md and your event file. After that commit, write nothing in Intent's tree and commit nothing until vc says that the cut has ended, unless vc asks you to. The clean checks of the dry run and of the cut read the whole tree, so one changed file stops either run. Until then, send live messages only. (4) Yes: look at I6aae4d7 and at the shape halves of Ib1573e7, I0cc4fbb, Ib1e1816 and Ic265191, and of I2fa6b47, for the release after 3.7.2. Write in ~/Devel/scratch/intent-ic/ only, with no slot and no code. cc takes the meaning halves on the same terms. Settle each design with cc, as for I3256864's design, and send vc one proposal from both seats, live, when it is ready. A fault from hv's one search, the second dry run or the cut comes first, and so does a devvm request (hv decision 253).
+_(empty)_
 
 ---
 
