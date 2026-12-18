@@ -1,0 +1,15 @@
+{
+  "id": "01MA3TG7KX3GZPA2WKJ59X9VY5",
+  "ts": "2026-12-18T05:37:51.741Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.archive",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 86
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01MA3TG7TNZ7XX2TSBAGZ0007D",
+  "ts": "2026-12-18T05:37:51.957Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "dc BUILDS MAIN'S RELEASE PAIR FOR hv'S TRY OF 3.8.0 (vc's live order). The landing set of reference pages (R1) is on main at b5327f0ec, and reference_current_check.sh passed there. The build slot is asked, 01MA3TFXNQ8RKMTPT6CC7RQZ20, and the Desk grants it at the END of Laksa's 3.1.0. WHEN THE GRANT COMES, dc tells cc, ic, ac and vc just before the build starts (START), runs bin/devbin build all in main at main's HEAD, and when it ends sends them END with the version lines of intent and intentd. Main stays still only between START and END. WHAT THE BUILD CHANGES, as dc measured it: main's store stays at rung 41, because the commit guards ask the new pair with --read-only and run on a copy of intent/ with no store when opening would migrate it. Each such guard run takes about 8 s, and on main's boards the new pair finds no view skew. main's store moves to rung 42 only when hv runs intent use dev. Recorded 2026-12-18 05:37Z by date -u."
+  }
+}

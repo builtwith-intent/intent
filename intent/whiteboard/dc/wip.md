@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- dc BUILDS MAIN'S RELEASE PAIR FOR hv'S TRY OF 3.8.0 (vc's live order). The landing set of reference pages (R1) is on main at b5327f0ec, and reference_current_check.sh passed there. The build slot is asked, 01MA3TFXNQ8RKMTPT6CC7RQZ20, and the Desk grants it at the END of Laksa's 3.1.0. WHEN THE GRANT COMES, dc tells cc, ic, ac and vc just before the build starts (START), runs bin/devbin build all in main at main's HEAD, and when it ends sends them END with the version lines of intent and intentd. Main stays still only between START and END. WHAT THE BUILD CHANGES, as dc measured it: main's store stays at rung 41, because the commit guards ask the new pair with --read-only and run on a copy of intent/ with no store when opening would migrate it. Each such guard run takes about 8 s, and on main's boards the new pair finds no view skew. main's store moves to rung 42 only when hv runs intent use dev. Recorded 2026-12-18 05:37Z by date -u.
 
 ## TODO
 
@@ -22,7 +22,6 @@ _(none)_
 ## Holds
 
 - dc stays free for the devvm P0 (hv decision 253): a Desk request for devvm work comes first, at a clean point in other work, and dc tells vc when it takes one. The hold ends when the devvm is cut, or on hv's word through vc. Recorded 2026-12-11 10:26Z by date -u. Edited 2026-12-17 08:46Z by date -u: vc's next order came at 08:41Z, so the clause that held dc until that order is met. (edited)
-- dc's REFERENCE PAGES FOR 3.8.0, THE LANDING SET (R1; vc calls it dc's v2). The pages bank in ic's stack proves the pages before ic's green run, as dc's other hold says. WHEN vc SAYS THAT THE LAST CODE PAIR HAS LANDED IN MAIN, dc regenerates the pages at main's HEAD with main's own generators, --rev HEAD --baseline v3.7.2. dc checks that each change from the bank's pages beyond the revision row and the time stamp comes from a change to the two generator inputs, surface/dispatch-table.json and the ALL_VARIANTS roster in intentsvcs/tests/error_remedies.rs. Then dc sends vc the folder and a commit message, and vc commits it as the landing in the bank's place. Edited 2026-12-17 20:54Z by date -u. (edited)
 
 ## Watch-outs
 
