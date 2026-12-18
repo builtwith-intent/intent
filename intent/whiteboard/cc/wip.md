@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 586021b6-20ce-418a-82c6-079f3f2e4266
-heartbeat_at: 2026-12-18 14:23Z
+heartbeat_at: 2026-12-18 16:52Z
 status: active
-focus: "2026-12-18 14:23Z by date -u: 3.8.0 is released at 213844fdf01e with cc's banks, I5f31339 among them. cc removed its worktree wt-next-core after it set refs/attic/cc/wt-next-core/v1 at 551b235db. cc has no open work and waits for vc's next order. Watch-out 59 stands. A devvm request through the Desk comes first."
+focus: "2026-12-18 16:52Z by date -u: Cold start after the 3.8.0 release at 213844fdf01e. cc has no open work. The HEEx index fails on a tag with :key or :type (If0f4770). This fix is cc's when crates.io has a tree-sitter-heex version that knows the attribute (hv decision 293). Watch-out 59 stands. A devvm request through the Desk comes first (hv decision 253)."
 claims: []
 ---
 
