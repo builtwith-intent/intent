@@ -1,0 +1,15 @@
+{
+  "id": "01MA4B4FNN8GA60GHSSC0G7R67",
+  "ts": "2026-12-18T10:28:32.565Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-18, in gladstone-desk's window, read by 10:21:12Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-18 10:28Z by date -u; hv's words verbatim in quotes, the rest the Desk's and vc's) VC RUNS THE FLEET UPGRADE TO INTENT 3.7.2 ON RHADAMANTH. hv asked: \"Have we run the fleet-wide upgrade here on rhad? We need to do that and checkin and commit.\" Then hv: \"intent-vc runs the fleet upgrade\". This replaces the morning's plan, where each other project upgraded at its next start. In each registered project that is not on 3.7.2, brew's intent 3.7.2 runs intent upgrade, then intent claude upgrade --apply, then one commit of exactly the paths that the two verbs listed, with no push. A project whose tree has tracked changes is skipped and named. Cybri is skipped because no cybri-vc session runs to give its word. The run holds the Desk's light slot 01MA4AYMEZ, and it must end before devbin's 0.1.43 sweep, which follows Intent's cut. Scope that the Desk's list did not name (ten more registered projects, and Prolix and arca_cli, whose only change is .claude/settings.local.json) waits for hv's answer through the Desk."
+  }
+}

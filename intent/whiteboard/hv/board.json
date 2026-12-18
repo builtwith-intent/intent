@@ -2698,6 +2698,14 @@
       "text": "(hv, first-hand in vc's question dialog in vc's window, read by 2026-12-18 05:23Z on vc's date -u; recorded 2026-12-18 05:33Z by date -u; the question's wording vc's from ic's premises, the choice hv's) hv TRIES 3.8.0 IN PARTS A AND B, WITH NO RESTART OF THE SESSIONS. hv chose \"A and B, no restart (Recommended)\". Part A runs the new build in a scratch folder, and shows there the .mcp.json that estate init writes for a coordinator's folder, and the estate tools that its MCP server answers. Part B runs intent use dev, and shows the Desk's inbox, the watch and a relay in real sessions. The other option restarted every session after Part B, so that hv could try the MCP send tool and the Desk's estate tools in real sessions. At 21:21Z ic corrected two facts of the question. Main's build and hv's switch need not come back to back, because the commit gate opens main's store read-only. The inbox step moves no store, because it reads each project read-only. Neither fact changes the choice. ic also found that a relay in Part B puts on main a board that carries a relay, and Intent 3.7.2, which gyges and kovacs run, cannot read such a board. So vc asks hv again where hv tries the relay.",
       "state": "live",
       "recorded_at": "2026-12-18T05:33:30.109Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 287,
+      "text": "(hv, 2026-12-18, in gladstone-desk's window, read by 10:21:12Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-18 10:28Z by date -u; hv's words verbatim in quotes, the rest the Desk's and vc's) VC RUNS THE FLEET UPGRADE TO INTENT 3.7.2 ON RHADAMANTH. hv asked: \"Have we run the fleet-wide upgrade here on rhad? We need to do that and checkin and commit.\" Then hv: \"intent-vc runs the fleet upgrade\". This replaces the morning's plan, where each other project upgraded at its next start. In each registered project that is not on 3.7.2, brew's intent 3.7.2 runs intent upgrade, then intent claude upgrade --apply, then one commit of exactly the paths that the two verbs listed, with no push. A project whose tree has tracked changes is skipped and named. Cybri is skipped because no cybri-vc session runs to give its word. The run holds the Desk's light slot 01MA4AYMEZ, and it must end before devbin's 0.1.43 sweep, which follows Intent's cut. Scope that the Desk's list did not name (ten more registered projects, and Prolix and arca_cli, whose only change is .claude/settings.local.json) waits for hv's answer through the Desk.",
+      "state": "live",
+      "recorded_at": "2026-12-18T10:28:32.565Z"
     }
   ],
   "sent": [],
