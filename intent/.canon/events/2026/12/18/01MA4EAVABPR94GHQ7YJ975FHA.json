@@ -1,0 +1,16 @@
+{
+  "id": "01MA4EAVABPR94GHQ7YJ975FHA",
+  "ts": "2026-12-18T11:24:26.827Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 89,
+    "text": "THE 3.8.0 DRY RUN waits for the fix of issue I5f31339 (the remedy that advises intent backup first) to land on main, and for dc's new build of main's pair at that HEAD (vc's order; hv's try of 3.8.0 passed, hv decision 289). When vc says that the fix is landed, dc builds main's pair in a cargo slot and runs reference_current_check.sh at the new HEAD. If hv defers I5f31339, vc gives the word at once. Then, on vc's word, in main: every seat has committed its board files and writes nothing until dc's END; intentd is stopped with intent daemon stop, after vc tells the Desk; dc holds a cargo slot for the lints check; dc runs bin/devbin release v3.8.0 --dry-run once, at the final top, with the pair on PATH, reads every row, and sends vc the result. The known-defects page (875656079) and the explorer screenshots stand unless the fix changes what they show; dc tells vc if it does. Edited 2026-12-18 11:24Z by date -u."
+  }
+}
