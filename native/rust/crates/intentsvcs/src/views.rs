@@ -2346,13 +2346,15 @@ fn whiteboard_owner(project: &Project, path: &std::path::Path) -> Option<String>
 ///
 /// **A SENDER WITH NO SEAT COMMITS NOTHING IN THE PROJECT, SO ITS FILES ARE
 /// ITS MEDIATOR'S** (issue I3256864, hv decisions 269 and 270): its record,
-/// `<mediator>/no-seat.<name>.json`, and the view of its messages beside it,
-/// `<mediator>/inbox.<name>.md`. `no_seat` is every such sender the caller
-/// knows; `desk` is always one.
+/// `<mediator>/no-seat.<name>.json`, and the view of its messages in each
+/// seat's folder that it writes to, `<seat>/inbox.<name>.md` (issue
+/// Ib1e1816). `no_seat` is every such sender the caller knows; `desk` is
+/// always one. `mediator` is the one that the board's team declares.
 pub(crate) fn whiteboard_writer(
   project: &Project,
   path: &std::path::Path,
   no_seat: &[crate::model::NoSeat],
+  mediator: Option<&str>,
 ) -> Option<String> {
   let rest = path.strip_prefix(project.whiteboard_dir()).ok()?;
   let mut parts = rest.components();
@@ -2366,10 +2368,41 @@ pub(crate) fn whiteboard_writer(
   }
   let sender = file.strip_prefix("inbox.")?.strip_suffix(".md")?;
   let no_seat = sender == crate::seat::DESK || no_seat.iter().any(|n| n.name == sender);
-  Some(match no_seat {
-    true => node.to_string(),
-    false => sender.to_string(),
+  Some(match (no_seat, mediator) {
+    (true, Some(mediator)) => mediator.to_string(),
+    // A board with no team has no sender with no seat to write to it, so the
+    // view's folder is all there is to name.
+    (true, None) => node.to_string(),
+    (false, _) => sender.to_string(),
   })
+}
+
+/// Whether `path` is a file of a sender with no seat (issue Ib1e1816): its
+/// record, or an inbox view in its folder or of its messages. `no_seat` is
+/// every such sender the caller knows; `desk` is always one.
+pub(crate) fn no_seat_file(
+  project: &Project,
+  path: &std::path::Path,
+  no_seat: &[crate::model::NoSeat],
+) -> bool {
+  if crate::project::no_seat_name_of(path).is_some() {
+    return true;
+  }
+  let named = |name: &str| name == crate::seat::DESK || no_seat.iter().any(|n| n.name == name);
+  let Ok(rest) = path.strip_prefix(project.whiteboard_dir()) else {
+    return false;
+  };
+  let parts: Vec<&str> = rest
+    .components()
+    .filter_map(|c| c.as_os_str().to_str())
+    .collect();
+  match parts.as_slice() {
+    [node, file] => file
+      .strip_prefix("inbox.")
+      .and_then(|f| f.strip_suffix(".md"))
+      .is_some_and(|sender| named(node) || named(sender)),
+    _ => false,
+  }
 }
 
 /// The first line of the view of the messages from a sender with no seat
@@ -2858,12 +2891,14 @@ pub fn render_all(project: &Project, canon: &Canon, ctx: &RenderContext<'_>) -> 
   views
 }
 
-/// The two views of each sender with no seat (issue I3256864), on a board that
-/// declares a team: its messages to the mediator, `<mediator>/inbox.<name>.md`,
-/// which opens with who the sender is, and the mediator's messages to it,
-/// `<name>/inbox.<mediator>.md`. Each renders from the store's rows as an inbox
-/// does, so a fresh checkout reads them clean. Read by `render_all` and by
-/// whatever must account for every view it renders.
+/// The views of each sender with no seat (issue I3256864), on a board that
+/// declares a team: its messages to a seat, `<seat>/inbox.<name>.md`, which
+/// opens with who the sender is, and the seat's messages to it,
+/// `<name>/inbox.<seat>.md`. The mediator has both views. `desk` and any
+/// seat write to each other (issue Ib1e1816), so another seat has the view
+/// of each way that a message went between them. Each renders from the
+/// store's rows as an inbox does, so a fresh checkout reads them clean. Read
+/// by `render_all` and by whatever must account for every view it renders.
 pub fn no_seat_views(project: &Project, canon: &Canon, ctx: &RenderContext<'_>) -> Vec<View> {
   no_seat_bodies(
     project,
@@ -2892,28 +2927,34 @@ pub fn no_seat_bodies(
     return Vec::new();
   };
   let mediator = &declaration.mediator;
-  let mediator_sent = boards
+  let mut seats: Vec<(&String, &[crate::model::WbSent])> = boards
     .iter()
-    .find(|b| &b.node.moniker == mediator)
-    .map_or(&[][..], |b| b.sent.as_slice());
+    .map(|b| (&b.node.moniker, b.sent.as_slice()))
+    .collect();
+  if !seats.iter().any(|(seat, _)| *seat == mediator) {
+    seats.push((mediator, &[][..]));
+  }
   let mut out = Vec::new();
   for sender in no_seat {
     let name = &sender.name;
-    let body = wb_inbox_body(name, mediator, &sender.sent);
-    let body = match body.split_once("\n\n") {
-      Some((title, rest)) => format!("{title}\n\n{}\n\n{rest}", no_seat_line(name)),
-      None => body,
-    };
-    out.push((
-      mediator.clone(),
-      project.wb_inbox_view(mediator, name),
-      body,
-    ));
-    out.push((
-      name.clone(),
-      project.wb_inbox_view(name, mediator),
-      wb_inbox_body(mediator, name, mediator_sent),
-    ));
+    for (seat, seat_sent) in &seats {
+      let with_mediator = *seat == mediator;
+      if with_mediator || sender.sent.iter().any(|m| &m.recipient == *seat) {
+        let body = wb_inbox_body(name, seat, &sender.sent);
+        let body = match body.split_once("\n\n") {
+          Some((title, rest)) => format!("{title}\n\n{}\n\n{rest}", no_seat_line(name)),
+          None => body,
+        };
+        out.push(((*seat).clone(), project.wb_inbox_view(seat, name), body));
+      }
+      if with_mediator || seat_sent.iter().any(|m| &m.recipient == name) {
+        out.push((
+          name.clone(),
+          project.wb_inbox_view(name, seat),
+          wb_inbox_body(seat, name, seat_sent),
+        ));
+      }
+    }
   }
   out
 }

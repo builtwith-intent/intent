@@ -5552,8 +5552,10 @@ fn message_line(f: &Facade, msg: &intentsvcs::model::WbMessage) -> String {
 }
 
 /// `wb show` for a sender with no seat (issue I3256864): who it is, its
-/// mediator, the mediator's messages to it, and each message that it sent
-/// and the mediator has not handled yet, which is its receipt.
+/// mediator, the messages to it, and its receipt. The receipt has one section
+/// for each recipient, with each message that the sender sent and that
+/// recipient has not handled yet (issue Ib1e1816). The mediator's section
+/// always prints, because the mediator is a route that every such sender has.
 fn report_no_seat(
   f: &Facade,
   inbox: &intentsvcs::facade::NoSeatInbox,
@@ -5575,13 +5577,25 @@ fn report_no_seat(
   for msg in &inbox.messages {
     println!("{}", message_line(f, msg));
   }
-  println!(
-    "sent, not handled by {} ({})",
-    inbox.mediator,
-    inbox.waiting.len()
-  );
+  // `desk` writes to any seat but the human's, so its receipt names each
+  // recipient: the mediator first, then each other seat in the order Intent
+  // recorded the first message to it that waits.
+  let mut recipients = vec![inbox.mediator.as_str()];
   for msg in &inbox.waiting {
-    println!("{}", message_line(f, msg));
+    if !recipients.contains(&msg.recipient.as_str()) {
+      recipients.push(&msg.recipient);
+    }
+  }
+  for recipient in recipients {
+    let waiting: Vec<_> = inbox
+      .waiting
+      .iter()
+      .filter(|msg| msg.recipient == recipient)
+      .collect();
+    println!("sent, not handled by {} ({})", recipient, waiting.len());
+    for msg in waiting {
+      println!("{}", message_line(f, msg));
+    }
   }
   if !all {
     println!(

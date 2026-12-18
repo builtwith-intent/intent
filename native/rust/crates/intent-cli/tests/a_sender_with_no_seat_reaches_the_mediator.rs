@@ -1,217 +1,19 @@
 //! Issue I3256864 at the process surface (hv decisions 267 to 270): a Claude
-//! that holds no seat on a project's board writes to the project's mediator,
-//! and to no other seat, with `--as <name>` and the project named. The
-//! mediator answers it, and the sender reads its inbox with `wb show`.
+//! that holds no seat on a project's board writes to the project's mediator
+//! with `--as <name>` and the project named. The mediator answers it, and the
+//! sender reads its inbox with `wb show`.
 //!
 //! `desk` is the name of the session that holds estate control on this host.
-//! Any other session gives a name of its own, which cannot be a seat's. A
-//! sender with no seat commits nothing: the mediator commits its files.
+//! Any other session gives a name of its own, which cannot be a seat's, and
+//! that declared name writes to the mediator alone. The proved Desk also
+//! writes to every seat, and every seat writes to it (issue Ib1e1816, hv
+//! decision 279). A sender with no seat commits nothing: the mediator commits
+//! its files.
+//!
+//! The host is `crate::common::no_seat`, which the arms of the issues that
+//! build on this one drive as well.
 
-use std::path::{Path, PathBuf};
-use std::process::Output;
-
-use intentsvcs::teams::Teams;
-
-const SESSION: &str = "CLAUDE_CODE_SESSION_ID";
-/// The session that takes estate control: the Desk.
-const DESK: &str = "0a1b2c3d-0000-4000-8000-00000000de5c";
-/// A session that does not hold estate control.
-const OTHER: &str = "0a1b2c3d-0000-4000-8000-0000000007e2";
-
-/// One host: its HOME and Claude directory, a project whose board declares
-/// the team, and a folder in no project, where the Desk works. The Desk's
-/// session holds estate control, and a second session does not.
-struct Estate {
-  _dir: tempfile::TempDir,
-  home: PathBuf,
-  claude: PathBuf,
-  project: PathBuf,
-  outside: PathBuf,
-  mediator: String,
-  worker: String,
-}
-
-impl Estate {
-  fn new(name: &str) -> Estate {
-    let dir = tempfile::tempdir().expect("tempdir");
-    let base = std::fs::canonicalize(dir.path()).expect("canonical tempdir");
-    let home = base.join("home");
-    let claude = home.join(".claude");
-    let project = base.join("proj");
-    let outside = base.join("desk");
-    for made in [claude.join("sessions"), project.clone(), outside.clone()] {
-      std::fs::create_dir_all(&made).expect("mkdir");
-    }
-    let mut e = Estate {
-      _dir: dir,
-      home,
-      claude,
-      project,
-      outside,
-      mediator: String::new(),
-      worker: String::new(),
-    };
-    for args in [&["init", name][..], &["wb", "init", "team", "--apply"]] {
-      let out = e.run(&e.project, None, args);
-      assert_eq!(out.status.code(), Some(0), "{args:?}: {}", text(&out));
-    }
-    let file = std::fs::read_to_string(e.project.join("intent/whiteboard/declaration.json"))
-      .expect("the declaration");
-    let d: serde_json::Value = serde_json::from_str(&file).expect("plain JSON");
-    let human = d["human"].as_str().expect("human").to_string();
-    e.mediator = d["mediator"].as_str().expect("mediator").to_string();
-    e.worker = Teams::new(&testkit::repo_root())
-      .resolve(&["team".to_string()], None, false)
-      .expect("team resolves")
-      .seats
-      .into_iter()
-      .map(|s| s.moniker)
-      .find(|m| m != &human && m != &e.mediator)
-      .expect("a seat that is neither");
-    e.session(std::process::id(), DESK, "the-desk");
-    e.session(std::os::unix::process::parent_id(), OTHER, "a-session");
-    let took = e.run(&e.outside, Some(DESK), &["estate", "control", "take"]);
-    assert_eq!(took.status.code(), Some(0), "control take: {}", text(&took));
-    e
-  }
-
-  /// One run of this build's `intent` in `cwd`, as `session`, or from a
-  /// terminal with no session.
-  fn run(&self, cwd: &Path, session: Option<&str>, args: &[&str]) -> Output {
-    let mut c = crate::common::intent();
-    c.args(args)
-      .current_dir(cwd)
-      .env("HOME", &self.home)
-      .env("CLAUDE_CONFIG_DIR", &self.claude)
-      .stdin(testkit::lifeline_for(args));
-    match session {
-      Some(id) => c.env(SESSION, id),
-      None => c.env_remove(SESSION),
-    };
-    c.output().expect("run intent")
-  }
-
-  /// One Claude Code session file, in the shape Claude Code writes it, in the
-  /// folder in no project.
-  fn session(&self, pid: u32, session_id: &str, name: &str) {
-    let start = intentsvcs::estate::proc_start_of(pid)
-      .expect("read a process's start")
-      .expect("the process runs");
-    let body = serde_json::json!({
-      "pid": pid,
-      "sessionId": session_id,
-      "cwd": self.outside,
-      "startedAt": 1_792_820_660_805_u64,
-      "procStart": start,
-      "version": "2.1.310",
-      "kind": "interactive",
-      "entrypoint": "cli",
-      "name": name,
-      "status": "busy",
-      "updatedAt": 1_792_848_120_372_u64,
-      "statusUpdatedAt": 1_792_848_120_372_u64,
-    });
-    std::fs::write(
-      self.claude.join("sessions").join(format!("{pid}.json")),
-      serde_json::to_vec_pretty(&body).expect("json"),
-    )
-    .expect("write a session file");
-  }
-
-  fn root(&self) -> String {
-    self.project.display().to_string()
-  }
-
-  /// A send from the folder in no project, as `session`, under `name`.
-  fn send_as(&self, session: &str, name: &str, to: &str, body: &str) -> Output {
-    self.run(
-      &self.outside,
-      Some(session),
-      &[
-        "wb",
-        "ask",
-        to,
-        body,
-        "--as",
-        name,
-        "--project",
-        &self.root(),
-      ],
-    )
-  }
-
-  /// `wb show <name>` from the folder in no project, as the Desk.
-  fn show(&self, name: &str) -> String {
-    let out = self.run(
-      &self.outside,
-      Some(DESK),
-      &["wb", "show", name, "--project", &self.root()],
-    );
-    assert_eq!(out.status.code(), Some(0), "wb show {name}: {}", text(&out));
-    String::from_utf8_lossy(&out.stdout).into_owned()
-  }
-
-  /// What a write lands in the project: its boards and its canon.
-  fn written(&self) -> Vec<std::collections::BTreeMap<PathBuf, Vec<u8>>> {
-    ["intent/whiteboard", "intent/.canon"]
-      .iter()
-      .map(|rel| crate::common::tree(&self.project.join(rel)))
-      .collect()
-  }
-
-  fn inbox(&self, recipient: &str, sender: &str) -> String {
-    std::fs::read_to_string(
-      self
-        .project
-        .join(format!("intent/whiteboard/{recipient}/inbox.{sender}.md")),
-    )
-    .unwrap_or_else(|e| panic!("{recipient}'s inbox from {sender}: {e}"))
-  }
-
-  /// Doctor's half-staged findings in the project, run as git runs it while it
-  /// makes a commit: with the commit's index named (issue I841398a).
-  fn half_staged_in_a_commit(&self) -> Vec<(String, String)> {
-    let args = ["doctor", "--format", "json"];
-    let out = crate::common::intent()
-      .args(args)
-      .current_dir(&self.project)
-      .env("HOME", &self.home)
-      .env("CLAUDE_CONFIG_DIR", &self.claude)
-      .env_remove(SESSION)
-      .env("GIT_INDEX_FILE", self.project.join(".git").join("index"))
-      .stdin(testkit::lifeline_for(&args))
-      .output()
-      .expect("run doctor");
-    crate::common::half_staged_findings(&out)
-  }
-}
-
-fn text(out: &Output) -> String {
-  format!(
-    "stdout: {}\nstderr: {}",
-    String::from_utf8_lossy(&out.stdout),
-    String::from_utf8_lossy(&out.stderr)
-  )
-}
-
-/// The anchor of an inbox view's first message: the stamp in its heading.
-fn first_anchor(inbox: &str) -> String {
-  let heading = inbox
-    .lines()
-    .find_map(|line| line.strip_prefix("## ("))
-    .unwrap_or_else(|| panic!("no message heading: {inbox}"));
-  heading[..heading.find(')').expect("the stamp's closing bracket")].to_string()
-}
-
-/// The files that a verb's output names as `owner`'s to commit.
-fn owned_by<'a>(stdout: &'a str, owner: &str) -> Vec<&'a str> {
-  let mark = format!(" ({owner}'s)");
-  stdout
-    .lines()
-    .filter_map(|line| line.strip_prefix("re-rendered: "))
-    .filter_map(|line| line.strip_suffix(mark.as_str()))
-    .collect()
-}
+use crate::common::no_seat::{DESK, Estate, OTHER, first_anchor, owned_by, text};
 
 /// The Desk, in a folder in no project, sends to the mediator with the
 /// project named. The mediator's inbox from `desk` holds the message, and the
@@ -285,6 +87,10 @@ fn only_the_session_that_holds_estate_control_sends_as_desk() {
 /// names its files for the mediator. A send to a seat that is not the
 /// mediator is refused, names the mediator, and writes nothing. So is a
 /// write to the sender from a seat that is not the mediator.
+///
+/// Each refusal says the rule of issue Ib1e1816: only `desk`, proved, writes
+/// to any seat, and any seat can write to `desk`. **RED ON THE BASE** for
+/// those words: each refusal named the mediator alone.
 #[test]
 fn a_declared_sender_reaches_the_mediator_and_no_other_seat() {
   let e = Estate::new("declared");
@@ -306,6 +112,10 @@ fn a_declared_sender_reaches_the_mediator_and_no_other_seat() {
   assert_eq!(out.status.code(), Some(1), "{}", text(&out));
   let said = String::from_utf8_lossy(&out.stderr);
   assert!(said.contains(&format!("`{}`", e.mediator)), "{said}");
+  assert!(
+    said.contains("is a declared name") && said.contains("Only `desk`, proved, writes to any seat"),
+    "the refusal does not say the rule: {said}"
+  );
   assert_eq!(e.written(), before, "a refused send wrote");
   let back = e.run(
     &e.project,
@@ -315,7 +125,91 @@ fn a_declared_sender_reaches_the_mediator_and_no_other_seat() {
   assert_eq!(back.status.code(), Some(1), "{}", text(&back));
   let said = String::from_utf8_lossy(&back.stderr);
   assert!(said.contains(&format!("`{}`", e.mediator)), "{said}");
+  assert!(
+    said.contains("declared and not proved") && said.contains("Any seat can write to `desk`"),
+    "the refusal does not say the rule: {said}"
+  );
   assert_eq!(e.written(), before, "a refused write to the sender wrote");
+}
+
+/// Issue Ib1e1816 (hv decision 279): the proved Desk writes to a seat that is
+/// not the mediator. The message lands in the seat's inbox from `desk`. The
+/// Desk commits nothing: its send names its files for the mediator, who
+/// commits each file that the Desk writes (hv decision 270).
+///
+/// **RED ON THE BASE**: a sender with no seat wrote to the mediator alone.
+#[test]
+fn the_desk_writes_to_a_seat_that_is_not_the_mediator() {
+  let e = Estate::new("deskseat");
+  let sent = e.send_as(DESK, "desk", &e.worker, "your slot is granted");
+  assert_eq!(sent.status.code(), Some(0), "{}", text(&sent));
+  let said = String::from_utf8_lossy(&sent.stdout).into_owned();
+  assert!(
+    !said.lines().any(|line| line.starts_with("wrote:")),
+    "the Desk was told to commit: {said}"
+  );
+  let project = intentsvcs::project::Project::open(&e.project).expect("the project opens");
+  let view = project.relative(&project.wb_inbox_view(&e.worker, "desk"));
+  assert!(
+    owned_by(&said, &e.mediator).contains(&view.as_str()),
+    "the send did not name {view} for the mediator: {said}"
+  );
+  let inbox = e.inbox(&e.worker, "desk");
+  assert!(inbox.contains("your slot is granted"), "{inbox}");
+  // The Desk's receipt names the seat it wrote to, not the mediator.
+  let shown = e.show("desk");
+  assert!(
+    shown.contains(&format!("sent, not handled by {} (1)", e.worker)),
+    "{shown}"
+  );
+}
+
+/// Issue Ib1e1816: a seat that is not the mediator writes to the Desk, and
+/// commits its own message, as it commits every message that it sends. The
+/// Desk reads the message with `wb show desk`, with its sender, and marks it
+/// handled with `wb clear <seat> --as desk`.
+///
+/// **RED ON THE BASE**: only the mediator wrote to a sender with no seat.
+#[test]
+fn a_seat_writes_to_the_desk_and_the_desk_reads_and_marks_it() {
+  let e = Estate::new("seatdesk");
+  let first = e.send_as(DESK, "desk", &e.mediator, "the Desk is here");
+  assert_eq!(first.status.code(), Some(0), "{}", text(&first));
+  let sent = e.run(
+    &e.project,
+    None,
+    &["wb", "ask", "desk", "hold 3 is met", "--node", &e.worker],
+  );
+  assert_eq!(sent.status.code(), Some(0), "{}", text(&sent));
+  let said = String::from_utf8_lossy(&sent.stdout).into_owned();
+  let project = intentsvcs::project::Project::open(&e.project).expect("the project opens");
+  let view = project.relative(&project.wb_inbox_view("desk", &e.worker));
+  let wrote = format!("wrote: {view}");
+  assert!(
+    said.lines().any(|line| line == wrote.as_str()),
+    "the seat was not told to commit {view}: {said}"
+  );
+  let shown = e.show("desk");
+  assert!(
+    shown.contains(&format!("{} -> desk", e.worker)) && shown.contains("hold 3 is met"),
+    "{shown}"
+  );
+  let cleared = e.run(
+    &e.outside,
+    Some(DESK),
+    &[
+      "wb",
+      "clear",
+      &e.worker,
+      "--as",
+      "desk",
+      "--project",
+      &e.root(),
+    ],
+  );
+  assert_eq!(cleared.status.code(), Some(0), "{}", text(&cleared));
+  let shown = e.show("desk");
+  assert!(!shown.contains("hold 3 is met"), "{shown}");
 }
 
 /// A sender with no seat cannot take the name of a seat on the roster.

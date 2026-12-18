@@ -2454,21 +2454,28 @@ fn written_pairs(project: &Project, canon: &Canon, report: &mut Report) -> Vec<(
     )),
   }
   // **AND EACH SENDER WITH NO SEAT** (issue I3256864). A send as the sender
-  // writes its record with the mediator's inbox from it, and the mediator's
-  // write to it writes the mediator's board with the sender's inbox. Such a
-  // sender has no board, so the walk above never meets it.
+  // writes its record with its inbox view in the recipient's folder, and a
+  // seat's write to it writes the seat's board with the sender's inbox from
+  // that seat. Such a sender has no board, so the walk above never meets it.
+  // `desk` and any seat write to each other (issue Ib1e1816), so each seat
+  // has the two pairs: a pair whose view no write makes is never changed, and
+  // never refuses a commit.
   if let Some(declaration) = canon.declaration.as_ref() {
     let mediator = &declaration.mediator;
+    let mut seats: Vec<&String> = canon.boards.iter().map(|b| &b.node.moniker).collect();
+    if !seats.contains(&mediator) {
+      seats.push(mediator);
+    }
     for sender in &canon.no_seat {
       let name = &sender.name;
-      pairs.push((
-        rel(project.no_seat_json(mediator, name)),
-        rel(project.wb_inbox_view(mediator, name)),
-      ));
-      pairs.push((
-        rel(project.board_json(mediator)),
-        rel(project.wb_inbox_view(name, mediator)),
-      ));
+      let record = rel(project.no_seat_json(mediator, name));
+      for seat in &seats {
+        pairs.push((record.clone(), rel(project.wb_inbox_view(seat, name))));
+        pairs.push((
+          rel(project.board_json(seat)),
+          rel(project.wb_inbox_view(name, seat)),
+        ));
+      }
     }
   }
   for thread in &canon.threads {

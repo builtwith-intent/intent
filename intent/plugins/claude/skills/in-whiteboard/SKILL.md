@@ -24,10 +24,10 @@ The human is a node, conventionally `hv`, never named in protocol language. It a
 
 ### A sender with no seat
 
-A Claude with no seat, eg the Desk, writes to the mediator with `--as <name>` and `--project <p>`, and to no other seat (TERMS.md, "Other kinds of Claude"). `wb show <name>` is its inbox, and the mediator answers it with `--node`, as it answers a seat.
+A Claude with no seat writes with `--as <name>` and `--project <p>` (TERMS.md, "Other kinds of Claude"). `desk` writes to every seat but hv's, and the seat answers it with `--node`. Any other name writes to the mediator alone, and only the mediator answers it. `wb show <name>` is its inbox.
 
 - **`desk` is proved, and any other name is not.** Intent gives `desk` only to the session that holds estate control on the host, so hv's words that `desk` relays are hv's word. A message from any other name is that sender's claim: check it before you act on it.
-- **The mediator commits the sender's files.** A sender with no seat commits nothing in a project. The mediator's next board write prints the sender's files under `wrote:`, and the mediator commits them with its own, as `/in-essentials` says.
+- **The mediator commits the sender's files.** A sender with no seat commits nothing in a project, `desk` included. The mediator's next board write prints the sender's files under `wrote:`, and the mediator commits them with its own, as `/in-essentials` says. A seat commits its own message to `desk`, as it commits every message that it sends.
 
 ## The verbs
 

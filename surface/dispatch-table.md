@@ -196,7 +196,7 @@ Every command takes each flag here, before the family, between the family and th
 - `plugin`, `ext`: it reads the plugins and extensions installed for this user. Remedy: run it without --project.
 - `claude subagents`, `claude skills`, `claude rules`: it acts on the user's Claude Code install or on this build's rule library. Remedy: run it without --project.
 - `claude hook`: it runs for the Claude Code session that called it, in that session's project. Remedy: run it without --project.
-- `wb ask`, `wb clear`: a seat writes its board from a session in that board's project. Remedy: a seat runs it from a session in its board's project. A sender with no seat gives `--as <name>` and writes only to the project's mediator.
+- `wb ask`, `wb clear`: a seat writes its board from a session in that board's project. Remedy: a seat runs it from a session in its board's project. A sender with no seat gives `--as <name>`: `desk` writes to any seat but the human's, and any other name only to the project's mediator.
 - `wb announce`, `wb add`, `wb archive`, `wb edit`, `wb pickup`, `wb touch`, `wb release`, `wb decide`, `wb claim`, `wb unclaim`, `wb init`, `wb remit`, `wb register`, `wb retire`, `wb migrate`: a board is written by its own seat, from a session in that board's project. Remedy: run it from a session in that board's project. To reach another project's team, send to its mediator with `intent wb ask <mediator> <body> --as <name> --project <p>`.
 - `llm`, `lang list`, `lang show`, `lang of`, `surface`, `schema`, `version`: it describes this build, which is the same for every project. Remedy: run it without --project.
 
@@ -2874,7 +2874,7 @@ The whiteboard: read the node boards, and send between them
 | `wb status`   | --                 | --all, --json                             | List the registered nodes: role, status, heartbeat, and what each is working on                                                                                                                   | new-surface |
 | `wb show`     | <node>             | --all, --json                             | Read one node's board: its header, its items, the messages still live, and a count of the handled ones; or the inbox of a sender with no seat                                                     | new-surface |
 | `wb brief`    | <moniker>          | --launch, --json                          | Print a seat's brief: its team, its name, role and remit, the mediator and its route to hv, and every other seat                                                                                  | new-surface |
-| `wb ask`      | <recipient> <body> | --node, --as, --re, --fyi                 | Send one message from the acting node into another node's board, or from a sender with no seat into the mediator's                                                                                | new-surface |
+| `wb ask`      | <recipient> <body> | --node, --as, --re, --fyi                 | Send one message from the acting node into another node's board, or from a sender with no seat: `desk` to any seat but the human's, and any other name to the mediator                            | new-surface |
 | `wb announce` | <body>             | --node                                    | Send one message to every other registered node, except the human seat on a board that declares a profile, a node on a pair the profile closes, a retired node, and a seat that was never started | new-surface |
 | `wb add`      | <kind> <text>      | --node                                    | Add an item to the acting node's own board                                                                                                                                                        | new-surface |
 | `wb archive`  | <kind> [id]        | --node, --to, --handled                   | Move one of the acting node's live items to archived, or a message it sent that its recipient has handled                                                                                         | new-surface |
@@ -2944,7 +2944,7 @@ Read one node's board: its header, its items, the messages still live, and a cou
     - **exposed on mcp:** false
 - **Target:** `new-surface`
 - **MCP:** exposed as an agent tool -- read-only
-- **when to use:** USE IT to read any node's board, including one that is not yours: every board is readable from every workstream. BY DEFAULT IT ANSWERS WITH THE LIVE SET: the messages still waiting to be handled are listed, and the handled ones are one line, `handled: N message(s) -- --all lists them`. REACH FOR `--all` only when the archive itself is the question, eg rereading a ruling whose message was already cleared; a status read never needs it. DO NOT USE IT to write: every field it prints is changed by another verb in this family. An unregistered moniker is REFUSED by name with the roster listed, never answered with an empty board. A retired node's board still reads, with a `retired` line giving when and why. For a sender with no seat, eg `desk`, it lists the mediator's live messages to the sender, and each message that the sender sent and the mediator has not handled yet.
+- **when to use:** USE IT to read any node's board, including one that is not yours: every board is readable from every workstream. BY DEFAULT IT ANSWERS WITH THE LIVE SET: the messages still waiting to be handled are listed, and the handled ones are one line, `handled: N message(s) -- --all lists them`. REACH FOR `--all` only when the archive itself is the question, eg rereading a ruling whose message was already cleared; a status read never needs it. DO NOT USE IT to write: every field it prints is changed by another verb in this family. An unregistered moniker is REFUSED by name with the roster listed, never answered with an empty board. A retired node's board still reads, with a `retired` line giving when and why. For a sender with no seat, eg `desk`, it lists the live messages to the sender, and, for each recipient, each message that the sender sent and that recipient has not handled yet. The mediator's count always prints.
 - **basis:** ST0056/WP/14 info.md -- the inherited design ST0069 WP-14 builds. ST0069's own design.md says of itself that it is the SEARCH leg and that the coordination model keeps its inherited design in ST0056's cancelled work package, so that is the document cited here. Any workstream reads any node's board. `show` is the house spelling for reading one of a kind, as `st show` and `ac show` are.
 - **owner wp:** WP-14
 - **acceptance:** AC-14.7
@@ -2976,7 +2976,7 @@ Print a seat's brief: its team, its name, role and remit, the mediator and its r
 
 ### `wb ask`
 
-Send one message from the acting node into another node's board, or from a sender with no seat into the mediator's
+Send one message from the acting node into another node's board, or from a sender with no seat: `desk` to any seat but the human's, and any other name to the mediator
 
 - **Arguments:**
   - `recipient` (node-or-sender, arity `1`)
@@ -2986,8 +2986,8 @@ Send one message from the acting node into another node's board, or from a sende
     - **THE ACTING NODE, AND ITS ABSENCE REFUSES RATHER THAN DEFAULTING.** Picking a node would write one node's words under another's name -- the single-writer invariant broken by the mechanism built to serve it, and invisible afterwards. **AN `INTENT_NODE` FALLBACK WAS BUILT AND TAKEN BACK OUT**: the shipped surface reads exactly one environment variable, and a second needs an hv ruling and a row in that guard's allow-list rather than a quiet addition. Every machine in this estate would have had it set, so nothing here would have failed and the binary meeting a machine with no developer environment is the one that would have discovered it.
     - **disposition:** keep
     - **exposed on mcp:** false
-  - `--as` (string) -- Send as a sender with no seat on this board, to the mediator alone: `desk` is the session that holds estate control on this host, and any other name is the sender's own
-    - Issue I3256864 (hv decisions 267 to 270). A Claude with no seat, eg the Desk, writes to a team's mediator and to no other seat. `--node` names a seat and `--as` names a sender with no seat, and a send gives one of the two. With `--as` the command takes `--project`, so a sender in a folder in no project names the project. `desk` is proved by the check that a slot grant makes. A sender with no seat commits nothing (hv decisions 269 and 270): its send prints each file that it landed as `re-rendered:` with the mediator's name, and the mediator's next board write prints those files under `wrote:`.
+  - `--as` (string) -- Send as a sender with no seat on this board: `desk`, the session that holds estate control on this host, to any seat but the human's, and any other name, the sender's own, to the mediator alone
+    - Issue I3256864 (hv decisions 267 to 270) and issue Ib1e1816 (hv decision 279). The proved `desk` writes to every seat but the human's, and each of those seats writes to `desk`. Any other name writes to the team's mediator and to no other seat, because Intent does not prove it. `--node` names a seat and `--as` names a sender with no seat, and a send gives one of the two. With `--as` the command takes `--project`, so a sender in a folder in no project names the project. `desk` is proved by the check that a slot grant makes. A sender with no seat commits nothing (hv decisions 269 and 270): its send prints each file that it landed as `re-rendered:` with the mediator's name, and the mediator's next board write prints those files under `wrote:`.
     - **disposition:** keep
     - **exposed on mcp:** false
   - `--re` (string) -- The anchor of the message this answers
@@ -2998,7 +2998,7 @@ Send one message from the acting node into another node's board, or from a sende
     - **exposed on mcp:** false
 - **Target:** `new-surface`
 - **MCP:** not exposed -- **mutates**
-- **when to use:** USE IT to say something to one node and have it survive the session: the message lands on the recipient's board. DO NOT USE IT for something every node needs: `wb announce` reaches them all. The sender is the node named by `--node`, so who a message is from is a convention this layer trusts, not a guarantee it makes. A SENDER WITH NO SEAT, eg the Desk, gives `--as <name>` and `--project <p>`, and writes only to the project's mediator. The mediator answers it with `--node`, as it answers a seat.
+- **when to use:** USE IT to say something to one node and have it survive the session: the message lands on the recipient's board. DO NOT USE IT for something every node needs: `wb announce` reaches them all. The sender is the node named by `--node`, so who a message is from is a convention this layer trusts, not a guarantee it makes. A SENDER WITH NO SEAT gives `--as <name>` and `--project <p>`. `desk`, the session that holds estate control, writes to any seat but the human's, and the seat answers it with `--node`. Any other name writes only to the project's mediator, and only the mediator answers it.
 - **basis:** ST0056/WP/14 info.md -- the inherited design ST0069 WP-14 builds. ST0069's own design.md says of itself that it is the SEARCH leg and that the coordination model keeps its inherited design in ST0056's cancelled work package, so that is the document cited here. The `intent wb` family covers the `/in-whiteboard` verbs, `ask` among them. There is no v2 antecedent.
 - **owner wp:** WP-14
 - **acceptance:** AC-14.5
@@ -3235,13 +3235,13 @@ Mark every live message one sender sent the acting node handled
   - `--node` (string) -- The moniker of the node writing
     - **disposition:** keep
     - **exposed on mcp:** true
-  - `--as` (string) -- Clear as a sender with no seat on this board: the messages that the mediator sent it. `desk` is the session that holds estate control on this host
-    - Issue I3256864: a sender with no seat marks the mediator's answers handled, so that the mediator's `wb archive message --handled` can archive them. With `--as` the command takes `--project`, as `wb ask --as` does.
+  - `--as` (string) -- Clear as a sender with no seat on this board: the messages that one seat sent it, which for any name but `desk` is the mediator. `desk` is the session that holds estate control on this host
+    - Issue I3256864: a sender with no seat marks the mediator's answers handled, so that the mediator's `wb archive message --handled` can archive them. Issue Ib1e1816: `desk` also marks the messages of any seat that wrote to it. With `--as` the command takes `--project`, as `wb ask --as` does.
     - **disposition:** keep
     - **exposed on mcp:** false
 - **Target:** `new-surface`
 - **MCP:** exposed as an agent tool -- **mutates**
-- **when to use:** USE IT when you have acted on what a node sent you, to take those messages out of the live count -- that count is what the per-inbox bound measures, so clearing is how an inbox that refuses a write starts accepting again. The recipient is the node named by `--node`, so ownership here stands exactly as far as authorship does on `wb ask` and no further. It reports what MOVED, so clearing an already-clear inbox reports nothing rather than its size. A sender with no seat clears the mediator's answers with `--as <name>` and `--project <p>`.
+- **when to use:** USE IT when you have acted on what a node sent you, to take those messages out of the live count -- that count is what the per-inbox bound measures, so clearing is how an inbox that refuses a write starts accepting again. The recipient is the node named by `--node`, so ownership here stands exactly as far as authorship does on `wb ask` and no further. It reports what MOVED, so clearing an already-clear inbox reports nothing rather than its size. A sender with no seat clears the messages of one seat to it with `--as <name>` and `--project <p>`: `desk` clears any seat's, and any other name the mediator's.
 - **basis:** ST0056/WP/14 info.md -- the inherited design ST0069 WP-14 builds. ST0069's own design.md says of itself that it is the SEARCH leg and that the coordination model keeps its inherited design in ST0056's cancelled work package, so that is the document cited here. The `intent wb` family covers the `/in-whiteboard` verbs, `clear` among them. There is no v2 antecedent.
 - **owner wp:** WP-14
 - **acceptance:** AC-14.5

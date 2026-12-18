@@ -3251,18 +3251,20 @@ pub enum FacadeError {
   /// mediator to write to (issue I3256864).
   #[error("this board declares no team, so it has no mediator for `{name}` to write to")]
   WbNoSeatNoTeam { name: String },
-  /// A sender with no seat that wrote to a seat that is not the mediator
-  /// (issue I3256864).
+  /// A sender with a declared name that wrote to a seat that is not the
+  /// mediator (issue I3256864). Only `desk`, which Intent proves, writes to
+  /// any seat (issue Ib1e1816).
   #[error(
-    "a sender with no seat writes only to this project's mediator, `{mediator}`, and `{recipient}` is not it"
+    "`{name}` is a declared name, so it writes only to this project's mediator, `{mediator}`. Only `desk`, proved, writes to any seat"
   )]
-  WbNoSeatToSeat { recipient: String, mediator: String },
-  /// A seat that is not the mediator wrote to a sender with no seat (issue
-  /// I3256864).
+  WbNoSeatToSeat { name: String, mediator: String },
+  /// A seat that is not the mediator wrote to a sender with a declared name
+  /// (issue I3256864). Any seat writes to `desk`, which Intent proves (issue
+  /// Ib1e1816).
   #[error(
-    "only the mediator, `{mediator}`, writes to a sender with no seat, and `{sender}` is not it"
+    "only the mediator, `{mediator}`, writes to `{name}`, because its name is declared and not proved. Any seat can write to `desk`"
   )]
-  WbNoSeatFromSeat { sender: String, mediator: String },
+  WbNoSeatFromSeat { name: String, mediator: String },
   /// `wb register` of the name that the Desk gives (issue I3256864).
   #[error(
     "`{name}` is the name that the session holding estate control gives, and no seat can take it"
@@ -3686,9 +3688,10 @@ pub enum Shown {
   NoSeat(NoSeatInbox),
 }
 
-/// The inbox of a sender with no seat (issue I3256864): the mediator's
-/// messages to it, and each message it sent that the mediator has not
-/// handled, which is its read receipt.
+/// The inbox of a sender with no seat (issue I3256864): the messages to it,
+/// and each message it sent that its recipient has not handled, which is its
+/// read receipt. `desk` writes to and reads from any seat, and a declared
+/// name only the mediator (issue Ib1e1816).
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
 pub struct NoSeatInbox {
   /// The name that the sender gave.
@@ -3696,14 +3699,16 @@ pub struct NoSeatInbox {
   /// Whether Intent proves the name: only `desk` is proved, by estate control
   /// at each write.
   pub proved: bool,
-  /// The seat this sender writes to and reads from.
+  /// The board's mediator: the one seat that a declared name writes to and
+  /// reads from.
   pub mediator: String,
-  /// The mediator's messages to this sender: the live ones, or every one with
-  /// `all`, each with its state.
+  /// The messages to this sender, each with its sender and its state: the
+  /// live ones, or every one with `all`.
   pub messages: Vec<crate::model::WbMessage>,
-  /// Each message this sender sent that the mediator has not handled.
+  /// Each message this sender sent that its recipient has not handled, each
+  /// with its recipient, in the order Intent recorded them.
   pub waiting: Vec<crate::model::WbMessage>,
-  /// How many of the mediator's messages this sender has handled.
+  /// How many of the messages to this sender it has handled.
   pub handled_count: usize,
 }
 
@@ -3952,6 +3957,10 @@ impl crate::remedy::Remedy for FacadeError {
         let carried = crate::model::ask_form(mediator, body, sender);
         if sender == human {
           format!("say it to `{recipient}` live, or `{carried}` for `{mediator}` to carry it")
+        } else if sender == crate::seat::DESK {
+          // Issue Ib1e1816: `desk` sends with `--as desk` and the project, so
+          // the form above, which names a seat, is not its command.
+          format!("send it to `{mediator}` as `desk`, and `{mediator}` reaches `{human}`")
         } else {
           format!("`{carried}` gives the same message to `{mediator}`, who reaches `{human}`")
         }
@@ -5302,16 +5311,17 @@ pub fn written_from(
   landed: &[std::path::PathBuf],
   removed: &[std::path::PathBuf],
 ) -> Written {
-  written_from_knowing(project, landed, removed, &[])
+  written_from_knowing(project, landed, removed, &[], None)
 }
 
 /// [`written_from`] for a door that knows the board's senders with no seat
-/// (issue I3256864), whose files are their mediator's.
+/// (issue I3256864), whose files are `mediator`'s.
 fn written_from_knowing(
   project: &Project,
   landed: &[std::path::PathBuf],
   removed: &[std::path::PathBuf],
   no_seat: &[crate::model::NoSeat],
+  mediator: Option<&str>,
 ) -> Written {
   let git = project.root().join(".git");
   let committable = |path: &&std::path::PathBuf| !path.starts_with(&git);
@@ -5322,7 +5332,7 @@ fn written_from_knowing(
   let mut written = Written::default();
   for path in &landed {
     let rel = project.relative(path);
-    match crate::views::whiteboard_writer(project, path, no_seat) {
+    match crate::views::whiteboard_writer(project, path, no_seat, mediator) {
       // **AN AGGREGATE VIEW IS NOBODY'S TO COMMIT**: every clone renders its
       // own and git ignores it, and `git commit --only` refuses a path git
       // does not track.
@@ -11624,7 +11634,19 @@ impl Facade {
   pub fn take_landed(&mut self) -> Written {
     let landed = std::mem::take(&mut self.landed);
     let removed = std::mem::take(&mut self.removed);
-    written_from_knowing(&self.project, &landed, &removed, &self.canon.no_seat)
+    written_from_knowing(
+      &self.project,
+      &landed,
+      &removed,
+      &self.canon.no_seat,
+      self.board_mediator(),
+    )
+  }
+
+  /// The mediator that the board's team declares, or `None` for a board that
+  /// declares no team: whose a file of a sender with no seat is to commit.
+  fn board_mediator(&self) -> Option<&str> {
+    self.canon.declaration.as_ref().map(|d| d.mediator.as_str())
   }
 
   /// Whose a file that `node`'s board write landed is to commit (issue 0612):
@@ -11635,14 +11657,14 @@ impl Facade {
   /// **A SENDER WITH NO SEAT COMMITS NOTHING IN THE PROJECT** (issue I3256864,
   /// hv decisions 269 and 270), so what is its is the mediator's.
   fn owner_when(&self, node: &str, path: &std::path::Path) -> Option<String> {
+    let mediator = self.board_mediator();
     let owner = match path.starts_with(self.project.events_dir()) {
       true => Some(node.to_string()),
-      false => crate::views::whiteboard_writer(&self.project, path, &self.canon.no_seat),
+      false => crate::views::whiteboard_writer(&self.project, path, &self.canon.no_seat, mediator),
     };
-    let mediator = self.canon.declaration.as_ref().map(|d| &d.mediator);
     match (owner, mediator) {
       (Some(owner), Some(mediator)) if self.canon.no_seat.iter().any(|n| n.name == owner) => {
-        Some(mediator.clone())
+        Some(mediator.to_string())
       }
       (owner, _) => owner,
     }
@@ -11653,6 +11675,11 @@ impl Facade {
   /// a sender holds each landed file that is the mediator's for the mediator,
   /// and the mediator's next board write takes them as its own, so its verb
   /// names each one on a `wrote:` line.
+  ///
+  /// **A SEAT'S FIRST MESSAGE TO SUCH A SENDER MAKES ITS FILES TOO** (issue
+  /// Ib1e1816): the sender's record and its views with the mediator, which
+  /// are the mediator's. A write by a seat that is not the mediator holds
+  /// each of them for the mediator in the same way.
   fn hand_over(
     &mut self,
     acting: &[&str],
@@ -11661,10 +11688,8 @@ impl Facade {
     let Some(mediator) = self.canon.declaration.as_ref().map(|d| d.mediator.clone()) else {
       return Ok(());
     };
-    for name in acting
-      .iter()
-      .filter(|a| self.canon.no_seat.iter().any(|n| &n.name == *a))
-    {
+    let no_seat = |a: &str| self.canon.no_seat.iter().any(|n| n.name == a);
+    for name in acting.iter().filter(|a| no_seat(a)) {
       let paths: Vec<String> = landed
         .iter()
         .filter(|p| self.owner_when(name, p).as_deref() == Some(mediator.as_str()))
@@ -11674,6 +11699,33 @@ impl Facade {
         .store
         .wb_hand_over(&mediator, &paths)
         .map_err(FacadeError::Store)?;
+    }
+    let by_a_seat =
+      !acting.is_empty() && !acting.iter().any(|a| *a == mediator.as_str() || no_seat(a));
+    // The record a seat's write made is in this facade's canon by now: the
+    // landing renders from it.
+    if by_a_seat {
+      let paths: Vec<String> = landed
+        .iter()
+        .filter(|p| crate::views::no_seat_file(&self.project, p, &self.canon.no_seat))
+        .filter(|p| {
+          crate::views::whiteboard_writer(
+            &self.project,
+            p,
+            &self.canon.no_seat,
+            Some(mediator.as_str()),
+          )
+          .as_deref()
+            == Some(mediator.as_str())
+        })
+        .map(|p| self.project.relative(p))
+        .collect();
+      if !paths.is_empty() {
+        self
+          .store
+          .wb_hand_over(&mediator, &paths)
+          .map_err(FacadeError::Store)?;
+      }
     }
     if acting.contains(&mediator.as_str()) {
       let handed = self
@@ -11997,8 +12049,10 @@ impl Facade {
     }
     let project = &self.project;
     let no_seat = &self.canon.no_seat;
+    let mediator = self.canon.declaration.as_ref().map(|d| d.mediator.as_str());
     let leaves = |path: &std::path::Path| {
-      views::whiteboard_writer(project, path, no_seat).is_some_and(|node| left.contains(&node))
+      views::whiteboard_writer(project, path, no_seat, mediator)
+        .is_some_and(|node| left.contains(&node))
     };
     let mut kept = WriteSet::new();
     for (path, content) in set.writes().filter(|(path, _)| !leaves(path)) {
@@ -12041,7 +12095,12 @@ impl Facade {
       if path.file_name().is_none_or(|name| name != "board.json") {
         continue;
       }
-      let Some(node) = views::whiteboard_writer(&self.project, path, &self.canon.no_seat) else {
+      let Some(node) = views::whiteboard_writer(
+        &self.project,
+        path,
+        &self.canon.no_seat,
+        self.board_mediator(),
+      ) else {
         continue;
       };
       let on_disk = match path.exists() {
@@ -13946,13 +14005,16 @@ impl Facade {
   ) -> Result<(), FacadeError> {
     self.require_writer_as(sender)?;
     self.require_registered(sender)?;
-    // **A SENDER WITH NO SEAT HAS NO BOARD, AND ONLY THE MEDIATOR WRITES TO
-    // IT** (issue I3256864), so its pair is open to the mediator alone.
+    // **A SENDER WITH NO SEAT HAS NO BOARD** (issue I3256864). Any seat
+    // writes to `desk`, and only the mediator to a declared name (issue
+    // Ib1e1816). The human seat reads no inbox, so the team's pair rule keeps
+    // it out of both.
     let to_no_seat = self.writes_to_no_seat(sender, recipient)?;
     match to_no_seat {
       true => {
         self.require_migrated(sender)?;
         self.check_body_bound(sender, body)?;
+        self.refuse_closed_pair(sender, recipient, body)?;
       }
       false => {
         self.require_migrated(recipient)?;
@@ -14142,19 +14204,23 @@ impl Facade {
     Ok(cleared)
   }
 
-  /// Send `body` to the board's mediator as `name`, a sender with no seat
-  /// (issue I3256864): a Claude outside the team, eg the session that holds
-  /// estate control on this host, which sends as `desk`.
+  /// Send `body` as `name`, a sender with no seat (issue I3256864): a Claude
+  /// outside the team, eg the session that holds estate control on this
+  /// host, which sends as `desk`. `desk`, proved, writes to any seat on the
+  /// roster, and a declared name writes only to the board's mediator (issue
+  /// Ib1e1816). The human seat reads no inbox, so the team's pair rule keeps
+  /// it out.
   ///
   /// **EVERY CHECK COMES BEFORE ANY WRITE**: the name keeps the rule a file
   /// name can carry and is no seat's, `desk` is proved by estate control at
-  /// this write, and the recipient is the board's mediator. Who the sender is
-  /// is asked before where it may write. The message is a row as a
-  /// seat's is, so the reply, the bounds and the landing are the seat's own.
+  /// this write, and the recipient is a seat that the name may write to. Who
+  /// the sender is is asked before where it may write. The message is a row
+  /// as a seat's is, so the reply, the bounds and the landing are the seat's
+  /// own.
   ///
   /// **THE SENDER COMMITS NOTHING** (hv decisions 269 and 270): every file the
-  /// write lands is the mediator's, and its next board write names each one on
-  /// a `wrote:` line.
+  /// write lands, in any seat's folder, is the mediator's, and its next board
+  /// write names each one on a `wrote:` line.
   pub fn wb_ask_as(
     &mut self,
     name: &str,
@@ -14168,35 +14234,37 @@ impl Facade {
       self.require_desk("wb ask --as desk")?;
     }
     let mediator = self.no_seat_mediator(name)?;
-    if recipient != mediator {
+    if name != crate::seat::DESK && recipient != mediator {
       return Err(FacadeError::WbNoSeatToSeat {
-        recipient: recipient.to_string(),
+        name: name.to_string(),
         mediator,
       });
     }
-    self.require_migrated(&mediator)?;
-    self.refuse_retired_recipient(&mediator)?;
+    self.require_migrated(recipient)?;
+    self.refuse_retired_recipient(recipient)?;
     self.check_body_bound(name, body)?;
-    self.send(name, &mediator, body, (re, fyi), Some(name))
+    self.refuse_closed_pair(name, recipient, body)?;
+    self.send(name, recipient, body, (re, fyi), Some(name))
   }
 
   /// Mark handled, as `name`, a sender with no seat, every live message that
-  /// `sender` sent it (issue I3256864). Only the mediator writes to such a
-  /// sender, so `sender` is the mediator.
+  /// `sender` sent it (issue I3256864). `desk` marks any seat's messages, and
+  /// a declared name only the mediator's, the one seat that writes to it
+  /// (issue Ib1e1816).
   pub fn wb_clear_as(&mut self, name: &str, sender: &str) -> Result<usize, FacadeError> {
     self.require_no_seat_name(name)?;
     if name == crate::seat::DESK {
       self.require_desk("wb clear --as desk")?;
     }
     let mediator = self.no_seat_mediator(name)?;
-    if sender != mediator {
+    if name != crate::seat::DESK && sender != mediator {
       return Err(FacadeError::WbNoSeatToSeat {
-        recipient: sender.to_string(),
+        name: name.to_string(),
         mediator,
       });
     }
-    self.require_migrated(&mediator)?;
-    self.clear(name, &mediator)
+    self.require_migrated(sender)?;
+    self.clear(name, sender)
   }
 
   /// What `wb show <name>` reads (issue I3256864): a seat's board, or the
@@ -14229,13 +14297,21 @@ impl Facade {
       .into_iter()
       .filter(|m| all || m.state == crate::model::WbMessageState::Live)
       .collect();
-    let waiting = self
-      .store
-      .wb_inbox(&mediator)
-      .map_err(FacadeError::Store)?
-      .into_iter()
-      .filter(|m| m.sender == name && m.state == crate::model::WbMessageState::Live)
-      .collect();
+    // Issue Ib1e1816: `desk` writes to any seat, so its receipt reads every
+    // seat's inbox. A declared name writes only to the mediator, so the same
+    // read finds its messages there alone.
+    let mut waiting = Vec::new();
+    for seat in self.store.wb_monikers().map_err(FacadeError::Store)? {
+      waiting.extend(
+        self
+          .store
+          .wb_inbox(&seat)
+          .map_err(FacadeError::Store)?
+          .into_iter()
+          .filter(|m| m.sender == name && m.state == crate::model::WbMessageState::Live),
+      );
+    }
+    waiting.sort_by(|a, b| (&a.recorded_at, &a.id).cmp(&(&b.recorded_at, &b.id)));
     Ok(Shown::NoSeat(NoSeatInbox {
       name: name.to_string(),
       proved: name == crate::seat::DESK,
@@ -14255,9 +14331,11 @@ impl Facade {
   }
 
   /// Whether `recipient` is a sender with no seat, and `sender` may write to
-  /// it (issue I3256864): only the mediator writes to such a sender. A seat
-  /// on the roster is no such sender. A name off the roster is one when it
-  /// is `desk`, or when the store records it.
+  /// it (issue I3256864). Any seat writes to `desk`, which Intent proves, and
+  /// only the mediator writes to a declared name (issue Ib1e1816). A seat on
+  /// the roster is no such sender. A name off the roster is one when it is
+  /// `desk`, or when the store records it. The team's pair rule, which the
+  /// caller asks next, keeps the human seat out.
   fn writes_to_no_seat(&self, sender: &str, recipient: &str) -> Result<bool, FacadeError> {
     if self
       .store
@@ -14276,9 +14354,9 @@ impl Facade {
       return Ok(false);
     }
     let mediator = self.no_seat_mediator(recipient)?;
-    if sender != mediator {
+    if recipient != crate::seat::DESK && sender != mediator {
       return Err(FacadeError::WbNoSeatFromSeat {
-        sender: sender.to_string(),
+        name: recipient.to_string(),
         mediator,
       });
     }

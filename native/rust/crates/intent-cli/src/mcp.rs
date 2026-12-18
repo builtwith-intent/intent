@@ -393,7 +393,7 @@ fn schema(entry: &Entry, verb: Option<&str>, globals: &[Global]) -> Result<Value
         prop.insert("type".into(), json!("string"));
         prop.insert(
           "description".into(),
-          json!("a whiteboard node's two-letter moniker, eg cc, or the name of a sender with no seat, eg desk, which writes to the mediator alone -- `wb status` lists the roster"),
+          json!("a whiteboard node's two-letter moniker, eg cc, or the name of a sender with no seat: `desk` writes to any seat but the human's, and any other name to the mediator alone -- `wb status` lists the roster"),
         );
       }
       "string" | "positional" => {

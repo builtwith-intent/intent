@@ -16,6 +16,7 @@
 #![allow(dead_code)]
 
 pub mod level_three;
+pub mod no_seat;
 
 /// The path of one of `root`'s canon files, from its path relative to the
 /// intent directory, as `intentsvcs::project::canon_ac_rel` and its kin name a
