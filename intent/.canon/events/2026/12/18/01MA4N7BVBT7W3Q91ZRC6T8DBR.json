@@ -1,0 +1,15 @@
+{
+  "id": "01MA4N7BVBT7W3Q91ZRC6T8DBR",
+  "ts": "2026-12-18T13:24:52.715Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-18, in gladstone-desk's window, read by the Desk at 13:23:34Z on its date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-18 13:24Z by date -u; hv's words verbatim in quotes, the rest vc's) DEVBIN'S FLEET SWEEP TO 0.1.43 RUNS AFTER INTENT 3.8.0 IS RELEASED AND ROLLED OUT. devbin-vc relayed hv's earlier word, read in the Desk's window at 13:19:27Z: \"Please do the fleet upgrade for devbin now\". hv then said: \"Ok, do the devbin ug once intent is released and rolled out.\" So Intent's READY does not wait for the sweep. The rollout on rhadamanth is the cut, brew 3.8.0 and intent use brew, then Intent's fleet upgrade, which vc runs on the Desk's word. vc tells devbin-vc when that upgrade has ended. The sweep freezes Intent, and Intent moves its own kit to devbin 0.1.43 with its own bin/devbin upgrade after the cut (vc and devbin-vc agreed this)."
+  }
+}

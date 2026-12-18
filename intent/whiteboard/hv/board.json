@@ -2730,6 +2730,14 @@
       "text": "(hv, 2026-12-18, in gladstone-desk's window, read by the Desk at about 11:50Z; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-18 11:51Z by date -u; hv's words verbatim in quotes, the rest the Desk's and vc's) THE STORES MOVE TO RUNG 42 AS THEIR TEAMS WRITE, AND I5f31339 JOINS 3.8.0. (1) hv: \"2: Yes\", to the Desk's question 2, which the Desk gives as: let every project's store move to rung 42 as its team writes, with no --relay until 3.8.0 is on every machine. A store on rhadamanth moves at the first write of main's pair, a commit's pre-commit gate included. The store file is git-ignored, and committed boards and events keep 3.7.2's format unless a message carries a relay. The Desk tells the other teams' vcs the --relay rule. (2) hv: \"3: Yes\", to the Desk's question 3: I5f31339 joins 3.8.0 (molt-vc's finding: the remedy advised intent backup first, but this build's intent backup migrates the store before it takes the snapshot). The order stands by the Desk's ruling: devbin's pre-cut pc0143b, then ic's gate all (Desk ask 01MA4FAPTR, under 15 minutes), then devbin's cut (hv typed \"go cut\" in devbin-vc's window), then Intent's build, dry run and hv's cut.",
       "state": "live",
       "recorded_at": "2026-12-18T11:51:44.479Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 291,
+      "text": "(hv, 2026-12-18, in gladstone-desk's window, read by the Desk at 13:23:34Z on its date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-18 13:24Z by date -u; hv's words verbatim in quotes, the rest vc's) DEVBIN'S FLEET SWEEP TO 0.1.43 RUNS AFTER INTENT 3.8.0 IS RELEASED AND ROLLED OUT. devbin-vc relayed hv's earlier word, read in the Desk's window at 13:19:27Z: \"Please do the fleet upgrade for devbin now\". hv then said: \"Ok, do the devbin ug once intent is released and rolled out.\" So Intent's READY does not wait for the sweep. The rollout on rhadamanth is the cut, brew 3.8.0 and intent use brew, then Intent's fleet upgrade, which vc runs on the Desk's word. vc tells devbin-vc when that upgrade has ended. The sweep freezes Intent, and Intent moves its own kit to devbin 0.1.43 with its own bin/devbin upgrade after the cut (vc and devbin-vc agreed this).",
+      "state": "live",
+      "recorded_at": "2026-12-18T13:24:52.715Z"
     }
   ],
   "sent": [],
