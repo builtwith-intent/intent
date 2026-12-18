@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- I5f31339: an older store's refusal now says to run intent backup with the older Intent, because this build's backup migrates the store first. Bank refs/bank/cc/I5f31339/v1 (33ec0f2c4, patch-id b1c868ddb042) on caa597099. clippy, doc and the arm run in slot 01MA4EX0ZG1CBPGJTTDAC0DTFX; ic adds the CHANGELOG on top and runs one gate all.
+- I5f31339: an older store's refusal now says to run intent backup with the older Intent, because this build's backup migrates the store first. Bank refs/bank/cc/I5f31339/v2 (551b235db, patch-id 400985a6c0b2) on caa597099, green on clippy, doc and its arm. v1 is withdrawn. ic banks the CHANGELOG on v2 and runs one gate all; vc lands both. (edited)
 
 ## TODO
 
