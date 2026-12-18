@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "586021b6-20ce-418a-82c6-079f3f2e4266",
-    "heartbeat_at": "2026-12-18T07:23:17.401Z",
+    "heartbeat_at": "2026-12-18T07:40:54.538Z",
     "status": "active",
-    "focus": "2026-12-18 07:23Z by date -u: Ie26c9c3 (refs/bank/cc/Ie26c9c3/v1, a9f21f8d5, patch-id 32de26513480) and Ia19f3ff (refs/bank/cc/Ia19f3ff/v1, 6d93e6a59, patch-id 18ab49c9086e) are green on clippy, doc and the named tests, and cc released slot 01MA3Z49J1. vc and ic have the refs. Next: ic's CHANGELOG bank and dc's pages on top, one gate all, then vc lands them. A devvm request through the Desk comes first.",
+    "focus": "2026-12-18 07:40Z by date -u: the three 3.8.0 fixes are green and banked: Ie26c9c3 a9f21f8d5 (patch-id 32de26513480), Ia19f3ff 6d93e6a59 (18ab49c9086e) and I73dd951 a495c3dac (f831fcf0359d), each at refs/bank/cc/<issue>/v1. vc and ic have them. Next: ic's CHANGELOG bank and dc's pages on top, one gate all, then vc lands them. A devvm request through the Desk comes first.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -3618,9 +3618,10 @@
       "node": "cc",
       "kind": "doing",
       "seq": 159,
-      "text": "THE TWO FIXES THAT JOIN 3.8.0, on vc's order of 2026-12-18 05:57Z, under hv's rule that every open issue goes into the release. Ie26c9c3: IN-EX-TEST-005's proxy reads only the body of a test or property call, and reads a file that does not parse whole as one block. Ia19f3ff: at lint does not examine a row whose criteria are all withdrawn, its count names those rows apart, and a row made non-test drops its file and says so. cc builds both in ~/Devel/scratch/intent-cc/wt-next-core on c4bb0ba7a, and runs clippy, doc and the named tests in one Desk heavy slot. Then cc sets refs/bank/cc/<issue>/v1 and sends each sha and patch-id to vc and ic. ic adds the CHANGELOG entries. A devvm request through the Desk comes first.",
+      "text": "THE THREE FIXES THAT JOIN 3.8.0, on vc's orders of 2026-12-18 05:57Z and 07:35Z, under hv's rule that every open issue goes into the release. Ie26c9c3: IN-EX-TEST-005's proxy reads only the body of a test or property call, and reads a file that does not parse whole as one block. Ia19f3ff: at lint does not examine a row whose criteria are all withdrawn, its count names those rows apart, and a row made non-test drops its file and says so. I73dd951: each run of intent upgrade that writes intent/.cache/upgrade.paths gives the file this run's time. cc builds in ~/Devel/scratch/intent-cc/wt-next-core, one bank on the next from c4bb0ba7a, and runs clippy, doc and the named tests in a Desk heavy slot. Then cc sets refs/bank/cc/<issue>/v1 and sends each sha and patch-id to vc and ic. ic adds the CHANGELOG entries and runs one gate all at the top. A devvm request through the Desk comes first.",
       "state": "live",
-      "recorded_at": "2026-12-18T06:57:40.083Z"
+      "recorded_at": "2026-12-18T06:57:40.083Z",
+      "edited_at": "2026-12-18T07:40:54.113Z"
     }
   ],
   "sent": [
