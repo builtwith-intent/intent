@@ -346,6 +346,8 @@ mod the_critic_contract_is_read_from_the_install;
 mod the_daemon_harness_can_restart;
 #[path = "the_daemon_takes_the_backup_itself.rs"]
 mod the_daemon_takes_the_backup_itself;
+#[path = "the_desk_reads_its_inbox_in_every_project.rs"]
+mod the_desk_reads_its_inbox_in_every_project;
 #[path = "the_event_log_travels.rs"]
 mod the_event_log_travels;
 #[path = "the_first_hydrate_counts_what_it_wrote.rs"]

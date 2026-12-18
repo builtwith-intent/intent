@@ -165,49 +165,19 @@ pub fn read(registry: &Path) -> Result<EstateTodo, ProjectsError> {
 }
 
 /// One registered project's row: its buckets, or why it was not read.
-///
-/// **A ROOT WITH NO PROJECT AT IT IS SAID AS THAT, NOT AS AN OS ERROR** (ic's
-/// read of the live view, 2026-12-01). The registry names a root where no
-/// Intent project is now, because the project moved or is gone. The test is
-/// discover's own, [`crate::projects::holds_no_project`], and `discover` over
-/// the root's parent at depth 0 unregisters the root and registers nothing
-/// under the parent (issue I542bd9c, hv decision 126). So the remedy names a
-/// verb, and no hand edit of the registry at `registry`. A root that could not
-/// be read is no proof, so it goes to `Project::open`, which says why.
 fn registered(root: &Path, registry: &Path) -> ProjectTodo {
   let shown = root.display().to_string();
-  if matches!(crate::projects::holds_no_project(root), Ok(true)) {
-    let parent = root.parent().unwrap_or(root);
-    return ProjectTodo {
-      name: directory_name(root),
-      root: shown,
-      state: ProjectState::Unread(Unread {
-        why: format!(
-          "no Intent project is at this root now: {} is not a file",
-          Project::config_path(root).display()
-        ),
-        remedy: format!(
-          "if the project moved, register it where it is now with `intent discover <its path> --depth 0`; if it is gone, `intent discover {} --depth 0` removes it from the registry at {}",
-          shell_word(parent),
-          registry.display()
-        ),
-      }),
-    };
-  }
-  let project = match Project::open(root) {
-    Ok(project) => project,
-    Err(e) => {
+  let (name, project) = match open_root(root, registry) {
+    Ok(opened) => opened,
+    Err((name, unread)) => {
       return ProjectTodo {
-        name: directory_name(root),
+        name,
         root: shown,
-        state: unread(&e),
+        state: ProjectState::Unread(unread),
       };
     }
   };
-  let name = project
-    .directory_name()
-    .unwrap_or_else(|| project.config().project_name.clone());
-  let ctx = context(&project);
+  let ctx = context(&project, PRINCIPAL);
   let state = match Facade::open_read_only(project, ctx) {
     Ok(ReadOnly::Opened(facade)) => match facade.todo_buckets() {
       Ok(buckets) => ProjectState::Read {
@@ -228,24 +198,75 @@ fn registered(root: &Path, registry: &Path) -> ProjectTodo {
   }
 }
 
+/// A registered root opened as a project, with the name its row carries, or
+/// that name and why it was not opened: the one reading of a registered root
+/// for each estate view of the registry, this one and the inbox.
+///
+/// **A ROOT WITH NO PROJECT AT IT IS SAID AS THAT, NOT AS AN OS ERROR** (ic's
+/// read of the live view, 2026-12-01). The registry names a root where no
+/// Intent project is now, because the project moved or is gone. The test is
+/// discover's own, [`crate::projects::holds_no_project`], and `discover` over
+/// the root's parent at depth 0 unregisters the root and registers nothing
+/// under the parent (issue I542bd9c, hv decision 126). So the remedy names a
+/// verb, and no hand edit of the registry at `registry`. A root that could not
+/// be read is no proof, so it goes to `Project::open`, which says why.
+pub(super) fn open_root(
+  root: &Path,
+  registry: &Path,
+) -> Result<(String, Project), (String, Unread)> {
+  if matches!(crate::projects::holds_no_project(root), Ok(true)) {
+    let parent = root.parent().unwrap_or(root);
+    return Err((
+      directory_name(root),
+      Unread {
+        why: format!(
+          "no Intent project is at this root now: {} is not a file",
+          Project::config_path(root).display()
+        ),
+        remedy: format!(
+          "if the project moved, register it where it is now with `intent discover <its path> --depth 0`; if it is gone, `intent discover {} --depth 0` removes it from the registry at {}",
+          shell_word(parent),
+          registry.display()
+        ),
+      },
+    ));
+  }
+  match Project::open(root) {
+    Ok(project) => {
+      let name = project
+        .directory_name()
+        .unwrap_or_else(|| project.config().project_name.clone());
+      Ok((name, project))
+    }
+    Err(e) => Err((directory_name(root), Unread::of(&e))),
+  }
+}
+
 /// The context a read opens a project with: no person acts and no event is
 /// recorded, so the principal names the mechanism and no origin is claimed.
-fn context(project: &Project) -> FacadeContext {
+pub(super) fn context(project: &Project, principal: &str) -> FacadeContext {
   FacadeContext {
-    principal: PRINCIPAL.to_string(),
+    principal: principal.to_string(),
     project_id: project.config().project_id.clone().unwrap_or_default(),
     version: crate::VERSION.to_string(),
     origin: Origin::Unattributed,
   }
 }
 
-/// A row's state for a project that was not read, in the error's own words
-/// and with its own remedy.
+impl Unread {
+  /// Why a project was not read, in the error's own words and with its own
+  /// remedy.
+  pub fn of(e: &(impl std::fmt::Display + Remedy)) -> Self {
+    Self {
+      why: e.to_string(),
+      remedy: e.remedy(),
+    }
+  }
+}
+
+/// A row's state for a project that was not read.
 fn unread(e: &(impl std::fmt::Display + Remedy)) -> ProjectState {
-  ProjectState::Unread(Unread {
-    why: e.to_string(),
-    remedy: e.remedy(),
-  })
+  ProjectState::Unread(Unread::of(e))
 }
 
 /// A path's last component, the name of a row whose project did not open.
@@ -304,7 +325,7 @@ fn canonical(root: &Path) -> PathBuf {
 
 /// `path` as one shell word: as it is when it holds only characters a shell
 /// reads literally, else in single quotes.
-fn shell_word(path: &Path) -> String {
+pub(super) fn shell_word(path: &Path) -> String {
   let text = path.display().to_string();
   if text
     .chars()
@@ -386,7 +407,7 @@ pub fn done(registry: &Path, project: &str, spec: &str) -> Result<DoneThere, Don
   let name = found
     .directory_name()
     .unwrap_or_else(|| found.config().project_name.clone());
-  let ctx = context(&found);
+  let ctx = context(&found, PRINCIPAL);
   let facade = match Facade::open_read_only(found, ctx) {
     Ok(ReadOnly::Opened(facade)) => facade,
     Ok(ReadOnly::Stopped(stop)) => {

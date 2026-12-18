@@ -546,7 +546,7 @@ impl ServeError {
 /// end-to-end by `tests::every_roster_path_reaches_an_arm`. A row gaining its
 /// door joins `tools()` by regeneration and this list by hand -- the gate is
 /// what makes forgetting either half a red test rather than a silent gap.
-pub const SERVED: [&str; 84] = [
+pub const SERVED: [&str; 85] = [
   "st new",
   "st start",
   "st done",
@@ -617,6 +617,7 @@ pub const SERVED: [&str; 84] = [
   "estate wip",
   "estate todo list",
   "estate todo update",
+  "estate inbox show",
   "wb touch",
   "wb release",
   "wb claim",
@@ -1647,6 +1648,13 @@ fn tool_answer(
     // the view as the session this server runs in, which must hold the Desk,
     // and takes no session parameter, as `estate wip` takes none.
     "estate todo list" => Ok(json!(f.estate_todo()?)),
+    // `estate inbox`'s one tool (issue I0cc4fbb): `show`, a bounded read,
+    // answers the object that the CLI's `--json` prints. `watch` never
+    // returns, so it has no tool.
+    "estate inbox show" => {
+      let name = str_arg(args, "name", path)?;
+      Ok(json!(f.estate_inbox_show(name)?))
+    }
     "estate todo update" => {
       let Some(session) = crate::render::pickup_session(None) else {
         return Err(args_err(

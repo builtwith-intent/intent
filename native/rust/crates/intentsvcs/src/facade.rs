@@ -11536,6 +11536,15 @@ impl Facade {
     Ok(crate::estate::host_todo()?)
   }
 
+  /// The estate's inbox for `name` (issue I0cc4fbb), read now from this
+  /// host's project registry. It writes nothing.
+  pub fn estate_inbox_show(
+    &self,
+    name: &str,
+  ) -> Result<crate::estate::inbox::InboxShow, FacadeError> {
+    Ok(crate::estate::host_inbox_show(name)?)
+  }
+
   /// Writes the estate's todo view for the session `session_id`, which must
   /// hold the Desk.
   pub fn estate_todo_update(

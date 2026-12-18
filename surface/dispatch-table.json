@@ -6880,6 +6880,65 @@
           "mcp_review": {
             "note": "TWO VERBS ARE TOOLS, AS THEIR TWINS ON `todo` ARE: `list`, a read, and `update`, which writes the same view for the same estate. `value_read_or_mutate` gives each verb its class, so the `list` tool is a read and its answer carries no `written`, and the row is `mutate`, the union of its verbs' classes (vc's ruling of 2026-12-01). `done`, `notdone` and `toggle` are in `value_withheld`, each with its reason."
           }
+        },
+        {
+          "path": "estate inbox",
+          "help": "The inbox of a sender with no seat, eg `desk`, in every registered Intent project at once",
+          "when_to_use": "USE IT when you hold no seat, eg as the Desk, to read the messages to you and your messages that their recipients have not handled, in every project on this host at once. `show` reads each registered project once and prints one list in stamp order. Each line puts its step word first, `message:` for a live message to the name and `sent:` for a message of the name's that its recipient has not handled, then the project's directory name, the anchor, who to whom and the body on one line. A `no record:` line counts the projects that hold no record for the name, and an `unreadable:` line names each project that could not be read, with its remedy. `watch` prints a line for each new message and each edit in any project, until its reader goes: run it under a Monitor. DO NOT USE IT for a seat's board: a seat's moniker is refused, and `intent wb show <moniker> --project <p>` reads that board. DO NOT USE IT for one project: `intent wb show <name> --project <p>` reads one. It writes nothing in any project.",
+          "args": [
+            {
+              "name": "verb",
+              "type": "subcommand",
+              "arity": "1",
+              "values": ["show", "watch"],
+              "value_help": {
+                "show": "Print the inbox of a sender with no seat across every registered project, and write nothing",
+                "watch": "Print one line for each message to the name in any registered project as it lands, until the reader goes"
+              },
+              "value_flags": {
+                "show": ["--json"],
+                "watch": ["--json"]
+              },
+              "value_args": {
+                "show": ["name"],
+                "watch": ["name"]
+              },
+              "value_facades": {
+                "show": "estate_inbox_show"
+              },
+              "value_read_or_mutate": {
+                "show": "read",
+                "watch": "read"
+              },
+              "value_withheld": {
+                "watch": "NEVER RETURNS: it prints one line for each message until its reader goes, and a tool call answers once, so it has no tool, as `wb watch` has none."
+              }
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "arity": "1",
+              "help": "The name of a sender with no seat, eg `desk`"
+            }
+          ],
+          "basis": "Issue I0cc4fbb, in the release that hv decision 279 shapes: a sender with no seat reads its messages with `intent wb show <name> --project <p>`, one project at a time.",
+          "target": { "state": "new-surface" },
+          "disposition": "new-surface",
+          "exposed_on_mcp": true,
+          "read_or_mutate": "read",
+          "flags": [
+            {
+              "spellings": ["--json"],
+              "type": "bool",
+              "help": "Emit as JSON instead of prose: `show` prints one object, and `watch` one object for each line",
+              "disposition": "keep",
+              "exposed_on_mcp": false
+            }
+          ],
+          "mcp_review": {
+            "note": "ONE VERB IS A TOOL: `show`, a bounded read, whose answer is the object that `--json` prints. `watch` never returns, so it is in `value_withheld`."
+          },
+          "note": "A new noun, because `estate watch` is the census. `estate inbox show` and `estate inbox watch` use the words of `wb show` and `wb watch`, so the two forms read as one family: one project, or every registered project. Neither takes `--project`, and the refusal names `intent wb show <name> --project <p>`. A project with no store on disk is read from its committed canon by `show`, and `watch` says once that it cannot follow it, with the step that makes the store."
         }
 
 
@@ -8386,6 +8445,10 @@
         "why": "never returns while its name has a record: it prints one line for each message until its reader goes, so a timeout would report a working watch as a hang, as it would `mcp` (issue Ib1573e7)."
       },
       {
+        "path": "estate inbox",
+        "why": "never returns WHEN INVOKED with the probe's values: its `watch` verb prints one line for each message in any registered project until its reader goes, so a timeout would report a working watch as a hang, as it would `wb watch` (issue I0cc4fbb)."
+      },
+      {
         "path": "estate todo",
         "why": "writes WHEN INVOKED with the probe's values by a session that holds the Desk: its `update` verb writes the estate's todo view under the operator's state directory (STae4f787). Its `list` and `done` write nothing, and `notdone` and `toggle` refuse."
       }
@@ -8559,6 +8622,7 @@
       "estate slots",
       "estate init",
       "estate todo",
+      "estate inbox",
       "search",
       "sync",
       "schema",
@@ -8748,6 +8812,7 @@
       "estate slots",
       "estate init",
       "estate todo",
+      "estate inbox",
       "search",
       "sync",
       "schema",

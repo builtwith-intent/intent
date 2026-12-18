@@ -11189,6 +11189,7 @@ fn estate(m: &ArgMatches) -> Result<(), Failure> {
     Some(("slots", sm)) => estate_slots(sm),
     Some(("init", sm)) => estate_init(sm),
     Some(("todo", sm)) => estate_todo(sm),
+    Some(("inbox", sm)) => estate_inbox(sm),
     Some((verb, _)) => unwired("estate", verb),
     None => unwired("estate", ""),
   }
@@ -11200,6 +11201,120 @@ fn estate(m: &ArgMatches) -> Result<(), Failure> {
 )]
 fn estate_fail(e: intentsvcs::estate::EstateError) -> Failure {
   Failure::Error(e.render())
+}
+
+/// `intent estate inbox show|watch <name>` (issue I0cc4fbb): the inbox of a
+/// sender with no seat, eg `desk`, in every registered project at once.
+///
+/// **PARSE, CALL, RENDER.** The walk over the registry, the order of the
+/// lines and every refusal are `intentsvcs::estate::inbox`'s. Each line puts
+/// its step word first and the project's directory name after it, then the
+/// message as `wb watch` prints it.
+fn estate_inbox(m: &ArgMatches) -> Result<(), Failure> {
+  match m.subcommand() {
+    Some(("show", a)) => estate_inbox_show(a),
+    Some(("watch", a)) => estate_inbox_watch(a),
+    Some((verb, _)) => unwired("estate", &format!("inbox {verb}")),
+    None => unwired("estate", "inbox"),
+  }
+}
+
+/// `estate inbox show <name>`: each registered project read once, one list in
+/// stamp order, then the count of the projects that hold no record for the
+/// name, then each project that could not be read, with its remedy. It writes
+/// nothing. A `sent:` line carries no mark, because its sender is the name
+/// that the reader gave.
+fn estate_inbox_show(a: &ArgMatches) -> Result<(), Failure> {
+  let name = arg(a, "name")?;
+  let shown = intentsvcs::estate::host_inbox_show(&name).map_err(estate_fail)?;
+  if a.get_flag("json") {
+    println!(
+      "{}",
+      serde_json::to_string_pretty(&shown)
+        .map_err(|e| format!("error: the inbox could not be rendered as JSON: {e}"))?
+    );
+    return Ok(());
+  }
+  for item in &shown.items {
+    let mark = match item.step {
+      intentsvcs::estate::inbox::Way::Sent => "",
+      intentsvcs::estate::inbox::Way::Message => item.mark(),
+    };
+    println!(
+      "{}: {} {}",
+      item.step.word(),
+      item.project,
+      message_tail(&item.anchor, mark, &item.message)
+    );
+  }
+  println!("no record: {} project(s)", shown.no_record.len());
+  for unread in &shown.unreadable {
+    println!(
+      "{}",
+      unread_line("unreadable", &unread.project, &unread.why, &unread.remedy)
+    );
+  }
+  Ok(())
+}
+
+/// `estate inbox watch <name>`: `wb watch` across every registered project,
+/// with the project after the step word, until the reader goes. A project
+/// that cannot be read is said when it stops and when it reads again, and a
+/// project with no store on disk is said once, at the open.
+///
+/// **A READER THAT GOES AWAY ENDS IT, EXIT 0**, as `wb watch` ends.
+fn estate_inbox_watch(a: &ArgMatches) -> Result<(), Failure> {
+  use std::io::Write;
+  let name = arg(a, "name")?;
+  let json = a.get_flag("json");
+  let mut out = std::io::stdout().lock();
+  let mut unmade = None;
+  intentsvcs::estate::host_inbox_watch(&name, intentsvcs::estate::slots::PAUSE, |event| {
+    let line = if json {
+      match serde_json::to_string(event) {
+        Ok(line) => line,
+        Err(e) => {
+          unmade = Some(e.to_string());
+          return false;
+        }
+      }
+    } else {
+      inbox_event_line(event)
+    };
+    writeln!(out, "{line}").is_ok()
+  })
+  .map_err(estate_fail)?;
+  match unmade {
+    Some(e) => Err(Failure::Error(format!(
+      "error: a line of the watch could not be made: {e}"
+    ))),
+    None => Ok(()),
+  }
+}
+
+/// One line of `estate inbox watch`: the step word and the project's
+/// directory name, then the message as `wb watch` prints it, or the reason
+/// and the remedy of a project that cannot be read or followed.
+fn inbox_event_line(event: &intentsvcs::estate::inbox::InboxEvent) -> String {
+  use intentsvcs::estate::inbox::InboxStep;
+  match &event.step {
+    InboxStep::Watched(watched) => format!(
+      "{}: {} {}",
+      event.word(),
+      event.project,
+      message_tail(&watched.anchor, watched.mark(), &watched.message)
+    ),
+    InboxStep::Unreadable(unread) | InboxStep::Unfollowed(unread) => {
+      unread_line(event.word(), &event.project, &unread.why, &unread.remedy)
+    }
+    InboxStep::Readable => format!("{}: {}", event.word(), event.project),
+  }
+}
+
+/// A project that the estate inbox cannot read or follow, on one line: the
+/// step word, the project's directory name, the reason and the remedy.
+fn unread_line(word: &str, project: &str, why: &str, remedy: &str) -> String {
+  format!("{word}: {project} {why}; remedy: {remedy}")
 }
 
 /// `intent estate todo [list|update|done|notdone|toggle]` (STae4f787): the

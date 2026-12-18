@@ -34,6 +34,7 @@ use crate::write_set::{WriteError, write_atomically};
 pub mod census;
 pub mod clock;
 pub mod coordinator;
+pub mod inbox;
 pub mod slots;
 pub mod todo;
 pub mod usage;
@@ -124,6 +125,17 @@ pub enum EstateError {
   TodoDone(#[from] todo::DoneError),
   #[error(transparent)]
   TodoServe(#[from] todo::ServeError),
+  /// `estate inbox` of a name that holds a seat in a registered project
+  /// (issue I0cc4fbb): the estate inbox reads a sender with no seat, and a
+  /// seat reads its own board in its own project.
+  #[error(
+    "`{name}` holds a seat in `{project}`, and the estate inbox reads only a sender with no seat"
+  )]
+  InboxSeat {
+    name: String,
+    project: String,
+    root: String,
+  },
 }
 
 impl crate::remedy::Remedy for EstateError {
@@ -145,6 +157,10 @@ impl crate::remedy::Remedy for EstateError {
       Self::TodoUpdate(e) => e.remedy(),
       Self::TodoDone(e) => e.remedy(),
       Self::TodoServe(e) => e.remedy(),
+      Self::InboxSeat { name, root, .. } => format!(
+        "read its board with `intent wb show {name} --project {}`. Nothing was written.",
+        todo::shell_word(Path::new(root))
+      ),
       Self::NoSessionsDir { configured, .. } => slots::no_sessions_dir_remedy(*configured),
       Self::NoLiveness { .. } => "prune must read which processes are running (`/bin/ps` on macOS, `/proc` on Linux) to tell a gone session from a live one, so nothing was removed. Run `intent estate status` to see what `ps` reported.".to_string(),
     }
@@ -1098,6 +1114,22 @@ pub fn host_todo_update(session_id: &str) -> Result<todo::Updated, EstateError> 
     &caller,
     &crate::userstate::project_registry()?,
   )?)
+}
+
+/// The estate's inbox for `name` on this host, read now from its project
+/// registry (issue I0cc4fbb, [`inbox::show`]). It writes nothing.
+pub fn host_inbox_show(name: &str) -> Result<inbox::InboxShow, EstateError> {
+  inbox::show(&crate::userstate::project_registry()?, name)
+}
+
+/// The watch of the estate's inbox for `name` on this host ([`inbox::watch`]).
+/// It writes nothing, and returns when `emit` answers false.
+pub fn host_inbox_watch(
+  name: &str,
+  pause: std::time::Duration,
+  emit: impl FnMut(&inbox::InboxEvent) -> bool,
+) -> Result<(), EstateError> {
+  inbox::watch(&crate::userstate::project_registry()?, name, pause, emit)
 }
 
 /// Refuse unless the session `session_id` holds estate control on this host,

@@ -3513,6 +3513,7 @@ Every Claude session on this host: who it is, where it stands, and what it is do
 | `estate slots`      | <verb> [subject] [text] | --lane <lane,...>, --named <k=v,...>, --pin <k=v,...>, --tag <tag,...>, --not-before <id,...>, --hold <condition>, --place-of <id>, --result <text>, --relayed, --timeout <seconds>, --node <node> | Ask for a slot, wait for the answer and run in it, or, as the controller, grant, deny or revoke one and watch them all                              | new-surface |
 | `estate init`       | [dir]                   | --                                                                                                                                                                                                 | Render a dedicated coordinator's working directory: the coordinator's contract and the hooks a project gets                                         | new-surface |
 | `estate todo`       | [verb] [specifier]      | --json, --format terminal/md/json, --flush, --prune                                                                                                                                                | The DOING / TODO / DONE view of the threads and work packages of every registered Intent project, with the verbs of `intent todo`                   | new-surface |
+| `estate inbox`      | <verb> <name>           | --json                                                                                                                                                                                             | The inbox of a sender with no seat, eg `desk`, in every registered Intent project at once                                                           | new-surface |
 
 ### `estate`
 
@@ -3779,6 +3780,25 @@ The DOING / TODO / DONE view of the threads and work packages of every registere
 - **basis:** STae4f787 (hv, 2026-12-01): `intent estate todo` has the verbs and the semantics of `intent todo`, over every registered project. hv decision 124: `done` writes nothing, and the view shows DONE as one count for each project. hv decision 125: the design, and `--json` through the flags of `todo list`. The verbs are a valued slot (INV-11), as on every row below a family.
 - **owner wp:** STae4f787/2a5d
 - **recoverability:** idempotent
+
+### `estate inbox`
+
+The inbox of a sender with no seat, eg `desk`, in every registered Intent project at once
+
+- **Arguments:**
+  - `verb` (subcommand, arity `1`) -- one of: `show`, `watch`
+    - flags by verb: `show`: `--json`; `watch`: `--json`
+  - `name` (string, arity `1`) -- The name of a sender with no seat, eg `desk`
+- **Flags:**
+  - `--json` (bool) -- Emit as JSON instead of prose: `show` prints one object, and `watch` one object for each line
+    - **disposition:** keep
+    - **exposed on mcp:** false
+- **Target:** `new-surface`
+- **MCP:** exposed as an agent tool -- read-only
+- **MCP note:** ONE VERB IS A TOOL: `show`, a bounded read, whose answer is the object that `--json` prints. `watch` never returns, so it is in `value_withheld`.
+- **when to use:** USE IT when you hold no seat, eg as the Desk, to read the messages to you and your messages that their recipients have not handled, in every project on this host at once. `show` reads each registered project once and prints one list in stamp order. Each line puts its step word first, `message:` for a live message to the name and `sent:` for a message of the name's that its recipient has not handled, then the project's directory name, the anchor, who to whom and the body on one line. A `no record:` line counts the projects that hold no record for the name, and an `unreadable:` line names each project that could not be read, with its remedy. `watch` prints a line for each new message and each edit in any project, until its reader goes: run it under a Monitor. DO NOT USE IT for a seat's board: a seat's moniker is refused, and `intent wb show <moniker> --project <p>` reads that board. DO NOT USE IT for one project: `intent wb show <name> --project <p>` reads one. It writes nothing in any project.
+- **basis:** Issue I0cc4fbb, in the release that hv decision 279 shapes: a sender with no seat reads its messages with `intent wb show <name> --project <p>`, one project at a time.
+- **note:** A new noun, because `estate watch` is the census. `estate inbox show` and `estate inbox watch` use the words of `wb show` and `wb watch`, so the two forms read as one family: one project, or every registered project. Neither takes `--project`, and the refusal names `intent wb show <name> --project <p>`. A project with no store on disk is read from its committed canon by `show`, and `watch` says once that it cannot follow it, with the step that makes the store.
 
 ## Known exposures -- defects this file does not have, and is not protected against
 
