@@ -63,6 +63,8 @@ mod a_fresh_clone_takes_its_boards;
 mod a_git_that_refuses_is_an_error_not_nothing;
 #[path = "a_hashed_package_is_judged_by_its_own_criteria.rs"]
 mod a_hashed_package_is_judged_by_its_own_criteria;
+#[path = "a_language_with_no_pack_is_named_and_not_read.rs"]
+mod a_language_with_no_pack_is_named_and_not_read;
 #[path = "a_message_id_from_the_old_shape_is_the_same_everywhere.rs"]
 mod a_message_id_from_the_old_shape_is_the_same_everywhere;
 #[path = "a_mutation_does_not_duplicate_the_prose_index.rs"]

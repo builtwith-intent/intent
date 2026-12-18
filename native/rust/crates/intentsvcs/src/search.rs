@@ -912,16 +912,18 @@ impl IndexFreshness {
   /// the index cannot give to a file (issue I64bbe42).
   ///
   /// **THE INDEX GIVES A FILE ONLY A LANGUAGE THAT IT HAS A NAME FOR**, from
-  /// [`crate::index::symbols::LANGUAGES`], by the file's extension or first
-  /// line ([`crate::index::corpus::lang_of_file`]). A question in another
-  /// language, eg php, could find no file of it, so it found nothing and said
-  /// `complete`, and a reader concluded that the name did not exist. The entry
-  /// names no file, because the index can name none, and its words send the
-  /// reader to grep. A language that the index has a name for needs no entry:
-  /// where no file of it holds the name, the answer is whole.
+  /// the roster ([`crate::index::corpus::ROSTER`]), by the file's extension
+  /// or first line ([`crate::index::corpus::lang_of_file`]). A question in
+  /// another language, eg cobol, could find no file of it, so it found
+  /// nothing and said `complete`, and a reader concluded that the name did not
+  /// exist. The entry names no file, because the index can name none, and its
+  /// words send the reader to grep. A language that the roster names needs no
+  /// entry here: its files that the index does not read are listed by their
+  /// own reason (issue I2fa6b47), and where no file of it holds the name, the
+  /// answer is whole.
   pub fn mark_unknown_languages(&mut self, ask: &SearchQuery) {
     for lang in &ask.langs {
-      if crate::index::symbols::feature_of(lang).is_none() {
+      if !crate::index::corpus::roster_names(lang) {
         self.mark_unindexed(Unindexed {
           lang: Some(lang.clone()),
           reason: Unindexed::UNKNOWN_LANGUAGE.to_string(),
@@ -1159,11 +1161,15 @@ impl Unindexed {
       return "the index gives this file no language: neither its extension nor its first line names a language that the index knows. Read the file.".to_string();
     };
     if self.reason == Self::UNKNOWN_LANGUAGE {
-      // The languages that the index has a name for, read from its one list.
-      let names: Vec<&str> = crate::index::symbols::LANGUAGES
-        .iter()
-        .map(|(name, _)| *name)
-        .collect();
+      // The languages that the index has a name for, read from its one list:
+      // the roster, with the languages that it reads and those that it names
+      // only (issue I2fa6b47), each once, in the roster's order.
+      let mut names: Vec<&str> = Vec::new();
+      for (_, name, _) in crate::index::corpus::ROSTER {
+        if !names.contains(name) {
+          names.push(name);
+        }
+      }
       let known = match names.as_slice() {
         [rest @ .., last] if !rest.is_empty() => format!("{} or {last}", rest.join(", ")),
         _ => names.join(", "),

@@ -259,16 +259,17 @@ fn a_question_under_a_path_that_holds_no_indexed_file_says_so() {
 /// reader to grep. The reason is pinned as the wire spells it. The control: a
 /// language that the index knows answers whole when no file of it holds the
 /// name.
+///
+/// **THE LANGUAGE IS COBOL SINCE ISSUE I2fa6b47.** The roster now gives php
+/// files their language, so a question with lang php names them with the
+/// reason `no-grammar`. Cobol has no row, so it still shows this answer.
 #[test]
 fn a_question_in_a_language_the_index_cannot_give_to_a_file_says_so() {
   let fx = Fixture::new();
   git_init_at(fx.root());
   fx.write_file(".gitignore", "intent/.cache/\n");
   fx.write_file("lib/live.ex", "defmodule Live do\nend\n");
-  fx.write_file(
-    "web/index.php",
-    "<?php\nfunction start_async() { return 1; }\n",
-  );
+  fx.write_file("web/legacy.cbl", "       PROGRAM-ID. start_async.\n");
   let mut f = fx.facade_on_disk();
   f.index_rebuild().expect("rebuild");
   let in_lang = |lang: &str| SearchQuery {
@@ -276,18 +277,18 @@ fn a_question_in_a_language_the_index_cannot_give_to_a_file_says_so() {
     ..SearchQuery::default()
   };
 
-  let php = in_lang("php");
+  let cobol = in_lang("cobol");
   for answer in [
-    f.search_all("start_async", &php)
+    f.search_all("start_async", &cobol)
       .expect("the text door answered"),
-    f.context("start_async", &php)
+    f.context("start_async", &cobol)
       .expect("the context door answered"),
   ] {
     let named: Vec<_> = answer
       .index
       .unindexed
       .iter()
-      .filter(|entry| entry.lang.as_deref() == Some("php"))
+      .filter(|entry| entry.lang.as_deref() == Some("cobol"))
       .collect();
     let [entry] = named.as_slice() else {
       panic!(
@@ -298,10 +299,10 @@ fn a_question_in_a_language_the_index_cannot_give_to_a_file_says_so() {
     assert_eq!(entry.reason, "unknown-language", "{entry:?}");
     assert!(
       entry.paths.is_empty() && entry.paths_total == 0,
-      "the index can name no php file, so the entry names none: {entry:?}"
+      "the index can name no cobol file, so the entry names none: {entry:?}"
     );
     assert!(
-      entry.words().contains("Grep the php files"),
+      entry.words().contains("Grep the cobol files"),
       "{}",
       entry.words()
     );

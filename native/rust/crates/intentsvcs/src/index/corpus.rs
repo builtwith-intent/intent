@@ -91,13 +91,41 @@ pub fn named(word: &str) -> Option<Corpus> {
   })
 }
 
-/// The extension-to-language map.
+/// Whether the index reads the files of a language on the [`ROSTER`], or
+/// names the language and reads none of its files (issue I2fa6b47).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Reading {
+  /// A language with a pack. The index parses its files where the project
+  /// declares it.
+  Reads,
+  /// A language with no pack. The index gives its files the name, so that
+  /// `intent index status` and a search can list them, and parses none.
+  NamesOnly,
+}
+
+/// The extension-to-language map: each extension that names a language, the
+/// language, and whether the index reads it (issue I2fa6b47).
 ///
-/// **ITS NAMES ARE `critic::HEADLESS_LANGUAGES` AND A TEST PINS THEM THERE.**
-/// Two rosters of language names drift in the direction somebody will actually
-/// take them, and this estate has already paid for that once, in the pair of
-/// literals twenty-six lines apart that `HEADLESS_LANGUAGES` was extracted to
-/// end.
+/// **THE NAMES OF THE ROWS THAT READ ARE `critic::HEADLESS_LANGUAGES`, AND A
+/// TEST PINS THEM THERE.** Two rosters of language names drift in the
+/// direction somebody will actually take them, and this estate has already
+/// paid for that once, in the pair of literals twenty-six lines apart that
+/// `HEADLESS_LANGUAGES` was extracted to end. The same test holds each name
+/// that a row names only outside that list and outside
+/// [`crate::rules::declarable`], so a project cannot declare a language whose
+/// files the index never reads.
+///
+/// **A LANGUAGE JOINS BY A CHANGE, NEVER BY CONFIGURATION.** A name-only row
+/// is a programming language whose extension names it alone. Markup, style,
+/// data and query files stay out: html, css, json, yaml, toml, sql, graphql,
+/// and `.scm`, which is both Scheme and a tree-sitter query, as Intent's own
+/// tags queries are. A template language stays out unless its tags hold code
+/// that a search asks for by name: EEx joins (vc, 2026-12-17), because its
+/// tags hold Elixir. **EEx IS NOT HEEx**: the registered projects' `.eex`
+/// files make Markdown, shell scripts and XML, and the HEEx grammar would
+/// read the braces in that text as expressions, so `.eex` has a name of its
+/// own and no parse. The match is on the whole extension, so `.heex` stays
+/// in the elixir row.
 ///
 /// **AND `critic` IS NOT CHANGED TO READ IT** (vc, 2026-09-12, correcting the
 /// design). The design said this map already existed where
@@ -106,29 +134,76 @@ pub fn named(word: &str) -> Option<Corpus> {
 /// is its frontmatter's. Those globs are deliberately per-rule, and replacing
 /// them with a coarser extension answer would change what every rule applies
 /// to. The vocabulary is shared; the mapping is this module's.
-pub fn lang_of(path: &Path) -> Option<&'static str> {
+pub const ROSTER: &[(&str, &str, Reading)] = &[
+  ("rs", "rust", Reading::Reads),
+  // A HEEx template is elixir to the index (ST4ef9a52, WP 9aa3a24d): its
+  // dialect picks its parse, as [`elixir_dialect`] says.
+  ("ex", "elixir", Reading::Reads),
+  ("exs", "elixir", Reading::Reads),
+  ("heex", "elixir", Reading::Reads),
+  ("swift", "swift", Reading::Reads),
+  ("lua", "lua", Reading::Reads),
+  ("sh", "shell", Reading::Reads),
+  ("bash", "shell", Reading::Reads),
+  ("zsh", "shell", Reading::Reads),
+  // The languages that the registered projects track and that no pack reads
+  // (issue I2fa6b47, the design's section 6).
+  ("php", "php", Reading::NamesOnly),
+  ("js", "javascript", Reading::NamesOnly),
+  ("mjs", "javascript", Reading::NamesOnly),
+  ("cjs", "javascript", Reading::NamesOnly),
+  ("jsx", "javascript", Reading::NamesOnly),
+  ("py", "python", Reading::NamesOnly),
+  ("rb", "ruby", Reading::NamesOnly),
+  ("pl", "perl", Reading::NamesOnly),
+  ("pm", "perl", Reading::NamesOnly),
+  ("kt", "kotlin", Reading::NamesOnly),
+  ("kts", "kotlin", Reading::NamesOnly),
+  ("el", "emacs-lisp", Reading::NamesOnly),
+  ("eex", "eex", Reading::NamesOnly),
+];
+
+/// The roster's row for a path's extension, or `None`.
+fn roster_row(path: &Path) -> Option<&'static (&'static str, &'static str, Reading)> {
   let ext = path.extension()?.to_str()?;
-  Some(match ext {
-    "rs" => "rust",
-    // A HEEx template is elixir to the index (ST4ef9a52, WP 9aa3a24d): its
-    // dialect picks its parse, as [`elixir_dialect`] says.
-    "ex" | "exs" | "heex" => "elixir",
-    "swift" => "swift",
-    "lua" => "lua",
-    "sh" | "bash" | "zsh" => "shell",
-    _ => return None,
-  })
+  ROSTER.iter().find(|(known, _, _)| *known == ext)
+}
+
+/// The language of a file that the index reads, by its extension: a language
+/// with a pack, or `None`.
+///
+/// **`intent lang of` ASKS THIS, AND THE ADVISORY HOOK RUNS A CRITIC FOR WHAT
+/// IT PRINTS**, so a language with no pack gives `None` here. The index gives
+/// a file the wider name of [`named_lang_of`].
+pub fn lang_of(path: &Path) -> Option<&'static str> {
+  roster_row(path)
+    .filter(|(_, _, reading)| *reading == Reading::Reads)
+    .map(|(_, lang, _)| *lang)
+}
+
+/// The language that a file's extension names, whether the index reads it or
+/// names it only (issue I2fa6b47), or `None`. It is the language that the
+/// index gives a file: [`corpus_of`] and [`lang_of_file`] ask it.
+pub fn named_lang_of(path: &Path) -> Option<&'static str> {
+  roster_row(path).map(|(_, lang, _)| *lang)
+}
+
+/// Whether a row of the roster names this language, read or not (issue
+/// I2fa6b47). A search whose `lang` names a language that no row names gets
+/// the entry of [`crate::search::IndexFreshness::mark_unknown_languages`].
+pub fn roster_names(lang: &str) -> bool {
+  ROSTER.iter().any(|(_, name, _)| *name == lang)
 }
 
 /// The language of a source file: its extension, or its first line when the
 /// map does not know the extension (ST4ef9a52, WP f2b25cd5).
 ///
 /// **A KNOWN EXTENSION DECIDES BEFORE THE FIRST LINE.** The first line is
-/// asked only for a file that [`lang_of`] gives no language, eg a script with
-/// no extension. `head` is the start of the file, and `None` for a file that
-/// the reconcile could not read.
+/// asked only for a file that [`named_lang_of`] gives no language, eg a script
+/// with no extension. `head` is the start of the file, and `None` for a file
+/// that the reconcile could not read.
 pub fn lang_of_file(path: &Path, head: Option<&[u8]>) -> Option<&'static str> {
-  lang_of(path).or_else(|| lang_of_first_line(head?))
+  named_lang_of(path).or_else(|| lang_of_first_line(head?))
 }
 
 /// A shell script's dialect, which the parse reads (ST4ef9a52, WP 3397c337).
@@ -294,7 +369,7 @@ pub fn corpus_of(path: &Path, carried: &[std::path::PathBuf], canon_dir: &Path) 
     return Some(Corpus::Prose);
   }
   Some(Corpus::Code {
-    lang: lang_of(path),
+    lang: named_lang_of(path),
   })
 }
 
@@ -413,15 +488,30 @@ mod tests {
 
   #[test]
   fn every_language_this_map_names_is_one_the_estate_declares() {
-    for ext in [
-      "rs", "ex", "exs", "heex", "swift", "lua", "sh", "bash", "zsh",
-    ] {
-      let lang = lang_of(&PathBuf::from(format!("a.{ext}"))).expect("a language");
-      assert!(
-        crate::critic::HEADLESS_LANGUAGES.contains(&lang),
-        "`{ext}` maps to `{lang}`, which is not a language this estate declares -- \
-         two rosters of language names drift in the direction somebody takes them"
-      );
+    // Issue I2fa6b47: a row that reads gives a language with a pack, and a
+    // row that names only gives a language that has none and that no project
+    // can declare. Both checks come from the lists.
+    let declarable = crate::rules::declarable();
+    for (ext, lang, reading) in ROSTER {
+      let packed = crate::critic::HEADLESS_LANGUAGES.contains(lang);
+      match reading {
+        Reading::Reads => assert!(
+          packed,
+          "`{ext}` maps to `{lang}`, which is not a language this estate declares -- \
+           two rosters of language names drift in the direction somebody takes them"
+        ),
+        Reading::NamesOnly => {
+          assert!(
+            !packed,
+            "`{ext}` only names `{lang}`, which has a pack, so its row should read it"
+          );
+          assert!(
+            !declarable.contains(lang),
+            "`{ext}` only names `{lang}`, which a project can declare, so a declared \
+             language would read nothing"
+          );
+        }
+      }
     }
     for (program, _) in INTERPRETERS {
       let lang = lang_of_interpreter(program).expect("a language");

@@ -59,6 +59,8 @@ mod a_door_takes_a_hashed_ids_prefix;
 mod a_fresh_project_commits_clean;
 #[path = "a_hooks_git_dir_reaches_no_other_tree.rs"]
 mod a_hooks_git_dir_reaches_no_other_tree;
+#[path = "a_language_with_no_grammar_names_its_files.rs"]
+mod a_language_with_no_grammar_names_its_files;
 #[path = "a_long_socket_path_is_refused_before_start.rs"]
 mod a_long_socket_path_is_refused_before_start;
 #[path = "a_multi_line_board_item_stays_one_item.rs"]

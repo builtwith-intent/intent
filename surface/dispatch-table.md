@@ -3387,12 +3387,12 @@ The search index: what it holds, rebuilding it, and resolving its references
 - NEW SURFACE with no v2 antecedent: v2 had no index. Declared as a FAMILY rather than as two root rows, because two root paths sharing a prefix make the prefix itself ambiguous -- `intent index` refused with `index is ambiguous under intent, it matches index rebuild, index status` before this moved (ic, driven, 2026-09-12).
 - `status` READS the rows and never walks the tree; `rebuild` walks. A status that surveyed the tree would describe the world rather than the index, which is the question nobody asked (cc, 2972e4df9).
 
-| command         | args      | flags                         | help                                                                                                                     | disposition |
-| --------------- | --------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------- |
-| `index`         | <command> | --                            | The search index: what it holds, rebuilding it, and resolving its references                                             | new-surface |
-| `index status`  | --        | --json, --all, --path <glob>  | Report what the search index holds by corpus, and the paths it will not hold by reason, naming the first 20 of each list | new-surface |
-| `index rebuild` | --        | --json                        | Walk the index scope and rewrite what the index holds, then report it                                                    | new-surface |
-| `index resolve` | --        | --json, --lang <lang>, --full | Resolve references to the definitions they name with each language's own toolchain, and report each language's run       | new-surface |
+| command         | args      | flags                         | help                                                                                                                                                             | disposition |
+| --------------- | --------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| `index`         | <command> | --                            | The search index: what it holds, rebuilding it, and resolving its references                                                                                     | new-surface |
+| `index status`  | --        | --json, --all, --path <glob>  | Report what the search index holds by corpus, the paths it will not hold, and the files it holds and does not parse, by reason, naming the first 20 of each list | new-surface |
+| `index rebuild` | --        | --json                        | Walk the index scope and rewrite what the index holds, then report it                                                                                            | new-surface |
+| `index resolve` | --        | --json, --lang <lang>, --full | Resolve references to the definitions they name with each language's own toolchain, and report each language's run                                               | new-surface |
 
 ### `index`
 
@@ -3408,7 +3408,7 @@ The search index: what it holds, rebuilding it, and resolving its references
 
 ### `index status`
 
-Report what the search index holds by corpus, and the paths it will not hold by reason, naming the first 20 of each list
+Report what the search index holds by corpus, the paths it will not hold, and the files it holds and does not parse, by reason, naming the first 20 of each list
 
 - **Flags:**
   - `--json` (bool) -- Emit as JSON instead of prose
@@ -3425,7 +3425,7 @@ Report what the search index holds by corpus, and the paths it will not hold by 
     - **exposed on mcp:** true
 - **Target:** `new-surface`
 - **MCP:** exposed as an agent tool -- read-only
-- **when to use:** USE IT to find out whether a search result can be believed: what the index holds per corpus, and the paths it will not hold, by reason. Each list names its first 20 paths beside `paths_total`, the count of them all: `all` lists every path, and `path` names only the paths that match a glob (`*` within a segment, `**` across). It is the question to ask when a search came back empty and you need to know whether the phrase is absent or the corpus is. DO NOT USE IT to search: it reports on the index and answers nothing about content. Its `resolution` gives each language's level 3: `stale` names its first stale files beside `stale_total`, and a language that is not current carries `cause`, what made it so, and `remedy`, the step a person takes to make it current.
+- **when to use:** USE IT to find out whether a search result can be believed: what the index holds per corpus, and the paths it will not hold, by reason. Each list names its first 20 paths beside `paths_total`, the count of them all: `all` lists every path, and `path` names only the paths that match a glob (`*` within a segment, `**` across). It is the question to ask when a search came back empty and you need to know whether the phrase is absent or the corpus is. DO NOT USE IT to search: it reports on the index and answers nothing about content. Its `unindexed` names each file that the index holds and does not parse, by language and reason, eg `php no-grammar` for a language that the index names and this build cannot read. Grep those files, because a search names no symbol in them. Its `resolution` gives each language's level 3: `stale` names its first stale files beside `stale_total`, and a language that is not current carries `cause`, what made it so, and `remedy`, the step a person takes to make it current.
 - **basis:** ST0069 design.md: `intent index status [--json]`. There is no v2 antecedent -- v2 had no index.
 - **owner wp:** WP-19
 - **acceptance:** AC-19.6

@@ -7990,7 +7990,7 @@ impl Facade {
         // path that the index does not hold has only its extension, and no
         // read.
         let held = self.store.index_row(path).map_err(FacadeError::Store)?;
-        let extension = || crate::index::corpus::lang_of(std::path::Path::new(path));
+        let extension = || crate::index::corpus::named_lang_of(std::path::Path::new(path));
         let unindexed = match &held {
           Some(row) => crate::search::unindexed_outline(
             path,
