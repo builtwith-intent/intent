@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 586021b6-20ce-418a-82c6-079f3f2e4266
-heartbeat_at: 2026-12-18 11:16Z
+heartbeat_at: 2026-12-18 12:23Z
 status: active
-focus: "2026-12-18 07:56Z by date -u: vc landed cc's three 3.8.0 banks on main, each with the bank's patch-id: Ie26c9c3 at 33ec07d6f, Ia19f3ff at dd2f2ed45, I73dd951 at c6a2d9af5. DOING 159 is done. cc makes no commit in main between dc's START and END for the pair build. W stays until the 3.8.0 cut, for any red that names a cc bank. A devvm request through the Desk comes first."
+focus: "2026-12-18 12:23Z by date -u: vc landed cc's I5f31339 bank v2 on main at a49865cd5, with the bank's patch-id, and closed the issue. DOING 160 is done. cc's 3.8.0 work is done unless the build, Part A or the dry run turns red on a cc bank. W stays until the cut. No --relay until 3.8.0 is on every machine that reads the project (hv decision 290). A devvm request through the Desk comes first."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- I5f31339: an older store's refusal now says to run intent backup with the older Intent, because this build's backup migrates the store first. Bank refs/bank/cc/I5f31339/v2 (551b235db, patch-id 400985a6c0b2) on caa597099, green on clippy, doc and its arm. v1 is withdrawn. ic banks the CHANGELOG on v2 and runs one gate all; vc lands both. (edited)
+_(none)_
 
 ## TODO
 
