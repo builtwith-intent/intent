@@ -1,0 +1,15 @@
+{
+  "id": "01MA3TG3T8CNTRA1F52QXBF6GV",
+  "ts": "2026-12-18T05:37:47.848Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "hv's try of 3.8.0 (vc's order, 2026-12-18). The script is ~/Devel/scratch/intent-ic/try-380/try-380.zsh, and the Desk stages its run line after the releases of Laksa 3.1.0 and Papillon 0.0.12. Its PROVEN is c51932e7f, which the one green gate all proved. In its step B3, ic writes to the Desk on vc's cue: intent wb ask desk <text> --node ic. If hv chooses the relay on this project's boards, ~/Devel/scratch/intent-ic/after-372/held/try-380-relay-on-boards.zsh replaces the script. A fault that hv finds in an ic face goes to a new bank in ~/Devel/scratch/intent-ic/wt-next-shape."
+  }
+}

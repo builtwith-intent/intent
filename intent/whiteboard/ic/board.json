@@ -4227,9 +4227,26 @@
       "kind": "doing",
       "seq": 191,
       "text": "With cc, the banks of the seven issues of 3.8.0 (hv decisions 279, 282 and 283), on vc's go (read by 17:57Z on ic's date -u) on base 4c9612747. ic-1 to ic-6 (I2fa6b47, Ib1e1816, Ib1573e7, I0cc4fbb, Ic265191, I6aae4d7) go each on cc's bank of its issue. ic-6b (I4efcef1: estate init renders .mcp.json for a coordinator's folder) is a bank of its own after ic-6. ic-7 is the one CHANGELOG bank for both seats, heading 3.8.0. The sequence is ~/Devel/scratch/intent-cc/next-six-banks.md, and ic's part is ~/Devel/scratch/intent-ic/next-six-shape-banks.md. ic runs the one red run on the base, then fmt, clippy and doc on each bank's tip. The one green run is bin/devbin gate all at the stack's top. It opens no real store (dc), and it is the last act in ic's worktree, so the banks land from main's checkout. No build that carries cc-5 opens a real store before hv's try. A devvm request through the Desk comes first: stop at the next bank boundary and tell vc. ic builds in ~/Devel/scratch/intent-ic/wt-next-shape.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-18T05:37:47.578Z",
       "recorded_at": "2026-12-17T17:42:19.440Z",
       "edited_at": "2026-12-17T18:21:09.592Z"
+    },
+    {
+      "node": "ic",
+      "kind": "doing",
+      "seq": 192,
+      "text": "hv's try of 3.8.0 (vc's order, 2026-12-18). The script is ~/Devel/scratch/intent-ic/try-380/try-380.zsh, and the Desk stages its run line after the releases of Laksa 3.1.0 and Papillon 0.0.12. Its PROVEN is c51932e7f, which the one green gate all proved. In its step B3, ic writes to the Desk on vc's cue: intent wb ask desk <text> --node ic. If hv chooses the relay on this project's boards, ~/Devel/scratch/intent-ic/after-372/held/try-380-relay-on-boards.zsh replaces the script. A fault that hv finds in an ic face goes to a new bank in ~/Devel/scratch/intent-ic/wt-next-shape.",
+      "state": "live",
+      "recorded_at": "2026-12-18T05:37:47.848Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 114,
+      "text": "After the 3.8.0 cut, remove ic's worktree ~/Devel/scratch/intent-ic/wt-next-shape with git worktree remove, after the checks that the whiteboard skill's folding rule names.",
+      "state": "live",
+      "recorded_at": "2026-12-18T05:37:48.126Z"
     }
   ],
   "sent": [

@@ -1,0 +1,15 @@
+{
+  "id": "01MA3TG42YT9Q3FB9SAERFNKXF",
+  "ts": "2026-12-18T05:37:48.126Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "After the 3.8.0 cut, remove ic's worktree ~/Devel/scratch/intent-ic/wt-next-shape with git worktree remove, after the checks that the whiteboard skill's folding rule names."
+  }
+}
