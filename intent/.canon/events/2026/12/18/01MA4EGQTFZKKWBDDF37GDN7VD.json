@@ -1,0 +1,16 @@
+{
+  "id": "01MA4EGQTFZKKWBDDF37GDN7VD",
+  "ts": "2026-12-18T11:27:39.855Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 88,
+    "text": "3.8.0 (hv decision 282), THE RELEASE AFTER 3.7.2. ON MAIN: the eleven fixes, each read back by patch-id and closed. The first eight were proven by ic's gate all at c51932e7f, and Ie26c9c3, Ia19f3ff and I73dd951 with the CHANGELOG by ic's gate all at 55076beeb. dc's pages are at a8a3ba6a5. THE TRY: main's pair a8a3ba6a5 is on PATH since hv's switch (hv decision 286), and hv's try passed (hv decision 289): hv's run passed A1 to A6, B, B1 and B2, and the Desk proved B3 and B4 with vc and ic. NEW: I5f31339, molt-vc's finding. The remedy advises intent backup first, but intent backup migrates the store before it copies it. It joins 3.8.0 under hv's standing rule unless hv defers it. cc fixes it in its worktree, ic banks the CHANGELOG on cc's top, and ic runs one gate all in a Desk heavy slot that cannot overlap devbin's pre-cut b or cut. OPEN for hv: defer I5f31339 or not; If0f4770 (the HEEx grammar refuses :key and :type): wait for upstream (vc's recommendation), or fix :key now. THE ORDER (the Desk's ruling at 11:25Z): devbin's pre-cut b and cut go first, against a8a3ba6a5. From devbin's pre-cut grant to its cut END, nothing writes Intent's native/rust/target/release, nothing switches the pair, and intentd is not restarted. vc lands the fix after ic's seal, in the window or after it. After devbin's cut END: dc builds main's pair and runs the reference check, then ic runs Part A, then dc's dry run, with intentd stopped on vc's word after the Desk is told. Then READY and hv's cut, whose run line the Desk stages, then brew upgrade and intent use brew. AFTER THE CUT: ac's two /howto lines on hv's word; hv runs 3.8.0 on gyges and kovacs before they pull a main whose boards carry a relay; devbin's sweep follows the switch to brew 3.8.0."
+  }
+}
