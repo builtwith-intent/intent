@@ -1,0 +1,16 @@
+{
+  "id": "01MA4251X9MJQ4QVG1QRA4B4X7",
+  "ts": "2026-12-18T07:51:34.057Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 193,
+    "text": "The three fixes that join 3.8.0 (vc's orders, 2026-12-18): Ie26c9c3, where the critic's IN-EX-TEST-005 proxy reads only test and property blocks; Ia19f3ff, where at lint, the close gate and doctor leave out a row whose criteria are all withdrawn, and at edit --kind non-test clears the file; and I73dd951, where intent upgrade gives upgrade.paths each run's time. The gate all at 55076beeb is green: cc's three banks, dc's pages moved unchanged (a65f0c29e, not for landing), and ic's CHANGELOG bank v2 (refs/bank/ic/changelog-380/v2). Next: vc lands the three fixes and the CHANGELOG bank; dc makes the pages in main and builds main's pair. Then ic sets PROVEN in the try script to 55076beeb, and runs Part A once on main's pair."
+  }
+}

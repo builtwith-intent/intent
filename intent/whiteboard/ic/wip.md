@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 7952110b-0faa-48b6-85dd-942287dc4c59
-heartbeat_at: 2026-12-18 07:39Z
+heartbeat_at: 2026-12-18 07:51Z
 status: active
-focus: "The gate all at 39039ecc8 is green, and Part A with A5 and A6 passes on its pair. ic waits for cc's I73dd951 bank, then moves the pages and its CHANGELOG bank onto it and runs one more gate all."
+focus: "The gate all at 55076beeb is green, with the three fixes and ic's CHANGELOG bank. vc lands them. Then ic sets PROVEN in hv's try script and runs Part A once on main's pair."
 claims: []
 ---
 
@@ -14,7 +14,7 @@ claims: []
 ## DOING
 
 - hv's try of 3.8.0 (vc's order, 2026-12-18). The script is ~/Devel/scratch/intent-ic/try-380/try-380.zsh, and the Desk stages its run line after the releases of Laksa 3.1.0 and Papillon 0.0.12. Its PROVEN is c51932e7f, which the one green gate all proved. In its step B3, ic writes to the Desk on vc's cue: intent wb ask desk <text> --node ic. If hv chooses the relay on this project's boards, ~/Devel/scratch/intent-ic/after-372/held/try-380-relay-on-boards.zsh replaces the script. A fault that hv finds in an ic face goes to a new bank in ~/Devel/scratch/intent-ic/wt-next-shape.
-- The three fixes that join 3.8.0 (vc's orders, 2026-12-18): Ie26c9c3, where the critic's IN-EX-TEST-005 proxy reads only test and property blocks; Ia19f3ff, where at lint, the close gate and doctor leave out a row whose criteria are all withdrawn, and at edit --kind non-test clears the file; and I73dd951, where intent upgrade gives upgrade.paths each run's time. The gate all at 39039ecc8 (cc's first two banks, dc's pages, ic's CHANGELOG bank) is green, and Part A with A5 and A6 passes on its pair; vc lands nothing on it. Next: cc's I73dd951 bank on 6d93e6a59; dc's pages, moved or made again; ic's CHANGELOG bank with the three entries, drafted at ~/Devel/scratch/intent-ic/after-372/held/ic-8-draft.md; one gate all at that top in a Desk heavy slot; vc lands the three fixes and the CHANGELOG bank. Then ic sets PROVEN in the try script to that green commit. (edited)
+- The three fixes that join 3.8.0 (vc's orders, 2026-12-18): Ie26c9c3, where the critic's IN-EX-TEST-005 proxy reads only test and property blocks; Ia19f3ff, where at lint, the close gate and doctor leave out a row whose criteria are all withdrawn, and at edit --kind non-test clears the file; and I73dd951, where intent upgrade gives upgrade.paths each run's time. The gate all at 55076beeb is green: cc's three banks, dc's pages moved unchanged (a65f0c29e, not for landing), and ic's CHANGELOG bank v2 (refs/bank/ic/changelog-380/v2). Next: vc lands the three fixes and the CHANGELOG bank; dc makes the pages in main and builds main's pair. Then ic sets PROVEN in the try script to 55076beeb, and runs Part A once on main's pair. (edited)
 
 ## TODO
 
