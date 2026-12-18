@@ -1,0 +1,16 @@
+{
+  "id": "01MA3TF24E1CX7RJF6EC9M20WT",
+  "ts": "2026-12-18T05:37:13.358Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 88,
+    "text": "3.8.0 (hv decision 282), THE RELEASE AFTER 3.7.2. LANDED on main: the eight pairs, abc076158 to 532e02eb8 (main's code equals the proven stack at 326aa4a46; ic's gate all green at c51932e7f, Desk slot 01MA2YW408), ic-7 the CHANGELOG at 90b8acd03, and dc's reference pages (R1) at b5327f0ec. The eight issues are closed. Ib337bb8 waits for upstream (hv decision 267 (2)). NEXT, the build: dc builds main's pair at main's HEAD in a Desk heavy slot; the Desk grants it at the END of Laksa's 3.1.0 release (its START 05:25:20Z on 2026-12-18, 60 to 90 minutes). dc tells the seats when the build starts and ends, and they hold commits in main only between the two. THEN THE TRY (hv decision 286): ic's script ~/Devel/scratch/intent-ic/try-380/try-380.zsh, PROVEN c51932e7f, with the relay in Part A's scratch project; hv is asked whether it goes to Part B on this project's boards instead. The Desk holds the switch (intent use dev) until Laksa's 3.1.0 and Papillon 0.0.12 have both ended, because a store at rung 42 or a refused MCP tool mid-release would hurt both. Then the Desk stages the run line and tells vc the terminal, and vc tells hv. After the switch, a running session's intent MCP tools refuse in a project whose store has moved, until it restarts; the seats use the intent command. THEN dc's dry run, READY, and hv's cut, whose run line the Desk stages (hv directive 6). AFTER THE CUT: the after-cut steps; hv runs 3.8.0 on gyges and kovacs before they pull a main whose boards carry a relay."
+  }
+}
