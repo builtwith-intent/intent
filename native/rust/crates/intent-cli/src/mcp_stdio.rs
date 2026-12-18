@@ -1,9 +1,11 @@
 //! `intent mcp` -- the stdio MCP server over the tool tier (WP-09).
 //!
 //! An MCP client speaks newline-delimited JSON-RPC over this process's stdio.
-//! `tools/list` answers from [`crate::mcp::tools`] and `tools/call` routes
-//! through the per-call facade door to [`crate::mcp::serve`] -- this module is
-//! TRANSPORT, and owns no tool schema, no arm, and no facade logic. The
+//! `tools/list` answers from [`crate::mcp::tools`]. `tools/call` routes an
+//! estate tool to [`crate::mcp::serve_host`], which opens no project, and
+//! every other tool through the per-call facade door to [`crate::mcp::serve`].
+//! This module is TRANSPORT, and owns no tool schema, no arm, and no facade
+//! logic. The
 //! client's config entry is `{"command": "intent", "args": ["mcp"]}`: nothing
 //! in it moves.
 //!
@@ -38,8 +40,9 @@
 //! [`serve_frames`] takes any reader/writer pair plus a `call` closure
 //! (Lamplight's testable shape): the protocol tests drive real frames with a
 //! stub closure and never touch the ambient project, while [`run`] passes the
-//! real one -- open a fresh facade through `render.rs`'s one door, serve, and
-//! render every refusal through its own remedy. The integration drive spawns
+//! real one. It serves an estate tool with no project, or opens a fresh facade
+//! through `render.rs`'s one door and serves, and it renders every refusal
+//! through its own remedy. The integration drive spawns
 //! the real binary in a fixture project.
 //!
 //! # Protocol posture
@@ -118,6 +121,16 @@ pub fn run() -> Result<(), Failure> {
     })
   };
   let mut call = |tool: &Tool, args: &Value| {
+    // **A HOST TOOL OPENS NO PROJECT** (issue Ie1d99a3): an estate tool reads
+    // or writes the host, so it answers in a folder that is in no project, eg
+    // the Desk's. Every other tool opens its project below, and refuses there
+    // with its remedy.
+    if let Some(answered) = crate::mcp::serve_host(&tool.path, args) {
+      return match answered {
+        Ok(value) => Answered::Value(value),
+        Err(e) => Answered::Refused(e.render()),
+      };
+    }
     // **A CALL'S `project` DECIDES THAT CALL AND NO OTHER** (issue I177f67b):
     // the door reads it while the call opens its facade and answers, and the
     // server's default comes back when the call ends.

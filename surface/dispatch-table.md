@@ -3555,7 +3555,7 @@ List every Claude session on this host with its project, node, state, claims and
 - **when to use:** USE IT to see who else is working on this machine and what each session is doing before you start something that contends with them -- a heavy build, a commit on a shared checkout, a claim. It reads Claude Code's own session files and each project's board, so a session that is busy, idle, paused or gone says so whether or not it is a whiteboard node. DO NOT USE IT for one project's board in detail: `intent wb status` and `intent wb show` are that. A session file this build cannot read is listed under `unreadable` with the reason, never dropped.
 - **basis:** ST0086 design.md: `intent estate status --json` for Claudes, spelt `--format json` under hv's 2026-08-21 spelling ruling for new surface.
 - **owner wp:** WP-01
-- **facade:** estate_status
+- **facade:** estate::host_status
 - **note:** **A FILE IT CANNOT READ IS A WARNING, NOT A FAILURE.** Each unreadable session file goes to stderr as `warning: <path> -- <why>` and the verb exits 0, because one malformed file says nothing about the other sessions; the json form carries the same entries under `unreadable`. A refusal (exit 1) is reserved for the estate itself being unreachable, such as no HOME.
 
 ### `estate wip`
@@ -3579,7 +3579,7 @@ Set or clear this session's WIP line, for a session that is not a whiteboard nod
 - **basis:** ST0086 design.md, Writers: `intent estate wip "<line>"` (a session with no board).
 - **owner wp:** WP-01
 - **recoverability:** reversible
-- **facade:** estate_wip
+- **facade:** estate::host_wip
 
 ### `estate prune`
 

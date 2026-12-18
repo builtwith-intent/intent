@@ -352,6 +352,8 @@ mod the_daemon_harness_can_restart;
 mod the_daemon_takes_the_backup_itself;
 #[path = "the_desk_reads_its_inbox_in_every_project.rs"]
 mod the_desk_reads_its_inbox_in_every_project;
+#[path = "the_estate_tools_answer_in_a_folder_in_no_project.rs"]
+mod the_estate_tools_answer_in_a_folder_in_no_project;
 #[path = "the_event_log_travels.rs"]
 mod the_event_log_travels;
 #[path = "the_first_hydrate_counts_what_it_wrote.rs"]

@@ -6406,7 +6406,7 @@
               "disposition_basis": "hv's ruling of 2026-10-26: the URL `--browser` opens, printed on stdout with one newline and nothing else, so it can be copied from the terminal into a second browser or piped. The page strips the token from the address bar on load, which stays, so the bar cannot be copied; Intent.app's Copy URL item runs this rather than composing the URL, so the URL has one builder. The URL carries the daemon's token in its fragment, because the page needs it to ask for anything: printing it is the operator's explicit request, it lands wherever the terminal's scrollback or a clipboard history keeps it, and `intentd` mints a new token at every start, which ends a printed URL's reach. It refuses as `--browser` does when no daemon is answering, opens no browser, and refuses beside `--browser` or `--format`. It is not offered over MCP: the token is the operator's to hand out, and an agent reads the answer itself."
             }
           ],
-          "facade": "estate_status",
+          "facade": "estate::host_status",
           "note": "**A FILE IT CANNOT READ IS A WARNING, NOT A FAILURE.** Each unreadable session file goes to stderr as `warning: <path> -- <why>` and the verb exits 0, because one malformed file says nothing about the other sessions; the json form carries the same entries under `unreadable`. A refusal (exit 1) is reserved for the estate itself being unreachable, such as no HOME."
         },
         {
@@ -6441,7 +6441,7 @@
               "disposition_basis": "The session defaults to `CLAUDE_CODE_SESSION_ID`, read through the one confined reader `render::pickup_session`, as `wb pickup --session` does. The MCP tool takes the same default from its own process, which Claude Code starts with that variable set, so the tool carries no session parameter an agent could misname."
             }
           ],
-          "facade": "estate_wip"
+          "facade": "estate::host_wip"
         },
         {
           "path": "estate prune",
@@ -6823,8 +6823,8 @@
                 "toggle": ["specifier"]
               },
               "value_facades": {
-                "list": "estate_todo",
-                "update": "estate_todo_update"
+                "list": "estate::host_todo",
+                "update": "estate::host_todo_update"
               },
               "value_read_or_mutate": {
                 "list": "read",
@@ -6913,7 +6913,7 @@
                 "watch": ["name"]
               },
               "value_facades": {
-                "show": "estate_inbox_show"
+                "show": "estate::host_inbox_show"
               },
               "value_read_or_mutate": {
                 "show": "read",

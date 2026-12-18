@@ -655,6 +655,9 @@ pub fn serve(
   path: &str,
   args: &Value,
 ) -> Result<Value, ServeError> {
+  if let Some(answered) = serve_host(path, args) {
+    return answered;
+  }
   let table = crate::dispatch::table();
   let Some((entry, verb)) = served_row(&table, path) else {
     return Err(ServeError::UnknownTool {
@@ -662,16 +665,146 @@ pub fn serve(
     });
   };
   let mut answered = tool_answer(f, ctx, path, args, &table, entry, verb)?;
+  name_written(&mut answered, entry, verb, path, || f.take_landed());
+  Ok(answered)
+}
+
+/// Whether a tool reads or writes the host and no project (issue Ie1d99a3):
+/// each tool of the `estate` family. Each one calls the `intentsvcs::estate`
+/// function that the CLI calls, so the server answers it with no project, and
+/// it answers in a folder that is in no project, eg the Desk's.
+///
+/// **THE FAMILY, NOT THE `--project` REFUSAL.** A seat's own writes, eg
+/// `wb announce`, refuse `--project` too, and they act in the project of the
+/// folder that the server runs in.
+fn host_tool(path: &str) -> bool {
+  path.split(' ').next() == Some("estate")
+}
+
+/// Answer one tool of the `estate` family, which reads or writes the host,
+/// with no project and no facade, or `None` for a tool that needs a project. The row and the arguments are
+/// checked as [`serve`] checks them. A write names what it wrote, and a write
+/// to the host leaves no file that an agent commits.
+pub fn serve_host(path: &str, args: &Value) -> Option<Result<Value, ServeError>> {
+  if !host_tool(path) {
+    return None;
+  }
+  let table = crate::dispatch::table();
+  let Some((entry, verb)) = served_row(&table, path) else {
+    return Some(Err(ServeError::UnknownTool {
+      path: path.to_string(),
+    }));
+  };
+  let empty = Map::new();
+  Some(
+    checked_args(path, args, &table, entry, verb, &empty)
+      .and_then(|map| host_answer(path, args, map))
+      .map(|mut answered| {
+        name_written(
+          &mut answered,
+          entry,
+          verb,
+          path,
+          intentsvcs::facade::Written::default,
+        );
+        answered
+      }),
+  )
+}
+
+/// One host tool's answer ([`host_tool`]). **THE ESTATE IS THE HOST**
+/// (ST0086): each arm calls the `intentsvcs::estate` function that the CLI
+/// calls, so the answer is the same in every folder. Each refusal keeps its
+/// remedy, through [`FacadeError`] as a facade arm's does.
+fn host_answer(path: &str, args: &Value, map: &Map<String, Value>) -> Result<Value, ServeError> {
+  use intentsvcs::estate;
+  match path {
+    // `estate status` answers the reader's value whole -- the same
+    // serialisation the CLI's `--format json` prints -- so an agent and the
+    // page read one contract.
+    "estate status" => Ok(json!(estate::host_status().map_err(FacadeError::from)?)),
+    "estate wip" => {
+      let line = opt_s(path, map, "line")?;
+      let clear = opt_b(path, map, "clear")?;
+      let line = match (line, clear) {
+        (Some(_), true) => {
+          return Err(args_err(
+            path,
+            "give `line` to set the WIP line, or `clear` alone to remove it, not both".to_string(),
+          ));
+        }
+        (None, false) => {
+          return Err(args_err(
+            path,
+            "nothing to write: give `line`, or `clear: true` to remove this session's WIP line"
+              .to_string(),
+          ));
+        }
+        (line, _) => line,
+      };
+      // The server runs as the session's child and carries its id (measured
+      // 2026-10-24 on every running `intent mcp`), so the tool takes no session
+      // parameter an agent could misname.
+      let Some(session) = crate::render::pickup_session(None) else {
+        return Err(args_err(
+          path,
+          "this server runs in no Claude Code session, so there is no session to write a WIP line for".to_string(),
+        ));
+      };
+      Ok(json!(
+        estate::host_wip(&session, line).map_err(FacadeError::from)?
+      ))
+    }
+    // `estate todo`'s two tools (STae4f787/2a5d). `list` answers the view
+    // whole, the same serialisation the CLI's `--json` prints. `update` writes
+    // the view as the session this server runs in, which must hold the Desk,
+    // and takes no session parameter, as `estate wip` takes none.
+    "estate todo list" => Ok(json!(estate::host_todo().map_err(FacadeError::from)?)),
+    "estate todo update" => {
+      let Some(session) = crate::render::pickup_session(None) else {
+        return Err(args_err(
+          path,
+          "this server runs in no Claude Code session, so no session here can hold the Desk to write the view".to_string(),
+        ));
+      };
+      Ok(json!(
+        estate::host_todo_update(&session).map_err(FacadeError::from)?
+      ))
+    }
+    // `estate inbox`'s one tool (issue I0cc4fbb): `show`, a bounded read,
+    // answers the object that the CLI's `--json` prints. `watch` never
+    // returns, so it has no tool.
+    "estate inbox show" => {
+      let name = str_arg(args, "name", path)?;
+      Ok(json!(
+        estate::host_inbox_show(name).map_err(FacadeError::from)?
+      ))
+    }
+    _ => Err(ServeError::UnknownTool {
+      path: path.to_string(),
+    }),
+  }
+}
+
+/// Put `written` beside the answer of a write that is not a board verb, the
+/// rule that [`serve`] states (issue 0624). `written` is read only for such a
+/// write.
+fn name_written(
+  answered: &mut Value,
+  entry: &Entry,
+  verb: Option<&str>,
+  path: &str,
+  written: impl FnOnce() -> intentsvcs::facade::Written,
+) {
   if entry.read_or_mutate_of(verb) == "mutate"
     && !path.starts_with("wb ")
-    && let Value::Object(fields) = &mut answered
+    && let Value::Object(fields) = answered
   {
     fields.insert(
       "written".to_string(),
-      intentsvcs::facade::written_json(&f.take_landed()),
+      intentsvcs::facade::written_json(&written()),
     );
   }
-  Ok(answered)
 }
 
 /// The row a tool path is served from, and the verb when the path fills a
@@ -705,8 +838,24 @@ fn tool_answer(
   verb: Option<&str>,
 ) -> Result<Value, ServeError> {
   let empty = Map::new();
+  let map = checked_args(path, args, table, entry, verb, &empty)?;
+  tool_arm(f, ctx, path, args, table, map)
+}
+
+/// One call's arguments, checked as every tool's are, with or without a
+/// project: an object or nothing, no parameter that the tool does not take,
+/// and no root-level parameter given without the one that lifts its refusal.
+/// `empty` stands for a call with no arguments.
+fn checked_args<'a>(
+  path: &str,
+  args: &'a Value,
+  table: &Table,
+  entry: &Entry,
+  verb: Option<&str>,
+  empty: &'a Map<String, Value>,
+) -> Result<&'a Map<String, Value>, ServeError> {
   let map: &Map<String, Value> = match args {
-    Value::Null => &empty,
+    Value::Null => empty,
     Value::Object(m) => m,
     other => {
       return Err(args_err(
@@ -750,7 +899,18 @@ fn tool_answer(
       return Err(args_err(path, refusal.words(path, &id)));
     }
   }
+  Ok(map)
+}
 
+/// The arm that answers one checked call, against an open facade.
+fn tool_arm(
+  f: &mut Facade,
+  ctx: &FacadeContext,
+  path: &str,
+  args: &Value,
+  table: &Table,
+  map: &Map<String, Value>,
+) -> Result<Value, ServeError> {
   match path {
     // ----- steel threads -----
     "st new" => {
@@ -1663,62 +1823,6 @@ fn tool_answer(
       let mut picked = json!(f.wb_pickup(node, session.as_deref(), focus, all)?);
       picked["notes"] = intentsvcs::facade::notes_json(&f.take_notes());
       Ok(picked)
-    }
-    // **THE ESTATE IS THE HOST, AND THE FACADE ONLY DELEGATES** (ST0086): the
-    // answer is the same from any project this server runs in. `estate status`
-    // answers the reader's value whole -- the same serialisation the CLI's
-    // `--format json` prints -- so an agent and the page read one contract.
-    "estate status" => Ok(json!(f.estate_status()?)),
-    "estate wip" => {
-      let line = opt_s(path, map, "line")?;
-      let clear = opt_b(path, map, "clear")?;
-      let line = match (line, clear) {
-        (Some(_), true) => {
-          return Err(args_err(
-            path,
-            "give `line` to set the WIP line, or `clear` alone to remove it, not both".to_string(),
-          ));
-        }
-        (None, false) => {
-          return Err(args_err(
-            path,
-            "nothing to write: give `line`, or `clear: true` to remove this session's WIP line"
-              .to_string(),
-          ));
-        }
-        (line, _) => line,
-      };
-      // The server runs as the session's child and carries its id (measured
-      // 2026-10-24 on every running `intent mcp`), so the tool takes no session
-      // parameter an agent could misname.
-      let Some(session) = crate::render::pickup_session(None) else {
-        return Err(args_err(
-          path,
-          "this server runs in no Claude Code session, so there is no session to write a WIP line for".to_string(),
-        ));
-      };
-      Ok(json!(f.estate_wip(&session, line)?))
-    }
-    // `estate todo`'s two tools (STae4f787/2a5d). `list` answers the view
-    // whole, the same serialisation the CLI's `--json` prints. `update` writes
-    // the view as the session this server runs in, which must hold the Desk,
-    // and takes no session parameter, as `estate wip` takes none.
-    "estate todo list" => Ok(json!(f.estate_todo()?)),
-    // `estate inbox`'s one tool (issue I0cc4fbb): `show`, a bounded read,
-    // answers the object that the CLI's `--json` prints. `watch` never
-    // returns, so it has no tool.
-    "estate inbox show" => {
-      let name = str_arg(args, "name", path)?;
-      Ok(json!(f.estate_inbox_show(name)?))
-    }
-    "estate todo update" => {
-      let Some(session) = crate::render::pickup_session(None) else {
-        return Err(args_err(
-          path,
-          "this server runs in no Claude Code session, so no session here can hold the Desk to write the view".to_string(),
-        ));
-      };
-      Ok(json!(f.estate_todo_update(&session)?))
     }
     "wb touch" => {
       let node = str_arg(args, "node", path)?;

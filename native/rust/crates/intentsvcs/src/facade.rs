@@ -11518,70 +11518,10 @@ impl Facade {
     )?)
   }
 
-  /// The host's estate (ST0086): every Claude Code session on it, joined to
-  /// the project and node each stands in. Not this project's alone, so it
-  /// reads the operator's directories and never this facade's store.
-  pub fn estate_status(&self) -> Result<crate::estate::EstateStatus, FacadeError> {
-    Ok(crate::estate::host_status()?)
-  }
-
-  /// Writes the session's WIP line on the estate, or with `None` removes it.
-  pub fn estate_wip(
-    &self,
-    session_id: &str,
-    line: Option<&str>,
-  ) -> Result<crate::estate::WipWritten, FacadeError> {
-    Ok(crate::estate::host_wip(session_id, line)?)
-  }
-
-  /// Declares a census class, or changes its pattern, and answers the watch
-  /// file it wrote. The next tick counts the class.
-  pub fn estate_census_watch(
-    &self,
-    class: &str,
-    pattern: &str,
-  ) -> Result<std::path::PathBuf, FacadeError> {
-    Ok(crate::estate::host_census_watch(class, pattern)?)
-  }
-
-  /// Removes a census class; the answer says whether one was declared.
-  pub fn estate_census_unwatch(&self, class: &str) -> Result<bool, FacadeError> {
-    Ok(crate::estate::host_census_unwatch(class)?)
-  }
-
-  /// Keeps the plan usage a statusline input carries, from `text`, the JSON
-  /// Claude Code hands a statusline command on stdin, whole and unchanged.
-  /// An input with no `rate_limits` writes nothing and answers `None`.
-  pub fn estate_statusline_report(
-    &self,
-    text: &str,
-  ) -> Result<Option<std::path::PathBuf>, FacadeError> {
-    Ok(crate::estate::host_statusline_report(text)?)
-  }
-
-  /// The estate's todo view (STae4f787), read now from this host's project
-  /// registry. It writes nothing.
-  pub fn estate_todo(&self) -> Result<crate::estate::todo::EstateTodo, FacadeError> {
-    Ok(crate::estate::host_todo()?)
-  }
-
-  /// The estate's inbox for `name` (issue I0cc4fbb), read now from this
-  /// host's project registry. It writes nothing.
-  pub fn estate_inbox_show(
-    &self,
-    name: &str,
-  ) -> Result<crate::estate::inbox::InboxShow, FacadeError> {
-    Ok(crate::estate::host_inbox_show(name)?)
-  }
-
-  /// Writes the estate's todo view for the session `session_id`, which must
-  /// hold the Desk.
-  pub fn estate_todo_update(
-    &self,
-    session_id: &str,
-  ) -> Result<crate::estate::todo::Updated, FacadeError> {
-    Ok(crate::estate::host_todo_update(session_id)?)
-  }
+  // NO ESTATE METHODS HERE (issue Ie1d99a3). The estate is the host (ST0086),
+  // and a facade is an open project. The estate's doors are the
+  // `crate::estate::host_*` functions, which need no project, and the CLI and
+  // MCP call them directly, so that an estate verb answers in any folder.
 
   pub fn boards(&self) -> Result<Vec<Board>, FacadeError> {
     self.store.hydrate_boards().map_err(FacadeError::Store)

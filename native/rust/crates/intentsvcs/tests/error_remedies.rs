@@ -42,12 +42,14 @@ fn provoked_errors() -> Vec<(&'static str, FacadeError)> {
     facade.st_show("ST9999").expect_err("no such thread"),
   )];
   // A session id that would name a path is refused before anything is read
-  // or written, so the estate door is provokable by a bad call.
+  // or written, so the estate door is provokable by a bad call. The estate's
+  // doors are `intentsvcs::estate`'s, which need no project (issue Ie1d99a3),
+  // and a caller gets their refusal as `FacadeError::Estate`, as MCP does.
   out.push((
     "a path as an estate session id",
-    facade
-      .estate_wip("../x", Some("a line"))
-      .expect_err("not a session id"),
+    FacadeError::from(
+      intentsvcs::estate::host_wip("../x", Some("a line")).expect_err("not a session id"),
+    ),
   ));
   // A Team Profile the install does not ship is refused by name (ST0092
   // WP-02, INV-04), before any profile is read.
@@ -79,21 +81,21 @@ fn provoked_errors() -> Vec<(&'static str, FacadeError)> {
   ));
   out.push((
     "a path as a census class",
-    facade
-      .estate_census_watch("../x", "claude")
-      .expect_err("not a class name"),
+    FacadeError::from(
+      intentsvcs::estate::host_census_watch("../x", "claude").expect_err("not a class name"),
+    ),
   ));
   out.push((
     "a census pattern that is not a regex",
-    facade
-      .estate_census_watch("agents", "(")
-      .expect_err("not a regex"),
+    FacadeError::from(
+      intentsvcs::estate::host_census_watch("agents", "(").expect_err("not a regex"),
+    ),
   ));
   out.push((
     "a statusline input that is not JSON",
-    facade
-      .estate_statusline_report("not json")
-      .expect_err("not JSON"),
+    FacadeError::from(
+      intentsvcs::estate::host_statusline_report("not json").expect_err("not JSON"),
+    ),
   ));
   // Reachable by a bad CALL since `Facade::schema` landed -- before it, the
   // variant existed and nothing on the facade raised it, so its exemption

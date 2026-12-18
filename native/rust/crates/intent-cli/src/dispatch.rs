@@ -331,8 +331,10 @@ pub struct Entry {
   /// row is missing it. serde can only say that something was.
   #[serde(default)]
   pub recoverability: Option<String>,
-  /// The one `Facade` method that serves this row on the MCP surface --
-  /// declared by the AC-09.6 read (2026-08-30) for every exposed row with a
+  /// What serves this row on the MCP surface: the one `Facade` method, or for
+  /// a row of the estate, which is the host, the `intentsvcs::estate`
+  /// function, named `estate::host_<name>` (issue Ie1d99a3). The AC-09.6 read
+  /// (2026-08-30) declared it for every exposed row with a
   /// clean single door, AHEAD of the WP-09 generator that consumes it, which
   /// is the same order `exposed_on_mcp` itself arrived in. `None` on a row
   /// still being decided: a facade gap, a namespace, an unwired row, or a
@@ -424,8 +426,9 @@ pub struct Arg {
   /// none. `check_vocabularies` holds it to the checks `value_flags` meets.
   #[serde(default)]
   pub value_args: std::collections::BTreeMap<String, Vec<String>>,
-  /// The facade method each verb serves through on MCP, keyed by the verb
-  /// (ST0092 WP-02, ic's ruling of 2026-11-10). An exposed row with a valued
+  /// What serves each verb on MCP, keyed by the verb: a facade method, or for
+  /// a row of the estate its `estate::host_<name>` function (ST0092 WP-02,
+  /// ic's ruling of 2026-11-10; issue Ie1d99a3). An exposed row with a valued
   /// slot publishes one tool per verb, and a verb with no entry here is the
   /// same refusal as an exposed row with no `facade`, unless
   /// [`value_withheld`](Self::value_withheld) declares the verb.
