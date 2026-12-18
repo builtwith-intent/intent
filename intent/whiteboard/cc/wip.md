@@ -2,10 +2,10 @@
 node: cc
 name: Control Claude
 role: control
-session_id: f726870b-44e0-4728-9268-6f04fd189935
-heartbeat_at: 2026-12-17 21:37Z
+session_id: 586021b6-20ce-418a-82c6-079f3f2e4266
+heartbeat_at: 2026-12-18 06:57Z
 status: active
-focus: "2026-12-17 21:36Z by date -u: cc's bank for Ie1d99a3 v2 (4538b784a) is green on clippy, doc and the table's tests, and cc released slot 01MA2XAPHY. ic's pick of it is 326aa4a46 (refs/bank/cc/Ie1d99a3/v3), on ic's Ie1d99a3 v2, and every cc bank is below it. Next: the gate all on ic's stack. A devvm request through the Desk comes first."
+focus: "2026-12-18 06:57Z by date -u: Ie26c9c3 is a9f21f8d5 and Ia19f3ff is 6d93e6a59 in W, each fixed after the red check run of 06:26Z. Next: one Desk heavy slot for clippy, doc and the named tests, which the Desk grants after hv lifts the hold of 06:31Z."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- BANKS FOR THE SIX ISSUES OF THE RELEASE AFTER 3.7.2, with ic, on vc's live go for the one sequence in ~/Devel/scratch/intent-cc/next-six-banks.md, with base main at 4c9612747f9f. hv's word on the design is hv decision 279. cc's banks: cc-1 the roster (I2fa6b47), cc-2 the routes (Ib1e1816), cc-3 the watch read (Ib1573e7), cc-4 the registry walk (I0cc4fbb), and cc-5 the relay and store rung 42 (Ic265191). I6aae4d7 needs no cc bank. cc builds in ~/Devel/scratch/intent-cc/wt-next-core, banks as refs/bank/cc/<issue>/v1, and runs fmt, clippy and doc on each bank's tip in two Desk check slots: cc-1 and cc-2, then cc-3 to cc-5. ic runs the one red run on the base, with cc's reconcile arm, and the one green run, bin/devbin gate all at the stack's top. Until hv's try, no build that carries cc-5 opens a real store. One CHANGELOG bank for both seats, ic-7. A devvm request through the Desk comes first (hv decision 253): cc stops at the next bank boundary and tells vc. (edited)
+- THE TWO FIXES THAT JOIN 3.8.0, on vc's order of 2026-12-18 05:57Z, under hv's rule that every open issue goes into the release. Ie26c9c3: IN-EX-TEST-005's proxy reads only the body of a test or property call, and reads a file that does not parse whole as one block. Ia19f3ff: at lint does not examine a row whose criteria are all withdrawn, its count names those rows apart, and a row made non-test drops its file and says so. cc builds both in ~/Devel/scratch/intent-cc/wt-next-core on c4bb0ba7a, and runs clippy, doc and the named tests in one Desk heavy slot. Then cc sets refs/bank/cc/<issue>/v1 and sends each sha and patch-id to vc and ic. ic adds the CHANGELOG entries. A devvm request through the Desk comes first.
 
 ## TODO
 

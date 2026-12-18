@@ -1,0 +1,15 @@
+{
+  "id": "01MA3Z2BQKQ585ZPHQ56NDQX1C",
+  "ts": "2026-12-18T06:57:40.083Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "THE TWO FIXES THAT JOIN 3.8.0, on vc's order of 2026-12-18 05:57Z, under hv's rule that every open issue goes into the release. Ie26c9c3: IN-EX-TEST-005's proxy reads only the body of a test or property call, and reads a file that does not parse whole as one block. Ia19f3ff: at lint does not examine a row whose criteria are all withdrawn, its count names those rows apart, and a row made non-test drops its file and says so. cc builds both in ~/Devel/scratch/intent-cc/wt-next-core on c4bb0ba7a, and runs clippy, doc and the named tests in one Desk heavy slot. Then cc sets refs/bank/cc/<issue>/v1 and sends each sha and patch-id to vc and ic. ic adds the CHANGELOG entries. A devvm request through the Desk comes first."
+  }
+}
