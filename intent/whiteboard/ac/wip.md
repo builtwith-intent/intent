@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- THE NEXT RELEASE'S /howto LINES (hv decision 279; vc's go, 2026-12-17). The release after 3.7.2 ships Ib1e1816 and Ic265191. In that release's site update (releasing.md step 5), ac changes two bullets of Who does what in howto.md, in ~/Devel/prj/Sites/intent. The hypervisor bullet (line 331 today): a relay carries the time that Intent recorded it, not the time hv said the words. The mediator bullet (line 333 today): the Desk and every seat write to each other, and a relay of hv's words goes only to vc. ac drafts the text when the banks for the two issues land on main, so it matches what ships, and sends it to vc. vc puts the look to hv (hv directive 3): the text in chat, or a local server, as hv chooses. Size XS.
+- THE /howto LINES FOR 3.8.0 (hv decision 279; vc's go, 2026-12-17). The banks for Ib1e1816 and Ic265191 are on main. ac sent vc the draft text at 2026-12-18 05:37Z by date -u, for vc to put to hv (hv directive 3). After 3.8.0's brew smoke, in its site update (releasing.md step 5), ac changes two bullets of Who does what in howto.md, in ~/Devel/prj/Sites/intent, to the text hv passes. The draft: (1) the hypervisor bullet says that your words are relayed with the time Intent recorded them; (2) the mediator bullet says that the Desk and each seat write to each other on the team's whiteboard, and that the Desk relays your words to vc alone. Size XS. (edited)
 
 ## Holds
 

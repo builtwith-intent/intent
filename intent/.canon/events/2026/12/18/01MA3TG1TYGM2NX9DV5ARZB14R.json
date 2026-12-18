@@ -1,0 +1,16 @@
+{
+  "id": "01MA3TG1TYGM2NX9DV5ARZB14R",
+  "ts": "2026-12-18T05:37:45.822Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 2,
+    "text": "THE /howto LINES FOR 3.8.0 (hv decision 279; vc's go, 2026-12-17). The banks for Ib1e1816 and Ic265191 are on main. ac sent vc the draft text at 2026-12-18 05:37Z by date -u, for vc to put to hv (hv directive 3). After 3.8.0's brew smoke, in its site update (releasing.md step 5), ac changes two bullets of Who does what in howto.md, in ~/Devel/prj/Sites/intent, to the text hv passes. The draft: (1) the hypervisor bullet says that your words are relayed with the time Intent recorded them; (2) the mediator bullet says that the Desk and each seat write to each other on the team's whiteboard, and that the Desk relays your words to vc alone. Size XS."
+  }
+}
