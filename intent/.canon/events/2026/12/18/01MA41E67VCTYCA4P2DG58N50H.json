@@ -1,0 +1,16 @@
+{
+  "id": "01MA41E67VCTYCA4P2DG58N50H",
+  "ts": "2026-12-18T07:39:04.827Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 193,
+    "text": "The three fixes that join 3.8.0 (vc's orders, 2026-12-18): Ie26c9c3, where the critic's IN-EX-TEST-005 proxy reads only test and property blocks; Ia19f3ff, where at lint, the close gate and doctor leave out a row whose criteria are all withdrawn, and at edit --kind non-test clears the file; and I73dd951, where intent upgrade gives upgrade.paths each run's time. The gate all at 39039ecc8 (cc's first two banks, dc's pages, ic's CHANGELOG bank) is green, and Part A with A5 and A6 passes on its pair; vc lands nothing on it. Next: cc's I73dd951 bank on 6d93e6a59; dc's pages, moved or made again; ic's CHANGELOG bank with the three entries, drafted at ~/Devel/scratch/intent-ic/after-372/held/ic-8-draft.md; one gate all at that top in a Desk heavy slot; vc lands the three fixes and the CHANGELOG bank. Then ic sets PROVEN in the try script to that green commit."
+  }
+}
