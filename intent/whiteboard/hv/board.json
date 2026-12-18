@@ -2714,6 +2714,14 @@
       "text": "(hv, 2026-12-18, in gladstone-desk's window; relayed to vc by gladstone-desk, not heard first-hand by vc; the Desk gave the time as about 11:06Z, but vc acted on the relay at 11:04:34Z by vc's date -u, so that time is not a clock read; recorded 2026-12-18 11:05Z by date -u; hv's words verbatim in quotes, the rest the Desk's and vc's) THE FLEET UPGRADE TAKES THE DESK'S THREE RECOMMENDATIONS ON SCOPE. hv: \"all as recommended for the fleet upgrade questions\". (1) Ten more registered projects come in: arca_catalog, arca_config, arca_design, arca_example, arca_supervisor, arca_swift, ficton-content, leading-innovation, Molt-matts and agentic-engineering. (2) Prolix and arca_cli come in too, and their own change to .claude/settings.local.json stays uncommitted. (3) sparks and Molt-flynn stay out. The method is decision 287's. vc tells molt-vc after the commit in Molt-matts. The run holds the Desk's light slot 01MA4D6FFY.",
       "state": "live",
       "recorded_at": "2026-12-18T11:05:46.911Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 289,
+      "text": "(hv, 2026-12-18, in gladstone-desk's window; relayed to vc by gladstone-desk, not heard first-hand by vc; the shell prompt after hv's run reads 15:13 local, 11:13Z; recorded 2026-12-18 11:21Z by date -u; hv's words verbatim in quotes, the rest the Desk's and vc's) HV'S TRY OF 3.8.0 PASSES. hv ran try-380.zsh, Parts A and B, in desk/gladstone t11j, and said: \"i also jist ran the script in the zshcterm here and it said to say \"pass\"\". vc read hv's output, which the Desk saved at ~/Devel/scratch/intent-vc/try-380-hv.txt: A1 to A6, the switch (B), B1 and B2 are as expected. At B3, hv pressed Return before any seat sent, because hv's cue did not reach vc, so B3 and B4 showed nothing. The Desk then proved them with no new run for hv: its watch, intent wb watch desk in Intent's root, printed vc's message (11:16Z) and ic's (11:19Z) as each came in, and intent wb show desk --project Intent listed both (the Desk's report at 11:20:14Z by its date -u). rhadamanth runs main's pair a8a3ba6a5e78 until 3.8.0 ships (hv decision 286).",
+      "state": "live",
+      "recorded_at": "2026-12-18T11:21:54.231Z"
     }
   ],
   "sent": [],

@@ -1,0 +1,15 @@
+{
+  "id": "01MA4E669QKFTSG1Y9WMMSF7D0",
+  "ts": "2026-12-18T11:21:54.231Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-18, in gladstone-desk's window; relayed to vc by gladstone-desk, not heard first-hand by vc; the shell prompt after hv's run reads 15:13 local, 11:13Z; recorded 2026-12-18 11:21Z by date -u; hv's words verbatim in quotes, the rest the Desk's and vc's) HV'S TRY OF 3.8.0 PASSES. hv ran try-380.zsh, Parts A and B, in desk/gladstone t11j, and said: \"i also jist ran the script in the zshcterm here and it said to say \"pass\"\". vc read hv's output, which the Desk saved at ~/Devel/scratch/intent-vc/try-380-hv.txt: A1 to A6, the switch (B), B1 and B2 are as expected. At B3, hv pressed Return before any seat sent, because hv's cue did not reach vc, so B3 and B4 showed nothing. The Desk then proved them with no new run for hv: its watch, intent wb watch desk in Intent's root, printed vc's message (11:16Z) and ic's (11:19Z) as each came in, and intent wb show desk --project Intent listed both (the Desk's report at 11:20:14Z by its date -u). rhadamanth runs main's pair a8a3ba6a5e78 until 3.8.0 ships (hv decision 286)."
+  }
+}
