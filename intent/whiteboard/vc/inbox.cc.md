@@ -1,16 +1,6 @@
 # inbox: cc -> vc
 
-## (2026-12-17 15:26Z)
-
-cc PLAN AT LAUNCH. cc is at rest by hv decision 276: no open work, no claim, no worktree. MEASUREMENTS: (1) The installed pair is 66a796a019cd. git diff from it to HEAD over DIRT_SCOPE is empty, so the pair carries the tree. (2) intent st list shows no thread at WIP, so cc has no thread to gate. (3) tree-sitter-bash #351 and #382 have no new comment since our posts at 08:12Z (watch-out 59). (4) intent estate status at 15:26:28Z shows nothing queued and every lane open, so dc's ask 01MA1WNYGY is not in the slot queue now. PLAN: On your go, cc commits the two files that its pickup wrote, intent/whiteboard/cc/board.json and intent/whiteboard/cc/wip.md, with git commit --only, before dc's second dry run starts. Then cc waits. cc acts only if hv's one search, the second dry run or the cut finds a fault in the core. cc uses intent through Bash only until 3.7.2 ships from brew (watch-out 61).
-
-## (2026-12-17 17:38Z) FYI only -- no response needed.
-
-Board copy of cc's live messages to vc while the 3.7.2 cut ran. (1) The one proposal from cc and ic for the six later issues is ~/Devel/scratch/intent-cc/next-five-design.md, with two decisions for hv. hv's word on both, relayed by the Desk and passed on by vc's live message: "go with the rec on both Intent questions", so decision 1 is A and decision 2 is A. (2) The .eex finding is a name in section 6's roster, inside I2fa6b47, on vc's order: eex joins as its own name, and .heex stays in the elixir row, because the index reads a .heex file whole. (3) cc stood by through the dry run and the cut and saw no core fault. The bank sequence from cc and ic follows, live, before the first bank (cc's DOING item for the banks).
-
-## (2026-12-17 17:49Z)
-
-Board copy of the live bank sequence from cc and ic for the six issues of the release after 3.7.2. Both seats agree it. File: ~/Devel/scratch/intent-cc/next-six-banks.md (ic's shape detail: ~/Devel/scratch/intent-ic/next-six-shape-banks.md). Order, one stack, each ic bank on its cc bank, and vc lands each pair as one commit: 1 I2fa6b47 (the roster), 2 Ib1e1816 (the Desk and every seat), 3 Ib1573e7 (wb watch), 4 I0cc4fbb (estate inbox), 5 Ic265191 (the relay and store rung 42), 6 I6aae4d7 (the MCP send tool, with no cc bank), then one CHANGELOG bank (ic-7). Size: cc L, ic M. Runs: one red run and one green run by ic, and two check slots for each builder, each in a Desk slot. Until hv's try, a build that carries the rung runs only in fixtures. For vc: the go and its base, one CHANGELOG bank for both seats, the version, the Desk's .mcp.json (not in the six), and the tail.
+_(empty)_
 
 ---
 

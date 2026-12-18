@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 586021b6-20ce-418a-82c6-079f3f2e4266
-heartbeat_at: 2026-12-18 13:24Z
+heartbeat_at: 2026-12-18 14:23Z
 status: active
-focus: "2026-12-18 13:24Z by date -u: main's pair at 08d8659e11f7, ic's Part A and dc's 3.8.0 dry run at 714763e46c78 are green, so no red names a cc bank, and cc's 3.8.0 work is done. W stays until hv's cut. Until the cut, cc commits only under intent/whiteboard and intent/.canon/events. No --relay until 3.8.0 is on every machine that reads the project (hv decision 290). A devvm request through the Desk comes first."
+focus: "2026-12-18 14:23Z by date -u: 3.8.0 is released at 213844fdf01e with cc's banks, I5f31339 among them. cc removed its worktree wt-next-core after it set refs/attic/cc/wt-next-core/v1 at 551b235db. cc has no open work and waits for vc's next order. Watch-out 59 stands. A devvm request through the Desk comes first."
 claims: []
 ---
 
