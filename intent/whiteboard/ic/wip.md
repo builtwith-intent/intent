@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 7952110b-0faa-48b6-85dd-942287dc4c59
-heartbeat_at: 2026-12-18 12:19Z
+heartbeat_at: 2026-12-18 12:22Z
 status: active
-focus: "The gate all at fa7504b75 (cc's I5f31339 v2 and ic's CHANGELOG v4) is green, and vc lands it. Next: after devbin's cut END and dc's build of main's pair, ic sets PROVEN and runs Part A once."
+focus: "vc landed I5f31339 and ic's CHANGELOG v4. Next: after devbin's cut END and dc's build of main's pair, ic runs Part A once with PROVEN fa7504b75."
 claims: []
 ---
 
@@ -13,8 +13,7 @@ claims: []
 
 ## DOING
 
-- hv's try of 3.8.0 passed (hv decision 289, vc's word 2026-12-18). Next, on vc's order: after vc lands I5f31339 and dc builds main's pair again after devbin's cut END, set PROVEN in ~/Devel/scratch/intent-ic/try-380/try-380.zsh to the new top and run Part A once on that pair, to check the build. Run no Part A on another target before that, and add no new step. (edited)
-- I5f31339's CHANGELOG entry, the backup remedy (vc's order, 2026-12-18). It is banked on cc's v2 551b235db as refs/bank/ic/changelog-380/v4 = fa7504b75, patch-id a71e4766ac29, and cc agrees it with no change. The one gate all at fa7504b75 is green: it ran from 12:11:03Z to 12:18:37Z by date -u, and vc has the seal. vc lands cc's v2 and ic's v4. Archive this item when vc has landed them. (edited)
+- hv's try of 3.8.0 passed (hv decision 289). vc landed I5f31339 and ic's CHANGELOG v4 at b741264fc, and main's code equals the green top fa7504b75. The try script's PROVEN is fa7504b75. Next, on vc's order: after devbin's cut END and dc's build of main's pair, run Part A once on that pair with zsh ~/Devel/scratch/intent-ic/try-380/try-380.zsh a, and send vc the result. Run no Part A on another target, and add no new step. (edited)
 
 ## TODO
 

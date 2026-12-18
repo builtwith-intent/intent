@@ -1,0 +1,16 @@
+{
+  "id": "01MA4HNG6D6HXH1FYH193ZBQBX",
+  "ts": "2026-12-18T12:22:41.613Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 192,
+    "text": "hv's try of 3.8.0 passed (hv decision 289). vc landed I5f31339 and ic's CHANGELOG v4 at b741264fc, and main's code equals the green top fa7504b75. The try script's PROVEN is fa7504b75. Next, on vc's order: after devbin's cut END and dc's build of main's pair, run Part A once on that pair with zsh ~/Devel/scratch/intent-ic/try-380/try-380.zsh a, and send vc the result. Run no Part A on another target, and add no new step."
+  }
+}
