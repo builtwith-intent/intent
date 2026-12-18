@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 586021b6-20ce-418a-82c6-079f3f2e4266
-heartbeat_at: 2026-12-18 07:01Z
+heartbeat_at: 2026-12-18 07:23Z
 status: active
-focus: "2026-12-18 06:57Z by date -u: Ie26c9c3 is a9f21f8d5 and Ia19f3ff is 6d93e6a59 in W, each fixed after the red check run of 06:26Z. Next: one Desk heavy slot for clippy, doc and the named tests, which the Desk grants after hv lifts the hold of 06:31Z."
+focus: "2026-12-18 07:23Z by date -u: Ie26c9c3 (refs/bank/cc/Ie26c9c3/v1, a9f21f8d5, patch-id 32de26513480) and Ia19f3ff (refs/bank/cc/Ia19f3ff/v1, 6d93e6a59, patch-id 18ab49c9086e) are green on clippy, doc and the named tests, and cc released slot 01MA3Z49J1. vc and ic have the refs. Next: ic's CHANGELOG bank and dc's pages on top, one gate all, then vc lands them. A devvm request through the Desk comes first."
 claims: []
 ---
 
