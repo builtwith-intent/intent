@@ -104,13 +104,23 @@ Run the generators from the tree they describe, because they resolve the revisio
 
      Read each issue's landing commit, not its title. A change that a user can see gets an entry: a verb, a refusal or its remedy, a shipped guard's output, intentd, an MCP tool, or the formula and the cask under `packaging/homebrew/`. A change to CI, to tests or to `bin/.devbin` gets none, and so does an issue closed with no change. The list starts on the previous tag's day, so an issue closed that day can belong to the previous section: `git merge-base --is-ancestor <commit> "$(git describe --tags --abbrev=0)"` says which. Head the section `## [X.Y.Z] - in progress`, never with a typed date. Before the dry run, put the release's version in that heading, eg `## [3.7.2] - in progress`. Without it, the core's pre-flight refuses: "there is no ## [3.7.2] heading in CHANGELOG.md". The core's stamp dates the section, and the release object's notes are that section.
 
-3. Run `bin/devbin release vX.Y.Z --dry-run` and read every row. Then hv runs `bin/devbin release vX.Y.Z` and answers its one confirm step. The steps after the confirm, as the dry run names them:
+3. **First, bring the devbin kit to brew's devbin** (hv directive 7: "We should never cut a release on an outdated devbin."). The dry run and the cut run devbin's release core from this checkout's kit, `bin/devbin` and `bin/.devbin/lib/`. Read the kit's version and brew's:
+
+   ```
+     grep '^# devbin_version:' bin/.devbin/manifest.sha256
+     devbin --version
+   ```
+
+   `devbin --version` must name the brew tree, eg `devbin 0.1.43 (brew, <sha>)`: the upgrade copies from the devbin that `devbin use` names. When the kit is behind, run `bin/devbin upgrade` and read what it names. Commit the upgrade on its own, before the dry run, and never leave it for after the cut. A kit that changes after the dry run needs a new dry run.
+
+   Then run `bin/devbin release vX.Y.Z --dry-run` and read every row. Then hv runs `bin/devbin release vX.Y.Z` and answers its one confirm step. The steps after the confirm, as the dry run names them:
    - **stamp**: devbin's `version set`, then each `release.derived` line, `bin/devbin stamp config|lock|schema|cli|agents|upgrade|views` (bin/.devbin/cut/stamp). Each one prints the paths it wrote, and the release commit can hold them. A refusal gives a forward remedy: commit or set aside what it names, then run the same cut again.
    - **commit**: `release: vX.Y.Z`.
    - **legs**: the core pushes the release commit to `upstream` as `candidate/vX.Y.Z`. That push starts no workflow, so the core starts `tests.yml` there by `workflow_dispatch` (issue If9db915), and that run calls `rust.yml` and `linux-release.yml`. The pre-push hook asks a candidate push for no currency verdict (ST0091 WP-02). At the same time `release.gates` (`gate all`, `build all`, `test shell`) run in place in this checkout. A run fails if HEAD moves under it, or if the tree moves outside the paths that `release.unread` names. A board commit moves HEAD too, so no seat commits to main from a run's start to its end. They also run on each `release.legs` host (kovacs), in a worktree there at the release commit. A host that pre-flight cannot reach is named and recorded as not run. `gate all` (bin/.devbin/cut/gate) runs the contract and reference checks, every cargo step of `rust.yml` in a private worktree with issue 0481's one re-run of intentd's load-sensitive family, and on macOS the pair built at the release commit, its embedded source commit and its `intent doctor`. The core also runs `bin/devbin macos leg` at the release commit, which builds, signs, notarises and stages the pair and the app.
    - **tag, push**: an annotated `vX.Y.Z` at the release commit, then `main` and the tag to `local` and `upstream` only (`release.remotes`). The tag's push starts `tests.yml` again at the tag. The cut does not read that run.
    - **object**: the GitHub release, with the Linux packages that `linux-release.yml` built inside `tests.yml`'s run on the candidate (`release.assets.workflow`), and `SHA256SUMS` over every asset.
    - **after**: `bin/devbin cut publish`, then `bin/devbin brew smoke --at-tag`. These are step 4.
+
 4. The core runs its `after:` commands. `bin/devbin cut publish` (bin/.devbin/cut/publish) runs three steps in order and **stops at the first failure**. It builds and signs nothing.
    1. `bin/devbin macos publish` uploads the macOS assets that the macOS leg staged, then downloads them again and checks them against `SHA256SUMS.txt`.
    2. `bin/devbin release attach vX.Y.Z` uploads nothing that the release holds, and writes `SHA256SUMS` again, over the macOS assets too.
@@ -159,7 +169,7 @@ When the tap moves, on each machine: run `brew update` and `brew upgrade builtwi
 
 A command in a document is a claim. Check each one in the way its kind allows, and keep this list true when you change the page.
 
-- **Cheap and read-only: run it, and read what it printed.** Every `git describe`, `git show`, `git for-each-ref` and `grep`, both generators into scratch, `reference_current_check.sh`, the CHANGELOG listing, `bin/devbin preflight` and the dry run. `preflight lints` and the dry run run cargo, so each takes a cargo slot.
-- **Destructive, outward or one-shot: read it as control flow, not as lines.** `bin/devbin release vX.Y.Z`, `bin/devbin cut publish` and `cut tap`, the brew and app steps, and the site push.
+- **Cheap and read-only: run it, and read what it printed.** Every `git describe`, `git show`, `git for-each-ref` and `grep`, `devbin --version`, both generators into scratch, `reference_current_check.sh`, the CHANGELOG listing, `bin/devbin preflight` and the dry run. `preflight lints` and the dry run run cargo, so each takes a cargo slot.
+- **Destructive, outward or one-shot: read it as control flow, not as lines.** `bin/devbin release vX.Y.Z`, `bin/devbin cut publish` and `cut tap`, the kit's `bin/devbin upgrade`, the brew and app steps, and the site push.
 
 A pattern that reads generated output must match the rendered page, not the sentence as it reads in prose: the pages render a value as a table cell, with padding. Before you call a sweep of this page clean, list every line inside a code fence, so that the sweep sees each command.
