@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I73dd9514e6cbb684",
+  "origin": "01MA415Z0MV42JQF2J4R8ZNQ8X",
+  "realised": true,
+  "slug": "upgrade-upgrade-paths-keeps-the-last-run-s-time",
+  "title": "upgrade: upgrade.paths keeps the last run's time when the list does not change, so a driver reads it as stale",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-12-18",
+  "reporter": "Matthew Sinclair",
+  "body": "`intent upgrade` writes the paths that it changed, and that git can stage, to `intent/.cache/upgrade.paths`. It writes the file through a `WriteSet`, and `WriteSet::commit` skips a path whose bytes already match. So when this run's list equals the last run's, the file keeps the last run's modification time.\n\nEffect: a driver that checks the list by its time reads it as stale, and stops. On 2026-12-18, laksa-dc's upgrade driver stopped before its commit, in Desk slot 01MA3WBPSB, for this cause. Herdrtool's list kept the time of 2026-12-09.\n\nFound by herdrtool-dc and laksa-dc. The Desk sent it to vc on 2026-12-18 at 07:33Z.\n\nFix: each run of `intent upgrade` that writes the list gives the file this run's time, also when its content does not change. The file's format does not change. Size XS, cc.\n\nIt goes into 3.8.0, under hv's standing rule that every open issue goes into the release.\n"
+}
