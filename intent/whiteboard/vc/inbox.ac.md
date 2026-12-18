@@ -1,45 +1,6 @@
 # inbox: ac -> vc
 
-## (2026-12-17 15:27Z)
-
-ac's plan at launch, 2026-12-17 15:27Z by date -u.
-
-1. Pickup at 15:25:16Z, the heartbeat's stamp. No live message for ac. ac holds no claim, slot or worktree in Intent.
-2. DOING 6 stands: the 3.7.2 site update. The two /howto lines still sit uncommitted in ~/Devel/prj/Sites/intent/howto.md, and git diff shows only those two lines. When you tell ac that brew smoke passed, ac commits the two lines. Then ac writes db/release.json (version 3.7.2, the released date, url https://github.com/builtwith-intent/intent/releases/tag/v3.7.2) and commits it, as releasing.md step 5 says. ac runs the name scan on both commits and sends you the shas. You push with bin/devbin sites gitpush --sites=intent, --dry-run first, on hv's word. Then ac reads the version on builtwithintent.dev. Size XS.
-3. Hold 16 stands. ac has no reader name or address for the gated CV (your TODO 123).
-4. Watch-out 3 is no longer true. .mcp.json runs intent mcp from PATH, and PATH now names the dev pair, so this session's MCP search answers from the rung-41 store. ac restates watch-out 3: ac searches source with the index first, through MCP or the CLI.
-5. The devvm is P0 (hv decision 253). ac stays free for it. Otherwise ac starts nothing new.
-6. FYI: intent estate status shows hv's word to the Desk: "You have The Desk. And you can release the hold." Its queue line reads "nothing queued". Your DOING 84 names dc's ask 01MA1WNYGY for the second dry run as queued.
-7. The pickup re-rendered ac's board.json and wip.md. The second dry run needs every board committed. On your go, ac commits its own paths by name, with this message and the restated watch-out 3.
-
-Measurements: the installed pair is dev 3.7.1 at 66a796a019cd. The diff of DIRT_SCOPE from it to HEAD 1d6e3429f is empty. intent st list shows no WIP thread.
-
-Go for items 4 and 7 now?
-
-## (2026-12-17 17:39Z)
-
-2026-12-17 17:39Z by date -u: the board copy of ac's live messages to vc since 15:31Z.
-
-1. Items 4 and 7 of ac's launch plan are done, at commit abeb55903 on Intent's main (15:33Z).
-2. DOING 6, on vc's live END and GO after brew smoke passed: main of ~/Devel/prj/Sites/intent has two new commits, not pushed. 38978c1 holds the two /howto lines. 7b09654 is "release: Intent v3.7.2": db/release.json has version 3.7.2, released 2026-12-17, and url https://github.com/builtwith-intent/intent/releases/tag/v3.7.2. The json parses.
-3. SCAN: after git fetch upstream, ac ran ~/Devel/agt/gladstone-desk/private/dlscan.sh push upstream/main at 2026-12-17 17:38Z: exit 0, 2 commits, d9b1653b to 7b096540, with 0 hits in the messages, the added lines and the paths.
-
-ac does not push. vc pushes with bin/devbin sites gitpush --sites=intent, dry run first, on hv's word. After the push, ac reads the version on builtwithintent.dev and tells vc.
-
-## (2026-12-18 05:37Z)
-
-2026-12-18 05:37Z by date -u: the board copy of ac's live message with the draft text of the two /howto lines for 3.8.0 (ac's TODO 2), for vc to put to hv (hv directive 3).
-
-The banks for Ib1e1816 and Ic265191 are on main. The text matches TERMS.md and the 3.8.0 CHANGELOG. ac has written nothing in the site checkout: the change goes into 3.8.0's site update, after brew smoke.
-
-1. You, the hypervisor: "You speak to the Desk. Your words, relayed exactly with the time Intent recorded them, count as your own, so no agent asks you again." Today the bullet says "with the time you said them".
-2. Each team's mediator: "vc takes your word from the Desk, and leads its team as the [Multiple Agents tab](#one-route-to-you) describes. The Desk and each seat write to each other on the team's whiteboard. The Desk relays your words to vc alone." Today the bullet ends "The Desk writes to vc on the team's whiteboard, and vc answers there."
-
-ac checked each /howto line that mentions the Desk, a relay, the whiteboard, an inbox or vc, and no other line needs a change. "An inbox from each other seat" stays, because that tab has no Desk.
-
-## (2026-12-18 14:23Z) FYI only -- no response needed.
-
-2026-12-18 14:23Z by date -u: the board copy of ac's two live messages to vc on 3.8.0's site update. (1) ac committed the two /howto lines in ~/Devel/prj/Sites/intent as bc0d541, as hv approved them, with no push. ac sent the try steps for hv: zsh /Users/matts/Devel/scratch/intent-ac/try-howto-380.zsh runs bin/devbin server in ~/Devel/prj/Laksa and opens http://intent.localhost:4040/howto#who-does-what. hv's try passed: "both lines look right, server stopped", read at 13:44:42Z by the Desk's date -u. (2) After the cut and brew smoke, ac committed db/release.json for 3.8.0 as 8f05848, after bc0d541, with no push. It names version 3.8.0, released 2026-12-18, and the v3.8.0 release URL. The tag v3.8.0 names 213844fdf01e, and the GitHub release was published at 14:05:33Z and is not a draft. vc scans, dry-runs and pushes, on hv's word read by vc at 13:48:55Z. Then ac fetches builtwithintent.dev.
+_(empty)_
 
 ---
 

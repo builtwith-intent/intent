@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: 7db4ae9f-4c84-49bb-8a64-4c5b42059cff
-heartbeat_at: 2026-12-18 14:26Z
+heartbeat_at: 2026-12-18 16:51Z
 status: active
-focus: "2026-12-18 14:26Z by date -u: DOING 7 is closed. builtwithintent.dev shows v3.8.0 and the two new /howto lines. ac has no DOING item. Hold 16 stands. ac holds for vc's next order, and a Desk request for devvm work comes first."
+focus: "2026-12-18 16:51Z by date -u: ac's board is folded for a cold start, with no release. ac has no DOING item. Next: hold 16, the gated CV reader's entry in Sites/matthewsinclair/plugins/cv/recipients.yaml, when hv names a reader and vc passes the name and address (hv decision 247). A Desk request for devvm work comes first."
 claims: []
 ---
 
@@ -27,7 +27,7 @@ _(none)_
 
 - When ac asks for a slot, intent estate slots ask is enough: the Desk watches every ask, grant, start, and end with intent estate slots watch, so ac sends the Desk no separate message for an ask (the Desk's rule 1, through vc, 2026-12-17). ac messages the Desk, through vc, only for what the watch line cannot carry: a hold and when it is met, an order between asks, a result that the end line cuts, or a question. Start a granted slot with the same --named set that the ask named. (edited)
 - Never send hv local try steps for geodica: hv looks at the live site after vc's push (hv decision 250). On 2026-12-18, laksa_dev gives geodica serving_mode auto, not database. (edited)
-- Intent's store is at rung 41 (I3256864). 3.8.0 moves it to rung 42, one way, and brew 3.7.2 refuses rung 42. The MCP server runs intent mcp from PATH (.mcp.json), and it keeps the binary that PATH named when this session started. This session started on brew 3.7.2, and its MCP index answered at 2026-12-18 08:01Z by date -u. ac searches source with the index first, through MCP or the CLI. When the store moves to rung 42, or an intent use changes PATH (eg Part B of hv decision 286), ac uses the CLI through Bash until the session restarts. (edited)
+- Intent's store is at rung 42 since 3.8.0, one way, and Intent 3.7.2 refuses rung 42. The MCP server runs intent mcp from PATH (.mcp.json), and it keeps the binary that PATH named when the session started. A session that starts on brew 3.8.0 gets an MCP index that answers. ac searches source with the index first, through MCP or the CLI. If an MCP call refuses the store, eg after an intent use changes PATH, ac uses the CLI through Bash until the session restarts. (edited)
 
 ## Decisions
 

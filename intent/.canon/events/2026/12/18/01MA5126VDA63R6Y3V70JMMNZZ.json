@@ -1,0 +1,16 @@
+{
+  "id": "01MA5126VDA63R6Y3V70JMMNZZ",
+  "ts": "2026-12-18T16:51:47.051Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "watchout",
+    "seq": 3,
+    "text": "Intent's store is at rung 42 since 3.8.0, one way, and Intent 3.7.2 refuses rung 42. The MCP server runs intent mcp from PATH (.mcp.json), and it keeps the binary that PATH named when the session started. A session that starts on brew 3.8.0 gets an MCP index that answers. ac searches source with the index first, through MCP or the CLI. If an MCP call refuses the store, eg after an intent use changes PATH, ac uses the CLI through Bash until the session restarts."
+  }
+}
