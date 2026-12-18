@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 7952110b-0faa-48b6-85dd-942287dc4c59
-heartbeat_at: 2026-12-18 13:18Z
+heartbeat_at: 2026-12-18 14:23Z
 status: active
-focus: "Part A passed on main's pair at 08d8659e11f7, so ic's part of 3.8.0 is done. After hv's cut, ic removes its worktree (TODO 114)."
+focus: "3.8.0 is released at 213844fdf01e. ic's worktree is removed and kept at refs/attic/ic/wt-next-shape, and ic has no open work."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- After the 3.8.0 cut, remove ic's worktree ~/Devel/scratch/intent-ic/wt-next-shape with git worktree remove, after the checks that the whiteboard skill's folding rule names.
+_(none)_
 
 ## Holds
 
