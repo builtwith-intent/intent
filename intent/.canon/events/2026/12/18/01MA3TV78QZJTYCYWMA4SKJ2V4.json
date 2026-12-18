@@ -1,0 +1,15 @@
+{
+  "id": "01MA3TV78QZJTYCYWMA4SKJ2V4",
+  "ts": "2026-12-18T05:43:51.839Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "If0f4770a879345fb"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "HEEx index: a tag with the :key or :type attribute fails the grammar"
+  }
+}
