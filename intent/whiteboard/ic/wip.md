@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 7952110b-0faa-48b6-85dd-942287dc4c59
-heartbeat_at: 2026-12-18 11:42Z
+heartbeat_at: 2026-12-18 12:19Z
 status: active
-focus: "ic's CHANGELOG bank v4 for I5f31339 is on cc's green v2. Its one gate all waits for the Desk's grant, in the gap before devbin's cut."
+focus: "The gate all at fa7504b75 (cc's I5f31339 v2 and ic's CHANGELOG v4) is green, and vc lands it. Next: after devbin's cut END and dc's build of main's pair, ic sets PROVEN and runs Part A once."
 claims: []
 ---
 
@@ -14,7 +14,7 @@ claims: []
 ## DOING
 
 - hv's try of 3.8.0 passed (hv decision 289, vc's word 2026-12-18). Next, on vc's order: after vc lands I5f31339 and dc builds main's pair again after devbin's cut END, set PROVEN in ~/Devel/scratch/intent-ic/try-380/try-380.zsh to the new top and run Part A once on that pair, to check the build. Run no Part A on another target before that, and add no new step. (edited)
-- I5f31339's CHANGELOG entry, the backup remedy (vc's order, 2026-12-18). It is banked on cc's v2 551b235db, which is green, as refs/bank/ic/changelog-380/v4 = fa7504b75, patch-id a71e4766ac29, and cc agrees it with no change. v3 (9877f5a56) sits on cc's withdrawn v1 and is not used. The one gate all at fa7504b75 waits for the Desk's grant of ask 01MA4FAPTRCPMPPZN128CZ6EVW, in the gap between devbin's pc0143b END and devbin's cut. It must end within 15 minutes of its start: tell vc at once if it passes 12. (edited)
+- I5f31339's CHANGELOG entry, the backup remedy (vc's order, 2026-12-18). It is banked on cc's v2 551b235db as refs/bank/ic/changelog-380/v4 = fa7504b75, patch-id a71e4766ac29, and cc agrees it with no change. The one gate all at fa7504b75 is green: it ran from 12:11:03Z to 12:18:37Z by date -u, and vc has the seal. vc lands cc's v2 and ic's v4. Archive this item when vc has landed them. (edited)
 
 ## TODO
 
@@ -30,6 +30,7 @@ _(none)_
 - A bank that edits a file under intent/st/<ID>/ also carries that file's canon record under intent/.canon/records/<ID>/ (vc, 2026-12-08, when it landed WP 71b6eda4 at f19241706). The store re-renders the record when the bank is applied, and the commit gate refuses the commit as half-staged without it. dc's Ic77f9a1 bank is an example.
 - LINTS FOR A BANK (vc, read 2026-12-10 14:26Z by date -u): the five checks (clippy, panics, ownership, doc, format) cover a bank that does not touch the intentd crate, because ownership compiles intentd's binary. For a bank that touches intentd, run all six: bin/devbin preflight lints.
 - SLOT ASKS (the Desk's rule (1), changed 2026-12-17 on the Desk's word, vc's FYI): the Desk watches every slot request with intent estate slots watch. After intent estate slots ask, send the Desk no message. Message the Desk, through vc, only for what the watch line cannot carry: a hold and when it is met, an order between asks, a result that the end line cuts, or a question.
+- hv decision 290 (relayed by vc, 2026-12-18): nobody uses --relay until 3.8.0 is on every machine that reads the project. Until then, send a seat's request for hv to vc as a plain message.
 
 ## Decisions
 

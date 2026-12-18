@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "7952110b-0faa-48b6-85dd-942287dc4c59",
-    "heartbeat_at": "2026-12-18T11:42:22.708Z",
+    "heartbeat_at": "2026-12-18T12:19:06.926Z",
     "status": "active",
-    "focus": "ic's CHANGELOG bank v4 for I5f31339 is on cc's green v2. Its one gate all waits for the Desk's grant, in the gap before devbin's cut.",
+    "focus": "The gate all at fa7504b75 (cc's I5f31339 v2 and ic's CHANGELOG v4) is green, and vc lands it. Next: after devbin's cut END and dc's build of main's pair, ic sets PROVEN and runs Part A once.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
@@ -4263,10 +4263,18 @@
       "node": "ic",
       "kind": "doing",
       "seq": 194,
-      "text": "I5f31339's CHANGELOG entry, the backup remedy (vc's order, 2026-12-18). It is banked on cc's v2 551b235db, which is green, as refs/bank/ic/changelog-380/v4 = fa7504b75, patch-id a71e4766ac29, and cc agrees it with no change. v3 (9877f5a56) sits on cc's withdrawn v1 and is not used. The one gate all at fa7504b75 waits for the Desk's grant of ask 01MA4FAPTRCPMPPZN128CZ6EVW, in the gap between devbin's pc0143b END and devbin's cut. It must end within 15 minutes of its start: tell vc at once if it passes 12.",
+      "text": "I5f31339's CHANGELOG entry, the backup remedy (vc's order, 2026-12-18). It is banked on cc's v2 551b235db as refs/bank/ic/changelog-380/v4 = fa7504b75, patch-id a71e4766ac29, and cc agrees it with no change. The one gate all at fa7504b75 is green: it ran from 12:11:03Z to 12:18:37Z by date -u, and vc has the seal. vc lands cc's v2 and ic's v4. Archive this item when vc has landed them.",
       "state": "live",
       "recorded_at": "2026-12-18T11:23:53.622Z",
-      "edited_at": "2026-12-18T11:42:32.717Z"
+      "edited_at": "2026-12-18T12:19:06.323Z"
+    },
+    {
+      "node": "ic",
+      "kind": "watchout",
+      "seq": 95,
+      "text": "hv decision 290 (relayed by vc, 2026-12-18): nobody uses --relay until 3.8.0 is on every machine that reads the project. Until then, send a seat's request for hv to vc as a plain message.",
+      "state": "live",
+      "recorded_at": "2026-12-18T12:19:06.673Z"
     }
   ],
   "sent": [
