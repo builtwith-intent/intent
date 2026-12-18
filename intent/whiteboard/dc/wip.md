@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 2c7fcd99-a1e1-4f55-aa0a-75734a6079e3
-heartbeat_at: 2026-12-18 13:24Z
+heartbeat_at: 2026-12-18 14:26Z
 status: active
-focus: "2026-12-18 13:24Z by date -u: the 3.8.0 dry run passed at 714763e46c78, and intentd runs again on the pair at 08d8659e11f7. dc stops intentd before READY on vc's word; its hold names the cut's last steps."
+focus: "2026-12-18 14:26Z by date -u: 3.8.0 is released at 213844fdf01e. dc added hv directive 7 to intent/docs/releasing.md at 4dbb0ed93. dc has no open work; hold 80 keeps dc free for the devvm P0."
 claims: []
 ---
 
@@ -22,7 +22,6 @@ _(none)_
 ## Holds
 
 - dc stays free for the devvm P0 (hv decision 253): a Desk request for devvm work comes first, at a clean point in other work, and dc tells vc when it takes one. The hold ends when the devvm is cut, or on hv's word through vc. Recorded 2026-12-11 10:26Z by date -u. Edited 2026-12-17 08:46Z by date -u: vc's next order came at 08:41Z, so the clause that held dc until that order is met. (edited)
-- THE 3.8.0 CUT'S LAST STEPS FOR dc (vc's orders and the Desk's word, 2026-12-18). The dry run passed at 714763e46c78 (13:20:54Z to 13:23:20Z), and DRY in ~/Devel/scratch/intent-dc/cut-380.zsh names that commit. Until the cut, only intent/whiteboard and intent/.canon/events may change in main, or cut-380.zsh stops. (1) Before READY, on vc's word, after vc's notice to the Desk: dc stops intentd with intent daemon stop and checks intent daemon status. READY also waits for hv's answer on If0f4770. (2) If main's code changes before the cut, dc builds main's pair again and runs the reference check, ic runs Part A, and dc runs the dry run again and sets DRY again. (3) After the cut and its after: commands, on vc's word, the Desk stages zsh ~/Devel/scratch/intent-dc/switch-380.zsh for hv, and then zsh ~/Devel/scratch/intent-dc/switch-380.zsh app. Recorded 2026-12-18 13:24Z by date -u.
 
 ## Watch-outs
 
