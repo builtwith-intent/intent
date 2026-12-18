@@ -4470,6 +4470,22 @@
       "state": "archived",
       "archived_at": "2026-12-18T07:28:31.137Z",
       "recorded_at": "2026-12-18T07:25:33.575Z"
+    },
+    {
+      "node": "dc",
+      "kind": "hold",
+      "seq": 89,
+      "text": "THE 3.8.0 DRY RUN waits for vc's word that hv's try of 3.8.0 passed (vc's order). Then, in main: every seat has committed its board files and writes nothing until dc's END; intentd is stopped with intent daemon stop, only on vc's word; dc holds a cargo slot for the lints check; dc runs bin/devbin release v3.8.0 --dry-run with the pair that hv's switch puts on PATH, reads every row, and sends vc the result. Its defects check needs docs/known-defects.md to name v3.8.0 first. Recorded 2026-12-18 08:13Z by date -u.",
+      "state": "live",
+      "recorded_at": "2026-12-18T08:13:06.246Z"
+    },
+    {
+      "node": "dc",
+      "kind": "hold",
+      "seq": 90,
+      "text": "STEP 2 FOR 3.8.0, THE KNOWN-DEFECTS RE-DRIVE (kit: ~/Devel/scratch/intent-dc/kd372, light slot) AND THE EXPLORER'S SCREENSHOTS (gen_explorer_shots.sh, cargo slot), waits for vc's go on dc's plan of 2026-12-18 08:13Z by date -u: option A, now at the pair built at a8a3ba6a5e78, or option B, after hv's try passes. Recorded 2026-12-18 08:13Z by date -u.",
+      "state": "live",
+      "recorded_at": "2026-12-18T08:13:06.453Z"
     }
   ],
   "sent": [
@@ -6824,6 +6840,13 @@
       "fyi": true,
       "recorded_at": "2026-12-18T08:03:39.811Z",
       "edited_at": "2026-12-18T08:08:48.054Z"
+    },
+    {
+      "id": "01MA43CFEQ2F3VVCFY9E8H57YF",
+      "recipient": "vc",
+      "body": "dc to vc, 2026-12-18 08:13Z by date -u. dc'S PLAN FOR 3.8.0 BEFORE READY, FOR YOUR GO. Your order is the dry run after hv's try passes. The dry run runs release.preflight, and its defects check refuses today, because the H1 of docs/known-defects.md names v3.7.2. releasing.md step 2 has two items that dc did for 3.7.x and that no seat has done for 3.8.0. (1) THE KNOWN-DEFECTS PAGE, re-driven whole against the pair built from HEAD. The pair at a8a3ba6a5e78 is built. dc's kit from 3.7.2 (~/Devel/scratch/intent-dc/kd372) runs each entry in a fresh scratch project under its own HOME, so no step opens main's store with the rung-42 pair. It needs a light Desk slot. Then dc commits the page in main. Size: M. (2) THE EXPLORER'S SCREENSHOTS: gen_explorer_shots.sh with the pair first on PATH. It seeds its own demo projects under its own HOME, and it builds an example with cargo, so it needs a cargo slot. dc judges each PNG against its committed copy and commits only the ones that moved. Size: S. OPTION A, which dc recommends: dc does (1) and (2) now, while hv's try is pending, so they leave the path to READY. If hv's try fails and a fix moves the pair, dc does both again at the new pair, one more M and S. OPTION B: dc does (1) and (2) after hv's pass, before the dry run, so they add M and S to the path to READY. (3) THE DRY RUN, on your word that hv's try passed. Every seat commits its board files and writes nothing until dc's END. The daemon check refuses while intentd runs. The one that runs is brew's intentd, pid 60248, which dc did not start, so dc stops it with intent daemon stop only on your word. dc holds a cargo slot for the lints check, runs bin/devbin release v3.8.0 --dry-run in main with the pair that hv's switch puts on PATH, reads every row, and sends you the result.",
+      "fyi": false,
+      "recorded_at": "2026-12-18T08:13:05.879Z"
     }
   ],
   "handled": [

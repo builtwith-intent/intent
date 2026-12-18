@@ -1,0 +1,15 @@
+{
+  "id": "01MA43CG0NVVDRK8EX7JGNARMM",
+  "ts": "2026-12-18T08:13:06.453Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "STEP 2 FOR 3.8.0, THE KNOWN-DEFECTS RE-DRIVE (kit: ~/Devel/scratch/intent-dc/kd372, light slot) AND THE EXPLORER'S SCREENSHOTS (gen_explorer_shots.sh, cargo slot), waits for vc's go on dc's plan of 2026-12-18 08:13Z by date -u: option A, now at the pair built at a8a3ba6a5e78, or option B, after hv's try passes. Recorded 2026-12-18 08:13Z by date -u."
+  }
+}
