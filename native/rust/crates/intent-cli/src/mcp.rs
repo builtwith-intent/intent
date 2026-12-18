@@ -1303,6 +1303,7 @@ fn tool_arm(
         "rows": report.rows,
         "examined": report.examined,
         "unexamined": {
+          "all_criteria_withdrawn": report.unexamined.all_criteria_withdrawn,
           "not_a_test": report.unexamined.not_a_test,
           "not_a_test_with_verdict": report.unexamined.not_a_test_with_verdict,
           "no_verdict": report.unexamined.no_verdict,

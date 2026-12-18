@@ -377,6 +377,103 @@ fn the_same_fault_on_a_readable_row_is_still_caught() {
   assert_eq!(out.status.code(), Some(1));
 }
 
+/// **Ia19f3ff: a row whose criteria are all withdrawn is owed nothing, so
+/// nothing that it cites is checked, and the count names it apart.**
+///
+/// The reporter's shape: a change removed a feature and its test, `ac withdraw`
+/// took the criterion out with its reason, and the row kept its kind, its status
+/// and its file. The lint of the whole thread failed on that file, and no verb
+/// answered it without calling the row something that it is not.
+///
+/// **Both rows cite the same file, which carries neither id, and only their
+/// criteria differ**, so a lint that skipped the file or the thread reads wrong.
+#[test]
+fn a_row_whose_criteria_are_all_withdrawn_is_not_examined() {
+  let dir = project();
+  let root = dir.path();
+  std::fs::create_dir_all(root.join("t")).expect("mkdir");
+  std::fs::write(
+    root.join("t/left.rs"),
+    "// the test went with the feature\n",
+  )
+  .expect("write");
+  seed(
+    root,
+    "ST0001",
+    &[criterion("AC-01.1"), criterion("AC-01.2")].join(", "),
+    &[
+      r#"{ "id": "AT-01.1", "covers": ["AC-01.1"], "kind": "test", "status": "green", "file": "t/left.rs" }"#,
+      r#"{ "id": "AT-01.2", "covers": ["AC-01.1", "AC-01.2"], "kind": "test", "status": "green", "file": "t/left.rs" }"#,
+    ]
+    .join(", "),
+  );
+  let verb = |args: &[&str]| {
+    let out = run(root, args);
+    assert_eq!(out.status.code(), Some(0), "{args:?}: {out:?}");
+    out
+  };
+  let lint = || {
+    let out = run(root, &["at", "lint", "ST0001"]);
+    (stdout(&out), out.status.code())
+  };
+  let withdraw = |ac: &str| {
+    verb(&[
+      "ac",
+      "withdraw",
+      "ST0001",
+      ac,
+      "--reason",
+      "the feature was removed",
+    ]);
+  };
+
+  // One of AT-01.2's two criteria still stands, so that row is still examined.
+  withdraw("AC-01.1");
+  assert_eq!(
+    lint(),
+    (
+      "t/left.rs does not carry the literal id AT-01.2\n\
+       lint: ST0001 FAILED -- 1 finding(s) over 1 of 2 AT row(s) examined; 1 not examined \
+       (1 whose criteria are all withdrawn)"
+        .to_string(),
+      Some(1)
+    )
+  );
+
+  withdraw("AC-01.2");
+  assert_eq!(
+    lint(),
+    (
+      "lint: ST0001 ok -- 0 of 2 AT row(s) examined and conforming; 2 not examined \
+       (2 whose criteria are all withdrawn)"
+        .to_string(),
+      Some(0)
+    )
+  );
+
+  // Nothing on the row records that it is let go: a criterion that comes back
+  // brings its rows back.
+  verb(&["ac", "reinstate", "ST0001", "AC-01.1"]);
+  let (said, code) = lint();
+  assert!(
+    said.ends_with("lint: ST0001 FAILED -- 2 finding(s) over 2 of 2 AT row(s) examined"),
+    "got: {said}"
+  );
+  assert_eq!(code, Some(1));
+
+  // The other half of the report: a row re-kinded out of the lint's way kept the
+  // test file, and now the verb drops it and says so.
+  let out = verb(&["at", "edit", "ST0001", "AT-01.1", "--kind", "non-test"]);
+  let said = String::from_utf8_lossy(&out.stderr);
+  assert!(
+    said.contains(
+      "note: ST0001/AT-01.1 cited t/left.rs, and a non-test row cites no test file, so \
+       re-kinding it cleared the file. Record what was read with `--prose`."
+    ),
+    "got: {said}"
+  );
+}
+
 /// **0267: an id found on a line naming ANOTHER thread is not coverage.**
 ///
 /// AT ids are only locally unique -- `AT-01.1` exists in as many threads as the

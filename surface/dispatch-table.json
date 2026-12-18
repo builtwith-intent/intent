@@ -2589,7 +2589,7 @@
                 "--kind"
               ],
               "type": "string",
-              "help": "Re-kind the row: test or non-test -- a status the new kind cannot hold is reset to that kind's entry state, and the verb says so",
+              "help": "Re-kind the row: test or non-test. A status that the new kind cannot hold is reset to that kind's entry state, and a row made non-test drops its test file. The verb says both.",
               "value": "<test|non-test>",
               "disposition": "keep"
             },

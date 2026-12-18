@@ -202,6 +202,28 @@ fn nothing_reopens_the_gate_and_at_lint_still_pass_the_completed_row() {
   );
 }
 
+/// Issue Ia19f3ff: the row that lost its id covers only a criterion that was
+/// withdrawn, so its citation is not owed and the loss is no drift.
+#[test]
+fn a_row_whose_criteria_are_all_withdrawn_is_no_drift() {
+  let fx = Fixture::new();
+  let mut completed = thread("ST0001", ThreadStatus::Completed);
+  completed.criteria.push(Criterion {
+    id: "AC-01.2".to_string(),
+    text: "the thing that was removed".to_string(),
+    kind: AcKind::Test,
+    state: AcState::Withdrawn {
+      reason: "the feature was removed".to_string(),
+      by: None,
+    },
+  });
+  completed.tests[1].covers = vec!["AC-01.2".to_string()];
+  seed(&fx, std::slice::from_ref(&completed));
+  let report = contract_report(&completed, None, &RepoFiles(fx.root()));
+  assert_eq!(report.closed_contract_drift, Some(Vec::new()));
+  assert_eq!(report.unexamined.all_criteria_withdrawn, 1);
+}
+
 #[test]
 fn a_live_thread_is_the_gates_and_not_this_checks() {
   let fx = Fixture::new();

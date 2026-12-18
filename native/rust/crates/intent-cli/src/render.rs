@@ -3997,15 +3997,21 @@ fn at(m: &ArgMatches) -> Result<(), Failure> {
       // reads exactly like coverage, which is the failure it was minted to
       // prevent, one level in.
       //
-      // The three exemptions are printed apart because two are correct and one
-      // is not. A doc row and a `to-write` row have no citation to check. A row
-      // that is GREEN OR RED with nothing readable to cite asserts a result
-      // nothing examined, and it is the only one of the three a reader should
-      // act on.
+      // The reasons are printed apart because most are correct and some are not.
+      // A row whose criteria are all withdrawn owes nothing (issue Ia19f3ff), and
+      // a doc row and a `to-write` row have no citation to check. A row that is
+      // GREEN OR RED with nothing readable to cite asserts a result nothing
+      // examined, and that is the one a reader should act on.
       let rows = report.rows;
       let seen = report.examined;
       let un = &report.unexamined;
       let mut why = Vec::new();
+      if un.all_criteria_withdrawn > 0 {
+        why.push(format!(
+          "{} whose criteria are all withdrawn",
+          un.all_criteria_withdrawn
+        ));
+      }
       if un.not_a_test > 0 {
         why.push(format!("{} not test rows", un.not_a_test));
       }
@@ -15175,6 +15181,22 @@ fn print_notes(notes: &[Note], subject: &str) {
       } => {
         eprintln!(
           "note: {row}'s status {from} does not hold for a {kind} row, so re-kinding it reset its status to {to} -- the verdict it held is gone, and `intent at green`, `red` or `na` records one the row's kind can hold"
+        );
+      }
+      // The last sentence prints only where it asks for something: a call that
+      // gave `--prose` has recorded what was read already.
+      Note::FileClearedByRekind {
+        row,
+        file,
+        needs_prose,
+      } => {
+        let record = if *needs_prose {
+          " Record what was read with `--prose`."
+        } else {
+          ""
+        };
+        eprintln!(
+          "note: {row} cited {file}, and a non-test row cites no test file, so re-kinding it cleared the file.{record}"
         );
       }
       Note::OverwroteForeignBytes(paths) => {

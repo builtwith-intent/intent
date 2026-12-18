@@ -4216,7 +4216,9 @@ impl crate::remedy::Remedy for FacadeError {
         )
       }
       Self::FileOnANonTestRow { st, at, file } => format!(
-        "re-kind it in the same call, where a row recording n/a re-enters at to-write: `intent at edit {st} {at} --kind test --file {file}`"
+        "give --prose for a non-test row, which records what was read. A row that cites a file is a test row, so \
+         give --kind test in the same call, where a row recording n/a re-enters at to-write: \
+         `intent at edit {st} {at} --kind test --file {file}`"
       ),
       Self::FieldNotWritable { .. } => {
         "go to the door the refusal names: a lifecycle verb for a field a state machine owns, \
@@ -4975,15 +4977,25 @@ pub enum Note {
   /// missing is the record of it, and a refusal would make the correct act
   /// unavailable to anyone who had ever typed in a generated file.
   OverwroteForeignBytes(Vec<String>),
-  /// `at edit --kind` re-kinded a row whose status the new kind cannot hold,
-  /// so the status re-entered at that kind's entry state (vc, 2026-09-14) and
-  /// the verdict it held is gone (issue 0580). `row` is `<ST> <AT>`, `kind` the
-  /// new kind's wire form, and `from` / `to` the statuses as printed.
+  /// `at edit --kind` or `intent set <at> kind` re-kinded a row whose status the
+  /// new kind cannot hold, so the status re-entered at that kind's entry state
+  /// (vc, 2026-09-14) and the verdict it held is gone (issue 0580). `row` is
+  /// `<ST>/<AT>`, `kind` the new kind's wire form, and `from` / `to` the statuses
+  /// as printed.
   StatusResetByRekind {
     row: String,
     kind: String,
     from: String,
     to: String,
+  },
+  /// A re-kind to non-test dropped the test file that the row cited, because a
+  /// non-test row asserts prose instead of a file (issue Ia19f3ff). `row` is
+  /// `<ST>/<AT>` and `file` the citation that is gone. `needs_prose` is true when
+  /// the row holds no prose, so it now cites nothing at all.
+  FileClearedByRekind {
+    row: String,
+    file: String,
+    needs_prose: bool,
   },
   /// Closing this artefact UNLISTS it, and these are the paths the next
   /// `organize --apply` will remove because of that. Project-relative.
@@ -5440,6 +5452,13 @@ pub fn notes_json(notes: &[Note]) -> serde_json::Value {
       }),
       Note::StatusResetByRekind { row, kind, from, to } => serde_json::json!({
         "kind": "status-reset-by-rekind", "row": row, "to_kind": kind, "from": from, "to": to,
+      }),
+      Note::FileClearedByRekind {
+        row,
+        file,
+        needs_prose,
+      } => serde_json::json!({
+        "kind": "file-cleared-by-rekind", "row": row, "file": file, "needs_prose": needs_prose,
       }),
       Note::DehydratesOnNextOrganize { paths, .. } => serde_json::json!({
         "kind": "dehydrates-on-next-organize", "paths": paths,
@@ -20610,7 +20629,6 @@ impl Facade {
     // a verb must not create the disagreement `doctor` reports.**
     let recited = file.is_some() || prose.is_some();
     let mut row = AcceptanceTest {
-      file: file.or_else(|| existing.file.clone()),
       prose: prose.or_else(|| existing.prose.clone()),
       covers: covers.unwrap_or_else(|| existing.covers.clone()),
       note: note.or_else(|| existing.note.clone()),
@@ -20632,21 +20650,21 @@ impl Facade {
     // Only a caller who NAMED `--kind` moves the status: a row already carrying
     // the disagreement is left as it is under a `--note` or `--covers` edit.
     //
-    // **AND IT SAYS SO** (issue 0580). The reset dropped a verdict at exit 0
-    // with "re-cited" and nothing else, so the row's old status and its new
-    // one travel as a note.
-    let mut reset = None;
-    if kind.is_some() && !row.status.permitted_for(row.kind) {
-      let from = row.status;
-      row.status = AtStatus::entry(row.kind);
-      reset = Some(Note::StatusResetByRekind {
-        row: crate::id::scoped_address(st, at),
-        kind: crate::model::enum_str(&row.kind),
-        from: from.display().to_string(),
-        to: row.status.display().to_string(),
-      });
+    // [`Self::rekinded_row`] is what a re-kind does, here and at `intent set`.
+    let notes = if kind.is_some() {
+      Self::rekinded_row(st, &mut row)
+    } else {
+      Vec::new()
+    };
+    // **THE FILE IS WRITTEN LAST, OVER THE RE-KINDED ROW** (issue Ia19f3ff). A
+    // row made non-test has dropped its file by here. So a file that the same
+    // call names is one that the call WRITES, the stored one included, and a
+    // call that both cites a file and drops it is refused.
+    if file.is_some() {
+      let rekinded = row.clone();
+      row.file = file;
+      Self::refuse_a_file_written_onto_a_non_test_row(st, &rekinded, &row)?;
     }
-    Self::refuse_a_file_written_onto_a_non_test_row(st, existing, &row)?;
     if &row == existing {
       return Ok(Outcome::AlreadyThere {
         state: "unchanged".to_string(),
@@ -20667,13 +20685,45 @@ impl Facade {
         json!({ "via": "edit" }),
         next,
       )
-      .map(|foreign| {
-        let moved = match reset {
-          Some(note) => Outcome::MovedWith { notes: vec![note] },
-          None => Outcome::Moved,
-        };
-        moved.with_overwrites(foreign)
-      })
+      .map(|foreign| Outcome::moved_with(notes).with_overwrites(foreign))
+  }
+
+  /// What changing a test row's kind does to the rest of the row, with the notes
+  /// that say it. Call it once `row` carries the new kind.
+  ///
+  /// **ONE HOME FOR BOTH DOORS THAT WRITE A ROW'S KIND**, `at edit --kind` and
+  /// `intent set <at> kind`, the mirror of [`Self::rekinded_state`]. Until issue
+  /// Ia19f3ff only the first reset the status, and neither touched the file.
+  ///
+  /// - **A status that the new kind cannot hold re-enters** at
+  ///   [`AtStatus::entry`] (issues 0324 and 0337), and the note names both
+  ///   statuses, because a verdict went with it (issue 0580).
+  /// - **A row made non-test drops its test file.** It asserts prose instead of
+  ///   a file, so a file left behind is a claim that the row can no longer make,
+  ///   and no flag of `at edit` clears one.
+  fn rekinded_row(st: &str, row: &mut AcceptanceTest) -> Vec<Note> {
+    let address = crate::id::scoped_address(st, &row.id);
+    let mut notes = Vec::new();
+    if !row.status.permitted_for(row.kind) {
+      let from = row.status;
+      row.status = AtStatus::entry(row.kind);
+      notes.push(Note::StatusResetByRekind {
+        row: address.clone(),
+        kind: crate::model::enum_str(&row.kind),
+        from: from.display().to_string(),
+        to: row.status.display().to_string(),
+      });
+    }
+    if row.kind == AtKind::NonTest
+      && let Some(file) = row.file.take()
+    {
+      notes.push(Note::FileClearedByRekind {
+        row: address,
+        file,
+        needs_prose: row.prose.is_none(),
+      });
+    }
+    notes
   }
 
   /// **A WRITE THAT PUTS A `file` ON A NON-TEST ROW IS REFUSED** (0146), and
@@ -22674,6 +22724,7 @@ impl Facade {
     }
 
     let mut next = self.canon.clone();
+    let mut notes = Vec::new();
     let (op, subject) = match &address.entity {
       AddrEntity::Thread { id } => {
         let existing = find_thread_mut(&mut next, id)?;
@@ -22757,12 +22808,15 @@ impl Facade {
       }
       AddrEntity::At { thread, at } => {
         let existing = find_test_mut(&mut next, thread, at)?;
-        let Some(row) = Self::splice_one_field(existing, field, value, &refuse)? else {
+        let Some(mut row) = Self::splice_one_field(existing, field, value, &refuse)? else {
           return Ok(Outcome::AlreadyThere {
             state: "unchanged".to_string(),
           });
         };
         Self::refuse_a_file_written_onto_a_non_test_row(thread, existing, &row)?;
+        if field == "kind" {
+          notes = Self::rekinded_row(thread, &mut row);
+        }
         *existing = row;
         (
           "at.set",
@@ -22808,7 +22862,7 @@ impl Facade {
         json!({ "via": "address", "field": field }),
         next,
       )
-      .map(|foreign| Outcome::Moved.with_overwrites(foreign))
+      .map(|foreign| Outcome::moved_with(notes).with_overwrites(foreign))
   }
 
   /// The seq a `wp` address segment names.

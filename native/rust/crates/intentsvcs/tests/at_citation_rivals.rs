@@ -94,6 +94,17 @@ fn the_rival_thread_itself_still_passes_on_its_own_bare_line_only_while_it_has_n
   );
 }
 
+/// Issue Ia19f3ff: ST0007's row covers only a criterion that was withdrawn, so
+/// the row claims no arm any more and the bare line is ST0011's alone.
+#[test]
+fn a_row_whose_criteria_are_all_withdrawn_is_no_rival() {
+  let fx = Fixture::new();
+  let mut threads = exhibit(&fx, AtStatus::Green, AtStatus::Green);
+  threads[0].tests[0].covers = vec!["AC-03.8".to_string()];
+  let refs = ProjectRefs::new(fx.root(), &threads);
+  assert_eq!(refs.carries_id(FILE, "AT-3.5", "ST0011"), Carries::Yes);
+}
+
 #[test]
 fn a_line_naming_the_rows_own_thread_counts_whatever_its_rivals() {
   let fx = Fixture::new();
@@ -248,6 +259,11 @@ fn a_cited_line_is_followed_to_its_threads_one_line_and_never_to_another_threads
     followed.iter().map(Followed::command).collect::<Vec<_>>(),
     vec![format!("intent at edit ST0011 AT-3.5 --file {FILE}:{own}")]
   );
+  // Issue Ia19f3ff: once the row covers only a withdrawn criterion, its citation
+  // is not owed, so there is no move to record.
+  let mut withdrawn = threads[1].clone();
+  withdrawn.tests[0].covers = vec!["AC-03.8".to_string()];
+  assert!(followed_rows(&withdrawn, &refs).is_empty());
 
   // The file again with this thread's arm a second time below it.
   let twice = [&lines[..], &lines[4..]].concat();

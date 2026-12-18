@@ -83,7 +83,7 @@ A criterion with nothing behind it is a promise. An acceptance test is what make
 
 **Take a test through `red` before `green`, and the tool holds you to it.** `at green` is declared only from `red` and refuses a row that is still `to-write`; `at red` is accepted from any status, so a test that stops passing goes back to `red` and earns `green` again. A test that went straight from `to-write` to `green` would never have been observed failing, so nothing would have demonstrated it can fail — which is the difference between a test and a decoration.
 
-**No status verb returns a row to `to-write`.** The status verbs are `at green`, `at red` and `at na`, and none of them spells `to-write` — a test enters there when `at new` creates it. The one other way in is a change of kind: when a row's status does not hold for its new kind, `at edit --kind` restarts it at that kind's entry state (`to-write` for a test, `n/a` for a non-test), its verdict goes with it, and the verb prints a note naming the row, the old status and the new one. That is recorded rather than fixed: inventing a verb so the diagram looks symmetrical is how a surface grows commands nobody asked for.
+**No status verb returns a row to `to-write`.** The status verbs are `at green`, `at red` and `at na`, and none of them spells `to-write` — a test enters there when `at new` creates it. The one other way in is a change of kind: when a row's status does not hold for its new kind, `at edit --kind` restarts it at that kind's entry state (`to-write` for a test, `n/a` for a non-test), its verdict goes with it, and the verb prints a note naming the row, the old status and the new one. A row made `non-test` also drops its test file, and a second note names the file. That is recorded rather than fixed: inventing a verb so the diagram looks symmetrical is how a surface grows commands nobody asked for.
 
 So the way out of a row that has stopped being true is not a status change. **It is to write the artefact the row was owed.** A row is not stuck because its status is wrong; it is stuck because it is now claiming something that is not yet the case, and the repair is to make it the case.
 
@@ -106,6 +106,8 @@ Move a row to `green` or `red` and the citation becomes a claim. A cited file th
   $ intent ac gate ST04750e14f8ff7e39
   gate: ST04750e14f8ff7e39 BLOCKED -- 1 acceptance test contract finding(s) over 1 row(s): tests/unrelated.rs does not carry the literal id AT-27844e96.1
 ```
+
+**A row whose criteria are all withdrawn is not checked.** Nobody asks for what it proves any more, so the linter and the gate leave its citation alone, whatever the row claims, and the count names it apart: `1 not examined (1 whose criteria are all withdrawn)`. There is nothing to do to the row when its test goes with the requirement. `ac reinstate` brings the criterion back, and its rows are checked again.
 
 **Read the gate's shape, not just the word `BLOCKED`.** A criterion nothing has satisfied yet reads `BLOCKED -- 0/1 satisfied`; a row whose citation does not hold up reads as a contract finding against the row. They block for different reasons and the message says which.
 

@@ -12,7 +12,9 @@
 //! answer even by accident. Non-test ACs carry their state inline because their
 //! evidence is a human judgement with no green to read.
 
-use crate::model::{AcKind, AcState, AtKind, AtStatus, Criterion, Thread, ThreadStatus};
+use crate::model::{
+  AcKind, AcState, AcceptanceTest, AtKind, AtStatus, Criterion, Thread, ThreadStatus,
+};
 
 /// What the gate is being asked about.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -191,6 +193,28 @@ pub fn solely_covered_by(thread: &Thread, at_id: &str) -> Vec<String> {
     })
     .map(|c| c.id.clone())
     .collect()
+}
+
+/// Whether every criterion that `row` covers is withdrawn, so that the contract
+/// asks the row for nothing more (issue Ia19f3ff).
+///
+/// **THE ONE HOME OF THE QUESTION.** The contract walk, the two advisories and
+/// the index of rival rows all ask it here, so no reader checks a citation that
+/// another reader has let go. Nothing on the row records the answer: a criterion
+/// that `ac reinstate` brings back brings its rows back with it.
+///
+/// **A DESCOPED CRITERION DOES NOT COUNT.** Its requirement stands on another
+/// thread, so a test behind it is still claimed to prove something. A row that
+/// covers nothing, or an id that names no criterion, is not such a row either:
+/// nobody withdrew what it covers, and L4 still names the unknown id.
+fn all_criteria_withdrawn(thread: &Thread, row: &AcceptanceTest) -> bool {
+  !row.covers.is_empty()
+    && row.covers.iter().all(|covered| {
+      thread
+        .criteria
+        .iter()
+        .any(|c| &c.id == covered && matches!(c.state, AcState::Withdrawn { .. }))
+    })
 }
 
 pub fn satisfied_by_tests(thread: &Thread, ac_id: &str) -> bool {
@@ -519,7 +543,8 @@ fn read_and_judge(
 /// same id, on any OTHER thread whatever that thread's status, citing the same
 /// file once any `:<line>` is taken off either side. A thread's status is
 /// ignored because the exhibit's rival, Devbin ST0007, is completed; a to-write
-/// row is no rival because it has no arm yet (vc's shape, 0670).
+/// row is no rival because it has no arm yet (vc's shape, 0670). Nor is a row
+/// whose criteria are all withdrawn: it claims no arm any more (issue Ia19f3ff).
 pub struct ProjectRefs<'a> {
   root: &'a std::path::Path,
   /// `(thread, id, file)` for every armed row: the rival population.
@@ -532,7 +557,9 @@ impl<'a> ProjectRefs<'a> {
       .iter()
       .flat_map(|t| {
         t.tests.iter().filter_map(move |r| {
-          let armed = r.kind == AtKind::Test && matches!(r.status, AtStatus::Green | AtStatus::Red);
+          let armed = r.kind == AtKind::Test
+            && matches!(r.status, AtStatus::Green | AtStatus::Red)
+            && !all_criteria_withdrawn(t, r);
           let file = r.file.as_deref().filter(|_| armed)?;
           Some((t.id.stored(), r.id.clone(), citation(file).path.to_string()))
         })
@@ -1085,7 +1112,13 @@ pub fn contract_report(
     // silence and still counted, so the total reported as conforming included
     // rows nothing had read. The exemptions are real and they stay; what changes
     // is that they are now COUNTED AS EXEMPTIONS instead of as conformance.
-    if t.kind != AtKind::Test {
+    //
+    // **THE WITHDRAWN REASON IS ASKED FIRST** (issue Ia19f3ff). Some of
+    // the reasons below ask the reader to act on the row, and a row whose
+    // criteria are all withdrawn is owed no act.
+    if all_criteria_withdrawn(thread, t) {
+      un.all_criteria_withdrawn += 1;
+    } else if t.kind != AtKind::Test {
       if matches!(t.status, AtStatus::Green | AtStatus::Red) {
         un.not_a_test_with_verdict += 1;
       } else {
@@ -1235,7 +1268,8 @@ pub fn literal_id_finding(
 /// never reads it (issue 0698).
 ///
 /// A missing file is not asked here: L2 still runs after close, so the gate
-/// already names it.
+/// already names it. Nor is a row whose criteria are all withdrawn, which
+/// [`contract_report`] does not examine either (issue Ia19f3ff).
 pub fn completed_thread_drift(thread: &Thread, refs: &dyn References) -> Vec<(String, String)> {
   if thread.status != ThreadStatus::Completed {
     return Vec::new();
@@ -1244,6 +1278,7 @@ pub fn completed_thread_drift(thread: &Thread, refs: &dyn References) -> Vec<(St
     .tests
     .iter()
     .filter(|t| t.kind == AtKind::Test && t.status == AtStatus::Green)
+    .filter(|t| !all_criteria_withdrawn(thread, t))
     .filter_map(|t| {
       let path = t.file.as_deref()?;
       if !refs.resolves(path) {
@@ -1322,12 +1357,14 @@ impl Followed {
 /// ask it, and the line match it reads is `judge_text`'s, the one a refusal
 /// offers its lines from (issue Ifdd3c89), so a row is followed only to a line
 /// the refusal would have offered. A row whose file is missing is L2's, and is
-/// not followed.
+/// not followed. Nor is a row whose criteria are all withdrawn: its citation is
+/// not owed, so there is no move to record (issue Ia19f3ff).
 pub fn followed_rows(thread: &Thread, refs: &dyn References) -> Vec<Followed> {
   thread
     .tests_in_order()
     .into_iter()
     .filter(|t| t.kind == AtKind::Test && matches!(t.status, AtStatus::Green | AtStatus::Red))
+    .filter(|t| !all_criteria_withdrawn(thread, t))
     .filter_map(|t| {
       let path = t.file.as_deref()?;
       if !refs.resolves(path) {
@@ -1367,7 +1404,7 @@ pub struct ContractReport {
   pub rows: usize,
   /// Of those, the rows the L2/L3 citation arms actually read.
   pub examined: usize,
-  /// The rest, partitioned by WHY, because the three reasons are not alike.
+  /// The rest, partitioned by WHY, because the reasons are not alike.
   pub unexamined: Unexamined,
   /// **L3 ON A COMPLETED THREAD: ASKED, SHOWN, AND NEVER A FINDING** (issue
   /// 0698, hv decision 58).
@@ -1394,17 +1431,25 @@ pub struct ContractReport {
   pub followed: Vec<Followed>,
 }
 
-/// Why a walked row was never examined. **Three reasons, reported apart,
-/// because two of them are correct and one is the thing to look at.**
+/// Why a walked row was never examined. **The reasons are reported apart,
+/// because most of them are correct and one is the thing to look at.**
 ///
-/// A row that is not a test, and a test row with no verdict yet, are exempt by
-/// design -- L2/L3 ask about a citation and neither has one to ask about. A
-/// row carrying a VERDICT and no readable citation is different in kind: it
-/// asserts a result that nothing here checked, and folding it in with the other
-/// two is how it stayed invisible. Named separately so a reader can tell an
-/// exemption from a blind spot.
+/// A row whose criteria are all withdrawn, a row that is not a test and a test
+/// row with no verdict yet are exempt by design: L2/L3 ask about a citation, and
+/// the first is not owed one and the others have none. A row carrying a VERDICT
+/// and no readable citation is different in kind: it asserts a result that
+/// nothing here checked, and folding it in with the exemptions is how it stayed
+/// invisible. Named separately so a reader can tell an exemption from a blind
+/// spot.
+///
+/// A row is counted once, under the first of these reasons that holds, in the
+/// order the fields are declared.
 #[derive(Debug, Default, Clone, PartialEq, Eq)]
 pub struct Unexamined {
+  /// Every criterion that the row covers is withdrawn (issue Ia19f3ff). The
+  /// contract asks the row for nothing more, so nothing that it cites is
+  /// checked, whatever its kind or status.
+  pub all_criteria_withdrawn: usize,
   /// `kind` is not `test` and it claims no result: a doc / eyeball / gate row
   /// awaiting its verdict has no citation to check and is exempt by design.
   pub not_a_test: usize,

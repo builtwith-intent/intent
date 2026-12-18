@@ -42,7 +42,7 @@
 //! passes vacuously and reads identically to one that works.
 
 use crate::common::{Fixture, sample_thread};
-use intentsvcs::facade::{Facade, FacadeError, Outcome};
+use intentsvcs::facade::{Facade, FacadeError, Note, Outcome};
 use intentsvcs::model::{AtKind, AtStatus};
 use intentsvcs::remedy::Remedy;
 
@@ -457,6 +457,94 @@ fn a_file_written_onto_a_non_test_row_is_refused_and_nothing_existing_freezes() 
       None,
     )
     .expect("a row already carrying both stays editable: this call wrote no file");
+}
+
+/// **Ia19f3ff: A ROW MADE NON-TEST DROPS ITS TEST FILE AND SAYS SO, AT BOTH
+/// DOORS.**
+///
+/// The file stayed on the row, so a non-test row cited a test file, and no flag
+/// of `at edit` cleared it. `intent set <at> kind` left the verdict there too.
+/// Each door starts from the same green row, whose one criterion is withdrawn:
+/// the reporter's row, after the change that removed its test.
+#[test]
+fn a_row_made_non_test_drops_its_test_file_and_says_so() {
+  let mut thread = sample_thread("ST0001");
+  let row_now = &mut thread.tests[0];
+  assert_eq!(row_now.id, "AT-03.1", "precondition");
+  row_now.covers = vec!["AC-03.8".to_string()];
+  let cited = row_now
+    .file
+    .clone()
+    .expect("precondition: the row cites a file");
+  let kept = row_now.note.clone();
+  let address = intentsvcs::address::parse("intent:///threads/ST0001/at/AT-03.1").expect("address");
+  let fixture = || {
+    let fx = Fixture::new();
+    fx.write_thread(&thread);
+    fx
+  };
+  // Returns the facade call's own error, as the verb it drives does.
+  #[allow(clippy::result_large_err)]
+  let re_kind = |facade: &mut Facade, file: Option<String>, prose: Option<String>| {
+    facade.at_edit(
+      "ST0001",
+      "AT-03.1",
+      file,
+      prose,
+      None,
+      None,
+      Some(AtKind::NonTest),
+    )
+  };
+  let said = |needs_prose: bool| {
+    vec![
+      Note::StatusResetByRekind {
+        row: "ST0001/AT-03.1".to_string(),
+        kind: "non-test".to_string(),
+        from: "green".to_string(),
+        to: "n/a".to_string(),
+      },
+      Note::FileClearedByRekind {
+        row: "ST0001/AT-03.1".to_string(),
+        file: cited.clone(),
+        needs_prose,
+      },
+    ]
+  };
+  let made_non_test = |facade: &Facade, outcome: Outcome, needs_prose: bool| {
+    assert_eq!(outcome.notes(), said(needs_prose));
+    let after = row(facade, "AT-03.1");
+    assert_eq!(after.kind, AtKind::NonTest);
+    assert_eq!(after.status, AtStatus::Na);
+    assert_eq!(after.file, None, "a non-test row cites no test file");
+    assert_eq!(after.note, kept, "and the note it was not given stays");
+  };
+
+  let fx = fixture();
+  let mut facade = fx.facade();
+  // One call cannot cite a file and drop it, so it is refused with nothing
+  // written, and the file that the row already cites is no exception.
+  let refused = re_kind(&mut facade, Some(cited.clone()), None);
+  assert!(
+    matches!(&refused, Err(FacadeError::FileOnANonTestRow { .. })),
+    "a file and `--kind non-test` contradict: {refused:?}"
+  );
+  assert_eq!(row(&facade, "AT-03.1").kind, AtKind::Test);
+
+  let edited = re_kind(&mut facade, None, None).expect("`at edit --kind non-test`");
+  made_non_test(&facade, edited, true);
+
+  let fx = fixture();
+  let mut facade = fx.facade();
+  let edited = re_kind(&mut facade, None, Some("read it".to_string())).expect("with its prose");
+  made_non_test(&facade, edited, false);
+
+  let fx = fixture();
+  let mut facade = fx.facade();
+  let set = facade
+    .set(&address, "kind", serde_json::json!("non-test"))
+    .expect("`intent set <at> kind`");
+  made_non_test(&facade, set, true);
 }
 
 /// Every backticked command in a remedy, in order.
