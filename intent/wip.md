@@ -1,5 +1,5 @@
 ---
-verblock: "18 Dec 2026:v5.28: vc - DOING and TODO only"
+verblock: "18 Dec 2026:v5.29: vc - DOING and TODO only"
 intent_version: 3.7.2
 ---
 
@@ -8,7 +8,7 @@ intent_version: 3.7.2
 ## DOING
 
 - After the 3.7.2 tag: hv moves gyges and kovacs to brew 3.7.2, and each other project runs `intent upgrade` on the Desk's word.
-- 3.8.0 (hv decision 282): eight fixes are on main, and three more (Ie26c9c3, Ia19f3ff, I73dd951) wait for one gate all. Next: the landing, hv's try on the local build, dc's dry run and hv's cut.
+- 3.8.0 (hv decision 282): its eleven fixes are on main, and main's pair is built at a8a3ba6a5. Next: hv's try on the local build, dc's dry run and hv's cut.
 - The devvm cut is P0 (hv decision 253): a devvm request through the Desk comes before the next release's work.
 
 ## TODO
