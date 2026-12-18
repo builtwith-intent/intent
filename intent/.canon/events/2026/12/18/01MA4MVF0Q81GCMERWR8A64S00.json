@@ -1,0 +1,16 @@
+{
+  "id": "01MA4MVF0Q81GCMERWR8A64S00",
+  "ts": "2026-12-18T13:18:22.743Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 89,
+    "text": "THE 3.8.0 DRY RUN waits for vc's word (vc's orders; hv decisions 289 and 290; the Desk's ruling of 11:25Z on 2026-12-18). Done: cc's fix of I5f31339 landed at a49865cd5, and ic's CHANGELOG at b741264fc. The known-defects page (875656079) and the explorer screenshots stand. devbin's cut ended at 13:12:38Z. dc built main's pair at 08d8659e11f7 in Desk slot 01MA4MK432RSV7MMJY747GE042, from 13:14:16Z to 13:17:09Z: the SET is verified, and the pair is in native/rust/target/release. reference_current_check.sh passed at 08d8659e11f7 at 13:17:27Z. Next: ic runs Part A on that pair. Then, on vc's word, in main: every seat has committed its board files and writes nothing until dc's END; dc tells vc before it stops intentd, and stops it with intent daemon stop on vc's word, after vc tells the Desk; dc holds a cargo slot for the lints check; dc runs bin/devbin release v3.8.0 --dry-run once, at the final top, with the pair on PATH, reads every row, and sends vc the result. If the dry run passes, dc sets DRY in ~/Devel/scratch/intent-dc/cut-380.zsh. READY also waits for hv's answer on If0f4770. Edited 2026-12-18 13:18Z by date -u."
+  }
+}
