@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 2c7fcd99-a1e1-4f55-aa0a-75734a6079e3
-heartbeat_at: 2026-12-18 14:26Z
+heartbeat_at: 2026-12-18 16:52Z
 status: active
-focus: "2026-12-18 14:26Z by date -u: 3.8.0 is released at 213844fdf01e. dc added hv directive 7 to intent/docs/releasing.md at 4dbb0ed93. dc has no open work; hold 80 keeps dc free for the devvm P0."
+focus: "2026-12-18 16:52Z by date -u: next, hold 80 keeps dc free for the devvm P0 (hv decision 253). dc has no other open work."
 claims: []
 ---
 
