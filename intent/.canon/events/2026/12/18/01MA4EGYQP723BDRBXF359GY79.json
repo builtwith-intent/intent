@@ -1,0 +1,16 @@
+{
+  "id": "01MA4EGYQP723BDRBXF359GY79",
+  "ts": "2026-12-18T11:27:47.297Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 89,
+    "text": "THE 3.8.0 DRY RUN waits for this sequence (vc's orders; hv's try of 3.8.0 passed, hv decision 289; the Desk's ruling of 11:25Z on 2026-12-18, relayed by vc). (1) The fix of issue I5f31339 (the remedy that advises intent backup first) lands on main, unless hv defers it. (2) devbin's cut ends: from the grant of devbin's pre-cut pc0143b to devbin's cut END, no cargo build writes Intent's native/rust/target/release, there is no intent use switch, and intentd is not restarted. Until then dc builds nothing, also not into another target directory. (3) After devbin's END and on vc's word, dc builds main's pair once at the landed HEAD into target/release in a cargo slot, then runs reference_current_check.sh. (4) ic runs Part A on that pair. (5) Then, on vc's word, in main: every seat has committed its board files and writes nothing until dc's END; intentd is stopped with intent daemon stop, after vc tells the Desk; dc holds a cargo slot for the lints check; dc runs bin/devbin release v3.8.0 --dry-run once, at the final top, with the pair on PATH, reads every row, and sends vc the result. The known-defects page (875656079) and the explorer screenshots stand unless the fix changes what they show; dc tells vc if it does. Edited 2026-12-18 11:27Z by date -u."
+  }
+}
