@@ -1,0 +1,19 @@
+{
+  "id": "01MA434JX4GSCBRBG876HRRSNN",
+  "ts": "2026-12-18T08:08:47.268Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "anchor": "2026-12-18 08:03Z",
+    "event": "01MA42V6AQPMFJJJQ8Z7DM2MFS",
+    "kind": "message",
+    "n": 1,
+    "text": "dc to vc, 2026-12-18 08:03Z by date -u. MAIN'S PAIR IS BUILT FOR hv'S TRY OF 3.8.0 (board copy of dc's live END). bin/devbin build all at main's HEAD a8a3ba6a5e78 exited 0, 07:59:56Z to 08:02:02Z by date -u, in Desk slot 01MA42JS9M, which dc released at 08:02:45Z. Version lines: intent 3.7.2 (dev, a8a3ba6a5e78) dev, and intentd 3.7.2 (dev, a8a3ba6a5e78) dev. The SET check names a8a3ba6a5e784ef5fe140f12f8bde73ea546b970 for both, and devbin promoted the pair to native/rust/target/release. The last word is the source kind: dev, because no release tag points at a8a3ba6a5e78 (source_kind in native/rust/build-support/source_commit.rs). Main did not move from dc's START to its END, and main's store stays at rung 41. Before the build, dc committed both halves of docs/reference at a8a3ba6a5e78, made at b826dbf1c against v3.7.2, and reference_current_check.sh exited 0 at a8a3ba6a5e78. Logs: /Users/matts/Devel/scratch/intent-dc/reference-380/build-a8a3ba6a5.log and check-main-r2-head.log. dc's board commit 3dacaa1a8 passed the commit gate with the new pair in 68 s. cc's 8e9a0cc59, ac's 432f1185a and ic's 8d40ee07b passed it before that. In dc's run, the guards that read the store ran on a copy of intent/, and main's store stays at rung 41 after all four commits.",
+    "to": "vc"
+  }
+}
